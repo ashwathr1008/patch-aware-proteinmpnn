@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "selection_metric": "mean_best_validation_mae_across_prespecified_seeds",
+  "seeds": [137],
+  "order_seed": 137,
+  "orders": 8,
+  "maximum_epochs": 100,
+  "patience": 8,
+  "min_delta": 0.001,
+  "batch_size": 64,
+  "feature_batch_size": 8,
+  "threads": 12,
+  "device": "cpu",
+  "mpnn_dir": "Runs/vendor/ProteinMPNN",
+  "checkpoint": "Runs/vendor/ProteinMPNN/vanilla_model_weights/v_48_020.pt",
+  "read_only_seed_cache": "Data/cache/stability_features",
+  "trials": [
+    {"id": "small_control", "dataset": "prior_10k", "lr": 0.001, "weight_decay": 0.01, "hidden_width": 64},
+    {"id": "large_control", "dataset": "expanded", "lr": 0.001, "weight_decay": 0.01, "hidden_width": 64},
+    {"id": "large_lower_lr", "dataset": "expanded", "lr": 0.0003, "weight_decay": 0.01, "hidden_width": 64},
+    {"id": "large_stronger_decay", "dataset": "expanded", "lr": 0.001, "weight_decay": 0.1, "hidden_width": 64},
+    {"id": "large_smaller_head", "dataset": "expanded", "lr": 0.001, "weight_decay": 0.01, "hidden_width": 32},
+    {"id": "large_combined", "dataset": "expanded", "lr": 0.0003, "weight_decay": 0.1, "hidden_width": 32}
+  ],
+  "test_policy": "Never evaluate test per trial. Evaluate selected trial only with an explicit separate command. This existing test is not a new blind final set."
+}

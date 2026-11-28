@@ -1,0 +1,684 @@
+{
+  "status": "descriptive_overlap_unverified",
+  "count": 1500,
+  "parents": 23,
+  "homology_groups": 19,
+  "elapsed_inference_seconds": 351.5470000000205,
+  "models": {
+    "ours_swap_10k": {
+      "count": 1500,
+      "mae": 0.5367732513192958,
+      "rmse": 0.6917083915420041,
+      "median_within_protein_spearman": 0.5069758812615955,
+      "preference_accuracy": 0.6573333333333333,
+      "preference_nonzero_target_count": 1500,
+      "preference_zero_prediction_credit": 0.5,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": 0.5269607843137255
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": 0.6380369171551046
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": 0.39285714285714285
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": 0.6439956595129009
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": 0.3858605974395448
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": 0.5815428203800994
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": -0.11801242236024845
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": 0.6369458128078818
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": 0.45365264032635794
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": 0.7400560224089636
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": 0.283351854138371
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": 0.3365548916533342
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": 0.5984238765928906
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": 0.28858373810632776
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": 0.26788584740827026
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": 0.5069758812615955
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": 0.652579185520362
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": 0.6381959126145172
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": 0.7879699248120301
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": 0.3579782963360085
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": 0.37701612903225806
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": 0.401734693877551
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": 0.8774703557312253
+        }
+      ]
+    },
+    "ours_mixed_10k": {
+      "count": 1500,
+      "mae": 0.574501458408574,
+      "rmse": 0.7399297677198433,
+      "median_within_protein_spearman": 0.44879032258064516,
+      "preference_accuracy": 0.638,
+      "preference_nonzero_target_count": 1500,
+      "preference_zero_prediction_credit": 0.5,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": 0.2549019607843137
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": 0.6103927915317995
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": 0.33214285714285713
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": 0.5757133670926774
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": 0.5665718349928877
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": 0.5638559821958083
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": 0.19141727837380013
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": 0.44778325123152707
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": 0.37352370879605146
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": 0.650140056022409
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": 0.20818208009219244
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": 0.255754726221961
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": 0.712541918175721
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": 0.1797108922749351
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": 0.395608619685498
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": 0.4617439703153989
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": 0.2881447963800905
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": 0.7367159971811135
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": 0.8421052631578947
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": 0.45346011204923853
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": 0.44879032258064516
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": 0.3218367346938775
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": 0.8656126482213439
+        }
+      ]
+    },
+    "thermompnn_d_epistatic": {
+      "count": 1500,
+      "mae": 0.5226137560637312,
+      "rmse": 0.6752587105641036,
+      "median_within_protein_spearman": 0.5441176470588235,
+      "preference_accuracy": 0.6833333333333333,
+      "preference_nonzero_target_count": 1500,
+      "preference_zero_prediction_credit": 0.5,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": 0.5441176470588235
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": 0.6530137345814014
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": 0.5428571428571428
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": 0.5785788923719958
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": 0.5058605974395448
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": 0.46440733375105564
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": 0.2885375494071146
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": 0.7241379310344828
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": 0.3546876180403415
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": 0.764985994397759
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": 0.4027246162077623
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": 0.45233508559985197
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": 0.8148558014755198
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": 0.5550851686738971
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": 0.46552125800815375
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": 0.6300432900432901
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": 0.5188235294117647
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": 0.7706835799859055
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": 0.7263157894736842
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": 0.4751361161524501
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": 0.4064516129032258
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": 0.5474489795918367
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": 0.6857707509881423
+        }
+      ]
+    },
+    "thermompnn_d_additive": {
+      "count": 1500,
+      "mae": 0.6611666256579758,
+      "rmse": 0.8731839127154194,
+      "median_within_protein_spearman": 0.5082117086231104,
+      "preference_accuracy": 0.6573333333333333,
+      "preference_nonzero_target_count": 1500,
+      "preference_zero_prediction_credit": 0.5,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": 0.45098039215686275
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": 0.562103053101216
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": 0.4714285714285714
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": 0.555505988264609
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": 0.5690753911806543
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": 0.49150340220163413
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": 0.39469226425748166
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": 0.6926108374384237
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": 0.4075193271385762
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": 0.6064425770308123
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": 0.4104292711034284
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": 0.5082117086231104
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": 0.7729376257545272
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": 0.14929469691928937
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": 0.3912871287128713
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": 0.4217068645640074
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": 0.5131221719457013
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": 0.6281888653981678
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": 0.5383458646616541
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": 0.5442278860569715
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": 0.01935483870967742
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": 0.5498979591836735
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": 0.25889328063241107
+        }
+      ]
+    },
+    "zero_ddg": {
+      "count": 1500,
+      "mae": 0.6144937284957973,
+      "rmse": 0.8139259172449623,
+      "median_within_protein_spearman": null,
+      "preference_accuracy": 0.5,
+      "preference_nonzero_target_count": 1500,
+      "preference_zero_prediction_credit": 0.5,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": null
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": null
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": null
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": null
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": null
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": null
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": null
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": null
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": null
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": null
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": null
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": null
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": null
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": null
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": null
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": null
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": null
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": null
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": null
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": null
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": null
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": null
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": null
+        }
+      ]
+    }
+  },
+  "mae_comparisons": [
+    {
+      "ours": "ours_swap_10k",
+      "baseline": "thermompnn_d_epistatic",
+      "mae_difference_ours_minus_baseline": 0.014159495255564591,
+      "paired_group_bootstrap_95_percentile_interval": [
+        -0.01549732528260358,
+        0.049721528360561325
+      ]
+    },
+    {
+      "ours": "ours_swap_10k",
+      "baseline": "thermompnn_d_additive",
+      "mae_difference_ours_minus_baseline": -0.12439337433868003,
+      "paired_group_bootstrap_95_percentile_interval": [
+        -0.19010971406450478,
+        -0.060428917032577224
+      ]
+    },
+    {
+      "ours": "ours_mixed_10k",
+      "baseline": "thermompnn_d_epistatic",
+      "mae_difference_ours_minus_baseline": 0.051887702344842856,
+      "paired_group_bootstrap_95_percentile_interval": [
+        0.006352943594169918,
+        0.11196229358231606
+      ]
+    },
+    {
+      "ours": "ours_mixed_10k",
+      "baseline": "thermompnn_d_additive",
+      "mae_difference_ours_minus_baseline": -0.08666516724940176,
+      "paired_group_bootstrap_95_percentile_interval": [
+        -0.132170364021341,
+        -0.035601433367599994
+      ]
+    }
+  ],
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 137,
+    "unit": "inherited_homology_group",
+    "confidence": 0.95
+  },
+  "limitations": "Supervised ThermoMPNN training overlap remains unknown. Bootstrap addresses sampling uncertainty, not leakage; only one trained seed/member is represented."
+}

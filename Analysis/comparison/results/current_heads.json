@@ -1,0 +1,260 @@
+{
+  "ours_swap_10k": {
+    "all": {
+      "count": 1500,
+      "mae": 0.5367732513192958,
+      "rmse": 0.6917083915420041,
+      "median_within_protein_spearman": 0.5069758812615955,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": 0.5269607843137255
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": 0.6380369171551046
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": 0.39285714285714285
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": 0.6439956595129009
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": 0.3858605974395448
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": 0.5815428203800994
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": -0.11801242236024845
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": 0.6369458128078818
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": 0.45365264032635794
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": 0.7400560224089636
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": 0.283351854138371
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": 0.3365548916533342
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": 0.5984238765928906
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": 0.28858373810632776
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": 0.26788584740827026
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": 0.5069758812615955
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": 0.652579185520362
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": 0.6381959126145172
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": 0.7879699248120301
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": 0.3579782963360085
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": 0.37701612903225806
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": 0.401734693877551
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": 0.8774703557312253
+        }
+      ]
+    },
+    "source_result": "Results/stability-head-swaps-v3-10k/test_metrics.json"
+  },
+  "ours_mixed_10k": {
+    "all": {
+      "count": 1500,
+      "mae": 0.574501458408574,
+      "rmse": 0.7399297677198433,
+      "median_within_protein_spearman": 0.44879032258064516,
+      "within_protein": [
+        {
+          "parent_id": "1GYZ.pdb",
+          "count": 17,
+          "spearman": 0.2549019607843137
+        },
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 70,
+          "spearman": 0.6103927915317995
+        },
+        {
+          "parent_id": "1R69.pdb",
+          "count": 15,
+          "spearman": 0.33214285714285713
+        },
+        {
+          "parent_id": "1V1C.pdb",
+          "count": 144,
+          "spearman": 0.5757133670926774
+        },
+        {
+          "parent_id": "1YP5.pdb",
+          "count": 75,
+          "spearman": 0.5665718349928877
+        },
+        {
+          "parent_id": "2BTT.pdb",
+          "count": 142,
+          "spearman": 0.5638559821958083
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 22,
+          "spearman": 0.19141727837380013
+        },
+        {
+          "parent_id": "2JVD.pdb",
+          "count": 29,
+          "spearman": 0.44778325123152707
+        },
+        {
+          "parent_id": "2K1B.pdb",
+          "count": 62,
+          "spearman": 0.37352370879605146
+        },
+        {
+          "parent_id": "2K28.pdb",
+          "count": 35,
+          "spearman": 0.650140056022409
+        },
+        {
+          "parent_id": "2KVS.pdb",
+          "count": 90,
+          "spearman": 0.20818208009219244
+        },
+        {
+          "parent_id": "2L09.pdb",
+          "count": 82,
+          "spearman": 0.255754726221961
+        },
+        {
+          "parent_id": "2LHR.pdb",
+          "count": 71,
+          "spearman": 0.712541918175721
+        },
+        {
+          "parent_id": "2M0Y.pdb",
+          "count": 113,
+          "spearman": 0.1797108922749351
+        },
+        {
+          "parent_id": "2M2L.pdb",
+          "count": 101,
+          "spearman": 0.395608619685498
+        },
+        {
+          "parent_id": "2MA4.pdb",
+          "count": 99,
+          "spearman": 0.4617439703153989
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 51,
+          "spearman": 0.2881447963800905
+        },
+        {
+          "parent_id": "2N88.pdb",
+          "count": 44,
+          "spearman": 0.7367159971811135
+        },
+        {
+          "parent_id": "2O2W.pdb",
+          "count": 20,
+          "spearman": 0.8421052631578947
+        },
+        {
+          "parent_id": "3I35.pdb",
+          "count": 115,
+          "spearman": 0.45346011204923853
+        },
+        {
+          "parent_id": "5JRT.pdb",
+          "count": 31,
+          "spearman": 0.44879032258064516
+        },
+        {
+          "parent_id": "6ACV.pdb",
+          "count": 49,
+          "spearman": 0.3218367346938775
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 23,
+          "spearman": 0.8656126482213439
+        }
+      ]
+    },
+    "source_result": "Results/stability-head-mixed-v2-10k/shared_v3_swap_test_metrics.json"
+  },
+  "zero_ddg": {
+    "count": 1500,
+    "mae": 0.6144937284957973,
+    "rmse": 0.8139259172449622,
+    "spearman": null
+  }
+}

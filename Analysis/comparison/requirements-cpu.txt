@@ -1,0 +1,4 @@
+# PyTorch and NumPy are checked/reused from the existing CPU installation.
+# Only these small additional packages are required by the direct model loader.
+omegaconf==2.3.0
+PyYAML==6.0.2

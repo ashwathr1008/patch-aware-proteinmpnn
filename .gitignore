@@ -1,8 +1,6 @@
 # Downloaded inputs, model weights, runs, and machine-specific output
 /Runs/
-/Results/
-# /Data/raw/
-# /Data/processed/
+
 /Data/cache/
 /Papers/*.pdf
 *.pt
@@ -14,6 +12,9 @@
 *.zip
 *.partial
 
+
+#external validators
+/ThermoMPNN-D/
 # Local environments, credentials, editor settings, and caches
 .venv/
 venv/

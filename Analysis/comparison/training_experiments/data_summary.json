@@ -1,0 +1,19 @@
+{
+  "status": "prepared_not_trained",
+  "counts": {
+    "train": 29631,
+    "validation": 1500,
+    "test": 1500
+  },
+  "parents": 147,
+  "groups": 84,
+  "full_source_sha256": "98da33cf425a1ba849a00ef4eaddeb4babd77a7f48e82b262874fcc5030af234",
+  "prior_10k_sha256": "44d282ee58774a8322f1286b5247cc060c7f65d85806357763f525975d22b1a1",
+  "expanded_sha256": "62cfd7b8c2ba95bb6b2bcf26f5a26718ff05a69f9e6924ee5490b3778cb499db",
+  "heldout_fingerprints": {
+    "validation": "b76f5763f431555a5ac6f55fe92fc3e54d4db50c9308ab6870f24764c3789f6c",
+    "test": "cffbec15a30f7c8951db840d10113b24ed405924856ad60404d2c0612f9ab522"
+  },
+  "test_previously_inspected": true,
+  "no_training_or_tuning_started": true
+}

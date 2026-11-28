@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "limited_smoke_run": false,
+  "attempted_pairs_per_mode": 1500,
+  "prediction_rows": 3000,
+  "failure_rows": 0,
+  "device": "cpu",
+  "threads": 4,
+  "batch_size": 16,
+  "elapsed_seconds": 351.5470000000205,
+  "models": [
+    {
+      "mode": "epistatic",
+      "member": 1,
+      "source_revision": "df9a75aaddb674a7c4c193005031fc0536d325fb",
+      "checkpoint_sha256": "b2c1a8f8cfd36c27fbda3758db2998aeec758f4d62acd5f8742860b73ed55804",
+      "checkpoint": "D:\\GenAI\\patch-aware-proteinmpnn\\ThermoMPNN-D\\model_weights\\ThermoMPNN-D-ens1.ckpt",
+      "base_checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+      "native_decoder": "upstream all-visible context unchanged",
+      "device": "cpu",
+      "single_endpoint_policy": "native Siamese single zero-embedding path",
+      "torch_version": "2.15.0+cpu"
+    },
+    {
+      "mode": "additive",
+      "member": 1,
+      "source_revision": "df9a75aaddb674a7c4c193005031fc0536d325fb",
+      "checkpoint_sha256": "38248de157190e1f9efe4378239f8db9ec9d8155a2942bfa4aed2f2042dd2277",
+      "checkpoint": "D:\\GenAI\\patch-aware-proteinmpnn\\ThermoMPNN-D\\model_weights\\ThermoMPNN-ens1.ckpt",
+      "base_checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+      "native_decoder": "upstream all-visible context unchanged",
+      "device": "cpu",
+      "single_endpoint_policy": "native single-mutant model",
+      "torch_version": "2.15.0+cpu"
+    }
+  ],
+  "test_input_sha256": "40a74ccd1cfbbd45a505fb797662b35eec7cc2f3876c262cd7245a6e7bd3d633",
+  "native_decoder_masks_preserved": true,
+  "upstream_checkout_unchanged": true,
+  "weights_unchanged": true,
+  "output_filters": "none: no stability threshold, distance cutoff or disulfide penalty",
+  "single_endpoint_policy": "native Siamese zero-second-embedding path for epistatic; native single model for additive",
+  "experimental_labels_used_as_model_inputs": false,
+  "overlap_status": "unverified; descriptive predictions only; not an unseen-protein claim"
+}
