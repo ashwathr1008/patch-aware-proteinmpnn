@@ -1,0 +1,246 @@
+{
+  "status": "completed_predictions_independently_verified",
+  "count": 1500,
+  "parents": 21,
+  "corrected_components": 8,
+  "units": "kcal/mol",
+  "sign_convention": "positive_destabilizing",
+  "seeds": [
+    137,
+    271,
+    409
+  ],
+  "per_seed": {
+    "swap": [
+      {
+        "model": "swap",
+        "seed": 137,
+        "count": 1500,
+        "mae": 0.5451258421114585,
+        "rmse": 0.7145214464634206,
+        "sign_accuracy": 0.6353333333333333,
+        "nonzero_target_count": 1500,
+        "parents": 21,
+        "families": 8,
+        "parent_macro_mae": 0.5614594116459019,
+        "family_macro_mae": 0.5253376547764181
+      },
+      {
+        "model": "swap",
+        "seed": 271,
+        "count": 1500,
+        "mae": 0.5494713463241636,
+        "rmse": 0.7198462537858089,
+        "sign_accuracy": 0.6286666666666667,
+        "nonzero_target_count": 1500,
+        "parents": 21,
+        "families": 8,
+        "parent_macro_mae": 0.5661309983590086,
+        "family_macro_mae": 0.537550586272392
+      },
+      {
+        "model": "swap",
+        "seed": 409,
+        "count": 1500,
+        "mae": 0.5510891345448983,
+        "rmse": 0.721457008529929,
+        "sign_accuracy": 0.6313333333333333,
+        "nonzero_target_count": 1500,
+        "parents": 21,
+        "families": 8,
+        "parent_macro_mae": 0.5659838945398222,
+        "family_macro_mae": 0.5364611400031468
+      }
+    ],
+    "mixed": [
+      {
+        "model": "mixed",
+        "seed": 137,
+        "count": 1500,
+        "mae": 0.5963343697517047,
+        "rmse": 0.7948923747983223,
+        "sign_accuracy": 0.6366666666666667,
+        "nonzero_target_count": 1500,
+        "parents": 21,
+        "families": 8,
+        "parent_macro_mae": 0.5981480331607636,
+        "family_macro_mae": 0.5708868923064013
+      },
+      {
+        "model": "mixed",
+        "seed": 271,
+        "count": 1500,
+        "mae": 0.6223894618139766,
+        "rmse": 0.8216948055705029,
+        "sign_accuracy": 0.6246666666666667,
+        "nonzero_target_count": 1500,
+        "parents": 21,
+        "families": 8,
+        "parent_macro_mae": 0.618476505291937,
+        "family_macro_mae": 0.5916484078192913
+      },
+      {
+        "model": "mixed",
+        "seed": 409,
+        "count": 1500,
+        "mae": 0.6097018927964459,
+        "rmse": 0.8085507631771769,
+        "sign_accuracy": 0.6213333333333333,
+        "nonzero_target_count": 1500,
+        "parents": 21,
+        "families": 8,
+        "parent_macro_mae": 0.6324067401561142,
+        "family_macro_mae": 0.5778979769706213
+      }
+    ]
+  },
+  "aggregate": {
+    "swap": {
+      "mae": {
+        "mean": 0.5485621076601734,
+        "sd": 0.003083869383218238
+      },
+      "rmse": {
+        "mean": 0.7186082362597195,
+        "sd": 0.0036297411534124313
+      },
+      "parent_macro_mae": {
+        "mean": 0.5645247681815776,
+        "sd": 0.0026556953706161662
+      },
+      "family_macro_mae": {
+        "mean": 0.5331164603506523,
+        "sd": 0.006758630439275094
+      },
+      "sign_accuracy": {
+        "mean": 0.6317777777777778,
+        "sd": 0.003355481971231413
+      }
+    },
+    "mixed": {
+      "mae": {
+        "mean": 0.6094752414540424,
+        "sd": 0.013029024664825278
+      },
+      "rmse": {
+        "mean": 0.8083793145153341,
+        "sd": 0.013402037897540768
+      },
+      "parent_macro_mae": {
+        "mean": 0.6163437595362716,
+        "sd": 0.017228644885540264
+      },
+      "family_macro_mae": {
+        "mean": 0.5801444256987713,
+        "sd": 0.010561488082374932
+      },
+      "sign_accuracy": {
+        "mean": 0.6275555555555555,
+        "sd": 0.008064554360721838
+      }
+    }
+  },
+  "zero_baseline": {
+    "count": 1500,
+    "mae": 0.5957972312788833,
+    "rmse": 0.7866492260099948,
+    "sign_accuracy": 0.5,
+    "nonzero_target_count": 1500,
+    "parents": 21,
+    "families": 8,
+    "parent_macro_mae": 0.6272247007706003,
+    "family_macro_mae": 0.5957348216897957
+  },
+  "paired_comparison": {
+    "contrast": "swap_minus_mixed",
+    "metric": "pair_weighted_mae_kcal_mol",
+    "difference": -0.06091313379386895,
+    "interval_95_percentile": [
+      -0.09718656023103571,
+      -0.025261285950749265
+    ],
+    "draws": 5000,
+    "bootstrap_seed": 137,
+    "resampling_unit": "corrected_union_component",
+    "components": 8,
+    "pairs": 1500,
+    "prespecified_training_seeds": [
+      137,
+      271,
+      409
+    ],
+    "method": "Average each pair's absolute error across prespecified seeds, then bootstrap paired component blocks.",
+    "interpretation": "Sampling interval conditional on these trained seeds; not the full uncertainty over training randomness."
+  },
+  "metric_definitions": {
+    "mae": "Pair-weighted mean absolute prediction error.",
+    "parent_macro_mae": "Equal-weight average of per-parent MAE.",
+    "family_macro_mae": "Equal-weight average of corrected-component MAE.",
+    "sign_accuracy": "Exclude exactly zero experimental targets; award half credit to zero predictions.",
+    "seed_aggregation": "Arithmetic mean and sample SD of each seed's metric; no best-test-seed selection."
+  },
+  "limitations": [
+    "Internal resplit of previously inspected data; not a fresh blind external test.",
+    "Separation is verified under declared family/group/sequence constraints; remote homology is not certified absent.",
+    "ThermoMPNN-D predictions from the old split are not part of this corrected comparison."
+  ],
+  "provenance": {
+    "run": "Results/family-retrain-20261128",
+    "signature": {
+      "plan": {
+        "seeds": [
+          137,
+          271,
+          409
+        ],
+        "order_seed": 137,
+        "orders": 8,
+        "maximum_epochs": 100,
+        "patience": 8,
+        "min_delta": 0.001,
+        "batch_size": 64,
+        "feature_batch_size": 128,
+        "hidden_width": 64,
+        "lr": 0.001,
+        "weight_decay": 0.01,
+        "device": "cuda",
+        "threads": 8,
+        "feature_memory_gib": 24,
+        "feature_store_device": "cpu",
+        "datasets": {
+          "swap": "Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+          "mixed": "Data/processed/family_retrain_20261128/mixed/stability_pairs.json"
+        },
+        "output": "Results/family-retrain-20261128",
+        "mpnn_dir": "../Project/Runs/psc-smoke-h100-20261104/vendor/ProteinMPNN",
+        "checkpoint": "../Project/Runs/psc-smoke-h100-20261104/vendor/ProteinMPNN/vanilla_model_weights/v_48_020.pt",
+        "cache_dir": "Data/cache/family_retrain_20261128"
+      },
+      "datasets": {
+        "swap": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+        "mixed": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5"
+      },
+      "checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+      "proteinmpnn_source_sha256": "74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b",
+      "code": {
+        "train_family_heads.py": "a8b2165d000146bf041339eeee4b89e97f0de7cd6f95c1468c644c8ec35648b1",
+        "cache.py": "9ef45fc9f468efc11007ce7f97f403841d8aa1ee515d432287f55b77135c752e",
+        "data.py": "9f2c33e9aa95130314c184a628acc53dfb156438d36f8597362d783714dfb0a8",
+        "predictor.py": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+        "train.py": "8b2274984e83bf3243faf6d8e110f67fcada7efe24895e3406cc2ab09975134e"
+      },
+      "torch": "2.7.0+cu128",
+      "cuda": "12.8"
+    },
+    "prediction_sha256": {
+      "Results\\family-retrain-20261128\\swap\\seed-137\\test_metrics.json": "9b87f7b6b9d8becd0e9f6b2dcefe66607d28c7d583ba6e7fb23b70a4fbcde8b9",
+      "Results\\family-retrain-20261128\\swap\\seed-271\\test_metrics.json": "e5821ed30996acaa311b6df5684950586029687248e7a832190c3adcf1787f67",
+      "Results\\family-retrain-20261128\\swap\\seed-409\\test_metrics.json": "87173893217230ef56a8cb57f056ef42d8096998816dc301d3abcde76c17c2ad",
+      "Results\\family-retrain-20261128\\mixed\\seed-137\\test_metrics.json": "7c6b06cda10297126150928214d3ae15cd303c6fcdf3d4678e416b718fbd306d",
+      "Results\\family-retrain-20261128\\mixed\\seed-271\\test_metrics.json": "7f320109443f5b75f0bd1133fb4bbc8664ab96398abf7845959bf51b603cd5e2",
+      "Results\\family-retrain-20261128\\mixed\\seed-409\\test_metrics.json": "e19984f26ac94fc28f7bce91dfc5b44821f18449f85d888ebe2a8b6d6afd4231"
+    },
+    "summarizer_sha256": "3e20ef26d1b87ec27378160deadf249b0f78c58060b09e0a28c9ada8659f001e"
+  },
+  "publication_note": "Repository-relative paths replace workstation paths in this published view; numerical results and recorded source hashes are unchanged. Original run artifacts remain local."
+}

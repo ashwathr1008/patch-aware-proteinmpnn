@@ -1,0 +1,7747 @@
+{
+  "policy": {
+    "version": "family_union_v1",
+    "seed": 137,
+    "requested_pair_counts": {
+      "train": 40492,
+      "validation": 1500,
+      "test": 1500
+    },
+    "split_fractions_by_parent": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "allocation": "descending component size, seeded ties, minimum normalized squared parent-count deficit",
+    "eligible_cohort": "swap-capable parents with HSSP membership, identical for both heads",
+    "historical_data_previously_used": true,
+    "test_interpretation": "new internal component split; not a fresh blind external benchmark",
+    "labels_and_pair_ids": "unchanged from the source manifest",
+    "heldout": "identical composition-preserving validation/test pairs for both heads",
+    "mixed_training": "uniform sample without replacement from the eligible mixed train pool"
+  },
+  "summary": {
+    "status": "prepared_and_loader_validated_not_trained",
+    "version": "family_union_v1",
+    "seed": 137,
+    "source_pairs": 465825,
+    "source_parents": 337,
+    "source_swap_parents": 148,
+    "eligible_parents": 140,
+    "excluded_parents": 197,
+    "excluded_swap_parents_without_hssp": [
+      "1WR4.pdb",
+      "1ZHC.pdb",
+      "2K9D.pdb",
+      "2LCL.pdb",
+      "2M9E.pdb",
+      "5OAO.pdb",
+      "EHEE_rd2_1106.pdb",
+      "HHH_rd4_0395.pdb"
+    ],
+    "eligible_components": 63,
+    "parent_counts": {
+      "train": 98,
+      "validation": 21,
+      "test": 21
+    },
+    "component_counts": {
+      "train": 45,
+      "test": 8,
+      "validation": 10
+    },
+    "pool_counts": {
+      "swap": {
+        "train": 40492,
+        "validation": 6311,
+        "test": 4111
+      },
+      "mixed": {
+        "train": 224010,
+        "validation": 40763,
+        "test": 29464
+      }
+    },
+    "selected_pair_counts_per_head": {
+      "train": 40492,
+      "validation": 1500,
+      "test": 1500
+    },
+    "training_swap_counts": {
+      "swap_only": 40492,
+      "mixed": 7238
+    },
+    "selected_pair_parent_counts": {
+      "swap_only": {
+        "train": 98,
+        "validation": 21,
+        "test": 21
+      },
+      "mixed": {
+        "train": 98,
+        "validation": 21,
+        "test": 21
+      }
+    },
+    "selected_pair_component_counts": {
+      "swap_only": {
+        "train": 45,
+        "validation": 10,
+        "test": 8
+      },
+      "mixed": {
+        "train": 45,
+        "validation": 10,
+        "test": 8
+      }
+    },
+    "parent_transitions": {
+      "train->test": 18,
+      "train->train": 61,
+      "train->validation": 13,
+      "test->train": 18,
+      "validation->train": 19,
+      "validation->test": 2,
+      "test->validation": 4,
+      "validation->validation": 4,
+      "test->test": 1
+    },
+    "isolation": {
+      "hssp_family": {
+        "unique_values_checked": 64,
+        "cross_partition_values": 0
+      },
+      "inherited_group": {
+        "unique_values_checked": 80,
+        "cross_partition_values": 0
+      },
+      "component": {
+        "unique_values_checked": 63,
+        "cross_partition_values": 0
+      },
+      "sequence": {
+        "unique_values_checked": 243736,
+        "cross_partition_values": 0
+      }
+    },
+    "same_parent_cohort": true,
+    "identical_swap_validation_test": true,
+    "source_pair_records_and_targets_unchanged": true,
+    "historical_data_previously_used": true,
+    "homology_limitations": "HSSP metadata uses declared sequence-alignment rules with a heuristic candidate screen, not exhaustive biological family annotations. Separation under combined declared constraints does not certify the absence of unknown remote homology.",
+    "structures": "absolute paths into the hash-verified source dataset; keep that source available",
+    "sources": {
+      "source_manifest": {
+        "path": "Data/processed/vani_training_v2/stability_pairs.json",
+        "sha256": "9452bbbd86ccf714afd1add30e0868b78707644c890aa896f40698664bc6a8c4",
+        "declared_source_ref": "4752f89275e9cb78a60ec64efd2f1648007a901f"
+      },
+      "hssp_metadata": {
+        "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+        "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+        "declared_source_ref": "fed0d573d4c7827653eeb400d369accd677b40ab"
+      },
+      "preparation_code": {
+        "path": "Code/scorer/prepare_family_split.py",
+        "sha256": "c02cf86ea49f59807000675dd0b41481cc7f2b736a1aabee0fd535c9ccca91ea"
+      }
+    },
+    "manifests": {
+      "swap_only": {
+        "path": "Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+        "sha256": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+        "loader_validated": true,
+        "selected_source_pair_records_sha256": "efaa1ba701906eee3a1dea642a9a22a60093304ee45af72d5ca4f51834b89a69",
+        "source_pair_records_verified_after_reload": true
+      },
+      "mixed": {
+        "path": "Data/processed/family_retrain_20261128/mixed/stability_pairs.json",
+        "sha256": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5",
+        "loader_validated": true,
+        "selected_source_pair_records_sha256": "30527ce4440040b8f91fb6b68511fab1c43db14d8fcaabace37b842c2d47138e",
+        "source_pair_records_verified_after_reload": true
+      }
+    }
+  },
+  "parent_mapping": [
+    {
+      "parent_id": "1A32.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1A32.pdb",
+      "hssp_family": null,
+      "component": "family_7254e241faf40bffe7d7",
+      "new_split": null
+    },
+    {
+      "parent_id": "1AOY.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "1AOY.pdb",
+      "hssp_family": null,
+      "component": "family_452a0f9ea718ed67494f",
+      "new_split": null
+    },
+    {
+      "parent_id": "1E0L.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "1E6H.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1ENH.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "1F0M.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1F0M.pdb",
+      "hssp_family": "1F0M",
+      "component": "family_562c91bdfc91281d0fe9",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1GJS.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": null,
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": null
+    },
+    {
+      "parent_id": "1GL5.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1GYZ.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "1GYZ.pdb",
+      "hssp_family": "1GYZ",
+      "component": "family_c18367b06c3eeacb4be7",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1H8K.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1H92.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1I2T.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1I2T.pdb",
+      "hssp_family": "1I2T",
+      "component": "family_384cf50dfc89f2de9833",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1I6C.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "1IFY.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1IFY.pdb",
+      "hssp_family": "1IFY",
+      "component": "family_79cc84df1b50a2798704",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1JIC.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "1JIC.pdb",
+      "hssp_family": null,
+      "component": "family_6e7fdf200094849c07d0",
+      "new_split": null
+    },
+    {
+      "parent_id": "1K1V.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1K1V.pdb",
+      "hssp_family": "1K1V",
+      "component": "family_9abeff592d20f28be29f",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "1LP1.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1LP1.pdb",
+      "hssp_family": "1LP1",
+      "component": "family_ff8991bd372ab06fb2e1",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "1O6X.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1O6X.pdb",
+      "hssp_family": "1O6X",
+      "component": "family_05c153637b13b2ebc2e4",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1OPS.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1OPS.pdb",
+      "hssp_family": "1EKL",
+      "component": "family_dbe80374a1200ccaf93a",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1ORC.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "1ORC.pdb",
+      "hssp_family": "1ORC",
+      "component": "family_a8223ed90f88e4a88be0",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "1PSE.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1PSE.pdb",
+      "hssp_family": "1GXI",
+      "component": "family_192b341a69a336f5242f",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1PV0.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1PV0.pdb",
+      "hssp_family": "1PV0",
+      "component": "family_b5e3367b5d5e696a790f",
+      "new_split": null
+    },
+    {
+      "parent_id": "1PWT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1QKH.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1QKH.pdb",
+      "hssp_family": "1QKH",
+      "component": "family_c5c626797de7b852e7a2",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1QKX.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1QLY.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1QP2.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1PSE.pdb",
+      "hssp_family": "1GXI",
+      "component": "family_192b341a69a336f5242f",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1R69.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "1R69.pdb",
+      "hssp_family": "1R69",
+      "component": "family_6ff84c8bf8a17a2df1d9",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1SRM.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1TG0.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1TG0.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1TUC.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1TUD.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1UFM.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "1UFM.pdb",
+      "hssp_family": "1UFM",
+      "component": "family_a86f6d0ecaae92562f16",
+      "new_split": null
+    },
+    {
+      "parent_id": "1URF.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "1URF.pdb",
+      "hssp_family": null,
+      "component": "family_712a63ac78aad8b01320",
+      "new_split": null
+    },
+    {
+      "parent_id": "1UZC.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1UZC.pdb",
+      "hssp_family": "1UZC",
+      "component": "family_72c7f397cbbe42529fbe",
+      "new_split": null
+    },
+    {
+      "parent_id": "1V1C.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "1V1C.pdb",
+      "hssp_family": "1V1C",
+      "component": "family_b0291f02cf2cdbabc4ba",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1VII.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": "1VII",
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1W4F.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1W4F.pdb",
+      "hssp_family": "1W4F",
+      "component": "family_0936e51ef5ca2de48987",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1W4G.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1W4F.pdb",
+      "hssp_family": "1W4F",
+      "component": "family_0936e51ef5ca2de48987",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1W4H.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1W4H.pdb",
+      "hssp_family": "1W4F",
+      "component": "family_0936e51ef5ca2de48987",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1WCL.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1WCL.pdb",
+      "hssp_family": "1WCL",
+      "component": "family_2bf0e229c86e8cb97fd7",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1WR4.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": null,
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": null
+    },
+    {
+      "parent_id": "1Y0M.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1Y0M.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1YP5.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "1YP5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1YRF.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": null,
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": null
+    },
+    {
+      "parent_id": "1YU5.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": "1VII",
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "1ZHC.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "1ZHC.pdb",
+      "hssp_family": null,
+      "component": "family_b83207a816a3d920bd7d",
+      "new_split": null
+    },
+    {
+      "parent_id": "1ZLM.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2AMI.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2AMI.pdb",
+      "hssp_family": "2AMI",
+      "component": "family_91021f40641806265f85",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2B88.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1LP1.pdb",
+      "hssp_family": null,
+      "component": "family_ff8991bd372ab06fb2e1",
+      "new_split": null
+    },
+    {
+      "parent_id": "2B89.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1LP1.pdb",
+      "hssp_family": null,
+      "component": "family_ff8991bd372ab06fb2e1",
+      "new_split": null
+    },
+    {
+      "parent_id": "2BTH.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1W4H.pdb",
+      "hssp_family": "1W4F",
+      "component": "family_0936e51ef5ca2de48987",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2BTT.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "1YP5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2CDT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2CJJ.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2CJJ.pdb",
+      "hssp_family": null,
+      "component": "family_b93b56fc4923bdc41d02",
+      "new_split": null
+    },
+    {
+      "parent_id": "2D1U.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2D1U.pdb",
+      "hssp_family": "2D1U",
+      "component": "family_3d684926e7c8b84923a1",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2EXD.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2EXD.pdb",
+      "hssp_family": "2EXD",
+      "component": "family_8a6f61efa190dbdf55ac",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2GP8.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2GP8.pdb",
+      "hssp_family": null,
+      "component": "family_759022508bf3cb25b30c",
+      "new_split": null
+    },
+    {
+      "parent_id": "2HBB.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2HBB.pdb",
+      "hssp_family": "2HBB",
+      "component": "family_1c61f71073cf4ac3672e",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2JN4.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2JN4.pdb",
+      "hssp_family": "2JN4",
+      "component": "family_ad6db06c99fedf3e6a1e",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2JT1.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2JT1.pdb",
+      "hssp_family": "2JT1",
+      "component": "family_dc29609fe8903b0ae2d3",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2JTV.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2JTV.pdb",
+      "hssp_family": "2JTV",
+      "component": "family_0c3dd12d4064c802d980",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2JVD.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2JVD.pdb",
+      "hssp_family": "2JVD",
+      "component": "family_624d7cff221f52ce4726",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2JVG.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2JVG.pdb",
+      "hssp_family": null,
+      "component": "family_ff236811713e6b16749b",
+      "new_split": null
+    },
+    {
+      "parent_id": "2JWS.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": null,
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": null
+    },
+    {
+      "parent_id": "2JWT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2JZ2.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2JZ2.pdb",
+      "hssp_family": "2JZ2",
+      "component": "family_d60908a4b33b043b4fd7",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2K1B.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2K1B.pdb",
+      "hssp_family": "2K1B",
+      "component": "family_0c822f3d2717b06a267d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2K28.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2K1B.pdb",
+      "hssp_family": "2K1B",
+      "component": "family_0c822f3d2717b06a267d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2K2A.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2AMI.pdb",
+      "hssp_family": "2AMI",
+      "component": "family_91021f40641806265f85",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2K5H.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2K5H.pdb",
+      "hssp_family": null,
+      "component": "family_5f49836c25c9b41670f9",
+      "new_split": null
+    },
+    {
+      "parent_id": "2K5N.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2K5N.pdb",
+      "hssp_family": "1CSQ",
+      "component": "family_2a88f784a9ad6cf64e1b",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2K5P.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2K5P.pdb",
+      "hssp_family": "2K5P",
+      "component": "family_d76c81b685e4c8929a27",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2K9D.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2K9D.pdb",
+      "hssp_family": null,
+      "component": "family_ae86cca69b5292379b0c",
+      "new_split": null
+    },
+    {
+      "parent_id": "2KCF.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2KCM.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2KCM.pdb",
+      "hssp_family": "1CSQ",
+      "component": "family_2a88f784a9ad6cf64e1b",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KFV.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2KFV.pdb",
+      "hssp_family": null,
+      "component": "family_c49bb3d06b84219bde4d",
+      "new_split": null
+    },
+    {
+      "parent_id": "2KGT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2KGT.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KR3.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": null,
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": null
+    },
+    {
+      "parent_id": "2KRU.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2KRU.pdb",
+      "hssp_family": "2KRU",
+      "component": "family_238bc9f519c1772497b7",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KVS.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2KVS.pdb",
+      "hssp_family": "2KVS",
+      "component": "family_8df36bc33ef78179756e",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KVT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2KVT.pdb",
+      "hssp_family": "2KVT",
+      "component": "family_48cacd1de43591ddc183",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KWH.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2KWH.pdb",
+      "hssp_family": "2KWH",
+      "component": "family_3c9f2125ad571f38a5c9",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KXD.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2KZJ.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1LP1.pdb",
+      "hssp_family": null,
+      "component": "family_ff8991bd372ab06fb2e1",
+      "new_split": null
+    },
+    {
+      "parent_id": "2L09.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2L09.pdb",
+      "hssp_family": "2L09",
+      "component": "family_ea6fcefa9a17afeae195",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2L2D.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "2L2D.pdb",
+      "hssp_family": null,
+      "component": "family_ae5bc7cde3d4c0028f63",
+      "new_split": null
+    },
+    {
+      "parent_id": "2L2P.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2L33.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2L33.pdb",
+      "hssp_family": null,
+      "component": "family_ded2cf756ad1d6f601d8",
+      "new_split": null
+    },
+    {
+      "parent_id": "2L6Q.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2L6Q.pdb",
+      "hssp_family": null,
+      "component": "family_7253eaaadb83c9fa47ff",
+      "new_split": null
+    },
+    {
+      "parent_id": "2L7F.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2L7M.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2L9R.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2L9R.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2LC2.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LC2.pdb",
+      "hssp_family": "2LC2",
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LCL.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2LCL.pdb",
+      "hssp_family": null,
+      "component": "family_c69cd1dbd95f2272cb76",
+      "new_split": null
+    },
+    {
+      "parent_id": "2LGW.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LGW.pdb",
+      "hssp_family": "2LGW",
+      "component": "family_9cafad7f734333ef7488",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LHC.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": null,
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": null
+    },
+    {
+      "parent_id": "2LHR.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2LHR.pdb",
+      "hssp_family": "2LHR",
+      "component": "family_06867cdf00b7c09ec71d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LJ3.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LO1.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LGW.pdb",
+      "hssp_family": "2LGW",
+      "component": "family_9cafad7f734333ef7488",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LP5.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LQK.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LQK.pdb",
+      "hssp_family": "2LQK",
+      "component": "family_c68b3498134ea9491f31",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LUM.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": "1EM7",
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2LVN.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LVN.pdb",
+      "hssp_family": "2LVN",
+      "component": "family_c58dddc81088c322d672",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2LYQ.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2LYQ.pdb",
+      "hssp_family": null,
+      "component": "family_d9f29c6989fa70a6781b",
+      "new_split": null
+    },
+    {
+      "parent_id": "2LYR.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2LYQ.pdb",
+      "hssp_family": null,
+      "component": "family_d9f29c6989fa70a6781b",
+      "new_split": null
+    },
+    {
+      "parent_id": "2M0C.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2M0Y.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2M0Y.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2M2J.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2M2J.pdb",
+      "hssp_family": "2M2J",
+      "component": "family_38e4d6585043154bf89d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2M2L.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2K1B.pdb",
+      "hssp_family": "2K1B",
+      "component": "family_0c822f3d2717b06a267d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2M6Y.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "2LGW.pdb",
+      "hssp_family": null,
+      "component": "family_9cafad7f734333ef7488",
+      "new_split": null
+    },
+    {
+      "parent_id": "2M8E.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2M8E.pdb",
+      "hssp_family": "2M8E",
+      "component": "family_3076d825eb22b3da68ea",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2M8I.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2M8J.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": null,
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": null
+    },
+    {
+      "parent_id": "2M8U.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2AMI.pdb",
+      "hssp_family": "2AMI",
+      "component": "family_91021f40641806265f85",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2M9E.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": null,
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": null
+    },
+    {
+      "parent_id": "2M9F.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2M9I.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": null,
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": null
+    },
+    {
+      "parent_id": "2MA4.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2MA4.pdb",
+      "hssp_family": "2M2J",
+      "component": "family_38e4d6585043154bf89d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2MC5.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2MC5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2MCH.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2MCH.pdb",
+      "hssp_family": "2MCD",
+      "component": "family_deb099e51ad12d8d5f29",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2MCK.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2MCH.pdb",
+      "hssp_family": null,
+      "component": "family_deb099e51ad12d8d5f29",
+      "new_split": null
+    },
+    {
+      "parent_id": "2MH8.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": null,
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": null
+    },
+    {
+      "parent_id": "2MI6.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2MI6.pdb",
+      "hssp_family": "2MI6",
+      "component": "family_867e757be607e6c0253c",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2MKY.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2MKY.pdb",
+      "hssp_family": "2MKY",
+      "component": "family_d34afca3ed97fe4a8683",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2MW9.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2MWA.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2MWB.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2MXD.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2MXD.pdb",
+      "hssp_family": "2MXD",
+      "component": "family_2a06c0d52d2337b86876",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2MYX.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2MYX.pdb",
+      "hssp_family": "2MYX",
+      "component": "family_6bc05238e839fdfe105b",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2N4R.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2N88.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2K1B.pdb",
+      "hssp_family": "2K1B",
+      "component": "family_0c822f3d2717b06a267d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2O2W.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "2O2W.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2OCH.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LGW.pdb",
+      "hssp_family": "2LGW",
+      "component": "family_9cafad7f734333ef7488",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2OP7.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2QFF.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2QFF.pdb",
+      "hssp_family": null,
+      "component": "family_c3fcfb80d5cb6aca150d",
+      "new_split": null
+    },
+    {
+      "parent_id": "2RJV.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": "1VII",
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2RRT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2AMI.pdb",
+      "hssp_family": "2AMI",
+      "component": "family_91021f40641806265f85",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "2RRU.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "2RRU.pdb",
+      "hssp_family": null,
+      "component": "family_26e4113f87ba1d86b595",
+      "new_split": null
+    },
+    {
+      "parent_id": "2RU9.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "2RU9.pdb",
+      "hssp_family": "2RU9",
+      "component": "family_8449dbde4cf4664a0507",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2WNM.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "2WNM.pdb",
+      "hssp_family": null,
+      "component": "family_197989faf720280d3af6",
+      "new_split": null
+    },
+    {
+      "parent_id": "2WQG.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2WQG.pdb",
+      "hssp_family": "2WQG",
+      "component": "family_90bb13ed8957d5b5eeca",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2WXC.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "1W4H.pdb",
+      "hssp_family": "1W4F",
+      "component": "family_0936e51ef5ca2de48987",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "2YSB.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "2YSF.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "3CQT.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": null,
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": null
+    },
+    {
+      "parent_id": "3DKM.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "3DKM.pdb",
+      "hssp_family": "3DKM",
+      "component": "family_540b93960c8b4f1d29fa",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "3I35.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "3I35.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "3L1X.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "3L1X.pdb",
+      "hssp_family": "3L1X",
+      "component": "family_b796b69f05839de9ee31",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "3MYC.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": "1VII",
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "3V1A.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "3V1A.pdb",
+      "hssp_family": null,
+      "component": "family_4159a856b86516dab5c4",
+      "new_split": null
+    },
+    {
+      "parent_id": "3ZGK.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LC2.pdb",
+      "hssp_family": "2LC2",
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "4C26.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "4C26.pdb",
+      "hssp_family": "4C26",
+      "component": "family_10daf274c8cc0b041b9d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "4G3O.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LVN.pdb",
+      "hssp_family": "2LVN",
+      "component": "family_c58dddc81088c322d672",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "4HCK.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "4UZW.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2WQG.pdb",
+      "hssp_family": "2WQG",
+      "component": "family_90bb13ed8957d5b5eeca",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5AHT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E0L.pdb",
+      "hssp_family": "1E0L",
+      "component": "family_531e9f6d70531255fb05",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "5JRT.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "5JRT.pdb",
+      "hssp_family": "5JRT",
+      "component": "family_3918d8fdce5ffa1db3ba",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5KPH.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "5KPH.pdb",
+      "hssp_family": "5KPH",
+      "component": "family_35b0fbd5e4c184b940d0",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5LXJ.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "2K9D.pdb",
+      "hssp_family": null,
+      "component": "family_ae86cca69b5292379b0c",
+      "new_split": null
+    },
+    {
+      "parent_id": "5OAO.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "5OAO.pdb",
+      "hssp_family": null,
+      "component": "family_f27b96eefb6c0fd367a5",
+      "new_split": null
+    },
+    {
+      "parent_id": "5UBS.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": "1EM7",
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5UCE.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GJS.pdb",
+      "hssp_family": "1EM7",
+      "component": "family_8486ca2bcd8af7a3234a",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5UP5.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": "5UP5",
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5UYO.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "5UYO.pdb",
+      "hssp_family": null,
+      "component": "family_08f66bd3fd6b7c8af477",
+      "new_split": null
+    },
+    {
+      "parent_id": "5VNT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": "1VII",
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "5Z2S.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": "1ENH",
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "6ACV.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "6ACV.pdb",
+      "hssp_family": "6ACV",
+      "component": "family_763c6866b1e20411eebb",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6EWS.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "6EWS.pdb",
+      "hssp_family": "6EWS",
+      "component": "family_d01686bacd5a5946866d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6EWT.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "6EWS.pdb",
+      "hssp_family": "6EWS",
+      "component": "family_d01686bacd5a5946866d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6EWU.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "6EWS.pdb",
+      "hssp_family": "6EWS",
+      "component": "family_d01686bacd5a5946866d",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6FVC.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1ENH.pdb",
+      "hssp_family": null,
+      "component": "family_a23d0805144ce768bf97",
+      "new_split": null
+    },
+    {
+      "parent_id": "6IWS.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "2LGW.pdb",
+      "hssp_family": "2LGW",
+      "component": "family_9cafad7f734333ef7488",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6M3N.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "6M3N.pdb",
+      "hssp_family": "6M3N",
+      "component": "family_ca1e1ad2bc2a59e84a57",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6NMW.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1GL5.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6OBK.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "6OBK.pdb",
+      "hssp_family": null,
+      "component": "family_c734182c1a103a69441c",
+      "new_split": null
+    },
+    {
+      "parent_id": "6SCW.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "1E6H.pdb",
+      "hssp_family": "1A0N",
+      "component": "family_e31b70835f3f5c8d3889",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "6SOW.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1LP1.pdb",
+      "hssp_family": null,
+      "component": "family_ff8991bd372ab06fb2e1",
+      "new_split": null
+    },
+    {
+      "parent_id": "6YSE.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "6YSE.pdb",
+      "hssp_family": null,
+      "component": "family_2711cf57490d93e4ce34",
+      "new_split": null
+    },
+    {
+      "parent_id": "7BPM.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "7BPM.pdb",
+      "hssp_family": "2MKX",
+      "component": "family_d4748ea1f40857b49c38",
+      "new_split": "test"
+    },
+    {
+      "parent_id": "7JJK.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "7JJK.pdb",
+      "hssp_family": null,
+      "component": "family_b20b71fcc66182584e14",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run2_0290_0001.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run2_0325_0005.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run3_0321_0005.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run3_0525_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run3_1140_0005.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run5_0050_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run6_0680_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run6_1429_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run7_1025_0001.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EA|run7_1572_0002.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_0019.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": "5UP5",
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0094.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_0130.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_0146.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_0602.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_0657.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_0809.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1049.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1367.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1498.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1587.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1615.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1702.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1716.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1810.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd3_1818.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "EEHEE_rd3_1818.pdb",
+      "hssp_family": null,
+      "component": "family_e6ff1306c123e00d2c50",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0005.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0256.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0308.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0363.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0371.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0469.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0470.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0481.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0647.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0763.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0784.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EEHEE_rd4_0794.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EEHEE_rd3_0019.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd1_0101.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd1_0407.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd1_0459.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_0152.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": "2LC2",
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_0191.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_0196.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_0372.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_0487.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": "2LC2",
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "EHEE_rd2_0601.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_0751.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_1106.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd2_1257.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd3_0035.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd3_0053.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0044.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EHEE_rd4_0044.pdb",
+      "hssp_family": null,
+      "component": "family_7c49dd467fc6ab275e76",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0086.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0098.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0172.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0195.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0325.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0394.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "EHEE_rd4_0394.pdb",
+      "hssp_family": null,
+      "component": "family_46d3f07fc46ba2521d70",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0463.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0502.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0625.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0726.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0840.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0864.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "EHEE_rd4_0877.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "5UP5.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run1_1390_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run2_0085_0001.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run3_1315_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run3_1365_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run4_0284_0002.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run4_0467_0002.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run4_1050_0002.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run5_0637_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run5_1147_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run5_1309_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run6_0775_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run6_0851_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "GG|run6_1310_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0007.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_KT_rd6_0007.pdb",
+      "hssp_family": null,
+      "component": "family_8cabf926c0f91889fd82",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0280.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "HEEH_KT_rd6_0280.pdb",
+      "hssp_family": "HEEH_KT_rd6_0280",
+      "component": "family_ce10dd88b4d6dfdbc03c",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0746.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HEEH_KT_rd6_0746.pdb",
+      "hssp_family": null,
+      "component": "family_cbdec26f55263165226b",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0790.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "HEEH_KT_rd6_0790.pdb",
+      "hssp_family": null,
+      "component": "family_db6bce8889b393925943",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0793.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_KT_rd6_0793.pdb",
+      "hssp_family": null,
+      "component": "family_2ce6cbab976fe889b279",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0872.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_KT_rd6_0872.pdb",
+      "hssp_family": null,
+      "component": "family_2843928ba8921621ea81",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_1415.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_KT_rd6_0872.pdb",
+      "hssp_family": null,
+      "component": "family_2843928ba8921621ea81",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_3546.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HEEH_KT_rd6_3546.pdb",
+      "hssp_family": null,
+      "component": "family_b48d4c8fdfead01cb5be",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_3632.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "HEEH_KT_rd6_3632.pdb",
+      "hssp_family": null,
+      "component": "family_c22cb69eeccdc5587ecb",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_rd3_0055.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_KT_rd6_0007.pdb",
+      "hssp_family": null,
+      "component": "family_8cabf926c0f91889fd82",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_rd3_0223.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_KT_rd6_0007.pdb",
+      "hssp_family": null,
+      "component": "family_8cabf926c0f91889fd82",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_rd4_0094.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HEEH_rd4_0094.pdb",
+      "hssp_family": null,
+      "component": "family_13e6dced20a4d366ac57",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_rd4_0097.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "5UYO.pdb",
+      "hssp_family": null,
+      "component": "family_08f66bd3fd6b7c8af477",
+      "new_split": null
+    },
+    {
+      "parent_id": "HEEH_rd4_0349.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "5UYO.pdb",
+      "hssp_family": null,
+      "component": "family_08f66bd3fd6b7c8af477",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0142.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "HHH_rd1_0142.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0244.pdb",
+      "eligible": true,
+      "source_split": "validation",
+      "source_group": "HHH_rd1_0142.pdb",
+      "hssp_family": "5UOI",
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "HHH_rd1_0335.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0473.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0493.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": "5UOI",
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "HHH_rd1_0516.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0578.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0578.pdb",
+      "hssp_family": null,
+      "component": "family_6bae7bdca9884bac3854",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0598.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0606.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "HHH_rd1_0606.pdb",
+      "hssp_family": null,
+      "component": "family_c750fd71d42fd6416c8d",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd1_0949.pdb",
+      "eligible": true,
+      "source_split": "test",
+      "source_group": "HHH_rd1_0949.pdb",
+      "hssp_family": "5UOI",
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": "validation"
+    },
+    {
+      "parent_id": "HHH_rd2_0155.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd2_0181.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd4_0124.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd4_0395.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd4_0557.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd4_0613.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "HHH_rd1_0335.pdb",
+      "hssp_family": null,
+      "component": "family_c78cd65c360317d457ca",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd4_0676.pdb",
+      "eligible": true,
+      "source_split": "train",
+      "source_group": "HHH_rd4_0676.pdb",
+      "hssp_family": "HHH_rd4_0676",
+      "component": "family_f3b07c35301d7398a5ad",
+      "new_split": "train"
+    },
+    {
+      "parent_id": "HHH_rd4_0816.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "HHH_rd4_0816.pdb",
+      "hssp_family": null,
+      "component": "family_29cfc9077836d245d6c2",
+      "new_split": null
+    },
+    {
+      "parent_id": "HHH_rd4_0870.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "HHH_rd4_0870.pdb",
+      "hssp_family": null,
+      "component": "family_34f484ef2da3b71e65b7",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run10_1081_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run1_0254_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run1_0367_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run1_0455_0002.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run1_0461_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run3_1384_0005.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run5_0690_0002.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run5_1034_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run6_1020_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run6_1081_0004.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run7_0974_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run8_0733_0006.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "XX|run8_0733_0006.pdb",
+      "hssp_family": null,
+      "component": "family_5def61f7ad0ad46ccb91",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run8_1063_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "XX|run8_1098_0003.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "EA|run2_0290_0001.pdb",
+      "hssp_family": null,
+      "component": "family_47becfcfe1d4d5c2cefe",
+      "new_split": null
+    },
+    {
+      "parent_id": "r10_437_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r10_490_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "r10_490_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_0267b2661b77983c9d35",
+      "new_split": null
+    },
+    {
+      "parent_id": "r10_572_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r11_1081_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r11_233_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r11_569_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "r11_569_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_f459df67a2f5da610658",
+      "new_split": null
+    },
+    {
+      "parent_id": "r11_797_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r11_797_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_f41f6b2f67f4384d084e",
+      "new_split": null
+    },
+    {
+      "parent_id": "r11_829_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r11_951_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r12_757_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r15_550_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r16_88_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "r16_88_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_ba23ae245ba0d2e02bc9",
+      "new_split": null
+    },
+    {
+      "parent_id": "r18_3_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r3_162_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "r3_162_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_f985a9502e5e62fcc22a",
+      "new_split": null
+    },
+    {
+      "parent_id": "r4_412_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r10_437_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d4ca313f07513b43509b",
+      "new_split": null
+    },
+    {
+      "parent_id": "r4_43_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r4_43_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_b2af593a1e86b5ee030c",
+      "new_split": null
+    },
+    {
+      "parent_id": "r6_560_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "r6_560_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_d36e982391b05785b7fe",
+      "new_split": null
+    },
+    {
+      "parent_id": "r6_831_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "r6_831_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_967eed6cef2841b35bd4",
+      "new_split": null
+    },
+    {
+      "parent_id": "r7_587_TrROS_Hall.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "r7_587_TrROS_Hall.pdb",
+      "hssp_family": null,
+      "component": "family_de7b3a8aba26861405f9",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2K43S_2KVV.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "v2K43S_2KVV.pdb",
+      "hssp_family": null,
+      "component": "family_9ca1be8da32c7278dc6d",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2R14S|R16S_2L3X.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1VII.pdb",
+      "hssp_family": null,
+      "component": "family_3fa26296677bf683d6de",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2R31S|R32S_2N5D.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "v2R31S|R32S_2N5D.pdb",
+      "hssp_family": null,
+      "component": "family_85fb2f1759935ddf275b",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_2HDZ.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "v2_2HDZ.pdb",
+      "hssp_family": null,
+      "component": "family_e9d2ebf13e6720ee14f2",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_2LC2.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "2LC2.pdb",
+      "hssp_family": null,
+      "component": "family_3288f0f9e77d2098bd22",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_2LDM.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "v2_2LDM.pdb",
+      "hssp_family": null,
+      "component": "family_acb4608168aee107a168",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_2LXE.pdb",
+      "eligible": false,
+      "source_split": "validation",
+      "source_group": "v2_2LXE.pdb",
+      "hssp_family": null,
+      "component": "family_5371ee05933304aea310",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_2M5A.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "1LP1.pdb",
+      "hssp_family": null,
+      "component": "family_ff8991bd372ab06fb2e1",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_4UZX.pdb",
+      "eligible": false,
+      "source_split": "train",
+      "source_group": "v2_4UZX.pdb",
+      "hssp_family": null,
+      "component": "family_2ed995e23a799fd12e0f",
+      "new_split": null
+    },
+    {
+      "parent_id": "v2_6IVS.pdb",
+      "eligible": false,
+      "source_split": "test",
+      "source_group": "v2_6IVS.pdb",
+      "hssp_family": null,
+      "component": "family_e97b0557637eef2a1a6f",
+      "new_split": null
+    }
+  ],
+  "exclusions": [
+    {
+      "parent_id": "1A32.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_7254e241faf40bffe7d7"
+    },
+    {
+      "parent_id": "1AOY.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_452a0f9ea718ed67494f"
+    },
+    {
+      "parent_id": "1GJS.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8486ca2bcd8af7a3234a"
+    },
+    {
+      "parent_id": "1JIC.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_6e7fdf200094849c07d0"
+    },
+    {
+      "parent_id": "1PV0.pdb",
+      "reasons": [
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_b5e3367b5d5e696a790f"
+    },
+    {
+      "parent_id": "1UFM.pdb",
+      "reasons": [
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_a86f6d0ecaae92562f16"
+    },
+    {
+      "parent_id": "1URF.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_712a63ac78aad8b01320"
+    },
+    {
+      "parent_id": "1UZC.pdb",
+      "reasons": [
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_72c7f397cbbe42529fbe"
+    },
+    {
+      "parent_id": "1WR4.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_531e9f6d70531255fb05"
+    },
+    {
+      "parent_id": "1YRF.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3fa26296677bf683d6de"
+    },
+    {
+      "parent_id": "1ZHC.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_b83207a816a3d920bd7d"
+    },
+    {
+      "parent_id": "2B88.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ff8991bd372ab06fb2e1"
+    },
+    {
+      "parent_id": "2B89.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ff8991bd372ab06fb2e1"
+    },
+    {
+      "parent_id": "2CJJ.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_b93b56fc4923bdc41d02"
+    },
+    {
+      "parent_id": "2GP8.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_759022508bf3cb25b30c"
+    },
+    {
+      "parent_id": "2JVG.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ff236811713e6b16749b"
+    },
+    {
+      "parent_id": "2JWS.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8486ca2bcd8af7a3234a"
+    },
+    {
+      "parent_id": "2K5H.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_5f49836c25c9b41670f9"
+    },
+    {
+      "parent_id": "2K9D.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_ae86cca69b5292379b0c"
+    },
+    {
+      "parent_id": "2KFV.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c49bb3d06b84219bde4d"
+    },
+    {
+      "parent_id": "2KR3.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_e31b70835f3f5c8d3889"
+    },
+    {
+      "parent_id": "2KZJ.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ff8991bd372ab06fb2e1"
+    },
+    {
+      "parent_id": "2L2D.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ae5bc7cde3d4c0028f63"
+    },
+    {
+      "parent_id": "2L33.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ded2cf756ad1d6f601d8"
+    },
+    {
+      "parent_id": "2L6Q.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_7253eaaadb83c9fa47ff"
+    },
+    {
+      "parent_id": "2LCL.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_c69cd1dbd95f2272cb76"
+    },
+    {
+      "parent_id": "2LHC.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8486ca2bcd8af7a3234a"
+    },
+    {
+      "parent_id": "2LYQ.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d9f29c6989fa70a6781b"
+    },
+    {
+      "parent_id": "2LYR.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d9f29c6989fa70a6781b"
+    },
+    {
+      "parent_id": "2M6Y.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_9cafad7f734333ef7488"
+    },
+    {
+      "parent_id": "2M8J.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_531e9f6d70531255fb05"
+    },
+    {
+      "parent_id": "2M9E.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_531e9f6d70531255fb05"
+    },
+    {
+      "parent_id": "2M9I.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_531e9f6d70531255fb05"
+    },
+    {
+      "parent_id": "2MCK.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_deb099e51ad12d8d5f29"
+    },
+    {
+      "parent_id": "2MH8.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8486ca2bcd8af7a3234a"
+    },
+    {
+      "parent_id": "2QFF.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c3fcfb80d5cb6aca150d"
+    },
+    {
+      "parent_id": "2RRU.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_26e4113f87ba1d86b595"
+    },
+    {
+      "parent_id": "2WNM.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_197989faf720280d3af6"
+    },
+    {
+      "parent_id": "3CQT.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_e31b70835f3f5c8d3889"
+    },
+    {
+      "parent_id": "3V1A.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_4159a856b86516dab5c4"
+    },
+    {
+      "parent_id": "5LXJ.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ae86cca69b5292379b0c"
+    },
+    {
+      "parent_id": "5OAO.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_f27b96eefb6c0fd367a5"
+    },
+    {
+      "parent_id": "5UYO.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_08f66bd3fd6b7c8af477"
+    },
+    {
+      "parent_id": "6FVC.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_a23d0805144ce768bf97"
+    },
+    {
+      "parent_id": "6OBK.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c734182c1a103a69441c"
+    },
+    {
+      "parent_id": "6SOW.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ff8991bd372ab06fb2e1"
+    },
+    {
+      "parent_id": "6YSE.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_2711cf57490d93e4ce34"
+    },
+    {
+      "parent_id": "7JJK.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_b20b71fcc66182584e14"
+    },
+    {
+      "parent_id": "EA|run2_0290_0001.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run2_0325_0005.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run3_0321_0005.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run3_0525_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run3_1140_0005.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run5_0050_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run6_0680_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run6_1429_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run7_1025_0001.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EA|run7_1572_0002.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0094.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0130.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0146.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0602.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0657.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_0809.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1049.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1367.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1498.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1587.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1615.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1702.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1716.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1810.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd3_1818.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_e6ff1306c123e00d2c50"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0005.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0256.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0308.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0363.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0371.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0469.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0470.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0481.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0647.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0763.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0784.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EEHEE_rd4_0794.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd1_0101.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd1_0407.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd1_0459.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_0152.pdb",
+      "reasons": [
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_0191.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_0196.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_0372.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_0601.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_0751.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_1106.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd2_1257.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd3_0035.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd3_0053.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0044.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_7c49dd467fc6ab275e76"
+    },
+    {
+      "parent_id": "EHEE_rd4_0086.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0098.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0172.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0195.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0325.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0394.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_46d3f07fc46ba2521d70"
+    },
+    {
+      "parent_id": "EHEE_rd4_0463.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0502.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0625.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0726.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0840.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0864.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "EHEE_rd4_0877.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "GG|run1_1390_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run2_0085_0001.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run3_1315_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run3_1365_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run4_0284_0002.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run4_0467_0002.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run4_1050_0002.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run5_0637_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run5_1147_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run5_1309_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run6_0775_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run6_0851_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "GG|run6_1310_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0007.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8cabf926c0f91889fd82"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0746.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_cbdec26f55263165226b"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0790.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_db6bce8889b393925943"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0793.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_2ce6cbab976fe889b279"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_0872.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_2843928ba8921621ea81"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_1415.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_2843928ba8921621ea81"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_3546.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_b48d4c8fdfead01cb5be"
+    },
+    {
+      "parent_id": "HEEH_KT_rd6_3632.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c22cb69eeccdc5587ecb"
+    },
+    {
+      "parent_id": "HEEH_rd3_0055.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8cabf926c0f91889fd82"
+    },
+    {
+      "parent_id": "HEEH_rd3_0223.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_8cabf926c0f91889fd82"
+    },
+    {
+      "parent_id": "HEEH_rd4_0094.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_13e6dced20a4d366ac57"
+    },
+    {
+      "parent_id": "HEEH_rd4_0097.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_08f66bd3fd6b7c8af477"
+    },
+    {
+      "parent_id": "HEEH_rd4_0349.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_08f66bd3fd6b7c8af477"
+    },
+    {
+      "parent_id": "HHH_rd1_0142.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd1_0335.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd1_0473.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd1_0516.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd1_0578.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_6bae7bdca9884bac3854"
+    },
+    {
+      "parent_id": "HHH_rd1_0598.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd1_0606.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c750fd71d42fd6416c8d"
+    },
+    {
+      "parent_id": "HHH_rd2_0155.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd2_0181.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd4_0124.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd4_0395.pdb",
+      "reasons": [
+        "not_covered_by_hssp"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd4_0557.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd4_0613.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_c78cd65c360317d457ca"
+    },
+    {
+      "parent_id": "HHH_rd4_0816.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_29cfc9077836d245d6c2"
+    },
+    {
+      "parent_id": "HHH_rd4_0870.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_34f484ef2da3b71e65b7"
+    },
+    {
+      "parent_id": "XX|run10_1081_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run1_0254_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run1_0367_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run1_0455_0002.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run1_0461_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run3_1384_0005.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run5_0690_0002.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run5_1034_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run6_1020_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run6_1081_0004.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run7_0974_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run8_0733_0006.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_5def61f7ad0ad46ccb91"
+    },
+    {
+      "parent_id": "XX|run8_1063_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "XX|run8_1098_0003.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_47becfcfe1d4d5c2cefe"
+    },
+    {
+      "parent_id": "r10_437_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r10_490_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_0267b2661b77983c9d35"
+    },
+    {
+      "parent_id": "r10_572_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r11_1081_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r11_233_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r11_569_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_f459df67a2f5da610658"
+    },
+    {
+      "parent_id": "r11_797_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_f41f6b2f67f4384d084e"
+    },
+    {
+      "parent_id": "r11_829_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r11_951_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r12_757_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r15_550_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r16_88_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ba23ae245ba0d2e02bc9"
+    },
+    {
+      "parent_id": "r18_3_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r3_162_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_f985a9502e5e62fcc22a"
+    },
+    {
+      "parent_id": "r4_412_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d4ca313f07513b43509b"
+    },
+    {
+      "parent_id": "r4_43_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_b2af593a1e86b5ee030c"
+    },
+    {
+      "parent_id": "r6_560_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_d36e982391b05785b7fe"
+    },
+    {
+      "parent_id": "r6_831_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_967eed6cef2841b35bd4"
+    },
+    {
+      "parent_id": "r7_587_TrROS_Hall.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_de7b3a8aba26861405f9"
+    },
+    {
+      "parent_id": "v2K43S_2KVV.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_9ca1be8da32c7278dc6d"
+    },
+    {
+      "parent_id": "v2R14S|R16S_2L3X.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3fa26296677bf683d6de"
+    },
+    {
+      "parent_id": "v2R31S|R32S_2N5D.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_85fb2f1759935ddf275b"
+    },
+    {
+      "parent_id": "v2_2HDZ.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_e9d2ebf13e6720ee14f2"
+    },
+    {
+      "parent_id": "v2_2LC2.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_3288f0f9e77d2098bd22"
+    },
+    {
+      "parent_id": "v2_2LDM.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_acb4608168aee107a168"
+    },
+    {
+      "parent_id": "v2_2LXE.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_5371ee05933304aea310"
+    },
+    {
+      "parent_id": "v2_2M5A.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_ff8991bd372ab06fb2e1"
+    },
+    {
+      "parent_id": "v2_4UZX.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_2ed995e23a799fd12e0f"
+    },
+    {
+      "parent_id": "v2_6IVS.pdb",
+      "reasons": [
+        "not_covered_by_hssp",
+        "no_composition_preserving_pairs"
+      ],
+      "component": "family_e97b0557637eef2a1a6f"
+    }
+  ],
+  "components": {
+    "family_7254e241faf40bffe7d7": [
+      "1A32.pdb"
+    ],
+    "family_452a0f9ea718ed67494f": [
+      "1AOY.pdb"
+    ],
+    "family_531e9f6d70531255fb05": [
+      "1E0L.pdb",
+      "1I6C.pdb",
+      "1WR4.pdb",
+      "2KCF.pdb",
+      "2M8I.pdb",
+      "2M8J.pdb",
+      "2M9E.pdb",
+      "2M9F.pdb",
+      "2M9I.pdb",
+      "2MW9.pdb",
+      "2MWA.pdb",
+      "2MWB.pdb",
+      "2N4R.pdb",
+      "2OP7.pdb",
+      "2YSB.pdb",
+      "2YSF.pdb",
+      "5AHT.pdb"
+    ],
+    "family_e31b70835f3f5c8d3889": [
+      "1E6H.pdb",
+      "1GL5.pdb",
+      "1H8K.pdb",
+      "1H92.pdb",
+      "1PWT.pdb",
+      "1QKX.pdb",
+      "1QLY.pdb",
+      "1SRM.pdb",
+      "1TG0.pdb",
+      "1TUC.pdb",
+      "1TUD.pdb",
+      "1Y0M.pdb",
+      "1YP5.pdb",
+      "1ZLM.pdb",
+      "2BTT.pdb",
+      "2CDT.pdb",
+      "2KGT.pdb",
+      "2KR3.pdb",
+      "2KXD.pdb",
+      "2L2P.pdb",
+      "2LJ3.pdb",
+      "2LP5.pdb",
+      "2M0Y.pdb",
+      "2MC5.pdb",
+      "2O2W.pdb",
+      "3CQT.pdb",
+      "3I35.pdb",
+      "4HCK.pdb",
+      "6NMW.pdb",
+      "6SCW.pdb"
+    ],
+    "family_a23d0805144ce768bf97": [
+      "1ENH.pdb",
+      "2JWT.pdb",
+      "2L7F.pdb",
+      "2L7M.pdb",
+      "2L9R.pdb",
+      "2M0C.pdb",
+      "5Z2S.pdb",
+      "6FVC.pdb"
+    ],
+    "family_562c91bdfc91281d0fe9": [
+      "1F0M.pdb"
+    ],
+    "family_8486ca2bcd8af7a3234a": [
+      "1GJS.pdb",
+      "2JWS.pdb",
+      "2LHC.pdb",
+      "2LUM.pdb",
+      "2MH8.pdb",
+      "5UBS.pdb",
+      "5UCE.pdb"
+    ],
+    "family_c18367b06c3eeacb4be7": [
+      "1GYZ.pdb"
+    ],
+    "family_384cf50dfc89f2de9833": [
+      "1I2T.pdb"
+    ],
+    "family_79cc84df1b50a2798704": [
+      "1IFY.pdb"
+    ],
+    "family_6e7fdf200094849c07d0": [
+      "1JIC.pdb"
+    ],
+    "family_9abeff592d20f28be29f": [
+      "1K1V.pdb"
+    ],
+    "family_ff8991bd372ab06fb2e1": [
+      "1LP1.pdb",
+      "2B88.pdb",
+      "2B89.pdb",
+      "2KZJ.pdb",
+      "6SOW.pdb",
+      "v2_2M5A.pdb"
+    ],
+    "family_05c153637b13b2ebc2e4": [
+      "1O6X.pdb"
+    ],
+    "family_dbe80374a1200ccaf93a": [
+      "1OPS.pdb"
+    ],
+    "family_a8223ed90f88e4a88be0": [
+      "1ORC.pdb"
+    ],
+    "family_192b341a69a336f5242f": [
+      "1PSE.pdb",
+      "1QP2.pdb"
+    ],
+    "family_b5e3367b5d5e696a790f": [
+      "1PV0.pdb"
+    ],
+    "family_c5c626797de7b852e7a2": [
+      "1QKH.pdb"
+    ],
+    "family_6ff84c8bf8a17a2df1d9": [
+      "1R69.pdb"
+    ],
+    "family_a86f6d0ecaae92562f16": [
+      "1UFM.pdb"
+    ],
+    "family_712a63ac78aad8b01320": [
+      "1URF.pdb"
+    ],
+    "family_72c7f397cbbe42529fbe": [
+      "1UZC.pdb"
+    ],
+    "family_b0291f02cf2cdbabc4ba": [
+      "1V1C.pdb"
+    ],
+    "family_3fa26296677bf683d6de": [
+      "1VII.pdb",
+      "1YRF.pdb",
+      "1YU5.pdb",
+      "2RJV.pdb",
+      "3MYC.pdb",
+      "5VNT.pdb",
+      "v2R14S|R16S_2L3X.pdb"
+    ],
+    "family_0936e51ef5ca2de48987": [
+      "1W4F.pdb",
+      "1W4G.pdb",
+      "1W4H.pdb",
+      "2BTH.pdb",
+      "2WXC.pdb"
+    ],
+    "family_2bf0e229c86e8cb97fd7": [
+      "1WCL.pdb"
+    ],
+    "family_b83207a816a3d920bd7d": [
+      "1ZHC.pdb"
+    ],
+    "family_91021f40641806265f85": [
+      "2AMI.pdb",
+      "2K2A.pdb",
+      "2M8U.pdb",
+      "2RRT.pdb"
+    ],
+    "family_b93b56fc4923bdc41d02": [
+      "2CJJ.pdb"
+    ],
+    "family_3d684926e7c8b84923a1": [
+      "2D1U.pdb"
+    ],
+    "family_8a6f61efa190dbdf55ac": [
+      "2EXD.pdb"
+    ],
+    "family_759022508bf3cb25b30c": [
+      "2GP8.pdb"
+    ],
+    "family_1c61f71073cf4ac3672e": [
+      "2HBB.pdb"
+    ],
+    "family_ad6db06c99fedf3e6a1e": [
+      "2JN4.pdb"
+    ],
+    "family_dc29609fe8903b0ae2d3": [
+      "2JT1.pdb"
+    ],
+    "family_0c3dd12d4064c802d980": [
+      "2JTV.pdb"
+    ],
+    "family_624d7cff221f52ce4726": [
+      "2JVD.pdb"
+    ],
+    "family_ff236811713e6b16749b": [
+      "2JVG.pdb"
+    ],
+    "family_d60908a4b33b043b4fd7": [
+      "2JZ2.pdb"
+    ],
+    "family_0c822f3d2717b06a267d": [
+      "2K1B.pdb",
+      "2K28.pdb",
+      "2M2L.pdb",
+      "2N88.pdb"
+    ],
+    "family_5f49836c25c9b41670f9": [
+      "2K5H.pdb"
+    ],
+    "family_2a88f784a9ad6cf64e1b": [
+      "2K5N.pdb",
+      "2KCM.pdb"
+    ],
+    "family_d76c81b685e4c8929a27": [
+      "2K5P.pdb"
+    ],
+    "family_ae86cca69b5292379b0c": [
+      "2K9D.pdb",
+      "5LXJ.pdb"
+    ],
+    "family_c49bb3d06b84219bde4d": [
+      "2KFV.pdb"
+    ],
+    "family_238bc9f519c1772497b7": [
+      "2KRU.pdb"
+    ],
+    "family_8df36bc33ef78179756e": [
+      "2KVS.pdb"
+    ],
+    "family_48cacd1de43591ddc183": [
+      "2KVT.pdb"
+    ],
+    "family_3c9f2125ad571f38a5c9": [
+      "2KWH.pdb"
+    ],
+    "family_ea6fcefa9a17afeae195": [
+      "2L09.pdb"
+    ],
+    "family_ae5bc7cde3d4c0028f63": [
+      "2L2D.pdb"
+    ],
+    "family_ded2cf756ad1d6f601d8": [
+      "2L33.pdb"
+    ],
+    "family_7253eaaadb83c9fa47ff": [
+      "2L6Q.pdb"
+    ],
+    "family_3288f0f9e77d2098bd22": [
+      "2LC2.pdb",
+      "3ZGK.pdb",
+      "5UP5.pdb",
+      "EEHEE_rd3_0019.pdb",
+      "EEHEE_rd3_0094.pdb",
+      "EEHEE_rd3_0130.pdb",
+      "EEHEE_rd3_0146.pdb",
+      "EEHEE_rd3_0602.pdb",
+      "EEHEE_rd3_0657.pdb",
+      "EEHEE_rd3_0809.pdb",
+      "EEHEE_rd3_1049.pdb",
+      "EEHEE_rd3_1367.pdb",
+      "EEHEE_rd3_1498.pdb",
+      "EEHEE_rd3_1587.pdb",
+      "EEHEE_rd3_1615.pdb",
+      "EEHEE_rd3_1702.pdb",
+      "EEHEE_rd3_1716.pdb",
+      "EEHEE_rd3_1810.pdb",
+      "EEHEE_rd4_0003.pdb",
+      "EEHEE_rd4_0005.pdb",
+      "EEHEE_rd4_0256.pdb",
+      "EEHEE_rd4_0308.pdb",
+      "EEHEE_rd4_0363.pdb",
+      "EEHEE_rd4_0371.pdb",
+      "EEHEE_rd4_0469.pdb",
+      "EEHEE_rd4_0470.pdb",
+      "EEHEE_rd4_0481.pdb",
+      "EEHEE_rd4_0647.pdb",
+      "EEHEE_rd4_0763.pdb",
+      "EEHEE_rd4_0784.pdb",
+      "EEHEE_rd4_0794.pdb",
+      "EHEE_rd1_0101.pdb",
+      "EHEE_rd1_0407.pdb",
+      "EHEE_rd1_0459.pdb",
+      "EHEE_rd2_0152.pdb",
+      "EHEE_rd2_0191.pdb",
+      "EHEE_rd2_0196.pdb",
+      "EHEE_rd2_0372.pdb",
+      "EHEE_rd2_0487.pdb",
+      "EHEE_rd2_0601.pdb",
+      "EHEE_rd2_0751.pdb",
+      "EHEE_rd2_1106.pdb",
+      "EHEE_rd2_1257.pdb",
+      "EHEE_rd3_0035.pdb",
+      "EHEE_rd3_0053.pdb",
+      "EHEE_rd4_0086.pdb",
+      "EHEE_rd4_0098.pdb",
+      "EHEE_rd4_0172.pdb",
+      "EHEE_rd4_0195.pdb",
+      "EHEE_rd4_0325.pdb",
+      "EHEE_rd4_0463.pdb",
+      "EHEE_rd4_0502.pdb",
+      "EHEE_rd4_0625.pdb",
+      "EHEE_rd4_0726.pdb",
+      "EHEE_rd4_0840.pdb",
+      "EHEE_rd4_0864.pdb",
+      "EHEE_rd4_0877.pdb",
+      "v2_2LC2.pdb"
+    ],
+    "family_c69cd1dbd95f2272cb76": [
+      "2LCL.pdb"
+    ],
+    "family_9cafad7f734333ef7488": [
+      "2LGW.pdb",
+      "2LO1.pdb",
+      "2M6Y.pdb",
+      "2OCH.pdb",
+      "6IWS.pdb"
+    ],
+    "family_06867cdf00b7c09ec71d": [
+      "2LHR.pdb"
+    ],
+    "family_c68b3498134ea9491f31": [
+      "2LQK.pdb"
+    ],
+    "family_c58dddc81088c322d672": [
+      "2LVN.pdb",
+      "4G3O.pdb"
+    ],
+    "family_d9f29c6989fa70a6781b": [
+      "2LYQ.pdb",
+      "2LYR.pdb"
+    ],
+    "family_38e4d6585043154bf89d": [
+      "2M2J.pdb",
+      "2MA4.pdb"
+    ],
+    "family_3076d825eb22b3da68ea": [
+      "2M8E.pdb"
+    ],
+    "family_deb099e51ad12d8d5f29": [
+      "2MCH.pdb",
+      "2MCK.pdb"
+    ],
+    "family_867e757be607e6c0253c": [
+      "2MI6.pdb"
+    ],
+    "family_d34afca3ed97fe4a8683": [
+      "2MKY.pdb"
+    ],
+    "family_2a06c0d52d2337b86876": [
+      "2MXD.pdb"
+    ],
+    "family_6bc05238e839fdfe105b": [
+      "2MYX.pdb"
+    ],
+    "family_c3fcfb80d5cb6aca150d": [
+      "2QFF.pdb"
+    ],
+    "family_26e4113f87ba1d86b595": [
+      "2RRU.pdb"
+    ],
+    "family_8449dbde4cf4664a0507": [
+      "2RU9.pdb"
+    ],
+    "family_197989faf720280d3af6": [
+      "2WNM.pdb"
+    ],
+    "family_90bb13ed8957d5b5eeca": [
+      "2WQG.pdb",
+      "4UZW.pdb"
+    ],
+    "family_540b93960c8b4f1d29fa": [
+      "3DKM.pdb"
+    ],
+    "family_b796b69f05839de9ee31": [
+      "3L1X.pdb"
+    ],
+    "family_4159a856b86516dab5c4": [
+      "3V1A.pdb"
+    ],
+    "family_10daf274c8cc0b041b9d": [
+      "4C26.pdb"
+    ],
+    "family_3918d8fdce5ffa1db3ba": [
+      "5JRT.pdb"
+    ],
+    "family_35b0fbd5e4c184b940d0": [
+      "5KPH.pdb"
+    ],
+    "family_f27b96eefb6c0fd367a5": [
+      "5OAO.pdb"
+    ],
+    "family_08f66bd3fd6b7c8af477": [
+      "5UYO.pdb",
+      "HEEH_rd4_0097.pdb",
+      "HEEH_rd4_0349.pdb"
+    ],
+    "family_763c6866b1e20411eebb": [
+      "6ACV.pdb"
+    ],
+    "family_d01686bacd5a5946866d": [
+      "6EWS.pdb",
+      "6EWT.pdb",
+      "6EWU.pdb"
+    ],
+    "family_ca1e1ad2bc2a59e84a57": [
+      "6M3N.pdb"
+    ],
+    "family_c734182c1a103a69441c": [
+      "6OBK.pdb"
+    ],
+    "family_2711cf57490d93e4ce34": [
+      "6YSE.pdb"
+    ],
+    "family_d4748ea1f40857b49c38": [
+      "7BPM.pdb"
+    ],
+    "family_b20b71fcc66182584e14": [
+      "7JJK.pdb"
+    ],
+    "family_47becfcfe1d4d5c2cefe": [
+      "EA|run2_0290_0001.pdb",
+      "EA|run2_0325_0005.pdb",
+      "EA|run3_0321_0005.pdb",
+      "EA|run3_0525_0006.pdb",
+      "EA|run3_1140_0005.pdb",
+      "EA|run5_0050_0004.pdb",
+      "EA|run6_0680_0006.pdb",
+      "EA|run6_1429_0006.pdb",
+      "EA|run7_1025_0001.pdb",
+      "EA|run7_1572_0002.pdb",
+      "GG|run1_1390_0006.pdb",
+      "GG|run2_0085_0001.pdb",
+      "GG|run3_1315_0003.pdb",
+      "GG|run3_1365_0003.pdb",
+      "GG|run4_0284_0002.pdb",
+      "GG|run4_0467_0002.pdb",
+      "GG|run4_1050_0002.pdb",
+      "GG|run5_0637_0006.pdb",
+      "GG|run5_1147_0004.pdb",
+      "GG|run5_1309_0004.pdb",
+      "GG|run6_0775_0006.pdb",
+      "GG|run6_0851_0003.pdb",
+      "GG|run6_1310_0004.pdb",
+      "XX|run10_1081_0004.pdb",
+      "XX|run1_0254_0003.pdb",
+      "XX|run1_0367_0004.pdb",
+      "XX|run1_0455_0002.pdb",
+      "XX|run1_0461_0006.pdb",
+      "XX|run3_1384_0005.pdb",
+      "XX|run5_0690_0002.pdb",
+      "XX|run5_1034_0004.pdb",
+      "XX|run6_1020_0004.pdb",
+      "XX|run6_1081_0004.pdb",
+      "XX|run7_0974_0003.pdb",
+      "XX|run8_1063_0003.pdb",
+      "XX|run8_1098_0003.pdb"
+    ],
+    "family_e6ff1306c123e00d2c50": [
+      "EEHEE_rd3_1818.pdb"
+    ],
+    "family_7c49dd467fc6ab275e76": [
+      "EHEE_rd4_0044.pdb"
+    ],
+    "family_46d3f07fc46ba2521d70": [
+      "EHEE_rd4_0394.pdb"
+    ],
+    "family_8cabf926c0f91889fd82": [
+      "HEEH_KT_rd6_0007.pdb",
+      "HEEH_rd3_0055.pdb",
+      "HEEH_rd3_0223.pdb"
+    ],
+    "family_ce10dd88b4d6dfdbc03c": [
+      "HEEH_KT_rd6_0280.pdb"
+    ],
+    "family_cbdec26f55263165226b": [
+      "HEEH_KT_rd6_0746.pdb"
+    ],
+    "family_db6bce8889b393925943": [
+      "HEEH_KT_rd6_0790.pdb"
+    ],
+    "family_2ce6cbab976fe889b279": [
+      "HEEH_KT_rd6_0793.pdb"
+    ],
+    "family_2843928ba8921621ea81": [
+      "HEEH_KT_rd6_0872.pdb",
+      "HEEH_KT_rd6_1415.pdb"
+    ],
+    "family_b48d4c8fdfead01cb5be": [
+      "HEEH_KT_rd6_3546.pdb"
+    ],
+    "family_c22cb69eeccdc5587ecb": [
+      "HEEH_KT_rd6_3632.pdb"
+    ],
+    "family_13e6dced20a4d366ac57": [
+      "HEEH_rd4_0094.pdb"
+    ],
+    "family_c78cd65c360317d457ca": [
+      "HHH_rd1_0142.pdb",
+      "HHH_rd1_0244.pdb",
+      "HHH_rd1_0335.pdb",
+      "HHH_rd1_0473.pdb",
+      "HHH_rd1_0493.pdb",
+      "HHH_rd1_0516.pdb",
+      "HHH_rd1_0598.pdb",
+      "HHH_rd1_0949.pdb",
+      "HHH_rd2_0155.pdb",
+      "HHH_rd2_0181.pdb",
+      "HHH_rd4_0124.pdb",
+      "HHH_rd4_0395.pdb",
+      "HHH_rd4_0557.pdb",
+      "HHH_rd4_0613.pdb"
+    ],
+    "family_6bae7bdca9884bac3854": [
+      "HHH_rd1_0578.pdb"
+    ],
+    "family_c750fd71d42fd6416c8d": [
+      "HHH_rd1_0606.pdb"
+    ],
+    "family_f3b07c35301d7398a5ad": [
+      "HHH_rd4_0676.pdb"
+    ],
+    "family_29cfc9077836d245d6c2": [
+      "HHH_rd4_0816.pdb"
+    ],
+    "family_34f484ef2da3b71e65b7": [
+      "HHH_rd4_0870.pdb"
+    ],
+    "family_5def61f7ad0ad46ccb91": [
+      "XX|run8_0733_0006.pdb"
+    ],
+    "family_d4ca313f07513b43509b": [
+      "r10_437_TrROS_Hall.pdb",
+      "r10_572_TrROS_Hall.pdb",
+      "r11_1081_TrROS_Hall.pdb",
+      "r11_233_TrROS_Hall.pdb",
+      "r11_829_TrROS_Hall.pdb",
+      "r11_951_TrROS_Hall.pdb",
+      "r12_757_TrROS_Hall.pdb",
+      "r15_550_TrROS_Hall.pdb",
+      "r18_3_TrROS_Hall.pdb",
+      "r4_412_TrROS_Hall.pdb"
+    ],
+    "family_0267b2661b77983c9d35": [
+      "r10_490_TrROS_Hall.pdb"
+    ],
+    "family_f459df67a2f5da610658": [
+      "r11_569_TrROS_Hall.pdb"
+    ],
+    "family_f41f6b2f67f4384d084e": [
+      "r11_797_TrROS_Hall.pdb"
+    ],
+    "family_ba23ae245ba0d2e02bc9": [
+      "r16_88_TrROS_Hall.pdb"
+    ],
+    "family_f985a9502e5e62fcc22a": [
+      "r3_162_TrROS_Hall.pdb"
+    ],
+    "family_b2af593a1e86b5ee030c": [
+      "r4_43_TrROS_Hall.pdb"
+    ],
+    "family_d36e982391b05785b7fe": [
+      "r6_560_TrROS_Hall.pdb"
+    ],
+    "family_967eed6cef2841b35bd4": [
+      "r6_831_TrROS_Hall.pdb"
+    ],
+    "family_de7b3a8aba26861405f9": [
+      "r7_587_TrROS_Hall.pdb"
+    ],
+    "family_9ca1be8da32c7278dc6d": [
+      "v2K43S_2KVV.pdb"
+    ],
+    "family_85fb2f1759935ddf275b": [
+      "v2R31S|R32S_2N5D.pdb"
+    ],
+    "family_e9d2ebf13e6720ee14f2": [
+      "v2_2HDZ.pdb"
+    ],
+    "family_acb4608168aee107a168": [
+      "v2_2LDM.pdb"
+    ],
+    "family_5371ee05933304aea310": [
+      "v2_2LXE.pdb"
+    ],
+    "family_2ed995e23a799fd12e0f": [
+      "v2_4UZX.pdb"
+    ],
+    "family_e97b0557637eef2a1a6f": [
+      "v2_6IVS.pdb"
+    ]
+  },
+  "component_assignment": {
+    "family_e31b70835f3f5c8d3889": "train",
+    "family_531e9f6d70531255fb05": "test",
+    "family_a23d0805144ce768bf97": "validation",
+    "family_3288f0f9e77d2098bd22": "train",
+    "family_3fa26296677bf683d6de": "train",
+    "family_0936e51ef5ca2de48987": "train",
+    "family_91021f40641806265f85": "validation",
+    "family_0c822f3d2717b06a267d": "train",
+    "family_9cafad7f734333ef7488": "train",
+    "family_d01686bacd5a5946866d": "train",
+    "family_8486ca2bcd8af7a3234a": "train",
+    "family_c78cd65c360317d457ca": "validation",
+    "family_192b341a69a336f5242f": "train",
+    "family_90bb13ed8957d5b5eeca": "train",
+    "family_2a88f784a9ad6cf64e1b": "train",
+    "family_38e4d6585043154bf89d": "train",
+    "family_c58dddc81088c322d672": "test",
+    "family_06867cdf00b7c09ec71d": "train",
+    "family_6ff84c8bf8a17a2df1d9": "train",
+    "family_867e757be607e6c0253c": "train",
+    "family_a8223ed90f88e4a88be0": "validation",
+    "family_ce10dd88b4d6dfdbc03c": "train",
+    "family_d76c81b685e4c8929a27": "train",
+    "family_ea6fcefa9a17afeae195": "train",
+    "family_48cacd1de43591ddc183": "train",
+    "family_dc29609fe8903b0ae2d3": "validation",
+    "family_d4748ea1f40857b49c38": "test",
+    "family_3d684926e7c8b84923a1": "train",
+    "family_c5c626797de7b852e7a2": "train",
+    "family_f3b07c35301d7398a5ad": "train",
+    "family_c68b3498134ea9491f31": "train",
+    "family_2bf0e229c86e8cb97fd7": "train",
+    "family_6bc05238e839fdfe105b": "test",
+    "family_deb099e51ad12d8d5f29": "validation",
+    "family_10daf274c8cc0b041b9d": "train",
+    "family_238bc9f519c1772497b7": "train",
+    "family_ad6db06c99fedf3e6a1e": "train",
+    "family_c18367b06c3eeacb4be7": "train",
+    "family_3c9f2125ad571f38a5c9": "train",
+    "family_8449dbde4cf4664a0507": "test",
+    "family_2a06c0d52d2337b86876": "validation",
+    "family_79cc84df1b50a2798704": "train",
+    "family_d60908a4b33b043b4fd7": "train",
+    "family_05c153637b13b2ebc2e4": "train",
+    "family_1c61f71073cf4ac3672e": "train",
+    "family_9abeff592d20f28be29f": "test",
+    "family_8a6f61efa190dbdf55ac": "validation",
+    "family_562c91bdfc91281d0fe9": "train",
+    "family_8df36bc33ef78179756e": "train",
+    "family_3076d825eb22b3da68ea": "train",
+    "family_b796b69f05839de9ee31": "train",
+    "family_dbe80374a1200ccaf93a": "train",
+    "family_ff8991bd372ab06fb2e1": "test",
+    "family_540b93960c8b4f1d29fa": "validation",
+    "family_763c6866b1e20411eebb": "train",
+    "family_0c3dd12d4064c802d980": "train",
+    "family_35b0fbd5e4c184b940d0": "train",
+    "family_ca1e1ad2bc2a59e84a57": "train",
+    "family_3918d8fdce5ffa1db3ba": "train",
+    "family_624d7cff221f52ce4726": "test",
+    "family_d34afca3ed97fe4a8683": "validation",
+    "family_384cf50dfc89f2de9833": "train",
+    "family_b0291f02cf2cdbabc4ba": "train"
+  },
+  "links": [
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "1I6C.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "1WR4.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2KCF.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2M8I.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2M8J.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2M9E.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2M9F.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2M9I.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2MW9.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2MWA.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2MWB.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2N4R.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2OP7.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2YSB.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "2YSF.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E0L.pdb",
+      "parents": [
+        "1E0L.pdb",
+        "5AHT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "1H8K.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "1PWT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "1QKX.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "1TUC.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "1TUD.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "2CDT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "2KR3.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "2KXD.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "2LJ3.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1E6H.pdb",
+      "parents": [
+        "1E6H.pdb",
+        "6SCW.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1ENH.pdb",
+      "parents": [
+        "1ENH.pdb",
+        "2JWT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1ENH.pdb",
+      "parents": [
+        "1ENH.pdb",
+        "2L7F.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1ENH.pdb",
+      "parents": [
+        "1ENH.pdb",
+        "2L7M.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1ENH.pdb",
+      "parents": [
+        "1ENH.pdb",
+        "2M0C.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1ENH.pdb",
+      "parents": [
+        "1ENH.pdb",
+        "5Z2S.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1ENH.pdb",
+      "parents": [
+        "1ENH.pdb",
+        "6FVC.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GJS.pdb",
+      "parents": [
+        "1GJS.pdb",
+        "2JWS.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GJS.pdb",
+      "parents": [
+        "1GJS.pdb",
+        "2LHC.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GJS.pdb",
+      "parents": [
+        "1GJS.pdb",
+        "2LUM.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GJS.pdb",
+      "parents": [
+        "1GJS.pdb",
+        "2MH8.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GJS.pdb",
+      "parents": [
+        "1GJS.pdb",
+        "5UBS.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GJS.pdb",
+      "parents": [
+        "1GJS.pdb",
+        "5UCE.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "1H92.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "1QLY.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "1SRM.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "1ZLM.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "2L2P.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "2LP5.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "3CQT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "4HCK.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1GL5.pdb",
+      "parents": [
+        "1GL5.pdb",
+        "6NMW.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1LP1.pdb",
+      "parents": [
+        "1LP1.pdb",
+        "2B88.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1LP1.pdb",
+      "parents": [
+        "1LP1.pdb",
+        "2B89.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1LP1.pdb",
+      "parents": [
+        "1LP1.pdb",
+        "2KZJ.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1LP1.pdb",
+      "parents": [
+        "1LP1.pdb",
+        "6SOW.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1LP1.pdb",
+      "parents": [
+        "1LP1.pdb",
+        "v2_2M5A.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1PSE.pdb",
+      "parents": [
+        "1PSE.pdb",
+        "1QP2.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1VII.pdb",
+      "parents": [
+        "1VII.pdb",
+        "1YRF.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1VII.pdb",
+      "parents": [
+        "1VII.pdb",
+        "1YU5.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1VII.pdb",
+      "parents": [
+        "1VII.pdb",
+        "2RJV.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1VII.pdb",
+      "parents": [
+        "1VII.pdb",
+        "3MYC.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1VII.pdb",
+      "parents": [
+        "1VII.pdb",
+        "5VNT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1VII.pdb",
+      "parents": [
+        "1VII.pdb",
+        "v2R14S|R16S_2L3X.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1W4F.pdb",
+      "parents": [
+        "1W4F.pdb",
+        "1W4G.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1W4H.pdb",
+      "parents": [
+        "1W4H.pdb",
+        "2BTH.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1W4H.pdb",
+      "parents": [
+        "1W4H.pdb",
+        "2WXC.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "1YP5.pdb",
+      "parents": [
+        "1YP5.pdb",
+        "2BTT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2AMI.pdb",
+      "parents": [
+        "2AMI.pdb",
+        "2K2A.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2AMI.pdb",
+      "parents": [
+        "2AMI.pdb",
+        "2M8U.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2AMI.pdb",
+      "parents": [
+        "2AMI.pdb",
+        "2RRT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2K1B.pdb",
+      "parents": [
+        "2K1B.pdb",
+        "2K28.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2K1B.pdb",
+      "parents": [
+        "2K1B.pdb",
+        "2M2L.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2K1B.pdb",
+      "parents": [
+        "2K1B.pdb",
+        "2N88.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2K9D.pdb",
+      "parents": [
+        "2K9D.pdb",
+        "5LXJ.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LC2.pdb",
+      "parents": [
+        "2LC2.pdb",
+        "3ZGK.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LC2.pdb",
+      "parents": [
+        "2LC2.pdb",
+        "v2_2LC2.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LGW.pdb",
+      "parents": [
+        "2LGW.pdb",
+        "2LO1.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LGW.pdb",
+      "parents": [
+        "2LGW.pdb",
+        "2M6Y.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LGW.pdb",
+      "parents": [
+        "2LGW.pdb",
+        "2OCH.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LGW.pdb",
+      "parents": [
+        "2LGW.pdb",
+        "6IWS.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LVN.pdb",
+      "parents": [
+        "2LVN.pdb",
+        "4G3O.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2LYQ.pdb",
+      "parents": [
+        "2LYQ.pdb",
+        "2LYR.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2MCH.pdb",
+      "parents": [
+        "2MCH.pdb",
+        "2MCK.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "2WQG.pdb",
+      "parents": [
+        "2WQG.pdb",
+        "4UZW.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd1_0101.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd1_0407.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd1_0459.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0152.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0191.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0196.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0372.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0487.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0601.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_0751.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_1106.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd2_1257.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd3_0035.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd3_0053.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0086.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0098.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0172.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0195.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0325.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0463.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0502.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0625.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0726.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0840.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0864.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UP5.pdb",
+      "parents": [
+        "5UP5.pdb",
+        "EHEE_rd4_0877.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UYO.pdb",
+      "parents": [
+        "5UYO.pdb",
+        "HEEH_rd4_0097.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "5UYO.pdb",
+      "parents": [
+        "5UYO.pdb",
+        "HEEH_rd4_0349.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "6EWS.pdb",
+      "parents": [
+        "6EWS.pdb",
+        "6EWT.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "6EWS.pdb",
+      "parents": [
+        "6EWS.pdb",
+        "6EWU.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run2_0325_0005.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run3_0321_0005.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run3_0525_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run3_1140_0005.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run5_0050_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run6_0680_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run6_1429_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run7_1025_0001.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "EA|run7_1572_0002.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run1_1390_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run2_0085_0001.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run3_1315_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run3_1365_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run4_0284_0002.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run4_0467_0002.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run4_1050_0002.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run5_0637_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run5_1147_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run5_1309_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run6_0775_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run6_0851_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "GG|run6_1310_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run10_1081_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run1_0254_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run1_0367_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run1_0455_0002.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run1_0461_0006.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run3_1384_0005.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run5_0690_0002.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run5_1034_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run6_1020_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run6_1081_0004.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run7_0974_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run8_1063_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EA|run2_0290_0001.pdb",
+      "parents": [
+        "EA|run2_0290_0001.pdb",
+        "XX|run8_1098_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_0094.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_0130.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_0146.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_0602.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_0657.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_0809.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1049.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1367.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1498.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1587.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1615.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1702.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1716.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd3_1810.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0003.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0005.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0256.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0308.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0363.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0371.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0469.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0470.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0481.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0647.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0763.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0784.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "EEHEE_rd3_0019.pdb",
+      "parents": [
+        "EEHEE_rd3_0019.pdb",
+        "EEHEE_rd4_0794.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HEEH_KT_rd6_0007.pdb",
+      "parents": [
+        "HEEH_KT_rd6_0007.pdb",
+        "HEEH_rd3_0055.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HEEH_KT_rd6_0007.pdb",
+      "parents": [
+        "HEEH_KT_rd6_0007.pdb",
+        "HEEH_rd3_0223.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HEEH_KT_rd6_0872.pdb",
+      "parents": [
+        "HEEH_KT_rd6_0872.pdb",
+        "HEEH_KT_rd6_1415.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0142.pdb",
+      "parents": [
+        "HHH_rd1_0142.pdb",
+        "HHH_rd1_0244.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd1_0473.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd1_0493.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd1_0516.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd1_0598.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd2_0155.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd2_0181.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd4_0124.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd4_0395.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd4_0557.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "HHH_rd1_0335.pdb",
+      "parents": [
+        "HHH_rd1_0335.pdb",
+        "HHH_rd4_0613.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r10_572_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r11_1081_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r11_233_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r11_829_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r11_951_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r12_757_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r15_550_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r18_3_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "inherited_group",
+      "group": "r10_437_TrROS_Hall.pdb",
+      "parents": [
+        "r10_437_TrROS_Hall.pdb",
+        "r4_412_TrROS_Hall.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1GL5.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1H8K.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1H92.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1PWT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1QKX.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1QLY.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1SRM.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1TG0.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1TUC.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1TUD.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1Y0M.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1YP5.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "1ZLM.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2BTT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2CDT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2KGT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2KXD.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2L2P.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2LJ3.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2LP5.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2M0Y.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2MC5.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "2O2W.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "3I35.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "4HCK.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "6NMW.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1A0N",
+      "parents": [
+        "1E6H.pdb",
+        "6SCW.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1CSQ",
+      "parents": [
+        "2K5N.pdb",
+        "2KCM.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "1I6C.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2KCF.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2M8I.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2M9F.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2MW9.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2MWA.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2MWB.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2N4R.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2OP7.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2YSB.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "2YSF.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1E0L",
+      "parents": [
+        "1E0L.pdb",
+        "5AHT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1EM7",
+      "parents": [
+        "2LUM.pdb",
+        "5UBS.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1EM7",
+      "parents": [
+        "2LUM.pdb",
+        "5UCE.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1ENH",
+      "parents": [
+        "1ENH.pdb",
+        "2JWT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1ENH",
+      "parents": [
+        "1ENH.pdb",
+        "2L7F.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1ENH",
+      "parents": [
+        "1ENH.pdb",
+        "2L7M.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1ENH",
+      "parents": [
+        "1ENH.pdb",
+        "2L9R.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1ENH",
+      "parents": [
+        "1ENH.pdb",
+        "2M0C.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1ENH",
+      "parents": [
+        "1ENH.pdb",
+        "5Z2S.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1GXI",
+      "parents": [
+        "1PSE.pdb",
+        "1QP2.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1VII",
+      "parents": [
+        "1VII.pdb",
+        "1YU5.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1VII",
+      "parents": [
+        "1VII.pdb",
+        "2RJV.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1VII",
+      "parents": [
+        "1VII.pdb",
+        "3MYC.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1VII",
+      "parents": [
+        "1VII.pdb",
+        "5VNT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1W4F",
+      "parents": [
+        "1W4F.pdb",
+        "1W4G.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1W4F",
+      "parents": [
+        "1W4F.pdb",
+        "1W4H.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1W4F",
+      "parents": [
+        "1W4F.pdb",
+        "2BTH.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "1W4F",
+      "parents": [
+        "1W4F.pdb",
+        "2WXC.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2AMI",
+      "parents": [
+        "2AMI.pdb",
+        "2K2A.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2AMI",
+      "parents": [
+        "2AMI.pdb",
+        "2M8U.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2AMI",
+      "parents": [
+        "2AMI.pdb",
+        "2RRT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2K1B",
+      "parents": [
+        "2K1B.pdb",
+        "2K28.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2K1B",
+      "parents": [
+        "2K1B.pdb",
+        "2M2L.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2K1B",
+      "parents": [
+        "2K1B.pdb",
+        "2N88.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LC2",
+      "parents": [
+        "2LC2.pdb",
+        "3ZGK.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LC2",
+      "parents": [
+        "2LC2.pdb",
+        "EHEE_rd2_0152.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LC2",
+      "parents": [
+        "2LC2.pdb",
+        "EHEE_rd2_0487.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LGW",
+      "parents": [
+        "2LGW.pdb",
+        "2LO1.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LGW",
+      "parents": [
+        "2LGW.pdb",
+        "2OCH.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LGW",
+      "parents": [
+        "2LGW.pdb",
+        "6IWS.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2LVN",
+      "parents": [
+        "2LVN.pdb",
+        "4G3O.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2M2J",
+      "parents": [
+        "2M2J.pdb",
+        "2MA4.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "2WQG",
+      "parents": [
+        "2WQG.pdb",
+        "4UZW.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "5UOI",
+      "parents": [
+        "HHH_rd1_0244.pdb",
+        "HHH_rd1_0493.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "5UOI",
+      "parents": [
+        "HHH_rd1_0244.pdb",
+        "HHH_rd1_0949.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "5UP5",
+      "parents": [
+        "5UP5.pdb",
+        "EEHEE_rd3_0019.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "6EWS",
+      "parents": [
+        "6EWS.pdb",
+        "6EWT.pdb"
+      ]
+    },
+    {
+      "reason": "hssp_family",
+      "group": "6EWS",
+      "parents": [
+        "6EWS.pdb",
+        "6EWU.pdb"
+      ]
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "1W4H.pdb",
+        "2BTH.pdb"
+      ],
+      "sequence_sha256": "c15ebcfd53a5a75a0aceaa4ec28c40b32f61465a73417252528120665379db23"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2LP5.pdb",
+        "3CQT.pdb"
+      ],
+      "sequence_sha256": "7b4c1e8974675ed508c29c4d41a2a4b4b1e1c2032ea4e55f184ff27fe1b53a9d"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2LP5.pdb",
+        "3CQT.pdb"
+      ],
+      "sequence_sha256": "b1ed8bf15bba2fdc2d492016448bdec14b9ad7219381a8b58e82ace7c9caafc6"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "3601e1f06905d96195e5edaeb09d79c811e923d5e3b0570920380ad9ffb0acf3"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "43420fb05c17c5b0b43feb44ca104878ee7513c6366c8bfc964e03968517e03f"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "48c65bad65b43940498f35ae81237fb8b1c4bb9dc3fe8447014f7935cd5913f3"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "4a5ba068b527ef0bba3bd8fbc01dcec472ac11c4d1897f04b9b7d8f55f44a308"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "9ebbc988a27345b1412a2e27176d9ed47d924cacef7726f3e2b78d7edc948d10"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "a9441e2c13fe3a51f1832f72bdca47bc2d73bda0f7dfc7913cc9dc19a0ad6d8d"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "c27d778e8775117857e11e9d781c82720d1e1becc85452491496460475dbfada"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "e07672ad68b085051f96be82b4d537ed8eba318709f71826edf69d65a307ed82"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "e53f2e67e183c9e865cd339ed4bd8c57bba3a8685f4de504eb3ea609de2d7d1a"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "e90a16e5d150a34f34dd1700db7c4f201a89123a664b771d70998c346d1ba209"
+    },
+    {
+      "reason": "exact_sequence",
+      "parents": [
+        "2MWA.pdb",
+        "2MWB.pdb"
+      ],
+      "sequence_sha256": "ee4b276df486def916fa16e766171e754a5f656b82ce988c111e81d13d6a9781"
+    }
+  ],
+  "source_unique_sequences": 414542,
+  "isolation": {
+    "hssp_family": {
+      "unique_values_checked": 64,
+      "cross_partition_values": 0
+    },
+    "inherited_group": {
+      "unique_values_checked": 80,
+      "cross_partition_values": 0
+    },
+    "component": {
+      "unique_values_checked": 63,
+      "cross_partition_values": 0
+    },
+    "sequence": {
+      "unique_values_checked": 243736,
+      "cross_partition_values": 0
+    }
+  },
+  "sources": {
+    "source_manifest": {
+      "path": "Data/processed/vani_training_v2/stability_pairs.json",
+      "sha256": "9452bbbd86ccf714afd1add30e0868b78707644c890aa896f40698664bc6a8c4",
+      "declared_source_ref": "4752f89275e9cb78a60ec64efd2f1648007a901f"
+    },
+    "hssp_metadata": {
+      "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+      "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+      "declared_source_ref": "fed0d573d4c7827653eeb400d369accd677b40ab"
+    },
+    "preparation_code": {
+      "path": "Code/scorer/prepare_family_split.py",
+      "sha256": "c02cf86ea49f59807000675dd0b41481cc7f2b736a1aabee0fd535c9ccca91ea"
+    }
+  },
+  "publication_note": "Repository-relative paths replace workstation paths in this published view; numerical results and recorded source hashes are unchanged. Original run artifacts remain local."
+}

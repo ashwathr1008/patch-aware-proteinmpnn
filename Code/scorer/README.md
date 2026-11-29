@@ -180,6 +180,91 @@ extraction calls and batch settings. Mini-batching changes the optimization sche
 from the old one-pair updates; numerical equivalence tests compare predictions and
 gradients at fixed weights, not identical learning curves.
 
+## Corrected family split and matched retraining
+
+The November 28 correction is specified in
+[`Analysis/family_retraining/protocol.json`](../../Analysis/family_retraining/protocol.json).
+The original v3 splits cross some of the declared HSSP groups. Use the new
+preparer for the corrected comparison; increasing epochs on the old partitions
+does not repair that problem.
+
+`prepare_family_split.py` joins the full v2 parents by HSSP membership,
+inherited similarity groups, and identical measured sequences before excluding
+parents without HSSP coverage or composition-preserving pairs. Excluded parents
+still contribute transitive links. Whole connected components receive one
+deterministic split, independently of experimental effect values and predictions.
+The audit records exclusions, source hashes, split transitions, and overlap checks.
+This is an internal resplit of previously used data. The heuristic grouping does
+not certify that every remote homologue has been found.
+
+From the repository root, with the full v2 Git LFS manifest and structures present:
+
+```powershell
+python -B Code/scorer/prepare_family_split.py
+python -B Code/scorer/train_family_heads.py check --config Code/scorer/run_family_heads.json
+python -B Code/scorer/train_family_heads.py precache --config Code/scorer/run_family_heads.json
+python -B Code/scorer/train_family_heads.py train --config Code/scorer/run_family_heads.json
+python -B Code/scorer/train_family_heads.py evaluate --config Code/scorer/run_family_heads.json
+python -B Analysis/family_retraining/summarize.py
+```
+
+Set the backbone, cache, output, and device paths in the run configuration for
+the local machine before starting. The committed configuration refers to the
+existing RTX 4090 workstation's sibling ProteinMPNN checkout. Preparation refuses
+to overwrite an existing dataset. Training supports epoch-boundary optimizer/RNG
+recovery with `train --resume`; completed unchanged fits are skipped. A changed
+plan, dataset, code signature, or checkpoint is rejected.
+
+For a different checkout, copy `run_family_heads.example.json` to a new local
+configuration and set the backbone paths and available device/memory. This
+portable example uses `Runs/vendor/ProteinMPNN`; the original run configuration
+is retained unchanged as evidence of the completed experiment.
+
+The matched runs use the same whole-chain MSE head and the same number of training
+pairs. Only training composition differs. Both select checkpoints on the exact
+same swap-validation set, unlike the earlier mixed experiment's overall mixed
+validation criterion. Three initialization seeds are fixed in advance; no best
+seed is selected using test performance. Test inference is a separate command
+that requires all six fits to complete. `head.pt`, resumable `last.pt`, histories,
+validation predictions, split definitions, provenance, and final test predictions
+are saved under the configured output directory. The independent summarizer
+rechecks predictions against the manifests and reports three-seed variability
+and uncertainty from resampling the corrected components.
+
+The prepared cohort has 140 parents in 63 components. Each head has 40,492
+training pairs and the same 1,500 validation and 1,500 test swaps; the sampled test
+contains 21 parents in eight components. These counts are verified in
+[`split_summary.json`](../../Analysis/family_retraining/split_summary.json).
+Do not compare new test errors directly with the earlier 10k benchmark, which
+used different examples and partitions. Kirti's local ranking heads and a
+checkpoint-specific ThermoMPNN-D overlap audit remain separate experiments.
+
+The six November 28 fits and held-out evaluations are complete. All runs selected
+epoch 1 and stopped at epoch 9. Independently recomputed test MAE (mean plus/minus
+sample SD across three seeds) is 0.5486 +/- 0.0031 kcal/mol for swap-only training
+and 0.6095 +/- 0.0130 for mixed training. The paired corrected-component bootstrap
+interval for swap minus mixed MAE is [-0.0972, -0.0253] kcal/mol, conditional on
+these three seeds and eight test components. See the
+[`result summary`](../../Analysis/family_retraining/summary.json),
+[`comparison table`](../../Analysis/family_retraining/metrics_summary.csv), and
+[`verification record`](../../Analysis/family_retraining/verification.json).
+Checkpoints and full prediction records are local under
+`Results/family-retrain-20261128/{swap,mixed}/seed-{137,271,409}/`.
+
+Compact predictions for all six fits, the common test pairs, and all training
+histories are published under `Analysis/family_retraining/`. Verify their metrics
+and checkpoint-selection records without PyTorch, checkpoints, or the feature
+cache:
+
+```powershell
+python -B Analysis/family_retraining/verify_published.py
+```
+
+The publication manifest records hashes of these tables and their local source
+artifacts. Published report paths are relative to the repository. Original local
+run records remain unchanged. Model checkpoints, full prepared manifests, and
+the feature cache are excluded from Git under the repository's storage policy.
+
 ## Mixed-data 10k comparison
 
 The mixed subset is `Data/processed/vani_training_v2_mixed_10k/stability_pairs.json`:

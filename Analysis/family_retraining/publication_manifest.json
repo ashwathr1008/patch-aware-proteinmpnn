@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "status": "exported_from_completed_and_independently_verified_runs",
+  "source_run": "Results/family-retrain-20261128",
+  "models": [
+    "swap",
+    "mixed"
+  ],
+  "seeds": [
+    137,
+    271,
+    409
+  ],
+  "test_pair_count": 1500,
+  "prediction_rows": 9000,
+  "history_rows": 54,
+  "units": "kcal/mol",
+  "sign_convention": "positive_destabilizing",
+  "checkpoints": [
+    {
+      "model": "swap",
+      "seed": 137,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5323811284616823,
+      "epochs_run": 9,
+      "head_sha256": "843104d3909d806f9ae68e68adf0e257889a9d0a8268e1447ee147dafa52859b",
+      "head_path": "Results/family-retrain-20261128/swap/seed-137/head.pt"
+    },
+    {
+      "model": "swap",
+      "seed": 271,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5328947989982775,
+      "epochs_run": 9,
+      "head_sha256": "3915d24f5467922a7da4095b73097b5ac2022d96fab05316118d14e7920097b7",
+      "head_path": "Results/family-retrain-20261128/swap/seed-271/head.pt"
+    },
+    {
+      "model": "swap",
+      "seed": 409,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5281422623035722,
+      "epochs_run": 9,
+      "head_sha256": "8cb41eb6ae390da5af45c9477ed099d375eb9483936f5b343e40ee9c0443381c",
+      "head_path": "Results/family-retrain-20261128/swap/seed-409/head.pt"
+    },
+    {
+      "model": "mixed",
+      "seed": 137,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5584597178485987,
+      "epochs_run": 9,
+      "head_sha256": "af7f65d87062fc9562d4f380b64f6a5942142f1a5c433746cf6c9515515dadc0",
+      "head_path": "Results/family-retrain-20261128/mixed/seed-137/head.pt"
+    },
+    {
+      "model": "mixed",
+      "seed": 271,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5642818822574192,
+      "epochs_run": 9,
+      "head_sha256": "4b32a80c21a0f59fde72f15702abfa1694dcb16ca44bca0e8981ca85118ac04c",
+      "head_path": "Results/family-retrain-20261128/mixed/seed-271/head.pt"
+    },
+    {
+      "model": "mixed",
+      "seed": 409,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5632904784768855,
+      "epochs_run": 9,
+      "head_sha256": "44f52eef20b52a4534b1e05a5f61b58a811778772b61dec90d8f33c4e070f848",
+      "head_path": "Results/family-retrain-20261128/mixed/seed-409/head.pt"
+    }
+  ],
+  "dataset_manifest_sha256": {
+    "swap": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+    "mixed": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5"
+  },
+  "source_artifacts": [
+    {
+      "path": "Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+      "role": "training_dataset_manifest",
+      "sha256": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-137/complete.json",
+      "role": "completed_run_evidence",
+      "sha256": "7b4d86968dbdd587e79ad0a60d70c866999d7a60844c99a1cb70eac1187f88b5"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-137/config.json",
+      "role": "completed_run_evidence",
+      "sha256": "1cd3c7dbe98c64e915649f3eb08b6ed3515bc2e4016c03903faf0227c384284b"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-137/history.json",
+      "role": "completed_run_evidence",
+      "sha256": "9f56625b2483277ade9358bd98100908e6a5eff11ccdaf64720e597c862f402b"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-137/test_metrics.json",
+      "role": "completed_run_evidence",
+      "sha256": "9b87f7b6b9d8becd0e9f6b2dcefe66607d28c7d583ba6e7fb23b70a4fbcde8b9"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-137/head.pt",
+      "role": "completed_run_evidence",
+      "sha256": "843104d3909d806f9ae68e68adf0e257889a9d0a8268e1447ee147dafa52859b"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-271/complete.json",
+      "role": "completed_run_evidence",
+      "sha256": "e83ff257363c9570ab65513aacef2c974cce49cb27747eae8f7eaec71ce680e9"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-271/config.json",
+      "role": "completed_run_evidence",
+      "sha256": "d74de31d3da2f541fbe12ac4b29cf38223bd28259d59280d8822bdb1a8ebe493"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-271/history.json",
+      "role": "completed_run_evidence",
+      "sha256": "cf43dfd65eb88456d115da93fedc32fe3a23d7f6e7ae4f99975737b086f0a926"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-271/test_metrics.json",
+      "role": "completed_run_evidence",
+      "sha256": "e5821ed30996acaa311b6df5684950586029687248e7a832190c3adcf1787f67"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-271/head.pt",
+      "role": "completed_run_evidence",
+      "sha256": "3915d24f5467922a7da4095b73097b5ac2022d96fab05316118d14e7920097b7"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-409/complete.json",
+      "role": "completed_run_evidence",
+      "sha256": "7375853045c67ce5811b59fdae0f3c1b89fcb52090ae9887850d753ae40ff481"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-409/config.json",
+      "role": "completed_run_evidence",
+      "sha256": "b7d2f681d9e526e150eee47c26b258f9047f372f417fe4aaff84da59e3c4b9ba"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-409/history.json",
+      "role": "completed_run_evidence",
+      "sha256": "47735d6bc3097342ffe8546619e2af379ffdcfc5cc094db670b2b534b6eef731"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-409/test_metrics.json",
+      "role": "completed_run_evidence",
+      "sha256": "87173893217230ef56a8cb57f056ef42d8096998816dc301d3abcde76c17c2ad"
+    },
+    {
+      "path": "Results/family-retrain-20261128/swap/seed-409/head.pt",
+      "role": "completed_run_evidence",
+      "sha256": "8cb41eb6ae390da5af45c9477ed099d375eb9483936f5b343e40ee9c0443381c"
+    },
+    {
+      "path": "Data/processed/family_retrain_20261128/mixed/stability_pairs.json",
+      "role": "training_dataset_manifest",
+      "sha256": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-137/complete.json",
+      "role": "completed_run_evidence",
+      "sha256": "9426b80c58e1e4d579a9eac508f996fae5c4b85c8f79400e8da54766e1c791f4"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-137/config.json",
+      "role": "completed_run_evidence",
+      "sha256": "a7bcf0fec6130309c9c5d214762caf5b588210694a079b339756dd322ad94341"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-137/history.json",
+      "role": "completed_run_evidence",
+      "sha256": "97b33b8d0c31de79712790f9f70a3014da2ca94d5e706047af7bca1bf96780fe"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-137/test_metrics.json",
+      "role": "completed_run_evidence",
+      "sha256": "7c6b06cda10297126150928214d3ae15cd303c6fcdf3d4678e416b718fbd306d"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-137/head.pt",
+      "role": "completed_run_evidence",
+      "sha256": "af7f65d87062fc9562d4f380b64f6a5942142f1a5c433746cf6c9515515dadc0"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-271/complete.json",
+      "role": "completed_run_evidence",
+      "sha256": "c0fa4054305a2aae4a7f790c4c0ac408eda3d7f299f8737a2571d7ee64bb3041"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-271/config.json",
+      "role": "completed_run_evidence",
+      "sha256": "e8db94f3c15a39f211315bb41e9a9154ee1c179b287d0de28c57f4b74354dbac"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-271/history.json",
+      "role": "completed_run_evidence",
+      "sha256": "f0637b7d4232dd724f46a00e11dfd56e6afa35405ff91fbf3b4d51736b2a46be"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-271/test_metrics.json",
+      "role": "completed_run_evidence",
+      "sha256": "7f320109443f5b75f0bd1133fb4bbc8664ab96398abf7845959bf51b603cd5e2"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-271/head.pt",
+      "role": "completed_run_evidence",
+      "sha256": "4b32a80c21a0f59fde72f15702abfa1694dcb16ca44bca0e8981ca85118ac04c"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-409/complete.json",
+      "role": "completed_run_evidence",
+      "sha256": "41db09227cd02b5db51d85e7345c152d7dab9e8784ef6fdddfd2bc7306b58ce2"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-409/config.json",
+      "role": "completed_run_evidence",
+      "sha256": "a88e906d273d9c6959220ba55b47db43651f9f6b86813ecd475bd0851d94c0e9"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-409/history.json",
+      "role": "completed_run_evidence",
+      "sha256": "5dab90e8ee1acd2412d8c07e753d74af0479d0c0dbebde8abf458022111ae525"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-409/test_metrics.json",
+      "role": "completed_run_evidence",
+      "sha256": "e19984f26ac94fc28f7bce91dfc5b44821f18449f85d888ebe2a8b6d6afd4231"
+    },
+    {
+      "path": "Results/family-retrain-20261128/mixed/seed-409/head.pt",
+      "role": "completed_run_evidence",
+      "sha256": "44f52eef20b52a4534b1e05a5f61b58a811778772b61dec90d8f33c4e070f848"
+    },
+    {
+      "path": "Results/family-retrain-20261128/training_complete.json",
+      "role": "all_training_completion",
+      "sha256": "ab242d0332ae4caf895962ac0ebbaa4f642a840db407ae072df5f37e6b860eef"
+    },
+    {
+      "path": "Results/family-retrain-20261128/test_results.json",
+      "role": "all_test_completion",
+      "sha256": "a306de1febc3e60c863dc4b02f641c0724aafdbaba59073619a5681d1788de9e"
+    }
+  ],
+  "exports": {
+    "test_pairs.csv": "e21e139a080a83d25774b9391f91e63fc49e2dd0aa224addd38604f46466957b",
+    "test_predictions.csv": "0894f52738f84817fae0927273116492ade45629089a813ae1afa94fc4601b7c",
+    "training_history.csv": "de1686d8d74406024ad59c076c788fb8ac4dfe4ce7b01c9f125d0003933a25e0",
+    "summary.json": "9bb467faeb2f62aaade329dac9cf4bebe156eff6bb1e694bbeb758a0cd3bccd0",
+    "split_audit.json": "fe8df9337aeeecffbec658e529dfd72e2d2d813ba7a5eaec00643e083015dff4"
+  },
+  "source_code_sha256": {
+    "train_family_heads.py": "a8b2165d000146bf041339eeee4b89e97f0de7cd6f95c1468c644c8ec35648b1",
+    "cache.py": "9ef45fc9f468efc11007ce7f97f403841d8aa1ee515d432287f55b77135c752e",
+    "data.py": "9f2c33e9aa95130314c184a628acc53dfb156438d36f8597362d783714dfb0a8",
+    "predictor.py": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+    "train.py": "8b2274984e83bf3243faf6d8e110f67fcada7efe24895e3406cc2ab09975134e"
+  },
+  "backbone_checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+  "export_code_sha256": "3530d3fd0a1c1fed814dc1a82693f316c7252cbd4954d19636ef9a786b845f87",
+  "verification": "python -B Analysis/family_retraining/verify_published.py",
+  "limitations": [
+    "Checkpoints, feature cache, and full training manifests remain local; hashes identify the source artifacts.",
+    "Published exports support metric and checkpoint-selection verification, not fresh model inference.",
+    "Internal evaluation of previously inspected data; unknown remote homology remains possible."
+  ]
+}

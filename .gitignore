@@ -1,5 +1,6 @@
 # Downloaded inputs, model weights, runs, and machine-specific output
 /Runs/
+/Results/family-retrain-20261128/
 
 /Data/cache/
 /Papers/*.pdf

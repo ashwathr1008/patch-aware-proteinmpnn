@@ -1,0 +1,39 @@
+{
+  "python": "../Project/.venv/Scripts/python.exe",
+  "torch": "2.7.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "gpu_memory_mib": 16376,
+  "system_ram_gib": 63.7069,
+  "profile_parent": "1O6X.pdb",
+  "profile_length": 72,
+  "method": "Warm up each batch size, then average three frozen decoder forwards with CUDA synchronization. Extraction only, excludes disk writes and head training.",
+  "batches": [
+    {
+      "size": 8,
+      "seconds": 0.0302371,
+      "peak_gpu_gib": 0.29468
+    },
+    {
+      "size": 32,
+      "seconds": 0.0713524,
+      "peak_gpu_gib": 1.13057
+    },
+    {
+      "size": 64,
+      "seconds": 0.103738,
+      "peak_gpu_gib": 2.24469
+    },
+    {
+      "size": 128,
+      "seconds": 0.1889550666666461,
+      "sequence_orders_per_second": 677.4097263336006,
+      "peak_gpu_gib": 4.468374729156494
+    },
+    {
+      "size": 256,
+      "seconds": 0.9533753000000615,
+      "sequence_orders_per_second": 268.51964803365837,
+      "peak_gpu_gib": 8.921339511871338
+    }
+  ]
+}
