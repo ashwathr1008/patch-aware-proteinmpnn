@@ -1,9 +1,10 @@
 # Matched local-head and training-objective comparison
 
-**Status: training is in progress.** The 24 primary fits and one validation-only
-control were launched on 2026-11-28. This page contains the interpretation guide,
-not completed model results. The collector refuses to publish outcomes before
-all fits, architecture selection, and the separate test evaluation are complete.
+**Status: all 24 primary fits and the validation-only control are complete.**
+Validation selection, separate test evaluation, publication, and independent
+portable verification passed on 2026-11-28. The bundle contains 45,925 prediction
+rows: every fitted validation/test prediction, the validation control, and the
+frozen test reference.
 
 This experiment extends the [corrected all-measured Vani comparison](../family_retraining/summary.json).
 Those six completed models and their MAEs remain a separate baseline. Here, the
@@ -25,6 +26,56 @@ families, and eight corrected components. Filtering never moves a parent to a
 different fold and does not refill held-out sets. See [protocol.json](protocol.json)
 for the frozen specification and [cohort_audit.json](cohort_audit.json) for the
 reconciliation and exclusions.
+
+## Observed results
+
+The primary comparison did not establish an improvement over frozen ProteinMPNN.
+Validation selected **local attention for ranking**; its test accuracy was
+72.43%, versus 74.61% for the frozen reference. The paired difference was
+**−2.18 percentage points, pointwise 95% interval [−10.06, +5.45]**. Attention
+won in four test families and lost in four. This selection remains fixed even
+though other heads had higher descriptive test accuracies.
+
+Validation selected **whole-chain mean for regression**, with test MAE
+0.66843 ± 0.00401 kcal/mol. Local mean had the lowest descriptive test MAE,
+0.65049 ± 0.01149; its paired difference from whole-chain was −0.01795 kcal/mol,
+with interval [−0.05081, +0.00084]. It was not substituted for the
+validation-selected architecture.
+
+The table gives mean ± sample SD across the three seeds. Accuracy uses the
+parent-then-HSSP-family weighting; Spearman is the seed-specific median across
+the 11 eligible parents, followed by its mean and SD across seeds.
+
+| Training data / head | Objective | MAE (kcal/mol) | Accuracy (%) | Median parent Spearman |
+| --- | --- | ---: | ---: | ---: |
+| Swaps / whole-chain mean | MSE | 0.66843 ± 0.00401 | 75.13 ± 1.93 | 0.541 ± 0.045 |
+| Swaps / local mean | MSE | 0.65049 ± 0.01149 | 74.19 ± 0.68 | 0.626 ± 0.025 |
+| Swaps / local attention | MSE | 0.69423 ± 0.00792 | 70.95 ± 2.31 | 0.508 ± 0.036 |
+| Mixed / whole-chain mean | MSE | 0.66784 ± 0.01705 | 74.39 ± 0.38 | 0.537 ± 0.033 |
+| Swaps / whole-chain mean | Ranking | — | 75.06 ± 4.21 | 0.604 ± 0.029 |
+| Swaps / local mean | Ranking | — | 75.64 ± 0.48 | 0.567 ± 0.019 |
+| Swaps / local attention | Ranking | — | 72.43 ± 1.33 | 0.525 ± 0.025 |
+| Mixed / whole-chain mean | Ranking | — | 76.68 ± 1.27 | 0.549 ± 0.020 |
+| Frozen ProteinMPNN | No fit | — | 74.61 | 0.543 |
+| Zero ΔΔG | No fit | 0.82480 | 50.00 | Undefined: constant prediction |
+
+The zero predictor's RMSE is 0.95703 kcal/mol; model RMSEs and exact numbers
+appear in [metrics_summary.csv](metrics_summary.csv). Regression attention had
+higher MAE than local mean by 0.04374 kcal/mol [0.00571, 0.08159]. The mixed
+whole-chain ranking protocol had higher accuracy than its MSE counterpart by
+2.29 percentage points [0.76, 3.56]. These are secondary, unadjusted pointwise
+comparisons. The swap-versus-mixed whole-chain differences were inconclusive
+for both regression MAE and ranking accuracy; all prespecified comparisons are
+in [contrasts.csv](contrasts.csv).
+
+The validation-only shuffled control achieved 61.62% accuracy, compared with
+66.10% for unshuffled whole-chain ranking seed 137. Constant-reference and
+constant-variant validation accuracies were 48.61% and 51.39%. This single
+control preserves parent sign balances and does not supply a statistical null
+distribution. The 885 test pairs comprise 725 genuine double-mutant swaps and
+160 swaps involving a wild-type restoration; subgroup results are retained in
+the JSON report. Regression fits ran 9–23 epochs and ranking fits 11–36 epochs;
+selected epochs and full histories are published.
 
 ## How to read the results
 
@@ -69,7 +120,7 @@ significance test; exceeding 50% alone does not establish leakage.
 
 ## Evidence and verification
 
-Once complete, `metrics_summary.csv` contains the eight model configurations
+`metrics_summary.csv` contains the eight model configurations
 and deterministic references, and `contrasts.csv` contains the paired
 comparisons. `results_summary.json` retains seed-level metrics, exclusions,
 subgroups, and intervals. `per_parent.csv` and `per_family.csv` show the grouping
@@ -93,7 +144,7 @@ datasets remain outside the published result bundle. Numeric output is
 preserved; JSON is written with LF line endings so Git normalization does not
 change the recorded hashes.
 
-After the result bundle exists, verification needs only the checked-in tables
+Verification needs only the checked-in tables
 and Python's standard library:
 
 ```console

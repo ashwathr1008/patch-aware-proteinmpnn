@@ -1,0 +1,54 @@
+{
+  "status": "published_local_head_results_verified",
+  "primary_fits": 24,
+  "test_pairs": 885,
+  "test_parents": 20,
+  "test_hssp_families": 8,
+  "test_components": 8,
+  "selected_architectures": {
+    "regression": "whole_chain_mean",
+    "ranking": "local_attention"
+  },
+  "primary_ranking_contrast": {
+    "contrast": "validation_selected_ranking_head_minus_frozen",
+    "left": "swap/ranking/local_attention",
+    "right": "frozen",
+    "primary": true,
+    "metric": "parent_then_hssp_family_accuracy",
+    "difference": -0.021773926510679994,
+    "interval_95_percentile": [
+      -0.10057590563302012,
+      0.05451986021457702
+    ],
+    "draws": 10000,
+    "bootstrap_seed": 137,
+    "corrected_components": 8,
+    "nested_units": 8,
+    "nested_unit": "HSSP family",
+    "seeds": [
+      137,
+      271,
+      409
+    ],
+    "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+    "difference_percentage_points": -2.1773926510679993,
+    "interval_95_percentage_points": [
+      -10.057590563302012,
+      5.451986021457702
+    ],
+    "family_mean_seed_differences": {
+      "1E0L": -0.20460836791800285,
+      "1K1V": 0.09282700421940926,
+      "1LP1": -0.0296296296296296,
+      "2JVD": 0.1502347417840375,
+      "2LVN": 0.013381555153707037,
+      "2MKX": 0.01594896331738438,
+      "2MYX": -0.04938271604938271,
+      "2RU9": -0.16296296296296298
+    },
+    "family_wins": 4,
+    "family_ties": 0,
+    "family_losses": 4
+  },
+  "requirements": "Published tables and Python standard library only."
+}

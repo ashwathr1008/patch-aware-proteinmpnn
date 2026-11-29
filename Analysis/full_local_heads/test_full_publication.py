@@ -27,7 +27,7 @@ def fixture(base):
     directory.mkdir()
     seeds = [137, 271, 409]
     pairs = [dict(pair_id=f"pair{i}", parent_id=f"parent{i}", hssp_family=f"hssp{i}", component=f"component{i}",
-                  reference_sequence="AC", variant_sequence="CA", target=1. if i else -1.) for i in range(2)]
+                  reference_sequence="AC", variant_sequence="CA", target=(0. if i == 2 else (1. if i else -1.))) for i in range(3)]
     truth = {row["pair_id"]: row for row in pairs}
     original_pairs = [{key: value for key, value in row.items() if key != "hssp_family"} for row in pairs]
     registry, histories, predictions, old_predictions, checkpoints = [], [], [], [], []
@@ -81,6 +81,11 @@ class FullPublicationTests(unittest.TestCase):
             self.assertEqual(verify(directory)["selected_architecture"], "local_attention")
             self.assertEqual(report["models"][MODELS[2]]["aggregate"]["mae"]["mean"], 0.)
             self.assertEqual(report["reused_fits"], 6)
+            metric = report["models"][MODELS[0]]["per_seed"][0]
+            self.assertEqual(metric["count"], 3)
+            self.assertEqual(metric["eligible_accuracy_pairs"], 2)
+            self.assertEqual(metric["zero_target_exclusions"], 1)
+            self.assertAlmostEqual(metric["mae"], .4 / 3)
 
     def test_reused_prediction_changed_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -99,7 +99,8 @@ def load(directory):
         require_close(raw["native_d"], -row["target"], "full native target orientation")
         if raw["predicted_preference"] != preference(row["prediction"], TIE_TOLERANCE) or raw["measured_preference"] != preference(row["target"]):
             raise ValueError("Pair preference differs from signed score")
-        require_close(raw["ranking_credit"], correctness(row["prediction"], row["target"]), "pair credit")
+        credit = None if raw["ranking_credit"] == "" else raw["ranking_credit"]
+        require_close(credit, correctness(row["prediction"], row["target"]), "pair credit")
         grouped[raw["run_id"]].append(row)
     if set(grouped) != set(registry):
         raise ValueError("Incomplete full test predictions")
