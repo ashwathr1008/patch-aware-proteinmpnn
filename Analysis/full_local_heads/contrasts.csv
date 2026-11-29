@@ -1,0 +1,7 @@
+contrast,left,right,metric,difference,lower_95,upper_95,corrected_components,draws
+locality_mae,swap/regression/local_mean,swap/regression/whole_chain_mean,pair_weighted_mae,-0.0068061377494889885,-0.044951466194724794,0.021624722743549624,8,10000
+locality_accuracy,swap/regression/local_mean,swap/regression/whole_chain_mean,parent_then_hssp_family_accuracy,0.011884151687758778,-0.01262129849097248,0.03490639168586605,8,10000
+attention_mae,swap/regression/local_attention,swap/regression/local_mean,pair_weighted_mae,0.017119085089421907,-0.011204380790673586,0.052903239742787135,8,10000
+attention_accuracy,swap/regression/local_attention,swap/regression/local_mean,parent_then_hssp_family_accuracy,-0.018738590839291965,-0.042563116856547366,0.005228011998120252,8,10000
+swap_minus_mixed_mae,swap/regression/whole_chain_mean,mixed/regression/whole_chain_mean,pair_weighted_mae,-0.06091313379386895,-0.09709154882648913,-0.02482294024107664,8,10000
+swap_minus_mixed_accuracy,swap/regression/whole_chain_mean,mixed/regression/whole_chain_mean,parent_then_hssp_family_accuracy,0.00932984176321755,-0.015625317781798476,0.0344272164014588,8,10000

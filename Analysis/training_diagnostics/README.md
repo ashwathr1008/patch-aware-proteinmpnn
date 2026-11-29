@@ -14,6 +14,15 @@ For corrected seed 137, swap training MSE falls from **.629 to .289**, while val
 
 The early-stopping rule behaved as declared: retain every strictly better validation checkpoint, reset patience for improvement exceeding .001 kcal/mol, and stop after eight unsuccessful epochs. This establishes that epoch one was best **among recorded checkpoints**. Recovery after epoch nine remains untested. Mixed seed 271 improves at epochs seven through nine (.59194 → .58599 → .57396), but stays worse than epoch one (.56428).
 
+We also replayed the exact corrected `EarlyStopping(8, .001)` class against Vani's saved validation histories. This is a **counterfactual replay**: both legacy runs actually completed 30 epochs without early stopping.
+
+| Legacy history | Best retained by replay | Simulated stopping outcome | Last patience reset |
+| --- | --- | --- | --- |
+| Swap | Epoch 11, MAE .574440 | Stops at epoch 16 | Epoch 8 |
+| Mixed | Epoch 24, MAE .662315 | Does not stop within the available 30 epochs; six stale epochs at 30 | Epoch 24 |
+
+The replay preserves both best checkpoints observed in the full legacy histories. Swap epoch 11 improves over the epoch-eight patience reference by only .0000674 kcal/mol: the checkpoint updates, but patience does not reset. The replay demonstrates that the rule has no fixed nine-epoch cap. It does **not** establish that recovery after epoch nine is impossible for the corrected models.
+
 Legacy curves are not directly comparable. One corrected epoch has 5.75 times as many updates, and the cohorts and folds changed. Legacy mixed validation contained **198 swaps and 1,302 ordinary mutations**; corrected mixed validation contains the **same 1,500 swaps** used for corrected swap validation. Legacy training also seeds Torch before backbone construction, which consumes random numbers before head initialization; corrected training seeds immediately before head construction. A shared numerical seed therefore does not imply the same legacy initialization. CPU/GPU execution and feature extraction batch size also differ. The backbone weights, 149-channel head architecture, MSE, AdamW learning rate .001, weight decay .01, and batch size 64 agree.
 
 The separate [epoch-zero validation diagnostic](corrected_epoch_zero_validation.json) reconstructs the three seeded, untrained heads on the same 1,500 validation pairs and eight decoding orders. Mean validation MAE across seeds falls from **.620398 before training** to **.531139 after the selected swap epoch one** and **.562011 after the selected mixed epoch one**. Every individual seed improves. The mean reductions are **.089259** and **.058388 kcal/mol**, respectively. Initialized heads are shared across the two training conditions for each seed; the selected MAEs are independently recomputed from the saved validation predictions. This diagnostic opens the frozen feature cache read-only and scores no test predictions.

@@ -1,0 +1,11 @@
+{
+  "selected": "whole_chain_mean",
+  "mean_validation": {
+    "whole_chain_mean": 0.531139396587844,
+    "local_mean": 0.5563376928897409,
+    "local_attention": 0.5529421867560504
+  },
+  "test_opened_when_frozen": false,
+  "source_sha256": "f88e6e41d1b360ab1242fb344e5109568d660d22b2a0e0c34ceae2645316bc7b",
+  "policy": "Lowest mean validation MAE across seeds; ties whole/local/attention"
+}

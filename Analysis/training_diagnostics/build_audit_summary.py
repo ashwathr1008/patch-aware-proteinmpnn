@@ -5,9 +5,12 @@ import math
 from collections import Counter
 from pathlib import Path
 import statistics
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = ROOT.parent / "Project-family-retrain-20261128"
+sys.path.insert(0, str(ROOT / "Code"))
+from scorer.train_family_heads import EarlyStopping
 
 
 def read(path):
@@ -33,6 +36,33 @@ def cohort(path):
             composition_preserving_pairs=sum(Counter(p["reference_sequence"]) == Counter(p["variant_sequence"]) for p in rows),
             zero_prediction_mae_kcal_mol=statistics.mean(abs(p["ddg"]) for p in rows))
     return result
+
+
+def stopping_replay(history):
+    """Replay the actual corrected rule without changing the legacy trajectory."""
+    stopper = EarlyStopping(patience=8, min_delta=.001)
+    reset_epoch, stop_epoch = None, None
+    checkpoint_only_improvements = []
+    for row in history:
+        previous_reference = stopper.reference
+        improved, stopped = stopper.update(row["validation_mae"], row["epoch"])
+        if stopper.reference != previous_reference:
+            reset_epoch = row["epoch"]
+        elif improved:
+            checkpoint_only_improvements.append(dict(epoch=row["epoch"], validation_mae=row["validation_mae"],
+                improvement_from_patience_reference=previous_reference - row["validation_mae"], stale_epochs=stopper.stale))
+        if stopped:
+            stop_epoch = row["epoch"]
+            break
+    full_best = min(history, key=lambda item: item["validation_mae"])
+    return dict(counterfactual_replay=True, actual_legacy_early_stopping=False,
+        observed_training_end_epoch=history[-1]["epoch"], observed_early_stop_epoch=None,
+        stopped_within_available_history=stop_epoch is not None, simulated_stop_epoch=stop_epoch,
+        simulated_last_processed_epoch=row["epoch"], selected_epoch=stopper.best_epoch,
+        selected_validation_mae=stopper.best, patience_reference_mae_at_end=stopper.reference,
+        last_patience_reset_epoch=reset_epoch, stale_epochs_at_end=stopper.stale,
+        full_observed_history_best_retained=stopper.best_epoch == full_best["epoch"] and stopper.best == full_best["validation_mae"],
+        checkpoint_improvements_without_patience_reset=checkpoint_only_improvements)
 
 
 def main():
@@ -61,7 +91,7 @@ def main():
             nonzero_head_gradient_verified=config["head_nonzero_gradient_verified"],
             backbone_digest_before=config["backbone_digest_before"], backbone_digest_after=config["backbone_digest_after"],
             inputs=[source(folder / name) for name in ("config.json", "history.json", "splits.json", "dataset.json")],
-            legacy_optimizer_state_available=False))
+            legacy_optimizer_state_available=False, corrected_rule_replay=stopping_replay(history)))
     for condition, sub in (("swap", "swap_only"), ("mixed", "mixed")):
         path = ORIGINAL / "Data/processed/family_retrain_20261128" / sub / "stability_pairs.json"
         report["corrected_cohorts"][condition] = dict(counts=cohort(path), source=source(path, ORIGINAL, "corrected_original"))
@@ -88,6 +118,7 @@ def main():
         initialization_difference="Legacy train.py seeds Torch before constructing/loading ProteinMPNN, which consumes initialization RNG before head construction. Corrected fit_one reseeds immediately before constructing the head. Identical seed numbers therefore do not imply identical legacy head initialization.",
         other_differences="Training size, parent cohort, folds, CPU/GPU execution and feature extraction batch size changed. Backbone weights and the 149-channel architecture agree.",
         later_recovery="Early stopping behaved as declared. Recovery beyond epoch 9 remains untested; epoch 1 is best among recorded checkpoints, not proven globally optimal.",
+        legacy_replay="Counterfactual replay of the exact corrected EarlyStopping(8,.001) rule preserves the legacy swap best at epoch 11 and stops at 16; it preserves the mixed best at 24 without stopping within 30. Actual legacy runs completed 30 epochs without early stopping. This shows the rule is not a nine-epoch cap, but does not rule out later recovery on the corrected runs.",
         late_mixed_seed271="Validation MAE improves at epochs 7-9 (.591942, .585994, .573961) but stays above epoch 1 (.564282).",
         epoch_zero="Original logs did not record initialized-head validation. The separate read-only diagnostic is now complete in corrected_epoch_zero_validation.json and reconstructs initialized-head validation. The zero-predictor baseline remains distinct from epoch zero.",
         test_status="This audit scores no test predictions. Existing test results were previously inspected, so expanded comparisons remain exploratory internal evaluation.")

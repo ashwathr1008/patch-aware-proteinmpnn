@@ -92,7 +92,30 @@
           "sha256": "ec1f2a87989997d2197deb9469e756db54c8eaf935bc24dfc13194cbb0c1ea66"
         }
       ],
-      "legacy_optimizer_state_available": false
+      "legacy_optimizer_state_available": false,
+      "corrected_rule_replay": {
+        "counterfactual_replay": true,
+        "actual_legacy_early_stopping": false,
+        "observed_training_end_epoch": 30,
+        "observed_early_stop_epoch": null,
+        "stopped_within_available_history": false,
+        "simulated_stop_epoch": null,
+        "simulated_last_processed_epoch": 30,
+        "selected_epoch": 24,
+        "selected_validation_mae": 0.6623154242320808,
+        "patience_reference_mae_at_end": 0.6623154242320808,
+        "last_patience_reset_epoch": 24,
+        "stale_epochs_at_end": 6,
+        "full_observed_history_best_retained": true,
+        "checkpoint_improvements_without_patience_reset": [
+          {
+            "epoch": 20,
+            "validation_mae": 0.669171204801833,
+            "improvement_from_patience_reference": 4.384667752277416e-05,
+            "stale_epochs": 1
+          }
+        ]
+      }
     },
     {
       "condition": "swap",
@@ -158,7 +181,36 @@
           "sha256": "e1469122261270b21a7a2c8606287a0fb7e1911bd78bb433b28757f0b6eef4fe"
         }
       ],
-      "legacy_optimizer_state_available": false
+      "legacy_optimizer_state_available": false,
+      "corrected_rule_replay": {
+        "counterfactual_replay": true,
+        "actual_legacy_early_stopping": false,
+        "observed_training_end_epoch": 30,
+        "observed_early_stop_epoch": null,
+        "stopped_within_available_history": true,
+        "simulated_stop_epoch": 16,
+        "simulated_last_processed_epoch": 16,
+        "selected_epoch": 11,
+        "selected_validation_mae": 0.5744397962827551,
+        "patience_reference_mae_at_end": 0.5745072284395596,
+        "last_patience_reset_epoch": 8,
+        "stale_epochs_at_end": 8,
+        "full_observed_history_best_retained": true,
+        "checkpoint_improvements_without_patience_reset": [
+          {
+            "epoch": 7,
+            "validation_mae": 0.578352354372071,
+            "improvement_from_patience_reference": 0.00018998720990925921,
+            "stale_epochs": 1
+          },
+          {
+            "epoch": 11,
+            "validation_mae": 0.5744397962827551,
+            "improvement_from_patience_reference": 6.743215680449222e-05,
+            "stale_epochs": 3
+          }
+        ]
+      }
     }
   ],
   "corrected": [
@@ -534,6 +586,7 @@
     "initialization_difference": "Legacy train.py seeds Torch before constructing/loading ProteinMPNN, which consumes initialization RNG before head construction. Corrected fit_one reseeds immediately before constructing the head. Identical seed numbers therefore do not imply identical legacy head initialization.",
     "other_differences": "Training size, parent cohort, folds, CPU/GPU execution and feature extraction batch size changed. Backbone weights and the 149-channel architecture agree.",
     "later_recovery": "Early stopping behaved as declared. Recovery beyond epoch 9 remains untested; epoch 1 is best among recorded checkpoints, not proven globally optimal.",
+    "legacy_replay": "Counterfactual replay of the exact corrected EarlyStopping(8,.001) rule preserves the legacy swap best at epoch 11 and stops at 16; it preserves the mixed best at 24 without stopping within 30. Actual legacy runs completed 30 epochs without early stopping. This shows the rule is not a nine-epoch cap, but does not rule out later recovery on the corrected runs.",
     "late_mixed_seed271": "Validation MAE improves at epochs 7-9 (.591942, .585994, .573961) but stays above epoch 1 (.564282).",
     "epoch_zero": "Original logs did not record initialized-head validation. The separate read-only diagnostic is now complete in corrected_epoch_zero_validation.json and reconstructs initialized-head validation. The zero-predictor baseline remains distinct from epoch zero.",
     "test_status": "This audit scores no test predictions. Existing test results were previously inspected, so expanded comparisons remain exploratory internal evaluation."
@@ -602,7 +655,7 @@
     {
       "tree": "current_repository",
       "path": "Analysis/training_diagnostics/build_audit_summary.py",
-      "sha256": "5553b2c9160896f7745aa53655b35659ef1d47ea839893c6a3d722318c334898"
+      "sha256": "215cb8a0f0106151d66cf266fb8cf706af8f7c6018a2a9081ff53680bb00f988"
     }
   ],
   "separate_validation_diagnostic": "Analysis/training_diagnostics/corrected_epoch_zero_validation.json",

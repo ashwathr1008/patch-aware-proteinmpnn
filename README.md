@@ -12,7 +12,7 @@ The corrected family split supports three linked result bundles:
 
 - [Original corrected whole-chain comparison](Analysis/family_retraining/summary.json): six completed all-measured swap-only/mixed regression fits. Mean test MAE is 0.549/0.609 kcal/mol on the same 1,500 swaps.
 - [Matched ranking and regression](Analysis/local_heads/README.md): all 24 fits and the validation control are complete. The validation-selected ranking head scored 72.43% on test versus 74.61% for frozen ProteinMPNN; the uncertainty interval includes no difference.
-- [All-measured local-head extension](Analysis/full_local_heads/README.md): retain the exact original six fits and add six local-mean/attention regression fits on the original 1,500 test swaps. Training/evaluation is in progress.
+- [All-measured local-head extension](Analysis/full_local_heads/README.md): all six new local fits are complete alongside the six unchanged whole-chain fits, evaluated on the original 1,500 test swaps. Local-mean MAE is 0.542 versus 0.549 for swap-trained whole-chain; the paired interval includes no difference. Whole-chain remains the validation-selected readout.
 
 The two cohorts are reported separately. [Training and reproduction instructions](Code/scorer/README.md)
 and the result bundles retain configurations, audits, per-pair predictions and

@@ -1,0 +1,14 @@
+{
+  "status": "published_full_cohort_results_verified",
+  "fits": 12,
+  "reused_fits": 6,
+  "new_fits": 6,
+  "test_pairs": 1500,
+  "selected_architecture": "whole_chain_mean",
+  "mae_means": {
+    "swap/regression/whole_chain_mean": 0.5485621076601734,
+    "swap/regression/local_mean": 0.5417559699106844,
+    "swap/regression/local_attention": 0.5588750550001064,
+    "mixed/regression/whole_chain_mean": 0.6094752414540424
+  }
+}
