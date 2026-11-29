@@ -1,0 +1,88 @@
+{
+  "status": "descriptive_historical_reference_only",
+  "units": "kcal/mol",
+  "rows": [
+    {
+      "stage": "original_vani_10k",
+      "model": "swap",
+      "mae_mean": 0.5367732513192958,
+      "mae_sd": null,
+      "training_pairs": 7000,
+      "training_swaps": 7000,
+      "seeds": "137",
+      "seed_count": 1,
+      "test_pairs": 1500,
+      "test_parents": 23,
+      "reported_test_groups": 19,
+      "grouping": "inherited_similarity_groups",
+      "cohort": "Original common 1500 all-measured swaps; known cross-partition HSSP relationships.",
+      "validation_endpoint": "swap MAE"
+    },
+    {
+      "stage": "corrected_all_measured",
+      "model": "swap",
+      "mae_mean": 0.5485621076601734,
+      "mae_sd": 0.003083869383218238,
+      "training_pairs": 40492,
+      "training_swaps": 40492,
+      "seeds": "137;271;409",
+      "seed_count": 3,
+      "test_pairs": 1500,
+      "test_parents": 21,
+      "reported_test_groups": 8,
+      "grouping": "corrected_union_components",
+      "cohort": "Corrected common 1500 all-measured swaps; 140-parent eligible cohort.",
+      "validation_endpoint": "shared swap MAE"
+    },
+    {
+      "stage": "original_vani_10k",
+      "model": "mixed",
+      "mae_mean": 0.574501458408574,
+      "mae_sd": null,
+      "training_pairs": 7000,
+      "training_swaps": 737,
+      "seeds": "137",
+      "seed_count": 1,
+      "test_pairs": 1500,
+      "test_parents": 23,
+      "reported_test_groups": 19,
+      "grouping": "inherited_similarity_groups",
+      "cohort": "Original common 1500 all-measured swaps; known cross-partition HSSP relationships.",
+      "validation_endpoint": "overall mixed MAE"
+    },
+    {
+      "stage": "corrected_all_measured",
+      "model": "mixed",
+      "mae_mean": 0.6094752414540424,
+      "mae_sd": 0.013029024664825278,
+      "training_pairs": 40492,
+      "training_swaps": 7238,
+      "seeds": "137;271;409",
+      "seed_count": 3,
+      "test_pairs": 1500,
+      "test_parents": 21,
+      "reported_test_groups": 8,
+      "grouping": "corrected_union_components",
+      "cohort": "Corrected common 1500 all-measured swaps; 140-parent eligible cohort.",
+      "validation_endpoint": "shared swap MAE"
+    }
+  ],
+  "corrected_minus_original_mae": {
+    "swap": 0.011788856340877674,
+    "mixed": 0.03497378304546839
+  },
+  "mixed_minus_swap_mae_within_stage": {
+    "original_vani_10k": 0.037728207089278265,
+    "corrected_all_measured": 0.06091313379386898
+  },
+  "interpretation": "The original and corrected stages use different training sizes, test examples, eligible parents, group definitions, seed counts and mixed validation selection. Differences cannot be attributed solely to leakage correction and are not a controlled before/after comparison.",
+  "resolved_experiment": "Current local-head fits use a reconciled uncertainty-resolved subset and separate frozen choices. These historical all-measured results are references, not matched controls for that experiment.",
+  "source_sha256": {
+    "Analysis/comparison/results/full_cpu_member1/metrics_summary.csv": "a8a028b55f4105814a758da2121ea28c2e330fc1fcc7321ec8e9e2a87f127174",
+    "Analysis/comparison/results/full_cpu_member1/metrics.json": "3130a4d91e71b1d6ae25034cfb20d9fb78e5ac3e70e031f8741a2c5c94b9db86",
+    "Analysis/scorer_training_data/v3_10k_summary.json": "28b36b87be689b2de18666e81d14415d210b29064d762b7c8a4e1bde95d9c70e",
+    "Analysis/scorer_training_data/mixed_10k_summary.json": "8c543772f2a167f56fddbf79a1721de96f85ca0330ae3513a5e78edcabd716af",
+    "Analysis/family_retraining/summary.json": "9bb467faeb2f62aaade329dac9cf4bebe156eff6bb1e694bbeb758a0cd3bccd0",
+    "Analysis/family_retraining/split_summary.json": "f201358d0fae75e490b6b1c1071640f030691ecc924b6b8e8928df8b12443d4e"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "status": "prepared_reconciled_loader_validated_not_trained",
+  "policy": {
+    "version": "local_resolved_raw_reconciliation_v1",
+    "sources": {
+      "corrected_manifest": {
+        "sha256": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+        "git_commit": "efcdc2cb89ed519b5967f2a42923609e44c57608"
+      },
+      "full_v2_manifest": {
+        "sha256": "9452bbbd86ccf714afd1add30e0868b78707644c890aa896f40698664bc6a8c4",
+        "git_commit": "efcdc2cb89ed519b5967f2a42923609e44c57608"
+      },
+      "raw_archive": {
+        "sha256": "e1c52e14d27b18b846cd87c719eb3f3adae6f736e700962bb7da82fd031488e9",
+        "bytes": 1013678473,
+        "member": "Processed_K50_dG_datasets/Tsuboyama2023_Dataset2_Dataset3_20230416.csv",
+        "uncompressed_bytes": 697658024,
+        "crc32": "9ac87977",
+        "row_numbering": "header=1; first data row=2",
+        "referenced_rows": 200022
+      },
+      "v3_measurements": {
+        "sha256": "3c78f5e5bd02d208e5b7c57a42638542589727ad9d199f473b0b2883894cf419",
+        "bytes": 43802624
+      },
+      "kirti_resolution_implementation": {
+        "git_commit": "fed0d573d4c7827653eeb400d369accd677b40ab",
+        "path": "Analysis/extract_swap_contrasts.py"
+      },
+      "preparation_code": {
+        "sha256": "6d0350443936ff1368e17df2db1a5ca1f773044d66b63369647092d7125f7662",
+        "path": "Code/scorer/prepare_local_cohort.py"
+      }
+    },
+    "seed": 137,
+    "split_assignment": "unchanged corrected parent/component assignments; no held-out refill",
+    "eligibility": "strict measured_swap; exact raw/SQLite/manifest reconciliation; nonzero resolved effect",
+    "resolution": "abs(ddg)>sqrt(w_reference^2+w_variant^2); positive finite full 95% widths; collapse exact repeats; average only consistent distinct replicates",
+    "tolerances": {
+      "source_value_absolute": 1e-08,
+      "distinct_replicate_absolute": 1e-09
+    },
+    "interval_interpretation": "Repository operational resolution rule; not a new calibrated confidence-interval claim",
+    "target": "unchanged measured reference dG_ML minus variant dG_ML, positive destabilizing, kcal/mol",
+    "ranking_orientation": "A=variant, B=reference; d=stability(A)-stability(B)=-ddg; q=score(A)-score(B)",
+    "historical_comparison": "Reconciled subset of accepted dG_ML rows; not the older unfiltered deltaG cohort. Historical folds/labels have already been inspected.",
+    "mixed_training": "resolved original V2 train pool; same active parents; one uniformly drawn pair per parent then uniform remainder without replacement"
+  },
+  "source_corrected_pairs": 43492,
+  "strict_measured_swaps": 43248,
+  "retained_swap_pairs": 28245,
+  "per_split": {
+    "train": {
+      "pairs": 26408,
+      "parents": 98,
+      "hssp_families": 46,
+      "corrected_components": 45,
+      "positive_destabilizing": 13323
+    },
+    "validation": {
+      "pairs": 952,
+      "parents": 21,
+      "hssp_families": 10,
+      "corrected_components": 10,
+      "positive_destabilizing": 464
+    },
+    "test": {
+      "pairs": 885,
+      "parents": 20,
+      "hssp_families": 8,
+      "corrected_components": 8,
+      "positive_destabilizing": 434
+    }
+  },
+  "swap_exclusion_reason_counts": {
+    "unresolved": 12316,
+    "reference:conflicting_replicates": 1356,
+    "variant:conflicting_replicates": 1333,
+    "not_strict_measured_swap": 244
+  },
+  "endpoint_exclusion_reason_counts": {
+    "conflicting_replicates": 3032
+  },
+  "mixed_source_train_pairs": 224010,
+  "mixed_resolved_train_pool": 111900,
+  "mixed_selected_train_pairs": 26408,
+  "mixed_selected_training_swaps": 6347,
+  "mixed_exclusion_reason_counts": {
+    "unresolved": 22980,
+    "variant:conflicting_replicates": 4029,
+    "reference:conflicting_replicates": 86624
+  },
+  "manifests": {
+    "swap": {
+      "file": "stability_pairs.json",
+      "sha256": "dcce1c66391aa0bef7cd36403c7301ee28f5b320d074f4e67f6e192d72db7a2d",
+      "loader_validated": true
+    },
+    "mixed": {
+      "file": "mixed_stability_pairs.json",
+      "sha256": "94e013d9be98422729a568ad0ededfadb1dc13e0824dddce892705cba825551f",
+      "loader_validated": true
+    }
+  },
+  "maximum_accepted_raw_deltaG_dG_ML_difference": 8.881784197001252e-16,
+  "same_parent_definitions": true,
+  "same_validation_test_rows": true,
+  "retained_source_pairs_targets_unchanged": true,
+  "no_split_reassignment": true,
+  "uncertainty_calibration_note": "Operational inherited rule on accepted raw source observations; source replicate errors are treated as independent when combining widths."
+}

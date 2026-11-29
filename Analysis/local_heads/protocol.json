@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "status": "prespecified_before_training",
+  "source_revisions": {
+    "corrected_split_and_prior_regression": "efcdc2cb89ed519b5967f2a42923609e44c57608",
+    "kirti_heads_and_uncertainty_rule": "fed0d573d4c7827653eeb400d369accd677b40ab",
+    "main_experiment_specification": "a29a08deaf161fab26bbad73cc1ab94a82ed45a1"
+  },
+  "primary_fits": 24,
+  "configurations": [
+    "whole_chain_mean_on_swaps",
+    "local_mean_on_swaps",
+    "local_attention_on_swaps",
+    "whole_chain_mean_on_mixed_mutations"
+  ],
+  "objectives": ["regression", "ranking"],
+  "seeds": [137, 271, 409],
+  "cohort_policy": "Reconcile original assay records and uncertainty for measured_swap pairs from the corrected swap manifest; retain the strict uncertainty-resolved subset without relabeling. Both objectives and all local architectures share this subset. Mixed training is an equal-size sample of eligible resolved pairs from the same training parents. All configurations share exactly the same resolved validation and test swaps.",
+  "split_policy": "Keep every corrected parent/component assignment fixed. Filtering changes eligible examples, never assignments. Do not refill validation/test after filtering.",
+  "feature_policy": "Frozen vanilla v_48_020 ProteinMPNN, zero coordinate noise, final decoder128 channels plus actual identity21 one-hot channels. Retain separate features for eight fixed orders, order_seed137. Use one shared endpoint order per training pair and average head predictions over all eight orders at evaluation. No channel standardization.",
+  "local_region": "Two swapped positions plus eight nearest other same-chain C-alpha positions by minimum distance to either swapped site, ties by model index. Identical mask for both arrangements, independent of labels.",
+  "attention": "Two-layer64-channel residue MLP; separate Q/K/V projections with four16-channel heads; concatenate attention outputs without an extra output projection, residual, LayerNorm, local mean, bias-free scalar. No dropout, positional embedding or extra feed-forward block.",
+  "ranking_protocol": {
+    "loss": "mean max(0,clip(abs(d)/1kcal_per_mol,0.1,2)-sign(d)*q)",
+    "score_units": "dimensionless",
+    "sampling": "Uniform parent then uniform pair within parent, with replacement; one epoch equals the number of training pairs. Same sampled pair IDs and order indices across architectures for a given seed.",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "maximum_epochs": 100,
+    "patience": 10,
+    "checkpoint_selection": "Maximum validation accuracy averaged within parent, then within HSSP family, then equally across families; lower validation hinge loss breaks ties.",
+    "architecture_selection": "Mean validation accuracy across seeds among the three swap-trained architectures; exact ties prefer whole-chain, then local mean, then local attention. Mixed training remains a prespecified separate comparison."
+  },
+  "regression_protocol": {
+    "loss": "MSE on measured reference_dG minus variant_dG",
+    "score_units": "kcal/mol",
+    "sampling": "Shuffle all training pairs once per epoch; shared pair/order schedules across architectures for each seed.",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "maximum_epochs": 100,
+    "patience": 8,
+    "minimum_meaningful_improvement": 0.001,
+    "checkpoint_selection": "Minimum validation pair-weighted MAE, retaining every strictly better checkpoint; minimum meaningful improvement controls patience.",
+    "architecture_selection": "Minimum mean validation MAE across seeds among the three swap-trained architectures; ties prefer whole-chain, then local mean, then local attention."
+  },
+  "batch_size": 64,
+  "control": "One seed137 whole-chain swap-ranking fit with training-label signs shuffled within parent, retaining magnitudes, inputs, folds and validation labels. Validation-only diagnostic; no test selection or test scoring for the control.",
+  "test_gate": "Finish every primary fit and control, freeze validation architecture selections and checkpoint hashes, then evaluate all prespecified models together. Prior test labels have already been inspected; this remains corrected internal evaluation, not a fresh blind external benchmark.",
+  "primary_ranking_metric": "Tie-aware sign accuracy (1e-8 prediction tolerance), averaged within parent, then within HSSP family, then equally across families; average accuracies across seeds rather than scoring seed-averaged predictions.",
+  "primary_ranking_contrast": "Validation-selected swap architecture minus frozen full-chain ProteinMPNN log-likelihood accuracy.",
+  "secondary_contrasts": [
+    "Local mean minus whole-chain for each objective",
+    "Local attention minus local mean for each objective",
+    "Swap-trained minus mixed-trained whole-chain for each objective",
+    "Ranking-trained minus regression-trained accuracy within each architecture/data choice"
+  ],
+  "other_metrics": "MAE/RMSE only for regression. Ranking metrics for both objectives and frozen baseline. Within-parent Spearman requires at least20 contrasts and nonconstant vectors; report exclusions and median across eligible parents. Report genuine double-mutant versus wild-type-restoring swap subgroups.",
+  "uncertainty": "10000 paired bootstrap draws of intact corrected split components, retaining all nested HSSP families, models and seeds. Report actual component count. Ranking retains equal HSSP-family weighting; regression MAE uses paired per-pair absolute errors. Intervals describe held-out component sampling conditional on these fits.",
+  "prior_results": "The original six corrected Vani regression fits used all measured swaps. Preserve them as a separate historical reference; the resolved-only refits change the cohort and cannot replace that comparison silently.",
+  "interpretation_limits": [
+    "Ranking versus regression changes loss, sampling, regularization and validation selection together; this is a comparison of training protocols, not an isolated loss-only effect.",
+    "Swap versus mixed training tests training-data choice under common held-out swaps and matched training counts.",
+    "Local attention adds parameters; any gain does not by itself establish a particular physical interaction mechanism.",
+    "HSSP and inherited similarity/sequence links are declared homology safeguards, not proof that every remote homologue is separated.",
+    "Seeds137/271/409 and the already-corrected split are retained for consistency, replacing the earlier main specification seeds7/17/27 and suggested split seed7.",
+    "This follows the main specification's149-channel input and Kirti's head/objective design, not her branch's173-channel standardized feature implementation."
+  ]
+}

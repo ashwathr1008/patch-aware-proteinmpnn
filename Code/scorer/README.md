@@ -235,9 +235,11 @@ The prepared cohort has 140 parents in 63 components. Each head has 40,492
 training pairs and the same 1,500 validation and 1,500 test swaps; the sampled test
 contains 21 parents in eight components. These counts are verified in
 [`split_summary.json`](../../Analysis/family_retraining/split_summary.json).
-Do not compare new test errors directly with the earlier 10k benchmark, which
-used different examples and partitions. Kirti's local ranking heads and a
-checkpoint-specific ThermoMPNN-D overlap audit remain separate experiments.
+The earlier 10k benchmark used different examples and partitions. A historical
+numerical comparison is useful, but it is not a controlled before/after estimate
+of the effect of fixing leakage. The expanded local-head experiment below keeps
+these all-measured results as a separate baseline. A checkpoint-specific
+ThermoMPNN-D overlap audit remains separate.
 
 The six November 28 fits and held-out evaluations are complete. All runs selected
 epoch 1 and stopped at epoch 9. Independently recomputed test MAE (mean plus/minus
@@ -264,6 +266,61 @@ The publication manifest records hashes of these tables and their local source
 artifacts. Published report paths are relative to the repository. Original local
 run records remain unchanged. Model checkpoints, full prepared manifests, and
 the feature cache are excluded from Git under the repository's storage policy.
+
+## Matched local heads with ranking and regression
+
+The extension in [`Analysis/local_heads`](../../Analysis/local_heads/) preserves
+the six all-measured baseline fits above. It keeps the corrected family split and
+applies Kirti's replicate/uncertainty rule to reconciled original assay records.
+The resulting cohort has 26,408 training pairs per condition, 952 shared validation
+swaps and 885 shared test swaps. All three readouts use the same frozen 149-channel
+features. Swap-only whole-chain, local-mean and local-attention heads are each
+trained for ranking and regression; a mixed-data whole-chain head is trained for
+both objectives as well. Three seeds give 24 primary fits plus one validation-only
+shuffled-label control. Ranking scores are dimensionless; MAE is reported only
+for regression outputs in kcal/mol.
+
+The strict `measured_swap` filter applies to swap-only training and common
+holdouts. Mixed training intentionally includes ordinary resolved mutations;
+6,347 of its 26,408 training pairs are composition-preserving swaps.
+
+Reproduce in a checkout with the full V2 manifest, V3 measurements SQLite, raw
+MegaScale archive, checked backbones and pinned ProteinMPNN checkout available:
+
+```powershell
+git lfs pull --include="Data/processed/vani_training_v2/stability_pairs.json,Data/processed/vani_training_v3/measurements.sqlite,Data/raw/megascale/Processed_K50_dG_datasets.zip" --exclude=""
+python -B Code/scorer/prepare_family_split.py
+python -B Code/scorer/prepare_local_cohort.py --source Data/processed/family_retrain_20261128/swap_only/stability_pairs.json --mixed-source Data/processed/vani_training_v2/stability_pairs.json
+python -B Code/scorer/train_local_heads.py check --config Code/scorer/run_local_heads.example.json
+python -B Code/scorer/train_local_heads.py precache --config Code/scorer/run_local_heads.example.json
+python -B Code/scorer/train_local_heads.py train --config Code/scorer/run_local_heads.example.json
+python -B Code/scorer/train_local_heads.py select --config Code/scorer/run_local_heads.example.json
+python -B Code/scorer/train_local_heads.py evaluate --config Code/scorer/run_local_heads.example.json
+```
+
+Copy the example configuration and set paths/device/memory for the machine before
+starting. The actual `run_local_heads.json` preserves this run's workstation paths.
+Preparation refuses to replace an existing cohort. Training supports
+epoch-boundary recovery with `train --resume`; test evaluation requires every fit
+and the control to finish, followed by frozen validation selections. Both objectives
+use identical swap holdouts; no test-based architecture, seed or epoch selection
+is permitted. Full datasets, feature caches and checkpoints remain local.
+The `evaluate` action also scores the frozen full-chain ProteinMPNN reference,
+after verifying its cached-state projection against the upstream forward output.
+
+After evaluation, export the compact result bundle and verify its metrics using
+only the published tables. Use the output directory from the chosen configuration:
+
+```powershell
+python -B Analysis/local_heads/publish_cohort.py
+python -B Analysis/local_heads/publish_results.py --run Results/local-heads-repeat
+python -B Analysis/local_heads/verify_published.py
+```
+
+The cohort publisher archives full audits locally before writing compact views.
+The result publisher checks all completed checkpoints, validation selections and
+test predictions before exporting. The standalone verifier recomputes metrics,
+paired intervals, derived tables and checkpoint choices without model weights.
 
 ## Mixed-data 10k comparison
 

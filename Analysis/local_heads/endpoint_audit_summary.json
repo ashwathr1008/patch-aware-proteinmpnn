@@ -1,0 +1,18 @@
+{
+  "status_counts": {
+    "accepted": 186757,
+    "excluded": 3032
+  },
+  "exclusion_reason_counts": {
+    "conflicting_replicates": 3032
+  },
+  "sqlite_cross_check_counts": {
+    "True": 86049,
+    "False": 103740
+  },
+  "full_audit": {
+    "path": "Results/local-heads-20261128/preparation/endpoint_audit.csv",
+    "bytes": 31622220,
+    "sha256": "88420c97e122d03bde96ed161cbdd20121c654bc929c5edd377db06681d70896"
+  }
+}
