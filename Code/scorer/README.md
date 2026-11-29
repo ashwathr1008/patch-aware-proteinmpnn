@@ -322,6 +322,36 @@ The result publisher checks all completed checkpoints, validation selections and
 test predictions before exporting. The standalone verifier recomputes metrics,
 paired intervals, derived tables and checkpoint choices without model weights.
 
+## All-measured local regression extension
+
+[`Analysis/full_local_heads`](../../Analysis/full_local_heads/) keeps the original
+40,492 training pairs and 1,500/1,500 shared validation/test swaps. It reuses the
+six original whole-chain checkpoints and adds three local-mean and three
+local-attention fits, all with the original MSE protocol. No uncertainty filter
+is applied. Valid two-site swaps labeled `reference_variant` remain included.
+
+The original six checkpoint/run folders are required for reuse. If they are not
+available, reproduce the original family-head experiment above first. Copy
+`run_full_local_heads.example.json` and point its `reuse_root`, datasets, backbone
+and cache to that completed run. Then run:
+
+```powershell
+python -B Code/scorer/train_full_local_heads.py check --config Code/scorer/run_full_local_heads.example.json
+python -B Code/scorer/train_full_local_heads.py reuse --config Code/scorer/run_full_local_heads.example.json
+python -B Code/scorer/train_full_local_heads.py train --config Code/scorer/run_full_local_heads.example.json
+python -B Code/scorer/train_full_local_heads.py select --config Code/scorer/run_full_local_heads.example.json
+python -B Code/scorer/train_full_local_heads.py evaluate --config Code/scorer/run_full_local_heads.example.json
+python -B Analysis/full_local_heads/publish_full_results.py --run Results/full-local-heads-repeat
+python -B Analysis/full_local_heads/verify_full_published.py
+```
+
+Reuse verifies source hashes/settings and reproduces validation predictions
+before copying checkpoint bytes. Existing test predictions are imported only
+after all six new fits finish and validation architecture selection is frozen.
+The resulting twelve-fit report verifies the original six predictions and MAEs
+against the preserved all-measured result bundle. Local inference gathers the
+same ten-position region for both arrangements before applying the head.
+
 ## Mixed-data 10k comparison
 
 The mixed subset is `Data/processed/vani_training_v2_mixed_10k/stability_pairs.json`:
@@ -353,6 +383,12 @@ or failure. A background launch also has sibling `.stdout.log`, `.stderr.log`, a
 `.process.json` files under `Results/`; do not launch a second writer concurrently.
 
 ## Score existing swapper candidates
+
+The helper below is for whole-chain regression checkpoints. Local readouts need
+the region-aware inference used in `train_local_heads.py` or
+`train_full_local_heads.py`; applying a whole-chain mask to a local-mean checkpoint
+changes its prediction. Ranking checkpoints produce dimensionless preferences,
+not calibrated energy differences in kcal/mol.
 
 From Python with `Code/` on `sys.path`:
 

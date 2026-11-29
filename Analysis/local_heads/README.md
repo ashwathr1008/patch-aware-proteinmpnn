@@ -58,7 +58,8 @@ resampling unit is the intact corrected component, retaining all nested HSSP
 families, models, and seeds together. Ranking still gives equal weight to HSSP
 families. These intervals are conditional on the three completed training
 seeds and only eight test components; they do not describe all training
-uncertainty. Positive accuracy differences favor the left-hand model, while
+uncertainty. These are pointwise 95% intervals, with no multiple-comparison
+adjustment across the secondary contrasts. Positive accuracy differences favor the left-hand model, while
 negative MAE differences favor it.
 
 The single shuffled-sign control is evaluated on validation only and compared

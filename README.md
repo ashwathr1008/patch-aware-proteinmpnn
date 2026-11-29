@@ -6,6 +6,19 @@ Course project for 02-741 Generative AI for Biomedicine, Fall 2026.
 
 We investigate whether explicitly scoring local arrangements of residues on protein surfaces adds useful information beyond amino-acid composition and frozen ProteinMPNN. The eventual motivation is improved developability while preserving structural and functional compatibility. Native-versus-permuted patches provide compatibility controls; they are not measured aggregation labels.
 
+## Stability comparisons — November 28
+
+The corrected family split supports three linked result bundles:
+
+- [Original corrected whole-chain comparison](Analysis/family_retraining/summary.json): six completed all-measured swap-only/mixed regression fits. Mean test MAE is 0.549/0.609 kcal/mol on the same 1,500 swaps.
+- [Matched ranking and regression](Analysis/local_heads/README.md): four model/data setups, both objectives, and three seeds on a common uncertainty-screened cohort. Training/evaluation is in progress.
+- [All-measured local-head extension](Analysis/full_local_heads/README.md): retain the exact original six fits and add six local-mean/attention regression fits on the original 1,500 test swaps. Training/evaluation is in progress.
+
+The two cohorts are reported separately. [Training and reproduction instructions](Code/scorer/README.md)
+and the result bundles retain configurations, audits, per-pair predictions and
+independent verification. The mid-report notes below describe the earlier
+November 4 stage.
+
 ## Mid-report scope
 
 Due November 6; target a complete draft November 5 evening. Deliver a working baseline, a small controlled patch experiment, quantitative preliminary results, and a plan for independent solubility/developability validation. See the [detailed plan](Planning/Midreport_Plan_2026-11-04.md).

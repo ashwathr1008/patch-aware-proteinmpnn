@@ -284,6 +284,7 @@ def analyze(directory=HERE):
             "Prior test data were inspected; this is not a fresh blind external evaluation.",
             "Ranking versus regression changes loss, sampling, regularization and selection together, not only the loss.",
             "Local attention adds parameters; predictive improvement does not establish a physical interaction mechanism.",
+            "Bootstrap intervals are pointwise 95% intervals; secondary contrasts have no multiple-comparison adjustment.",
             "Uncertainty intervals are conditional on these fits and the small number of held-out components."],
         publication_sha256=digest(directory / "publication_manifest.json"))
     return report, parent_rows, family_rows
