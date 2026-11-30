@@ -320,7 +320,16 @@ def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scal
 
     best = {"accuracy": -1.0, "loss": float("inf"), "state": None, "epoch": 0}
     history, stale = [], 0
-    steps = max(1, min(args.max_steps, len(train_rows) // args.batch_size))
+    # Exactly --max-steps updates per epoch, independent of how large the training split
+    # is. The old `min(max_steps, len(train_rows) // batch_size)` coupled training length to
+    # data size: at 50% three of the eight folds dropped to 399/308/338 steps and at 25%
+    # every fold ran 154-222, so the data-scaling arm was confounded with undertraining in
+    # the direction that flatters the thesis. The cap had no sampling justification either --
+    # the sampler below draws WITH replacement, so an epoch is not a pass over a permutation
+    # and `len(train_rows) // batch_size` means nothing. At full data the cap always bound
+    # (the smallest fold gives 39542 // 64 = 617), so this leaves every full-data arm
+    # bit-identical and changes only the curve arms.
+    steps = max(1, args.max_steps)
     for epoch in range(1, args.epochs + 1):
         head.train()
         losses = []
@@ -361,6 +370,7 @@ def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scal
             if stale >= args.patience:
                 break
     head.load_state_dict(best["state"])
+    best["steps"] = steps
     return head, history, best
 
 
@@ -369,6 +379,12 @@ def run(args):
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
+    # Fail rather than fall back. A silent demotion to the host path costs ~4.4 min/fit
+    # instead of ~30 s, so a 72-fit arm would quietly miss the deadline on a driver hiccup
+    # or a bad CUDA_VISIBLE_DEVICES; the numbers would be right and the schedule would not.
+    if args.device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("--device cuda requested but no CUDA device is visible; pass "
+                           "--device cpu to run on the host path deliberately")
     device = "cuda" if (args.device != "cpu" and torch.cuda.is_available()) else "cpu"
     states, lengths, rows = load_cohort(args.states, args.lengths, args.contrasts,
                                         args.frozen)
@@ -445,6 +461,9 @@ def run(args):
                                 "train": len(train_rows_seed), "test": len(test_rows),
                                 "train_fraction": args.train_fraction,
                                 "test_families": families,
+                                # Recorded so the matched-update-budget claim is checkable
+                                # from the artifacts rather than re-derived by hand.
+                                "steps_per_epoch": best["steps"],
                                 "selected_epoch": best["epoch"],
                                 "val_family_macro_accuracy": best["accuracy"],
                                 "test_family_macro_accuracy": accuracy,

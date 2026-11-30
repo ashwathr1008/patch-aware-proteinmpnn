@@ -170,3 +170,59 @@ class Seeding(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RealDtypeAndDevice(unittest.TestCase):
+    """Close the gap between what `Equivalence` proves and what the campaigns run.
+
+    `Equivalence` builds its cohort from float32 on the CPU. The extractor writes the real
+    feature tensors as **float16** (which is why the files are 4.0/4.6 GB rather than 9.8),
+    and every campaign runs on CUDA. The arithmetic should still be exact -- float16 widens
+    to float32 losslessly, both paths widen on the host before touching the numbers, and both
+    then do a float32 subtract followed by a float32 divide in the same order -- but that is
+    reasoning, not evidence. These tests supply the evidence, so a future torch build, a
+    fast-math flag, or a dtype change in the extractor cannot quietly falsify the docstring's
+    bitwise claim.
+    """
+
+    def cohort_f16(self):
+        states, lengths, rows = cohort()
+        return states.astype("float16"), lengths, rows
+
+    def check(self, device):
+        states, lengths, rows = self.cohort_f16()
+        mean, scale = standardizer()
+        cache = t3.DeviceCache(states, rows, MAX_LENGTH, th.HEADS, torch, device)
+        indices = [0, 4, 4, 11, 2]
+        for head_name in th.HEADS:
+            for side in ("row_a", "row_b"):
+                host = t3.gather(states, lengths, rows, indices, side, mean, scale,
+                                 MAX_LENGTH, head_name, torch, device)
+                fast = t3.gather(states, lengths, rows, indices, side, mean, scale,
+                                 MAX_LENGTH, head_name, torch, device, cache)
+                self.assertEqual(host[0].dtype, torch.float32)
+                self.assertTrue(torch.equal(host[0], fast[0]),
+                                "%s states differ on %s/%s" % (device, head_name, side))
+                self.assertTrue(torch.equal(host[1], fast[1]),
+                                "%s mask differs on %s/%s" % (device, head_name, side))
+
+    def test_float16_input_is_widened_identically_by_both_paths(self):
+        self.check("cpu")
+
+    @unittest.skipUnless(torch.cuda.is_available(), "no CUDA device")
+    def test_float16_input_agrees_on_cuda(self):
+        """The configuration the campaigns actually run."""
+        self.check("cuda")
+
+    @unittest.skipUnless(torch.cuda.is_available(), "no CUDA device")
+    def test_float32_input_agrees_on_cuda(self):
+        states, lengths, rows = cohort()
+        mean, scale = standardizer()
+        cache = t3.DeviceCache(states, rows, MAX_LENGTH, ("local_mean",), torch, "cuda")
+        indices = list(range(len(rows)))
+        host = t3.gather(states, lengths, rows, indices, "row_a", mean, scale, MAX_LENGTH,
+                         "local_mean", torch, "cuda")
+        fast = t3.gather(states, lengths, rows, indices, "row_a", mean, scale, MAX_LENGTH,
+                         "local_mean", torch, "cuda", cache)
+        self.assertTrue(torch.equal(host[0], fast[0]))
+        self.assertTrue(torch.equal(host[1], fast[1]))

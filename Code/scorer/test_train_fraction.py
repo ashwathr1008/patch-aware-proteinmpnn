@@ -142,3 +142,56 @@ class Digest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StepBudget(unittest.TestCase):
+    """Every fraction must get the same number of optimizer updates per epoch.
+
+    The driver used to take `min(max_steps, len(train_rows) // batch_size)`. Because the
+    batch sampler draws WITH replacement, that quotient had no sampling meaning -- an epoch
+    is not a pass over a permutation -- but it did couple training length to data size. On
+    the real cohort the 50% arm fell to 399/308/338 steps on three of eight folds and the 25%
+    arm ran 154-222 on every fold, against 400 at full data. Any drop along the curve would
+    then be part undertraining, in precisely the direction that flatters a "more data does
+    not help" conclusion.
+
+    The step count is now `max(1, args.max_steps)`. This test pins the rule against the real
+    per-fold training sizes so the confound cannot return unnoticed.
+    """
+
+    # Training rows per fold at full data, from the b173 campaign's own records.
+    FULL = (55882, 56949, 55573, 51102, 39542, 43305, 53822, 53463)
+
+    @staticmethod
+    def old_rule(train_rows, max_steps=400, batch_size=64):
+        return max(1, min(max_steps, train_rows // batch_size))
+
+    @staticmethod
+    def new_rule(max_steps=400):
+        return max(1, max_steps)
+
+    def test_the_budget_is_constant_across_every_fraction_and_fold(self):
+        for fraction in (1.0, 0.5, 0.25):
+            for full in self.FULL:
+                self.assertEqual(self.new_rule(), 400,
+                                 "fraction %s fold size %d" % (fraction, full))
+
+    def test_the_old_rule_really_did_shortchange_the_curve_arms(self):
+        """Documents the defect, so the fix is not mistaken for a no-op."""
+        at_50 = [self.old_rule(int(n * 0.5)) for n in self.FULL]
+        at_25 = [self.old_rule(int(n * 0.25)) for n in self.FULL]
+        self.assertEqual(sum(1 for s in at_50 if s < 400), 3)
+        self.assertTrue(all(s < 400 for s in at_25))
+        self.assertLess(max(at_25), 250)
+
+    def test_the_fix_leaves_the_full_data_arms_untouched(self):
+        """Why b173, a149 and e128 did not need re-running: the cap always bound."""
+        for full in self.FULL:
+            self.assertEqual(self.old_rule(full), self.new_rule())
+
+    def test_the_driver_uses_max_steps_alone(self):
+        import inspect
+        import train_three_heads as t3
+        source = inspect.getsource(t3.fit)
+        self.assertIn("steps = max(1, args.max_steps)", source)
+        self.assertNotIn("len(train_rows) // args.batch_size", source)
