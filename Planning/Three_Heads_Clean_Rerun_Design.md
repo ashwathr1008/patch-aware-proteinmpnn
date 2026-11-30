@@ -82,12 +82,17 @@ Three gaps, in order of how much they threaten a claim:
   Ashwath protocol is documented rather than inferred.
 - Produce a bridge evaluation on the 885-pair cohort so the report can explain why
   the two bundles disagree.
+- Measure the data-scaling leg of the report's thesis, which no run to date supplies,
+  and bound it against head capacity so a flat curve is not mistaken for a statement
+  about data when it is a statement about parameters.
 
 ## Non-goals
 
-- **The 111,900-row mixed pool.** It tests whether single-mutant supervision helps
-  a head that locality has already resolved as not working, and it is the only
-  thing that would require Ashwath's eight-order cache.
+- **The 111,900-row mixed pool.** It was the only proposed arm that varied training
+  size, but it confounds size with composition — single mutants are not swaps — and
+  it is the only thing here that would require Ashwath's eight-order cache. The
+  `D-curve` arm answers the data question strictly better, by varying size while
+  holding composition, features, folds and seeds fixed.
 - **Rebuilding the 149-channel eight-order cache.** Roughly 40–50 GB; see
   Constraints.
 - **Ashwath's 26,408/952/885 split as a training cohort.** 64 families against 84,
@@ -218,6 +223,61 @@ Two implementation hazards, both of which confound the ablation if missed:
 
 This campaign is optional. Cut it without hesitation if `B173` or `A149` slips.
 
+### Data-scaling arm: `D-curve`
+
+The report's thesis is symmetric — holding architecture fixed, scaling training data
+is flat while adding input channels is worth +0.128 Spearman. The second leg is
+measured by `B173` against `A149`. **Nothing anyone has run measures the first.**
+Both of Ashwath's data comparisons (26,408 mixed against 26,408 swaps, and 40,492
+against 40,492) hold training count fixed and vary composition instead. The
+111,900-row mixed pool would have varied size, which is why it existed, but it
+confounds size with composition — single mutants are not swaps — and it needs a cache
+that does not fit on this machine.
+
+A learning curve inside the existing CV measures size and only size. Subsample
+training rows within each fold to **25% and 50%**, refit, and read the curve against
+the 100% point that `B173` already provides.
+
+Scope: `whole_chain_mean` and `local_mean` on `B173` only. `local_attention` is
+excluded because its contrast against `local_mean` is already resolved as null and a
+third head doubles the arm for nothing. 2 heads × 2 fractions × 8 folds × 3 seeds =
+**96 fits**.
+
+Three requirements, each of which silently ruins the arm if missed:
+
+1. **Subsample within family, proportionally.** A uniform draw over training rows at
+   25% will drop small families entirely, so size would travel with family coverage
+   and the curve would measure the wrong thing. Keep every training family present at
+   every fraction and record the per-family retained counts.
+2. **Fit the standardizer on the subsample**, not on the full training split. The
+   moments are part of what less data buys you; using full-data moments leaks.
+3. **Seed and record the subsample.** The retained `contrast_id` set per fold, seed
+   and fraction goes in `run_record.json`, or the curve is not reproducible.
+
+The update budget is already matched across fractions for free: `--max-steps 400`
+makes an epoch 400 optimizer updates regardless of pool size, so every fraction gets
+the same 24,000-update cap and the same 4,000-update patience. The curve is therefore
+not confounded with training length — a property Ashwath's epoch-based harness does
+not have, and worth stating in the report.
+
+`train_three_heads.py` needs a `--train-fraction` flag applied after `partition()` and
+before `fit_channel_standardizer()`. This is a smaller patch than `C152` requires,
+since it subsamples rows rather than slicing columns.
+
+### Capacity bound: `E-capacity`
+
+A flat learning curve at 13,824–15,360 parameters is as much a statement about head
+capacity as about data. Without this arm the finding is limited to "more data does not
+help *this architecture*," which the curve alone does support. With it, the claim
+extends to the regime actually tested.
+
+One run at `--hidden 128` on `B173` at full data, `whole_chain_mean` and `local_mean`:
+8 folds × 3 seeds × 2 heads = **48 fits**. If the wider head does not beat the
+64-channel head, the flat curve is not a capacity artefact. If it does, the data claim
+narrows to the smaller head and must be stated that way.
+
+`--hidden` is already a flag, so this arm needs no patch at all.
+
 Standardization is fold-local in both: `fit_channel_standardizer` computes per-channel
 mean and scale over valid positions of **training arrangements only**, sampling about
 20,000 arrangements for the moments. The 21-dim identity one-hot is deliberately not
@@ -281,7 +341,25 @@ each tensor's own copy, so the shared cohort is a property of the invocation and
 something to verify afterwards.
 
 Total: 2 widths × 3 heads × 8 folds × 3 seeds = **144 fits**, plus one deterministic
-frozen reference. The conditional `C152` campaign adds 72 more if it runs.
+frozen reference.
+
+### Sequencing and fit budget
+
+Run in this order and cut from the back if the week tightens. Each arm's findings
+stand without the arms after it.
+
+| Order | Arm | Fits | Needs a patch | Carries |
+| ---: | --- | ---: | --- | --- |
+| 1 | `B173` | 72 | no | both co-primary endpoints |
+| 2 | `A149` | 72 | no | the channel ablation, the bridge to Ashwath |
+| 3 | `D-curve` | 96 | `--train-fraction` | the data-scaling leg of the thesis |
+| 4 | `E-capacity` | 48 | no | whether the flat curve is a capacity artefact |
+| 5 | `C152` | 72 | `--channels` | which of the 24 channels carry the signal |
+
+**360 fits** if everything runs, plus the frozen reference. At the logged epoch counts
+that is well inside the available time on one GPU; the 25 November session completed
+feature extraction plus four CV campaigns in under six hours. Arms 1 and 2 need no
+code change and should be launched before any patch is written.
 
 ### Endpoints
 
@@ -299,6 +377,13 @@ sequence-conditioned channels. Reported with the same family bootstrap and sign 
 as the co-primaries, not as a passing remark, because it is the largest effect in the
 project (+0.128 on `whole_chain_mean`) and it confirms a result the team reached
 earlier by other means.
+
+**Data-scaling endpoint (`D-curve`):** median per-domain Spearman at 25%, 50% and
+100% of training rows, per head, with the 100%−25% difference carrying the same family
+bootstrap as the co-primaries. Report the curve, not only its endpoints.
+
+**Capacity endpoint (`E-capacity`):** `--hidden 128` − `--hidden 64` at full data, per
+head. Reported as a bound on the data-scaling claim, not as a result in its own right.
 
 **Secondary:** `local_attention` − `local_mean`; family-macro tie-aware sign accuracy
 for every arm.
@@ -351,6 +436,19 @@ The 149-versus-173 contrast is only claimable if both `run_record.json` files ag
 on every flag but `--states` and `--output`. If they do not, finding 3 is withdrawn
 to an ablation.
 
+## The finding this is built to support
+
+Holding architecture fixed on one cohort, one set of folds and one bootstrap:
+scaling training data is flat, while adding 24 sequence-conditioned input channels is
+worth +0.128 Spearman and takes the learned readout from decisively worse than frozen
+ProteinMPNN (−0.0535, p = 1.3e−12) to indistinguishable from it (+0.0051, CI spanning
+zero). Spatial restriction to the patch moves in the opposite direction (−0.0230,
+p = 6.5e−05).
+
+Both legs measured on the same 84 families, rather than one leg measured and the other
+assumed. If the data leg does not come out flat, the thesis changes and the report says
+so; the arms are specified to be informative either way.
+
 ## What is left to the builder
 
 - Where `run_record.json` and `history.jsonl` are written from, and whether that
@@ -360,8 +458,13 @@ to an ablation.
   it, so this is plumbing, not new statistics.
 - Fold-to-family assignment is derived from `--fold-seed 7`; resolve it once and
   write it into the record rather than recomputing at read time.
-- Sequencing of the two campaigns on GPU 0, and whether the bridge evaluation runs
-  in the same session.
+- Sequencing of the campaigns on GPU 0, and whether the bridge evaluation runs in the
+  same session.
+- Whether `--train-fraction` subsamples once per fold or once per seed. Per seed gives
+  three independent subsamples and a variance estimate on the curve; per fold makes the
+  seeds comparable at the cost of that estimate. Per seed is preferred.
+- Which fractions beyond 25% and 50% are worth adding if the curve is not flat. Decide
+  after reading the three points, not before.
 
 ## Open questions
 
