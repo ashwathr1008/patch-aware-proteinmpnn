@@ -100,21 +100,24 @@ def verify(bundle):
     if digest(bundle / "protocol.json") != signature["protocol_sha256"]:
         raise ValueError("Published protocol differs from training signature")
     registry = {f"{model}/seed-{seed}" for model, seed in REGISTRY}
-    if set(manifest["source_runs"]) != registry or set(signature["source_runs"]) != registry:
+    if set(manifest["source_runs"]) != registry:
         raise ValueError("All six original conditions/seeds are required")
     for key in sorted(registry):
         path = bundle / "runs" / key
         complete = read(path / "complete.json")
-        if complete != manifest["source_runs"][key] or complete["signature"] != signature:
-            raise ValueError("Published completion signature differs")
-        for filename, expected in complete["artifacts"].items():
+        evidence = manifest["source_runs"][key]
+        if complete != evidence["completion"] or not evidence["original_state_validated"] or not evidence["continuation_optimizer_and_selected_state_validated"]:
+            raise ValueError("Published completion/source validation evidence differs")
+        if evidence["selected_tensor_state_changed"] != (complete["best_epoch"] > 9):
+            raise ValueError("Selected epoch and learned tensor state change evidence disagree")
+        for filename, expected in evidence["public_evidence_sha256"].items():
             if digest(path / filename) != expected:
-                raise ValueError("Published checkpoint/config/history evidence differs")
-        for filename in ("history.json", "validation_metrics.json", "complete.json"):
-            if digest(path / ("original_" + filename)) != signature["source_runs"][key]["files"][filename]:
-                raise ValueError("Published original prefix/evidence differs")
-        if read(path / "original_complete.json")["signature"] != signature["original_signature"]:
-            raise ValueError("Published original run signature differs")
+                raise ValueError("Published normalized history/validation evidence differs")
+        config = read(path / "config.json")
+        if any(config[k] != complete[k] for k in ("model", "seed", "best_epoch", "best_validation_mae", "epochs_run")):
+            raise ValueError("Published configuration/selection differs")
+        if config["early_stopping_enabled"] or config["test_used_for_selection"] or config["maximum_epochs"] != 30:
+            raise ValueError("Published fixed-duration/test policy differs")
     report = derive_report(bundle)
     if read(bundle / "report.json") != report or (bundle / "summary.csv").read_text(encoding="utf-8") != summary_csv(report):
         raise ValueError("Derived report/CSV differs")

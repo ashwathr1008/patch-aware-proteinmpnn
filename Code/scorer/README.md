@@ -279,6 +279,9 @@ original data and optimizer settings, selects on the same validation set, and
 does not score the test set. The linked report contains all curves, checkpoint
 choices, source hashes, and reproduction commands; raw continuation checkpoints
 remain under `Results/family-duration-20261129/`.
+All six continuations completed epoch 30 and retained epoch 1. Mean validation
+MAE at epoch 30 was 0.5759 for swap-only and 0.6096 for mixed training, compared
+with retained bests of 0.5311 and 0.5620. No new test inference was performed.
 
 ## Matched local heads with ranking and regression
 

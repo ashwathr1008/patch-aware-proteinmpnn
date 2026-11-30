@@ -1,5 +1,14 @@
 # Epoch-one checkpoint audit
 
+**November 29 follow-up:** the separate [fixed thirty-epoch continuation](../training_duration/README.md)
+tests recovery after the original stop by restoring all six epoch-nine
+optimizer/RNG states. This page and its underlying audit records preserve the
+November 28 evidence; the follow-up reports the added validation-only epochs.
+All six continuations completed epoch 30 and retained their original epoch-one
+checkpoints. No epoch in the added window improved on the original best
+validation MAE; this finding is limited to the unchanged training schedule and
+the fixed thirty-epoch window.
+
 The six corrected heads trained. Their selected epoch-one checkpoints follow **633 optimizer updates**, and all **13,824 head parameters** differ from seeded initialization. Saved optimizer states confirm **5,697 updates** by the end of epoch nine. ProteinMPNN remains frozen intentionally.
 
 | Run | Training pairs | Updates per epoch | Selected checkpoint | Total updates |
@@ -12,7 +21,7 @@ Both trainers record one-based epochs **after** optimization. Legacy update coun
 
 For corrected seed 137, swap training MSE falls from **.629 to .289**, while validation MAE rises from **.532 to .570**. Mixed training MSE falls from **1.615 to .482**, while validation MAE rises from **.558 to .592**. The heads learn the training data while validation performance deteriorates. Every selected validation MAE also beats the **.6204** zero-prediction MAE on the shared validation set.
 
-The early-stopping rule behaved as declared: retain every strictly better validation checkpoint, reset patience for improvement exceeding .001 kcal/mol, and stop after eight unsuccessful epochs. This establishes that epoch one was best **among recorded checkpoints**. Recovery after epoch nine remains untested. Mixed seed 271 improves at epochs seven through nine (.59194 → .58599 → .57396), but stays worse than epoch one (.56428).
+The early-stopping rule behaved as declared: retain every strictly better validation checkpoint, reset patience for improvement exceeding .001 kcal/mol, and stop after eight unsuccessful epochs. This establishes that epoch one was best **among the original recorded checkpoints**. Recovery after epoch nine had not yet been tested in this November 28 audit; it is addressed by the separate continuation linked above. Mixed seed 271 improves at epochs seven through nine (.59194 → .58599 → .57396), but stays worse than epoch one (.56428).
 
 We also replayed the exact corrected `EarlyStopping(8, .001)` class against Vani's saved validation histories. This is a **counterfactual replay**: both legacy runs actually completed 30 epochs without early stopping.
 

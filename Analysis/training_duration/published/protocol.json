@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "purpose": "Determine whether validation performance recovers after the original epoch-nine early stop.",
+  "status": "Prespecified fixed-duration validation-only continuation, authorized after inspection of the original validation curves and prior test results.",
+  "cohort": "Original corrected all-measured cohorts: 40492 training pairs per condition, 1500 shared swap validation pairs; unchanged parent/component assignments and row order.",
+  "conditions": ["swap", "mixed"],
+  "seeds": [137, 271, 409],
+  "source_epoch": 9,
+  "target_epoch": 30,
+  "additional_epochs": 21,
+  "resume": "Restore each original epoch-nine last.pt: head, AdamW state, Python sampler RNG, Torch CPU/CUDA RNG and exact original history/selected checkpoint.",
+  "training": "Original 149-input 64-hidden StabilityHead, MSE, AdamW lr 0.001 weight decay 0.01, batch 64, eight fixed orders seeded 137; fresh source-ordered pair list shuffled each epoch and one sampled order per pair. No optimizer, learning-rate, data or architecture changes.",
+  "stopping": "Run to epoch 30 regardless of the old patience counter. Retain every strictly better validation checkpoint, including the original epochs 1-9. The old min_delta/patience statistics remain diagnostic only.",
+  "primary_endpoint": "Per-seed change in best validation MAE over epochs 1-30 versus original best over epochs 1-9; report all six and mean by condition. Negative change is improvement.",
+  "secondary_endpoints": ["Epoch of best validation MAE", "Best validation MAE among added epochs 10-30", "Validation MAE at epoch 30", "Full train-MSE and validation-MAE traces", "Number of additional epochs that beat the original best"],
+  "test_policy": "No access to any test prediction files, no test inference and no test comparison. Existing test results have been seen previously; this continuation is exploratory internal analysis and does not create a fresh confirmatory test.",
+  "integrity": "Verify original dependency code, manifests, backbone, Torch/CUDA, source checkpoint/config/history/validation hashes; preserve original files; read-only feature cache with failure on missing entries. Save separate complete optimizer/RNG checkpoints and resumable output.",
+  "interpretation": "A later improvement would show recovery missed by the eight-epoch patience rule on this validation set. No later improvement would apply only to the fixed 30-epoch window and unchanged optimizer schedule; it would not prove global optimality. Best-of-30 is selected on more validation observations and is not an independent performance estimate."
+}

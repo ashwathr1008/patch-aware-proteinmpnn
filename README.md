@@ -22,6 +22,13 @@ sequences in published training/validation partitions. Exact checkpoint
 membership remains unverified; this is a descriptive comparison rather than
 clean external validation.
 
+The [thirty-epoch duration check](Analysis/training_duration/README.md) is also
+complete. All six original whole-chain trajectories reached epoch 30 and still
+selected epoch 1. Mean validation MAE at epoch 30 was 0.576 for swap-only and
+0.610 for mixed training, versus their retained bests of 0.531 and 0.562.
+Training loss fell in every run, but none of the added epochs improved on the
+original validation best. This continuation scored no test predictions.
+
 The two cohorts are reported separately. [Training and reproduction instructions](Code/scorer/README.md)
 and the result bundles retain configurations, audits, per-pair predictions and
 independent verification. The [epoch-one audit](Analysis/training_diagnostics/README.md)

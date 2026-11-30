@@ -16,6 +16,22 @@ def write(path, value):
     path.write_bytes((json.dumps(value, indent=2, allow_nan=False) + "\n").encode())
 
 
+def copy_text_lf(source, destination):
+    destination.write_bytes(source.read_bytes().replace(b"\r\n", b"\n"))
+
+
+def public_complete(complete):
+    return {k: complete[k] for k in ("model", "seed", "epochs_run", "best_epoch", "best_validation_mae",
+                                   "tests_scored", "original_prefix_unchanged", "original_updates", "total_updates")}
+
+
+def public_config(config):
+    return {k: config[k] for k in ("model", "seed", "input_width", "hidden_width", "batch_size", "order_seed",
+        "order_count", "lr", "weight_decay", "loss", "optimizer", "units", "sign_convention", "prediction",
+        "best_epoch", "best_validation_mae", "epochs_run", "maximum_epochs", "early_stopping_enabled",
+        "test_used_for_selection", "checkpoint_sha256", "dataset_sha256", "backbone_digest_before", "backbone_digest_after")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "Code/scorer/run_family_continuation.json")
@@ -29,6 +45,7 @@ def main():
     original = ROOT / plan["source_root"] / plan["source_output"]
     completions = {f"{model}/seed-{seed}": training.verify_complete(run_root / model / f"seed-{seed}", signature)
                    for model, seed in training.REGISTRY}
+    tensor_changes = {}
     for key, complete in completions.items():
         path = run_root / key
         last = torch.load(path / "last.pt", map_location="cpu", weights_only=True)
@@ -43,24 +60,46 @@ def main():
             raise ValueError("Selected validation metadata differs")
         if {int(s["step"].item()) for s in last["optimizer_state_dict"]["state"].values()} != {18990}:
             raise ValueError("Final optimizer update counters differ")
+        original_head = torch.load(original / key / "head.pt", map_location="cpu", weights_only=True)
+        tensor_changes[key] = not training.state_equal(head["head_state_dict"], original_head["head_state_dict"])
+        if tensor_changes[key] != (complete["best_epoch"] > 9):
+            raise ValueError("Selected epoch and actual learned tensor state change disagree")
     # All-six gate precedes output creation; only whitelisted validation artifacts are read.
     args.output.mkdir(parents=True)
+    registry = {}
     for key, complete in completions.items():
         source, previous, destination = run_root / key, original / key, args.output / "runs" / key
         destination.mkdir(parents=True)
-        for name in (*complete["artifacts"], "complete.json"):
-            shutil.copyfile(source / name, destination / name)
-        for name in ("history.json", "validation_metrics.json", "complete.json"):
-            shutil.copyfile(previous / name, destination / ("original_" + name))
+        for name in ("history.json", "validation_metrics.json"):
+            copy_text_lf(source / name, destination / name)
+        for name in ("history.json", "validation_metrics.json"):
+            copy_text_lf(previous / name, destination / ("original_" + name))
+        metadata = public_complete(complete)
+        write(destination / "complete.json", metadata)
+        write(destination / "config.json", public_config(training.read_json(source / "config.json")))
+        registry[key] = dict(completion=metadata, source_artifact_sha256=signature["source_runs"][key]["files"],
+            continuation_artifact_sha256={**complete["artifacts"], "complete.json": digest(source / "complete.json")},
+            original_state_validated=True, continuation_optimizer_and_selected_state_validated=True,
+            selected_tensor_state_changed=tensor_changes[key],
+            public_evidence_sha256={f: digest(destination / f) for f in ("history.json", "validation_metrics.json",
+                "original_history.json", "original_validation_metrics.json")})
     shutil.copyfile(ROOT / plan["protocol"], args.output / "protocol.json")
     shutil.copyfile(Path(__file__).with_name("verify_published.py"), args.output / "verify_published.py")
-    write(args.output / "signature.json", signature)
+    old = signature["original_signature"]
+    write(args.output / "signature.json", dict(schema_version=1, source_epoch=plan["source_epoch"], target_epoch=plan["target_epoch"],
+        protocol_sha256=signature["protocol_sha256"], code=signature["code"], original_code=old["code"],
+        datasets=old["datasets"], checkpoint_sha256=old["checkpoint_sha256"],
+        proteinmpnn_source_sha256=old["proteinmpnn_source_sha256"], torch=old["torch"], cuda=old["cuda"],
+        raw_signature_sha256=digest(run_root / "swap/seed-137/signature.json"),
+        original_signature_sha256=digest(original / "swap/seed-137/signature.json")))
     report = derive_report(args.output)
     write(args.output / "report.json", report)
     (args.output / "summary.csv").write_bytes(summary_csv(report).encode())
     files = {p.relative_to(args.output).as_posix(): digest(p) for p in sorted(args.output.rglob("*")) if p.is_file()}
     write(args.output / "manifest.json", dict(schema_version=1, validation_only=True, tests_scored=False,
-        files=files, source_runs=completions, collector_sha256=digest(Path(__file__))))
+        files=files, source_runs=registry, collector_sha256=digest(Path(__file__)),
+        text_normalization="Public evidence preserves source JSON values and normalizes CRLF to LF; raw source and public file hashes are recorded separately.",
+        checkpoint_policy="Raw checkpoints and machine-specific provenance remain in ignored Results; source SHA registries and collector state checks are published."))
     verify(args.output)
     print(json.dumps(dict(published=str(args.output), means_by_condition=report["means_by_condition"]), indent=2))
 
