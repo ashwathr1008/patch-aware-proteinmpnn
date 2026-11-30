@@ -449,6 +449,81 @@ Both legs measured on the same 84 families, rather than one leg measured and the
 assumed. If the data leg does not come out flat, the thesis changes and the report says
 so; the arms are specified to be informative either way.
 
+## Results skeleton
+
+Where the write-up lands. Plain statements, so the report can be drafted against this
+before the fits finish and only the numbers filled in.
+
+### Established now, before any arm runs
+
+Measured on 68,273 resolved swap contrasts, 84 HSSP families, 208 domains, 8-fold
+family-grouped CV, seeds 7/17/27, out-of-fold.
+
+- **Frozen ProteinMPNN is already good at this.** Median per-domain Spearman 0.50,
+  family-level accuracy 69.7%.
+- **The project's main idea does not work.** Restricting the readout to the swapped
+  sites and their eight neighbours is *worse* than reading the whole chain: −0.023
+  Spearman, 95% CI [−0.034, −0.013], 61 of 84 families worse, sign test
+  p = 6.5e−05. This is the comparison the project was built to test, and it is
+  cleanly negative.
+- **Letting patch residues attend to each other adds nothing.** No detectable effect
+  on either feature set.
+- **What the model is shown matters far more than where it looks.** The 24
+  sequence-conditioned input channels are worth **+0.128 Spearman**, roughly six
+  times any architectural effect measured here.
+- **Those channels are what make a trained readout competitive at all.** Without
+  them the trained head is clearly worse than frozen (−0.054, p = 1.3e−12). With
+  them it matches frozen (+0.005, CI spanning zero).
+- **No trained head beats frozen ProteinMPNN.** The best one ties it — slightly ahead
+  on family accuracy, slightly behind on median Spearman, neither difference
+  meaningful. A tie is the honest description.
+- **Wild-type-restoring swaps are much easier for every model** (frozen 0.80 against
+  0.67 on genuine double mutants). 14,481 against 53,792, so any combined number is
+  inflated and the two must be reported separately.
+- **The team's two sets of results disagreed for a reason that can be stated.** An
+  8-family test set cannot detect effects below about 4–11 accuracy points, and every
+  effect in play is 0.6–1.6 points. It produced three inconclusive readings. At 84
+  families the same comparison resolves, in the opposite direction.
+
+### Added by the five arms
+
+Confirmed and strengthened:
+
+- All of the above, **traceable** — every number tied to a feature file hash, a flag
+  set and a recorded fold assignment, rather than to two runs distinguished by a
+  filename.
+- The +0.128 channel effect becomes a **measured ablation inside one design** instead
+  of a comparison across two invocations.
+- A side-by-side of the **same contrast on 8 families and on 84**, turning a
+  disagreement between teammates into a statement about statistical power.
+
+Genuinely open, and the reason to run the arms at all:
+
+- **Whether more training data helps.** Untested to date; both earlier comparisons
+  changed what kind of data, not how much. Flat curve gives the headline — for this
+  architecture, better inputs beat more data. Not flat, and the thesis changes and the
+  report says so.
+- **Whether a flat curve is about data or about 14,000 parameters.** Without
+  `E-capacity`, "more data does not help" is not defensible.
+- **Which of the 24 channels do the work** — three confidence numbers or the 21-dim
+  distribution. If confidence alone carries most of it, that is a far more useful
+  recommendation for anyone building on frozen ProteinMPNN.
+
+Likely headline: *what the readout is shown matters; where it looks does not; and more
+of the same data does not substitute for either.* Two of those three legs are already
+measured.
+
+### Caveats that belong in the report, not in a reviewer's question
+
+- Single decoding order throughout, where Ashwath's protocol averages over eight.
+- Rotating-validation grouped CV, not true nested CV: validation is family-disjoint
+  from test, but the same bucket serves as validation for one fold and test for
+  another.
+- Nine domains excluded from per-domain Spearman for having fewer than 20 contrasts
+  or constant vectors.
+- Test families were inspected earlier in the project, so this is a corrected internal
+  evaluation, not a fresh blind benchmark.
+
 ## What is left to the builder
 
 - Where `run_record.json` and `history.jsonl` are written from, and whether that
