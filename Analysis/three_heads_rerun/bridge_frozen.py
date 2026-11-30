@@ -112,6 +112,11 @@ def main():
         print("wrote %s (%d contrasts)" % (args.emit_frozen, len(values)), flush=True)
 
     states, lengths, rows = load(args.run_dir, {"test", "val", "validation"})
+    if not rows:
+        # A cross-validation cohort has no fixed held-out split; folds carve it instead, so
+        # there is nothing here to compare against the pilot and emitting is the whole job.
+        print("no fixed held-out split in this cohort; nothing to compare", flush=True)
+        return
     q = frozen_scores(states, lengths, rows)
     by_id = {r["contrast_id"]: value for r, value in zip(rows, q)}
 
