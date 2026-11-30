@@ -5,6 +5,15 @@ checks, start with the [central registry](../../Analysis/experiment_registry/REA
 The workflows below retain their original configurations; their results are not one
 interchangeable benchmark.
 
+The [mixed-pool mask command](build_masks.py) now loads the validated dataset and
+requires complete pool/recorded-mask coverage before writing output. Its default
+acceptance count is 30,082; another audited cohort must explicitly set
+`--expected-recorded-masks`. The neighborhood rule is unchanged. Run the 34
+geometry and real command-line regression tests with:
+`python -S -B -m unittest discover -s Code/scorer -p "test_build_masks*.py"`.
+See the [current scientific conclusions](../../Analysis/experiment_registry/kirti_latest_20261130/README.md)
+for the completed larger mixed-pool experiment and its remaining provenance limits.
+
 This predictor is separate from `features.py` (conditional log probabilities) and
 from frozen-model likelihood scoring. It captures the final decoder hidden state
 at `W_out` using a temporary pre-hook, preserving the pinned upstream forward,

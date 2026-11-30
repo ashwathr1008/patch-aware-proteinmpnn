@@ -15,12 +15,13 @@ class RegistryTests(unittest.TestCase):
         cls.rows=list(csv.DictReader(io.StringIO(cls.outputs["results.csv"].decode())))
 
     def test_reported_results_and_plans_are_separate(self):
-        self.assertEqual(len(self.rows),58)
+        self.assertEqual(len(self.rows),68)
         self.assertFalse(any(r["experiment_id"]=="full_mixed_173_proposal" for r in self.rows))
         experiments={e["id"]:e for e in self.registry["experiments"]}
         self.assertEqual(experiments["full_local_extension"]["new_learned_fits"],6)
         self.assertEqual(experiments["full_local_extension"]["reused_learned_fits"],6)
         self.assertEqual(experiments["duration_check"]["new_learned_fits"],0)
+        self.assertEqual(experiments["full_mixed_173"]["new_learned_fits"],24)
 
     def test_new_artifacts_upgrade_only_the_supported_claims(self):
         experiments={e["id"]:e for e in self.registry["experiments"]}
@@ -30,9 +31,15 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(all(r["feature_width"]==width for r in rows))
             self.assertEqual(experiments["kirti_"+name]["published_fit_records"],72)
         self.assertEqual(experiments["kirti_s3"]["status"],"published_predictions_recomputed")
-        self.assertIn("raw_predictions_unavailable",experiments["kirti_s24"]["status"])
+        self.assertEqual(experiments["kirti_s24"]["status"],"published_predictions_recomputed")
         self.assertEqual(sum(e.get("published_fit_records",0) for e in experiments.values()),600)
         self.assertFalse(self.registry["audit_summary"]["all_kirti_run_artifacts_verified"])
+        self.assertTrue(self.registry["audit_summary"]["all_ten_cv_prediction_tables_verified"])
+        mixed=[r for r in self.rows if r["comparison_group"]=="kirti_mixed_173_screened_885"]
+        self.assertEqual(len(mixed),10)
+        trained=[r for r in mixed if r["objective"] in ("regression","ranking")]
+        self.assertEqual({r["training_pairs"] for r in trained},{"26408","111900"})
+        self.assertTrue(all(r["seed_aggregation"]=="mean of separately computed seed metrics" for r in trained))
 
     def test_uncalibrated_scores_never_receive_mae(self):
         for r in self.rows:
@@ -60,7 +67,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len({r["comparison_group"] for r in ours}),2)
         kirti=[r for r in self.rows if r["model"]=="b173/whole_chain_mean"][0]
         self.assertIn("before scoring",kirti["seed_aggregation"])
-        self.assertEqual(kirti["evidence_status"],"summary_and_fit_records_verified_raw_predictions_unavailable")
+        self.assertEqual(kirti["evidence_status"],"all_ten_cv_prediction_tables_verified")
 
     def test_validation_cannot_be_reported_as_test(self):
         # Convert CSV's blank fields to None for the in-memory validator.

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+  "status": "actual_published_mixed_cohort_verified_against_corrected_constraints",
+  "cohort_pairs": 113737,
+  "split_coverage": {
+    "train": {
+      "pairs": 111900,
+      "parents": 98,
+      "hssp_families": 46,
+      "corrected_components": 45,
+      "pair_id_sha256": "e28d2dfe0b64b2eebfbac5ef584d10c5ad05dc0ba24c2e4ea2f512958ce09df8"
+    },
+    "validation": {
+      "pairs": 952,
+      "parents": 21,
+      "hssp_families": 10,
+      "corrected_components": 10,
+      "pair_id_sha256": "0529b1ee18fcaa91b39570570a79aa6cb2c5855e8208178ee20a12a0305c2dc0"
+    },
+    "test": {
+      "pairs": 885,
+      "parents": 20,
+      "hssp_families": 8,
+      "corrected_components": 8,
+      "pair_id_sha256": "8bde50f10a728680222ac8f303adc3a0ea0ea83b75b4d1bc7bd11599bf0e202d"
+    }
+  },
+  "cross_split_units": {
+    "parent": 0,
+    "hssp_family": 0,
+    "corrected_component": 0,
+    "inherited_group": 0,
+    "endpoint_sequence": 0
+  },
+  "exact_train_ids_equal_published_pool": true,
+  "exact_validation_test_ids_equal_corrected_heldouts": true,
+  "targets_equal_after_native_d_negation": true,
+  "heldout_recorded_regions_matched": 1837,
+  "changed_position_counts": {
+    "1": 43729,
+    "2": 70008
+  },
+  "unique_endpoint_sequences": 114704,
+  "declared_parent_endpoint_feature_rows": 114704,
+  "declared_feature_rows_contiguous": true,
+  "feature_endpoint_orientation": "row_a=variant, row_b=reference; native d=-positive_destabilizing_ddg",
+  "small_cohort": {
+    "pilot_mixed_training_ids": 26408,
+    "missing_from_full_train": 0,
+    "exact_trained_membership_verified": false,
+    "reason": "contrasts_small.csv is not published; summaries report 26408 and train_fraction=1.0 on that separate input. Inclusion of expected pilot IDs does not prove that the executed small fits used exactly those rows."
+  },
+  "limitations": [
+    "This is the fixed-split mixed113737 cohort, not the older CV68273 prepared input; that separate provenance gap remains.",
+    "Recorded corrected components preserve full-source links through excluded parents; no new homology clustering was performed.",
+    "Zero crossings applies to declared constraints and exact endpoint sequences, not proof of absent remote homology.",
+    "The published pool is checked against the prepared cohort, not re-reconciled against raw measurement CSV/SQLite here.",
+    "Declared endpoint row identity is verified, but actual tensor contents, checkpoints and executed training are not inspected.",
+    "Held-out region indices reproduce corrected records; training neighborhood geometry is not recomputed from structures here."
+  ],
+  "payload_evidence": [
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/contrasts.csv.gz",
+      "lfs_sha256": "127da3f20229e61aad03303abfcd1ffd9b11f3ede0e0c438aeff16a229dd570a",
+      "compressed_bytes": 6379667,
+      "decompressed_sha256": "5ba2a78a07a69e5391714e9abea8ce7fd6c0317626dd445fbd44d5b8da94aa89",
+      "decompressed_bytes": 19113924,
+      "pointer_git_blob_sha1": "6d1cf05ea8cb1bb9c8c235e95f4ad72635dff7f9"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/mixed_pool_111900.json.gz",
+      "lfs_sha256": "bd0edb36c9f83d3c07cd088f5eb9e8b182f63f47f8cb925cf2f25f3cdfb86875",
+      "compressed_bytes": 8553808,
+      "decompressed_sha256": "8b746168889c4a33727aa0d5537b68729221824f26c54265409b147cf9b99def",
+      "decompressed_bytes": 59606966,
+      "pointer_git_blob_sha1": "9a93eb83eb739b51134e5745c14bcaaca2531903"
+    }
+  ],
+  "corrected_evidence": [
+    {
+      "path": "Analysis/family_retraining/split_audit.json",
+      "sha256": "fe8df9337aeeecffbec658e529dfd72e2d2d813ba7a5eaec00643e083015dff4",
+      "bytes": 188950
+    },
+    {
+      "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+      "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+      "bytes": 43315
+    },
+    {
+      "path": "Analysis/local_heads/heldout_pairs.csv",
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+      "bytes": 588004
+    },
+    {
+      "path": "Analysis/local_heads/cohort_members.csv",
+      "sha256": "81a57094d262061276cff7bda125e73dc374cc163ad2d951dfcb240187fbe5a3",
+      "bytes": 14135435
+    }
+  ],
+  "source_manifest": {
+    "path": "Analysis/experiment_registry/kirti_latest_20261130/sources/manifest.json",
+    "sha256": "2f8091dc0c2089e8123d5c10a5d6128c6b36445d63998045a47a9187079782bc",
+    "bytes": 14913
+  },
+  "audit_source": {
+    "path": "Analysis/experiment_registry/kirti_latest_20261130/cohort/audit.py",
+    "sha256": "f6e1a610073730f164af446ebdaca463ed6b26b8a1542a069b2de75b82accb6a",
+    "bytes": 12492
+  }
+}

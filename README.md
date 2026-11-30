@@ -8,8 +8,9 @@ Course project for 02-741 Generative AI for Biomedicine, Fall 2026.
 links every stability/readout result bundle, separates incompatible cohorts and seed aggregation,
 and records pending run artifacts. Start with its [results table](Analysis/experiment_registry/RESULTS.md)
 and [midreport feedback checklist](Analysis/experiment_registry/FEEDBACK.md).
-The [latest Kirti artifact follow-up](Analysis/experiment_registry/kirti_update_20261130/README.md)
-adds verified S3 predictions, S3/S24 result entries, and the remaining evidence gaps.
+The [current conclusions and remaining work](Analysis/experiment_registry/kirti_latest_20261130/README.md)
+include all ten CV prediction tables, the completed 24-fit larger mixed-pool experiment,
+and the tested mask-command fix. No additional training is required for the stated conclusions.
 
 We investigate whether explicitly scoring local arrangements of residues on protein surfaces adds useful information beyond amino-acid composition and frozen ProteinMPNN. The eventual motivation is improved developability while preserving structural and functional compatibility. Native-versus-permuted patches provide compatibility controls; they are not measured aggregation labels.
 

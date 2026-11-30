@@ -1,0 +1,16 @@
+{
+  "analysis_scope": "Exploratory recomputation of all 24 published fixed-split fits; no new training or inference.",
+  "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+  "arms": ["mixed-full", "mixed-small", "reg-full", "reg-small"],
+  "heads": ["whole_chain_mean", "local_mean"],
+  "seeds": [137, 271, 409],
+  "primary_aggregation": "Compute each seed's metric separately, then arithmetic mean across all three seeds; sample SD is descriptive training-seed variation. Published summary head metrics instead score the mean prediction ensemble and are retained separately.",
+  "orientation": "Native d and q are variant-minus-reference stability; negate both once into positive_destabilizing ddg canonical convention. Positive canonical score prefers reference A.",
+  "accuracy": "Pairs within parent, parents within HSSP family, families equally. Prediction absolute value <=1e-8 receives half credit; exactly zero experimental targets excluded.",
+  "mae": "Pair-weighted kcal/mol absolute error, averaged across three separate regression fits. No MAE interpretation for ranking or frozen log-likelihood scores.",
+  "spearman": "Descriptive median within-parent Spearman with >=20 contrasts and nonconstant target and prediction; mean of per-seed medians distinct from the ensemble median.",
+  "bootstrap": {"draws": 10000, "seed": 137, "unit": "corrected component", "components": 8, "interval": "95% linear-interpolated percentile", "pairing": "Resample all pairs, parents, families, models and three seeds together within each selected component. Preserve the family-weighted accuracy or pair-weighted MAE estimand."},
+  "contrasts": ["full minus small within each objective and head", "local mean minus whole chain within each arm", "every learned setting minus its matching frozen baseline for accuracy", "every regression setting minus zero predictor for MAE"],
+  "uncertainty_limit": "Pointwise exploratory intervals, no multiple-comparison correction; conditional on these saved fits and observed components, not full training uncertainty. Eight clusters limit resolution. An interval including zero is not proof of no effect or equivalence.",
+  "comparison_limits": "The full-vs-small comparison changes pool size/composition under a common 400-update nominal epoch, not an equal number of full data passes. Ranking and regression also differ in weight decay and stopping rules. The frozen feature/order implementation differs from the earlier pilot; compare learned models against this campaign's own frozen scores. Source record parity cannot certify unprovided checkpoints/validation trajectories. Previously inspected held-out labels mean this is not untouched external validation."
+}

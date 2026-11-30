@@ -51,7 +51,7 @@ The CSV retains source keys, feature/order conventions, seed aggregation, SDs an
 
 ## kirti_cv84_pooled_predictions
 
-68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. S3 predictions recomputed; other nine arms have summaries/configs/fit records only. Tensor/checkpoint lineage remains incomplete.
+68,273 CV swaps; 208 domains; 84 HSSP families. All ten prediction tables and their seed-ensemble metrics now recomputed. Tensor/checkpoint lineage remains incomplete.
 
 | Model | Phase | MAE (kcal/mol) | Accuracy | Median Spearman |
 | --- | --- | ---: | ---: | ---: |
@@ -82,6 +82,23 @@ The CSV retains source keys, feature/order conventions, seed aggregation, SDs an
 | s3/local_mean | out_of_fold_test | — | 69.94% | 0.4847 |
 | s3/whole_chain_mean | out_of_fold_test | — | 70.11% | 0.5015 |
 
+## kirti_mixed_173_screened_885
+
+Same885 corrected test swaps; 20 parents; 8 components. New173-channel mixed-pool protocol; mean seed metrics. Compare with this campaign's matching frozen reference; feature/order conventions differ from the earlier pilot.
+
+| Model | Phase | MAE (kcal/mol) | Accuracy | Median Spearman |
+| --- | --- | ---: | ---: | ---: |
+| frozen_ProteinMPNN_matching_orders | test | — | 72.87% | 0.5265 |
+| mixed-full/local_mean | test | — | 73.06% | 0.5549 |
+| mixed-full/whole_chain_mean | test | — | 71.65% | 0.5614 |
+| mixed-small/local_mean | test | — | 72.94% | 0.6170 |
+| mixed-small/whole_chain_mean | test | — | 70.55% | 0.5238 |
+| reg-full/local_mean | test | 0.6714 | 71.99% | 0.4949 |
+| reg-full/whole_chain_mean | test | 0.7002 | 73.64% | 0.5898 |
+| reg-small/local_mean | test | 0.6789 | 72.23% | 0.5720 |
+| reg-small/whole_chain_mean | test | 0.7118 | 74.87% | 0.5888 |
+| zero_ddg | test | 0.8248 | 50.00% | — |
+
 ## duration_validation_1500
 
 Validation-only continuation on 1,500 swaps. Not new test performance or six new independent fits.
@@ -106,4 +123,4 @@ Validation-only continuation on 1,500 swaps. Not new test performance or six new
 
 For duration rows, MAE is the **selected validation MAE**, not test MAE. Every selected epoch remains 1; epoch 30 MAEs are separately available in results.csv.
 
-The [Kirti follow-up audit](kirti_update_20261130/README.md) adds S3/S24 results and correctly defined S3 uncertainty. The 24-fit full-mixed173-channel study has preparation code but no completed results in the inspected push. Earlier audit snapshots are retained as dated evidence.
+The [latest audit and interpretation](kirti_latest_20261130/README.md) verifies all ten CV prediction tables and24completed mixed-pool fits. It reports paired uncertainty and separates different feature/order protocols. Earlier audit snapshots remain dated evidence.

@@ -10,6 +10,7 @@ import io
 import json
 import math
 from pathlib import Path
+from latest_registry import apply_latest, LATEST_COMMIT
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -277,12 +278,14 @@ def build():
             source=source,source_key=f"models/{name}",native_preference_fraction=pair["point"],
             native_preference_ci_low=pair["interval_95"][0],native_preference_ci_high=pair["interval_95"][1],
             native_preference_equal_domain=domain["point"],native_equal_domain_ci_low=domain["interval_95"][0],native_equal_domain_ci_high=domain["interval_95"][1]))
+    latest_summary=apply_latest(ROOT,SOURCES,read,row,rows,experiments)
     validate(rows, experiments)
     groups = {
         "corrected_full_1500": "1,500 all-measured swaps; 21 parents; 8 components. Mean seed metrics. Thermo comparison has published-source overlap.",
         "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. Not a controlled filtering comparison with the full cohort.",
         "legacy_1500": "1,500 different legacy swaps; 23 parents; 19 inherited groups. Historical only; pair-weighted accuracy.",
-        "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. S3 predictions recomputed; other nine arms have summaries/configs/fit records only. Tensor/checkpoint lineage remains incomplete.",
+        "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. All ten prediction tables and their seed-ensemble metrics now recomputed. Tensor/checkpoint lineage remains incomplete.",
+        "kirti_mixed_173_screened_885": "Same885 corrected test swaps; 20 parents; 8 components. New173-channel mixed-pool protocol; mean seed metrics. Compare with this campaign's matching frozen reference; feature/order conventions differ from the earlier pilot.",
         "duration_validation_1500": "Validation-only continuation on 1,500 swaps. Not new test performance or six new independent fits.",
         "native_compatibility_85": "85 native-versus-permuted pairs on seven source domains, with overlapping patches. Compatibility control only; no experimental stability labels.",
     }
@@ -308,6 +311,8 @@ def build():
             "Compatible saved predictions must be rescored before harmonized cross-study comparisons; no new inference was performed."],
         row_count=len(rows), source_files=SOURCES.copy())
     rows.sort(key=lambda x:(x["comparison_group"],x["experiment_id"],x["model"]))
+    registry["audit_summary"].update(latest_summary)
+    registry["source_revisions"]["kirti_latest"]=LATEST_COMMIT
     return {"registry.json":dump(registry), "results.csv":table_bytes(rows), "RESULTS.md":render(rows,groups).encode()}
 
 
@@ -362,7 +367,7 @@ def render(rows,groups):
                 lines.append(f"| {r['model']} | {r['phase']} | {fmt(r['mae_kcal_mol'])} | {fmt(r['accuracy'],True)} | {fmt(r['spearman'])} |")
         lines.append("")
     lines += ["For duration rows, MAE is the **selected validation MAE**, not test MAE. Every selected epoch remains 1; epoch 30 MAEs are separately available in results.csv.", "",
-              "The [Kirti follow-up audit](kirti_update_20261130/README.md) adds S3/S24 results and correctly defined S3 uncertainty. The 24-fit full-mixed173-channel study has preparation code but no completed results in the inspected push. Earlier audit snapshots are retained as dated evidence.", ""]
+              "The [latest audit and interpretation](kirti_latest_20261130/README.md) verifies all ten CV prediction tables and24completed mixed-pool fits. It reports paired uncertainty and separates different feature/order protocols. Earlier audit snapshots remain dated evidence.", ""]
     return "\n".join(lines)
 
 

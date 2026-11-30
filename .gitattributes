@@ -19,6 +19,8 @@ Analysis/paired_*/** -text whitespace=cr-at-eol
 *.pdb -text -whitespace
 *.fasta text eol=lf
 *.pdf binary
+# Audit snapshots preserve exact upstream Git bytes, including inert LFS pointers.
+Analysis/experiment_registry/kirti_latest_20261130/sources/** -text
 *.docx binary
 *.png binary
 Data/processed/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
