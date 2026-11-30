@@ -309,8 +309,8 @@ def main():
     for key, (mean, lo, hi) in overall.items():
         print("  %-20s %+.4f  CI95 [%+.4f, %+.4f]" % (key, mean, lo, hi))
     if args.small:
-        for head, gain in summary["small_to_full_gain"].items():
-            print("  small->full %-18s %+.4f" % (head, gain))
+        for head, value in summary["small_to_full_gain"].items():
+            print("  small->full %-18s %+.4f" % (head, value))
     print("wrote %s.pdf / .png / .csv / .json" % args.out)
 
 
