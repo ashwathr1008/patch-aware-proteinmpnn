@@ -15,6 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUR_COMMIT = "277227e353db9a7a2d570b10cf8ae2b6dd607e27"
 KIRTI_COMMIT = "93da2aa8f61e6e13d365896d643e68295024d356"
+KIRTI_UPDATE = "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa"
+UPDATE = "Analysis/experiment_registry/kirti_update_20261130"
 SOURCES = {}
 FIELDS = ["comparison_group", "experiment_id", "model", "phase", "objective", "training_pool",
           "training_pairs", "feature_width", "feature_order_convention", "seed_aggregation", "seeds",
@@ -75,11 +77,39 @@ def verify_source_evidence():
     if blob!=record["git_blob_sha1"]:
         raise ValueError("Pinned proposal differs")
     SOURCES[name]=dict(sha256=hashlib.sha256(data).hexdigest(),bytes=len(data))
+    manifest=read(UPDATE+"/sources/manifest.json")
+    if manifest["source_commit"] != KIRTI_UPDATE:
+        raise ValueError("Unexpected follow-up source revision")
+    for record in manifest["files"]:
+        name=UPDATE+"/sources/"+record["path"]
+        data=(ROOT/name).read_bytes()
+        sha=hashlib.sha256(data).hexdigest()
+        blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+        if sha!=record["sha256"] or blob!=record["git_blob_sha1"] or len(data)!=record["bytes"]:
+            raise ValueError("Follow-up evidence differs: "+name)
+        SOURCES[name]=dict(sha256=sha,bytes=len(data))
 
 
 def build():
     SOURCES.clear()
     verify_source_evidence()
+    s3_metrics=read(UPDATE+"/metrics/summary.json")
+    new_features=read(UPDATE+"/features/feature_audit.json")
+    new_folds=read(UPDATE+"/folds/summary.json")
+    for evidence in (s3_metrics,new_features,new_folds):
+        if evidence["source_commit"]!=KIRTI_UPDATE:
+            raise ValueError("Follow-up audit source revision differs")
+    if s3_metrics["status"]!="s3_predictions_metrics_and_intervals_verified":
+        raise ValueError("S3 verification status missing")
+    for record in s3_metrics["provenance"]["inputs"].values():
+        if SOURCES[UPDATE+"/sources/"+record["path"]]["sha256"]!=record["sha256"]:
+            raise ValueError("S3 audit input identity differs")
+    if not new_folds["s3_predictions"]["saved_prediction_assignment_verified"]:
+        raise ValueError("S3 saved fold verification missing")
+    if s3_metrics["validation"]["rows"]!=new_folds["s3_predictions"]["rows"]:
+        raise ValueError("S3 prediction coverage differs across audits")
+    if new_features["total_fit_records"]!=600:
+        raise ValueError("Unexpected fit-record count")
     rows, experiments = [], []
     experiments.extend([
         experiment("legacy_10k", "Swap-only versus mixed whole-chain regression on the legacy cohort", "completed_historical",
@@ -105,11 +135,12 @@ def build():
             "Analysis/thermompnn_corrected/README.md", new_learned_fits=0, released_checkpoints=2,
             comparison_groups=["corrected_full_1500","corrected_screened_885"], source_commit=OUR_COMMIT,
             limitations="All21 full-test parents match published author training/validation sequences; exact checkpoint membership remains unverified."),
-        experiment("full_mixed_173_proposal", "Expanded mixed pool access at fixed173 features under both objectives", "specified_no_results_in_inspected_sources",
+        experiment("full_mixed_173_proposal", "Expanded mixed pool access at fixed173 features under both objectives", "preparation_code_added_no_completed_results_in_inspected_sources",
             "Analysis/experiment_registry/sources/final_mixed_spec.md", proposed_learned_fits=24,
             training_pools=[26408,111900], feature_width=173, seeds=[137,271,409], objectives=["ranking","regression"],
             source_commit="868bde6984a615f945ea54477c7347556f511591", comparison_group="proposed_corrected_screened_885",
-            note="Specification is not evidence that a job is absent elsewhere or that any fit completed. Actual feature convention requires resolving feature audit findings."),
+            preparation_source_commit=KIRTI_UPDATE, readiness_review=UPDATE+"/mixed_pipeline_review.json",
+            note="Preparation scripts are available, but the pinned mask CLI fails before loading its dataset. No completed training artifacts were added; unpushed fixes/jobs remain unknown. Feature/order protocol differs from the written specification."),
     ])
     # This report already recomputes earlier corrected metrics from the unchanged predictions.
     source = "Analysis/thermompnn_corrected/results_summary.json"
@@ -158,13 +189,21 @@ def build():
     for arm, campaign in kirti["arms"].items():
         width = 149 if arm == "a149" else 152 if arm == "c152" else 173
         eid = "kirti_" + arm
-        experiments.append(experiment(eid, campaign["what"], "published_aggregate_outputs_raw_runs_unavailable", source,
+        new_source=UPDATE+f"/sources/Analysis/three_heads_rerun/runs/{arm}/summary.json"
+        new_summary=read(new_source)
+        run_source=UPDATE+f"/sources/Analysis/three_heads_rerun/runs/{arm}/run_record.json"
+        run_record=read(run_source)
+        experiments.append(experiment(eid, campaign["what"], "published_summary_and_fit_records_raw_predictions_unavailable", source,
             source_commit=KIRTI_COMMIT, heads=list(campaign["heads"]), seeds=campaign["seeds"], folds_reported=8,
             feature_width=width, expected_fit_cells=len(campaign["heads"])*len(campaign["seeds"])*8,
-            completed_fit_count_independently_verified=None, comparison_group="kirti_cv84_pooled_predictions",
-            note="Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."))
+            published_fit_records=len(run_record["runs"]), run_evidence_source=run_source,
+            run_evidence_source_commit=KIRTI_UPDATE, completed_checkpoint_count_independently_verified=None,
+            comparison_group="kirti_cv84_pooled_predictions",
+            note="Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."))
         for head, result in campaign["heads"].items():
             m = result["learned"]
+            if m != new_summary["heads"][head]:
+                raise ValueError("New run summary differs from historical aggregate: "+arm+"/"+head)
             if frozen is not None and frozen != result["frozen"]:
                 raise ValueError("Kirti frozen reference differs across published arms")
             frozen = result["frozen"]
@@ -176,15 +215,17 @@ def build():
                 evaluation_pairs=result["contrasts"], evaluation_parents=m["per_domain_spearman"]["domains"]+m["per_domain_spearman"]["excluded"], evaluation_families=m["families"],
                 accuracy=m["family_macro_accuracy"], accuracy_definition="pairs within domain; domains within family; families equally",
                 spearman=m["per_domain_spearman"]["median"], spearman_definition="median within-domain rho on pooled seed predictions;199 eligible domains",
-                evidence_status="aggregate_transcribed_not_raw_prediction_verified", source=source, source_key=f"arms/{arm}/heads/{head}/learned"))
+                evidence_status="summary_and_fit_records_verified_raw_predictions_unavailable", source=source, source_key=f"arms/{arm}/heads/{head}/learned"))
     rows.append(row(comparison_group="kirti_cv84_pooled_predictions", experiment_id="kirti_reference", model="frozen_ProteinMPNN", phase="out_of_fold_test",
         objective="frozen_likelihood", training_pool="none", seed_aggregation="single fixed reference", seeds="none",
         evaluation_pairs=68273, evaluation_parents=208, evaluation_families=frozen["families"],
         accuracy=frozen["family_macro_accuracy"], accuracy_definition="pairs within domain; domains within family; families equally",
         spearman=frozen["per_domain_spearman"]["median"], spearman_definition="median within-domain rho;199 eligible domains",
-        evidence_status="aggregate_transcribed_not_raw_prediction_verified", source=source, source_key="arms/a149/heads/whole_chain_mean/frozen"))
-    experiments.append(experiment("kirti_reference", "Frozen reference on Kirti's common CV cohort", "aggregate_available_raw_predictions_unavailable",
-        source, source_commit=KIRTI_COMMIT, new_learned_fits=0, comparison_group="kirti_cv84_pooled_predictions"))
+        evidence_status="frozen_reference_recomputed_from_s3_predictions", source=source, source_key="arms/a149/heads/whole_chain_mean/frozen"))
+    verify_recomputed_point(frozen,s3_metrics["models"]["frozen"]["ensemble"])
+    experiments.append(experiment("kirti_reference", "Frozen reference on Kirti's common CV cohort", "reference_recomputed_from_s3_predictions",
+        source, source_commit=KIRTI_COMMIT, new_learned_fits=0, comparison_group="kirti_cv84_pooled_predictions",
+        verification=UPDATE+"/metrics/summary.json", note="The S3 uploaded q_frozen values reproduce the common reference; the other arms' individual prediction tables remain unavailable."))
     source = "Analysis/training_duration/published/report.json"
     for run in read(source)["runs"]:
         rows.append(row(comparison_group="duration_validation_1500", experiment_id="duration_check", model=f"{run['model']}/seed-{run['seed']}",
@@ -193,11 +234,33 @@ def build():
             evaluation_parents=21, evaluation_families=10, mae_kcal_mol=run["continued_best_mae"],
             selected_epoch=run["continued_best_epoch"], epoch30_validation_mae=run["epoch30_mae"],
             evidence_status="published_validation_predictions_and_selected_state_verified", source=source, source_key=f"runs/{run['model']}/{run['seed']}"))
-    # These are known implemented modes, not additional completed results.
+    # The follow-up push supplies actual summaries and fit records for both modes.
     for name, width in (("s3",3),("s24",24)):
-        experiments.append(experiment("kirti_"+name, "Summary-only/output-only feature ablation", "implemented_results_not_found_in_inspected_sources",
-            "Analysis/experiment_registry/sources/kirti/train_three_heads.py", feature_width=width, source_commit=KIRTI_COMMIT,
-            new_learned_fits=None, note="No result row is generated from implemented code alone."))
+        source=UPDATE+f"/sources/Analysis/three_heads_rerun/runs/{name}/summary.json"
+        summary=read(source)
+        run_source=UPDATE+f"/sources/Analysis/three_heads_rerun/runs/{name}/run_record.json"
+        record=read(run_source)
+        status="published_predictions_recomputed" if name=="s3" else "summary_and_fit_records_verified_raw_predictions_unavailable"
+        if summary["frozen"] != frozen:
+            raise ValueError("New summary frozen reference differs: "+name)
+        experiments.append(experiment("kirti_"+name, "Summary-only/output-only feature ablation", status,
+            source, feature_width=width, source_commit=KIRTI_UPDATE, heads=list(summary["heads"]),
+            seeds=[7,17,27], folds_reported=8, published_fit_records=len(record["runs"]),
+            run_evidence_source=run_source, completed_checkpoint_count_independently_verified=None,
+            comparison_group="kirti_cv84_pooled_predictions",
+            note="S3 saved predictions independently recomputed; S24 has summary/config/fit records only. Input tensors and checkpoints remain unverified."))
+        for head,m in summary["heads"].items():
+            if name=="s3":
+                verify_recomputed_point(m,s3_metrics["models"][head]["ensemble"])
+            rows.append(row(comparison_group="kirti_cv84_pooled_predictions",experiment_id="kirti_"+name,
+                model=f"{name}/{head}",phase="out_of_fold_test",objective="margin_ranking",
+                training_pool="resolved swaps; full fold training pool",feature_width=width,
+                feature_order_convention="source and config: order-averaged output summaries; actual tensor bytes unavailable",
+                seed_aggregation="average q across seeds before scoring (ensemble)",seeds="7;17;27",
+                evaluation_pairs=summary["contrasts"],evaluation_parents=summary["domains"],evaluation_families=summary["families"],
+                accuracy=m["family_macro_accuracy"],accuracy_definition="pairs within domain; domains within family; families equally",
+                spearman=m["per_domain_spearman"]["median"],spearman_definition="median within-domain rho on pooled seed predictions;199 eligible domains",
+                evidence_status=status,source=source,source_key=f"heads/{head}"))
     source="Analysis/experiment_registry/native_patch_audit/summary.json"
     native=read(source)
     experiments.append(experiment("native_patch_control", "Native-versus-permuted compatibility and algebraic decomposition controls", "completed_saved_scores_domain_bootstrap_added",
@@ -219,29 +282,40 @@ def build():
         "corrected_full_1500": "1,500 all-measured swaps; 21 parents; 8 components. Mean seed metrics. Thermo comparison has published-source overlap.",
         "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. Not a controlled filtering comparison with the full cohort.",
         "legacy_1500": "1,500 different legacy swaps; 23 parents; 19 inherited groups. Historical only; pair-weighted accuracy.",
-        "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. Aggregate-only lineage pending.",
+        "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. S3 predictions recomputed; other nine arms have summaries/configs/fit records only. Tensor/checkpoint lineage remains incomplete.",
         "duration_validation_1500": "Validation-only continuation on 1,500 swaps. Not new test performance or six new independent fits.",
         "native_compatibility_85": "85 native-versus-permuted pairs on seven source domains, with overlapping patches. Compatibility control only; no experimental stability labels.",
     }
     metric_audit=read("Analysis/experiment_registry/metric_audit/audit_report.json")
     fold_audit=read("Analysis/experiment_registry/fold_audit/summary.json")
     feature_audit=read("Analysis/experiment_registry/feature_audit/feature_audit.json")
-    registry = dict(schema_version=1, audit_date="2026-11-30", scope="Stability/readout experiments; earlier native-permutation compatibility controls are a separate endpoint and remain in Analysis/paired_expanded",
-        source_revisions=dict(corrected_results=OUR_COMMIT,kirti_aggregate_and_code=KIRTI_COMMIT,latest_mixed_spec="868bde6984a615f945ea54477c7347556f511591"),
+    registry = dict(schema_version=2, audit_date="2026-11-30", scope="Stability/readout experiments; earlier native-permutation compatibility controls are a separate endpoint and remain in Analysis/paired_expanded",
+        source_revisions=dict(corrected_results=OUR_COMMIT,kirti_aggregate_and_code=KIRTI_COMMIT,kirti_followup=KIRTI_UPDATE,latest_mixed_spec="868bde6984a615f945ea54477c7347556f511591"),
         comparison_groups=groups, experiments=experiments,
         audit_summary=dict(metric_status=metric_audit["status"],intervals_relabelled=metric_audit["interval_rows"],
-            fold_status=fold_audit["status"],feature_answer=feature_audit["answer"],
-            actual_kirti_run_artifacts_verified=False,native_domain_bootstrap_status=native["status"],
+            initial_fold_status=fold_audit["status"],initial_feature_answer=feature_audit["answer"],
+            followup=UPDATE+"/README.md",followup_metrics_status=s3_metrics["status"],
+            followup_fold_status=new_folds["status"],published_kirti_fit_records=new_features["total_fit_records"],
+            s3_predictions_verified=True,other_nine_arm_predictions_verified=False,
+            feature_answer="C152 is149+3. Newly published S3 uses3 summary channels and has independently recomputed predictions; S24 has24 channels and published fit records/summary. Tensor/checkpoint bytes remain unavailable.",
+            all_kirti_run_artifacts_verified=False,native_domain_bootstrap_status=native["status"],
             artifact_handoff="Analysis/experiment_registry/ARTIFACT_REQUEST.md",feedback="Analysis/experiment_registry/FEEDBACK.md"),
         reporting_rules=["Never rank models across comparison groups as if evaluated on one common test set.",
             "Mean(seed metrics) and metric(mean seed predictions) are different estimands.",
             "A code mode, proposal, or expected fit count is not evidence of completed training.",
             "Ranking scores and frozen likelihoods have no calibrated kcal/mol MAE.",
-            "All Kirti confidence intervals are catalogued separately with their actual metric in metric_audit; no Spearman CI is inferred.",
+            "Original Kirti intervals retain their accuracy labels in metric_audit. Matching accuracy and Spearman intervals are newly recomputed for S3 only; see the follow-up audit.",
             "Compatible saved predictions must be rescored before harmonized cross-study comparisons; no new inference was performed."],
         row_count=len(rows), source_files=SOURCES.copy())
     rows.sort(key=lambda x:(x["comparison_group"],x["experiment_id"],x["model"]))
     return {"registry.json":dump(registry), "results.csv":table_bytes(rows), "RESULTS.md":render(rows,groups).encode()}
+
+
+def verify_recomputed_point(published,recomputed):
+    if not math.isclose(published["family_macro_accuracy"],recomputed["family_macro_accuracy"],rel_tol=0,abs_tol=1e-12):
+        raise ValueError("S3 recomputed accuracy differs")
+    if not math.isclose(published["per_domain_spearman"]["median"],recomputed["median_domain_spearman"],rel_tol=0,abs_tol=1e-12):
+        raise ValueError("S3 recomputed Spearman differs")
 
 
 def validate(rows, experiments):
@@ -288,7 +362,7 @@ def render(rows,groups):
                 lines.append(f"| {r['model']} | {r['phase']} | {fmt(r['mae_kcal_mol'])} | {fmt(r['accuracy'],True)} | {fmt(r['spearman'])} |")
         lines.append("")
     lines += ["For duration rows, MAE is the **selected validation MAE**, not test MAE. Every selected epoch remains 1; epoch 30 MAEs are separately available in results.csv.", "",
-              "The 24-fit full-mixed 173-channel proposal and S3/S24 code modes have no completed result rows in the inspected artifacts. See registry.json for status, and the feature audit for the limits of the summary-only claim.", ""]
+              "The [Kirti follow-up audit](kirti_update_20261130/README.md) adds S3/S24 results and correctly defined S3 uncertainty. The 24-fit full-mixed173-channel study has preparation code but no completed results in the inspected push. Earlier audit snapshots are retained as dated evidence.", ""]
     return "\n".join(lines)
 
 

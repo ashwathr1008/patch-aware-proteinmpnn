@@ -1,16 +1,13 @@
-# Files needed from Kirti to complete run verification
+# Remaining files needed from Kirti
 
-Please identify which completed runs support the final written claims, including whether the three-summary claim refers to **C152 (149 + 3)** or **S3 (3 only)**. The public aggregate report contains A149, B173, C152, data-fraction and capacity arms. S3/S24 are implemented in code but their results were not found in the inspected public artifacts.
+Updated after commit `3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa` on November 30. The [follow-up audit](kirti_update_20261130/README.md) supersedes the earlier request for all run records: ten arms now have configurations, summaries and retrospective run records. S3 also has complete per-pair predictions. Its three-input claim and saved-prediction metrics can now be checked. Do not request those files again.
 
-For each arm used in the report, provide:
+The remaining useful handoff is:
 
-1. **Saved campaign configuration and run record:** source commit; feature tensor/input hashes; channel selection and dimensions; normalization method and fitted statistics; decoding-order rule; seed; training fraction; optimizer and selection settings; selected/stopping epoch or update; completion records and checkpoint hashes.
-2. **Per-pair predictions for every head, fold and seed:** contrast ID, parent/domain, HSSP family, fold and split, measured signed target, predicted signed score, and endpoint orientation. Include the frozen predictions and any failure/exclusion records. Preserve individual seed scores even if the published report scores their average.
-3. **Actual cohort and fold manifests:** the prepared `contrasts.csv` used by the runs, endpoint A/B sequences or unambiguous source rows, parent reference sequences and mappings, labels and uncertainty fields, actual train/validation/test assignments per fold, lengths and masks, and exact source checksums. Include the frozen-reference join/filter record.
-4. **Final result outputs:** per-arm `summary.json`, subgroup outputs, the final endpoint table and plotting data. Identify the artifact and calculation behind the quoted B173-minus-C152 Spearman estimate and interval.
+1. **Predictions for the other nine arms**, especially A149, B173, C152 and S24: retain every head/fold/seed, signed target and score, frozen reference, IDs, domain and family. These allow paired cross-arm comparisons and matching uncertainty intervals. A release or accessible download is sufficient; they need not be committed as ordinary Git files.
+2. **The exact prepared inputs:** `contrasts.csv`, `frozen_contrasts.csv`, lengths and masks, and endpoint sequences or unambiguous source/structure mappings. Match the hashes in the published records. These are needed to audit actual endpoint overlap and target/mask lineage beyond the currently known component constraints.
+3. **Feature-generation provenance:** the generating code/config, decoding-order records, normalization statistics, and links from the declared tensor hashes to the actual extraction run. The current run records were recovered retrospectively, and their driver/order fields are supplied arguments. Large tensors need not be transferred initially, but their contents cannot be independently certified from hash declarations alone.
+4. **The calculation behind the B173-minus-C152 Spearman estimate and interval quoted in the full-mixed specification.** The available older bootstrap is accuracy-based; S3 predictions cannot reconstruct a paired B173/C152 interval.
+5. **Checkpoint manifests/hashes**, if final reporting requires verification of the saved weights and selected epochs rather than fit records alone.
 
-The recorded source paths include `~/work/runs/th-cv`, `~/work/runs/th-cv-nested`, `~/work/runs/fullchain`, `~/work/runs/fullchain2`, and later rerun-arm directories. These paths describe missing sources; the audit did not access them remotely.
-
-Large model weights and feature tensors are not needed for the first metric/fold recomputation if the smaller manifests, sequence/target records, predictions and provenance are complete. Their hashes and generating configuration are needed to link the results to the intended feature implementation. Further tensor inspection may be needed to resolve the margin/order-fusion discrepancy.
-
-If a proposed arm was never run, mark it as not run rather than reconstructing a run record. No new training is needed to recompute correctly defined intervals from complete existing predictions.
+S3/S24 are completed reported feature ablations; the expanded 111,900-pair mixed-data experiment remains separate. The inspected push includes preparation code but no completed mixed-data training outputs. No additional training is required to recompute metrics from the remaining saved predictions.

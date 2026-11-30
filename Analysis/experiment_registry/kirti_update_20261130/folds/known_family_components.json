@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "families": 84,
+  "blocks": 83,
+  "family_to_block": {
+    "1A0N": "known_block_b54bdeaac97bfe51",
+    "1CSQ": "known_block_95cb744ea612f539",
+    "1E0L": "known_block_9edd227be95c8bcf",
+    "1EKL": "known_block_1cdc73e1d231781c",
+    "1EM7": "known_block_e14c4f8b00d1bf68",
+    "1ENH": "known_block_63969f8922c6f545",
+    "1F0M": "known_block_e0cee1ed6ddd5ac1",
+    "1GXI": "known_block_f358842c1c513bdd",
+    "1GYZ": "known_block_75a48887ed62c8c7",
+    "1I2T": "known_block_c899539d46641b39",
+    "1IFY": "known_block_d6c3be840572652d",
+    "1K1V": "known_block_07da6f4625f14ff7",
+    "1LP1": "known_block_1cc04749c1b4a993",
+    "1O6X": "known_block_1f12769c385093cd",
+    "1ORC": "known_block_aa0ce2a17b6d05ad",
+    "1PV0": "known_block_b2454bdce4e6e318",
+    "1QKH": "known_block_38bbec5d6668c3dd",
+    "1R69": "known_block_f6b0d3e5504bbf34",
+    "1UFM": "known_block_66ad025035506d2d",
+    "1UZC": "known_block_18636958f8d11116",
+    "1V1C": "known_block_9b9eeac77dc85f52",
+    "1VII": "known_block_9b6e2bdb9e99a959",
+    "1W4F": "known_block_f57479b8cd7f800f",
+    "1WCL": "known_block_b1ad4a6ed6fce09b",
+    "1ZRJ": "known_block_7a5265a626d80047",
+    "2AMI": "known_block_3bbc45f0b8ed1bff",
+    "2D1U": "known_block_dc491ab56bd25d79",
+    "2EXD": "known_block_7b56665b615fc934",
+    "2HBB": "known_block_df90a1dbba91bc11",
+    "2JN4": "known_block_2612a3eda0f56dae",
+    "2JT1": "known_block_5a9f0c3aef1f6ba1",
+    "2JTV": "known_block_b34f45ecf0194e23",
+    "2JVD": "known_block_8bd7769a2b1a6cda",
+    "2JY8": "known_block_3d8046fdcc338cef",
+    "2JZ2": "known_block_b62bc7ef1e6ab0e8",
+    "2K1B": "known_block_026b925e00d78f81",
+    "2K52": "known_block_4a3453237875fd61",
+    "2K5P": "known_block_4e609b2ceb9d3589",
+    "2KRU": "known_block_b25e19a0c04be6e4",
+    "2KT8": "known_block_d2d2042c43c31fc8",
+    "2KVS": "known_block_bf6c73f0e10cbaa0",
+    "2KVT": "known_block_f26857a3220a7ffb",
+    "2KWH": "known_block_4bf4f8b67375840d",
+    "2L09": "known_block_dd331e68d9d619c1",
+    "2L8D": "known_block_d5864335ae599f26",
+    "2LC2": "known_block_54b8fa1f81d37894",
+    "2LGW": "known_block_6be1e3135da9c7ca",
+    "2LHR": "known_block_3975efcad38cc745",
+    "2LLV": "known_block_464a3373d3d845f3",
+    "2LQK": "known_block_b296016c5946872d",
+    "2LVN": "known_block_ce392d557cca50ac",
+    "2LYP": "known_block_7d45a3727f6d7772",
+    "2M0X": "known_block_9ef1dd6d64eb4f36",
+    "2M2J": "known_block_d041a72e01a6334f",
+    "2M7O": "known_block_ed30095b6dd048fb",
+    "2M8E": "known_block_452ff96bac92f9c1",
+    "2MCD": "known_block_001ed4cd1b269ca7",
+    "2MI6": "known_block_10d403a9c68a98fa",
+    "2MKX": "known_block_56bef452e0b78f6a",
+    "2MKY": "known_block_25e0de93b8c35791",
+    "2MPK": "known_block_2f92b6de708093b8",
+    "2MRL": "known_block_c8d75ccf22848449",
+    "2MXD": "known_block_f4406538c37b26a3",
+    "2MYX": "known_block_2b7882ca795611d9",
+    "2PFU": "known_block_5553fd62fcc5e15f",
+    "2PTL": "known_block_97628229f8d8a8ec",
+    "2RU9": "known_block_a44f0ae176a58603",
+    "2WQG": "known_block_40daac97fa2a8fb1",
+    "3DKM": "known_block_4f9eac9a35199c16",
+    "3L1X": "known_block_a820c2fa032d4cb2",
+    "4C26": "known_block_117f42395ced4763",
+    "4L5E": "known_block_d94d8006d8a20f20",
+    "5JRT": "known_block_8cd1e492761c9d82",
+    "5KPH": "known_block_a260160de3c2280e",
+    "5UOI": "known_block_66a68fa638e86b43",
+    "5UP5": "known_block_54b8fa1f81d37894",
+    "6ACV": "known_block_844576a30cabff94",
+    "6EWS": "known_block_52c3786dc6585451",
+    "6HQ1": "known_block_3f57a41deadb701c",
+    "6M3N": "known_block_6f41f2c0ad7150c1",
+    "HEEH_KT_rd6_0280": "known_block_b04064c8ee6787a3",
+    "HHH_rd3_0164": "known_block_dac4cd7f65180c84",
+    "HHH_rd4_0125": "known_block_8202a5390ee0ea6c",
+    "HHH_rd4_0676": "known_block_a85e4c2e8499f803"
+  },
+  "groups": [
+    {
+      "block": "known_block_b54bdeaac97bfe51",
+      "families": [
+        "1A0N"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_95cb744ea612f539",
+      "families": [
+        "1CSQ"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_9edd227be95c8bcf",
+      "families": [
+        "1E0L"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_1cdc73e1d231781c",
+      "families": [
+        "1EKL"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_e14c4f8b00d1bf68",
+      "families": [
+        "1EM7"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_63969f8922c6f545",
+      "families": [
+        "1ENH"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_e0cee1ed6ddd5ac1",
+      "families": [
+        "1F0M"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_f358842c1c513bdd",
+      "families": [
+        "1GXI"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_75a48887ed62c8c7",
+      "families": [
+        "1GYZ"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_c899539d46641b39",
+      "families": [
+        "1I2T"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_d6c3be840572652d",
+      "families": [
+        "1IFY"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_07da6f4625f14ff7",
+      "families": [
+        "1K1V"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_1cc04749c1b4a993",
+      "families": [
+        "1LP1"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_1f12769c385093cd",
+      "families": [
+        "1O6X"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_aa0ce2a17b6d05ad",
+      "families": [
+        "1ORC"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b2454bdce4e6e318",
+      "families": [
+        "1PV0"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_38bbec5d6668c3dd",
+      "families": [
+        "1QKH"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_f6b0d3e5504bbf34",
+      "families": [
+        "1R69"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_66ad025035506d2d",
+      "families": [
+        "1UFM"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_18636958f8d11116",
+      "families": [
+        "1UZC"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_9b9eeac77dc85f52",
+      "families": [
+        "1V1C"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_9b6e2bdb9e99a959",
+      "families": [
+        "1VII"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_f57479b8cd7f800f",
+      "families": [
+        "1W4F"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b1ad4a6ed6fce09b",
+      "families": [
+        "1WCL"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_7a5265a626d80047",
+      "families": [
+        "1ZRJ"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_3bbc45f0b8ed1bff",
+      "families": [
+        "2AMI"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_dc491ab56bd25d79",
+      "families": [
+        "2D1U"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_7b56665b615fc934",
+      "families": [
+        "2EXD"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_df90a1dbba91bc11",
+      "families": [
+        "2HBB"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_2612a3eda0f56dae",
+      "families": [
+        "2JN4"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_5a9f0c3aef1f6ba1",
+      "families": [
+        "2JT1"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b34f45ecf0194e23",
+      "families": [
+        "2JTV"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_8bd7769a2b1a6cda",
+      "families": [
+        "2JVD"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_3d8046fdcc338cef",
+      "families": [
+        "2JY8"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b62bc7ef1e6ab0e8",
+      "families": [
+        "2JZ2"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_026b925e00d78f81",
+      "families": [
+        "2K1B"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_4a3453237875fd61",
+      "families": [
+        "2K52"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_4e609b2ceb9d3589",
+      "families": [
+        "2K5P"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b25e19a0c04be6e4",
+      "families": [
+        "2KRU"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_d2d2042c43c31fc8",
+      "families": [
+        "2KT8"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_bf6c73f0e10cbaa0",
+      "families": [
+        "2KVS"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_f26857a3220a7ffb",
+      "families": [
+        "2KVT"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_4bf4f8b67375840d",
+      "families": [
+        "2KWH"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_dd331e68d9d619c1",
+      "families": [
+        "2L09"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_d5864335ae599f26",
+      "families": [
+        "2L8D"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_54b8fa1f81d37894",
+      "families": [
+        "2LC2",
+        "5UP5"
+      ],
+      "basis": "recorded_transitive_source_links"
+    },
+    {
+      "block": "known_block_6be1e3135da9c7ca",
+      "families": [
+        "2LGW"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_3975efcad38cc745",
+      "families": [
+        "2LHR"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_464a3373d3d845f3",
+      "families": [
+        "2LLV"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b296016c5946872d",
+      "families": [
+        "2LQK"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_ce392d557cca50ac",
+      "families": [
+        "2LVN"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_7d45a3727f6d7772",
+      "families": [
+        "2LYP"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_9ef1dd6d64eb4f36",
+      "families": [
+        "2M0X"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_d041a72e01a6334f",
+      "families": [
+        "2M2J"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_ed30095b6dd048fb",
+      "families": [
+        "2M7O"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_452ff96bac92f9c1",
+      "families": [
+        "2M8E"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_001ed4cd1b269ca7",
+      "families": [
+        "2MCD"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_10d403a9c68a98fa",
+      "families": [
+        "2MI6"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_56bef452e0b78f6a",
+      "families": [
+        "2MKX"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_25e0de93b8c35791",
+      "families": [
+        "2MKY"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_2f92b6de708093b8",
+      "families": [
+        "2MPK"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_c8d75ccf22848449",
+      "families": [
+        "2MRL"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_f4406538c37b26a3",
+      "families": [
+        "2MXD"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_2b7882ca795611d9",
+      "families": [
+        "2MYX"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_5553fd62fcc5e15f",
+      "families": [
+        "2PFU"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_97628229f8d8a8ec",
+      "families": [
+        "2PTL"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_a44f0ae176a58603",
+      "families": [
+        "2RU9"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_40daac97fa2a8fb1",
+      "families": [
+        "2WQG"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_4f9eac9a35199c16",
+      "families": [
+        "3DKM"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_a820c2fa032d4cb2",
+      "families": [
+        "3L1X"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_117f42395ced4763",
+      "families": [
+        "4C26"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_d94d8006d8a20f20",
+      "families": [
+        "4L5E"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_8cd1e492761c9d82",
+      "families": [
+        "5JRT"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_a260160de3c2280e",
+      "families": [
+        "5KPH"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_66a68fa638e86b43",
+      "families": [
+        "5UOI"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_844576a30cabff94",
+      "families": [
+        "6ACV"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_52c3786dc6585451",
+      "families": [
+        "6EWS"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_3f57a41deadb701c",
+      "families": [
+        "6HQ1"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_6f41f2c0ad7150c1",
+      "families": [
+        "6M3N"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_b04064c8ee6787a3",
+      "families": [
+        "HEEH_KT_rd6_0280"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_dac4cd7f65180c84",
+      "families": [
+        "HHH_rd3_0164"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_8202a5390ee0ea6c",
+      "families": [
+        "HHH_rd4_0125"
+      ],
+      "basis": "fallback_hssp_family"
+    },
+    {
+      "block": "known_block_a85e4c2e8499f803",
+      "families": [
+        "HHH_rd4_0676"
+      ],
+      "basis": "fallback_hssp_family"
+    }
+  ],
+  "inherited_domain_coverage": {
+    "covered": 144,
+    "total": 208,
+    "uncovered": [
+      "1A0N",
+      "1CSQ",
+      "1EKL",
+      "1EM7",
+      "1GXI",
+      "1IGD",
+      "1MSJ",
+      "1PGA",
+      "1PGX",
+      "1S1N",
+      "1ZRJ",
+      "2AME",
+      "2EKK",
+      "2JY8",
+      "2K52",
+      "2KT8",
+      "2KYB",
+      "2L8D",
+      "2LLV",
+      "2LSS",
+      "2LXK",
+      "2LYP",
+      "2M0X",
+      "2M51",
+      "2M7O",
+      "2MCD",
+      "2MKX",
+      "2MPK",
+      "2MRL",
+      "2N4S",
+      "2N4T",
+      "2N9L",
+      "2ON8",
+      "2PDD",
+      "2PFU",
+      "2PTL",
+      "2ROT",
+      "2YSH",
+      "3QF6",
+      "4AME",
+      "4L5E",
+      "5ECA",
+      "5FW9",
+      "5UB0",
+      "5UOI",
+      "5ZD0",
+      "6AME",
+      "6HQ1",
+      "6IPY",
+      "6NJF",
+      "8AME",
+      "8MSI",
+      "9AME",
+      "EEHEE_rd3_0144",
+      "EHEE_rd2_0251",
+      "EHEE_rd2_0341",
+      "EHEE_rd2_0628",
+      "EHEE_rd4_0929",
+      "HEEH_rd2_0750",
+      "HHH_rd2_0158",
+      "HHH_rd3_0159",
+      "HHH_rd3_0164",
+      "HHH_rd3_0224",
+      "HHH_rd4_0125"
+    ]
+  },
+  "interpretation": "Sensitivity resampling blocks under known constraints, not certified biological independence; unmerged HSSP families remain fallback blocks, including uncovered domains",
+  "evidence": [
+    {
+      "path": "Analysis/family_retraining/split_audit.json",
+      "sha256": "fe8df9337aeeecffbec658e529dfd72e2d2d813ba7a5eaec00643e083015dff4",
+      "bytes": 188950
+    },
+    {
+      "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+      "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+      "bytes": 43315
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import csv
 import io
 import json
 import unittest
-from build_registry import build, validate
+from build_registry import build, validate, verify_recomputed_point
 
 
 class RegistryTests(unittest.TestCase):
@@ -15,17 +15,36 @@ class RegistryTests(unittest.TestCase):
         cls.rows=list(csv.DictReader(io.StringIO(cls.outputs["results.csv"].decode())))
 
     def test_reported_results_and_plans_are_separate(self):
-        self.assertEqual(len(self.rows),52)
-        self.assertFalse(any(r["experiment_id"] in ("kirti_s3","kirti_s24","full_mixed_173_proposal") for r in self.rows))
+        self.assertEqual(len(self.rows),58)
+        self.assertFalse(any(r["experiment_id"]=="full_mixed_173_proposal" for r in self.rows))
         experiments={e["id"]:e for e in self.registry["experiments"]}
         self.assertEqual(experiments["full_local_extension"]["new_learned_fits"],6)
         self.assertEqual(experiments["full_local_extension"]["reused_learned_fits"],6)
         self.assertEqual(experiments["duration_check"]["new_learned_fits"],0)
 
+    def test_new_artifacts_upgrade_only_the_supported_claims(self):
+        experiments={e["id"]:e for e in self.registry["experiments"]}
+        for name,width in (("s3","3"),("s24","24")):
+            rows=[r for r in self.rows if r["experiment_id"]=="kirti_"+name]
+            self.assertEqual(len(rows),3)
+            self.assertTrue(all(r["feature_width"]==width for r in rows))
+            self.assertEqual(experiments["kirti_"+name]["published_fit_records"],72)
+        self.assertEqual(experiments["kirti_s3"]["status"],"published_predictions_recomputed")
+        self.assertIn("raw_predictions_unavailable",experiments["kirti_s24"]["status"])
+        self.assertEqual(sum(e.get("published_fit_records",0) for e in experiments.values()),600)
+        self.assertFalse(self.registry["audit_summary"]["all_kirti_run_artifacts_verified"])
+
     def test_uncalibrated_scores_never_receive_mae(self):
         for r in self.rows:
             if r["objective"] in ("ranking","margin_ranking","frozen_likelihood"):
                 self.assertEqual(r["mae_kcal_mol"],"")
+
+    def test_recomputed_claim_requires_matching_metrics(self):
+        published={"family_macro_accuracy":0.7,"per_domain_spearman":{"median":0.5}}
+        with self.assertRaisesRegex(ValueError,"accuracy differs"):
+            verify_recomputed_point(published,{"family_macro_accuracy":0.8,"median_domain_spearman":0.5})
+        with self.assertRaisesRegex(ValueError,"Spearman differs"):
+            verify_recomputed_point(published,{"family_macro_accuracy":0.7,"median_domain_spearman":0.6})
 
     def test_native_preference_is_not_labelled_stability_accuracy(self):
         native=[r for r in self.rows if r["comparison_group"]=="native_compatibility_85"]
@@ -41,7 +60,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len({r["comparison_group"] for r in ours}),2)
         kirti=[r for r in self.rows if r["model"]=="b173/whole_chain_mean"][0]
         self.assertIn("before scoring",kirti["seed_aggregation"])
-        self.assertEqual(kirti["evidence_status"],"aggregate_transcribed_not_raw_prediction_verified")
+        self.assertEqual(kirti["evidence_status"],"summary_and_fit_records_verified_raw_predictions_unavailable")
 
     def test_validation_cannot_be_reported_as_test(self):
         # Convert CSV's blank fields to None for the in-memory validator.

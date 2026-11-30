@@ -1,17 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "audit_date": "2026-11-30",
   "scope": "Stability/readout experiments; earlier native-permutation compatibility controls are a separate endpoint and remain in Analysis/paired_expanded",
   "source_revisions": {
     "corrected_results": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
     "kirti_aggregate_and_code": "93da2aa8f61e6e13d365896d643e68295024d356",
+    "kirti_followup": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
     "latest_mixed_spec": "868bde6984a615f945ea54477c7347556f511591"
   },
   "comparison_groups": {
     "corrected_full_1500": "1,500 all-measured swaps; 21 parents; 8 components. Mean seed metrics. Thermo comparison has published-source overlap.",
     "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. Not a controlled filtering comparison with the full cohort.",
     "legacy_1500": "1,500 different legacy swaps; 23 parents; 19 inherited groups. Historical only; pair-weighted accuracy.",
-    "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. Aggregate-only lineage pending.",
+    "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. S3 predictions recomputed; other nine arms have summaries/configs/fit records only. Tensor/checkpoint lineage remains incomplete.",
     "duration_validation_1500": "Validation-only continuation on 1,500 swaps. Not new test performance or six new independent fits.",
     "native_compatibility_85": "85 native-versus-permuted pairs on seven source domains, with overlapping patches. Compatibility control only; no experimental stability labels."
   },
@@ -110,7 +111,7 @@
     {
       "id": "full_mixed_173_proposal",
       "question": "Expanded mixed pool access at fixed173 features under both objectives",
-      "status": "specified_no_results_in_inspected_sources",
+      "status": "preparation_code_added_no_completed_results_in_inspected_sources",
       "source": "Analysis/experiment_registry/sources/final_mixed_spec.md",
       "proposed_learned_fits": 24,
       "training_pools": [
@@ -129,12 +130,14 @@
       ],
       "source_commit": "868bde6984a615f945ea54477c7347556f511591",
       "comparison_group": "proposed_corrected_screened_885",
-      "note": "Specification is not evidence that a job is absent elsewhere or that any fit completed. Actual feature convention requires resolving feature audit findings."
+      "preparation_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "readiness_review": "Analysis/experiment_registry/kirti_update_20261130/mixed_pipeline_review.json",
+      "note": "Preparation scripts are available, but the pinned mask CLI fails before loading its dataset. No completed training artifacts were added; unpushed fixes/jobs remain unknown. Feature/order protocol differs from the written specification."
     },
     {
       "id": "kirti_a149",
       "question": "ablation: 149 channels (no sequence-conditioned block)",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -150,14 +153,17 @@
       "folds_reported": 8,
       "feature_width": 149,
       "expected_fit_cells": 72,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/a149/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_b173",
       "question": "primary: 173 channels, full data",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -173,14 +179,17 @@
       "folds_reported": 8,
       "feature_width": 173,
       "expected_fit_cells": 72,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/b173/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_c152",
       "question": "ablation: 149 + the three scalar summaries, no log-prob vector",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -196,14 +205,17 @@
       "folds_reported": 8,
       "feature_width": 152,
       "expected_fit_cells": 72,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/c152/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_d25",
       "question": "data curve: 25%, 400 steps/epoch",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -218,14 +230,17 @@
       "folds_reported": 8,
       "feature_width": 173,
       "expected_fit_cells": 48,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_d25-stepcoupled",
       "question": "25% under the old step rule (154-222 steps/epoch)",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -240,14 +255,17 @@
       "folds_reported": 8,
       "feature_width": 173,
       "expected_fit_cells": 48,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_d50",
       "question": "data curve: 50% of each family's training rows, 400 steps/epoch",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -262,14 +280,17 @@
       "folds_reported": 8,
       "feature_width": 173,
       "expected_fit_cells": 48,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_d50-stepcoupled",
       "question": "50% under the old step rule (399/308/338 on three folds)",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -284,14 +305,17 @@
       "folds_reported": 8,
       "feature_width": 173,
       "expected_fit_cells": 48,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_e128",
       "question": "capacity: --hidden 128 at full data",
-      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "status": "published_summary_and_fit_records_raw_predictions_unavailable",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "heads": [
@@ -306,38 +330,71 @@
       "folds_reported": 8,
       "feature_width": 173,
       "expected_fit_cells": 48,
-      "completed_fit_count_independently_verified": null,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/e128/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
       "comparison_group": "kirti_cv84_pooled_predictions",
-      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+      "note": "Configurations and complete unique fit-record grids now published; checkpoints and per-pair predictions for this arm remain unavailable."
     },
     {
       "id": "kirti_reference",
       "question": "Frozen reference on Kirti's common CV cohort",
-      "status": "aggregate_available_raw_predictions_unavailable",
+      "status": "reference_recomputed_from_s3_predictions",
       "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
       "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
       "new_learned_fits": 0,
-      "comparison_group": "kirti_cv84_pooled_predictions"
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "verification": "Analysis/experiment_registry/kirti_update_20261130/metrics/summary.json",
+      "note": "The S3 uploaded q_frozen values reproduce the common reference; the other arms' individual prediction tables remain unavailable."
     },
     {
       "id": "kirti_s3",
       "question": "Summary-only/output-only feature ablation",
-      "status": "implemented_results_not_found_in_inspected_sources",
-      "source": "Analysis/experiment_registry/sources/kirti/train_three_heads.py",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/summary.json",
       "feature_width": 3,
-      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
-      "new_learned_fits": null,
-      "note": "No result row is generated from implemented code alone."
+      "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/run_record.json",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "S3 saved predictions independently recomputed; S24 has summary/config/fit records only. Input tensors and checkpoints remain unverified."
     },
     {
       "id": "kirti_s24",
       "question": "Summary-only/output-only feature ablation",
-      "status": "implemented_results_not_found_in_inspected_sources",
-      "source": "Analysis/experiment_registry/sources/kirti/train_three_heads.py",
+      "status": "summary_and_fit_records_verified_raw_predictions_unavailable",
+      "source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/summary.json",
       "feature_width": 24,
-      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
-      "new_learned_fits": null,
-      "note": "No result row is generated from implemented code alone."
+      "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/run_record.json",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "S3 saved predictions independently recomputed; S24 has summary/config/fit records only. Input tensors and checkpoints remain unverified."
     },
     {
       "id": "native_patch_control",
@@ -355,9 +412,16 @@
   "audit_summary": {
     "metric_status": "metric_semantics_verified_corrected_intervals_not_recomputed",
     "intervals_relabelled": 49,
-    "fold_status": "conditional_reconstruction_known_constraints_only",
-    "feature_answer": "Published C152 retains149 original channels and adds3 summaries, giving152 inputs per residue. S3 is the separate3-input implementation; its results are unavailable.",
-    "actual_kirti_run_artifacts_verified": false,
+    "initial_fold_status": "conditional_reconstruction_known_constraints_only",
+    "initial_feature_answer": "Published C152 retains149 original channels and adds3 summaries, giving152 inputs per residue. S3 is the separate3-input implementation; its results are unavailable.",
+    "followup": "Analysis/experiment_registry/kirti_update_20261130/README.md",
+    "followup_metrics_status": "s3_predictions_metrics_and_intervals_verified",
+    "followup_fold_status": "s3_saved_predictions_and_ten_record_assignments_audited",
+    "published_kirti_fit_records": 600,
+    "s3_predictions_verified": true,
+    "other_nine_arm_predictions_verified": false,
+    "feature_answer": "C152 is149+3. Newly published S3 uses3 summary channels and has independently recomputed predictions; S24 has24 channels and published fit records/summary. Tensor/checkpoint bytes remain unavailable.",
+    "all_kirti_run_artifacts_verified": false,
     "native_domain_bootstrap_status": "native_patch_domain_bootstrap_complete",
     "artifact_handoff": "Analysis/experiment_registry/ARTIFACT_REQUEST.md",
     "feedback": "Analysis/experiment_registry/FEEDBACK.md"
@@ -367,10 +431,10 @@
     "Mean(seed metrics) and metric(mean seed predictions) are different estimands.",
     "A code mode, proposal, or expected fit count is not evidence of completed training.",
     "Ranking scores and frozen likelihoods have no calibrated kcal/mol MAE.",
-    "All Kirti confidence intervals are catalogued separately with their actual metric in metric_audit; no Spearman CI is inferred.",
+    "Original Kirti intervals retain their accuracy labels in metric_audit. Matching accuracy and Spearman intervals are newly recomputed for S3 only; see the follow-up audit.",
     "Compatible saved predictions must be rescored before harmonized cross-study comparisons; no new inference was performed."
   ],
-  "row_count": 52,
+  "row_count": 58,
   "source_files": {
     "Analysis/experiment_registry/sources/kirti/manifest.json": {
       "sha256": "29499860263fde2d84aa8349f233f102b89f96e2d122b9f5f94d31e0837932f2",
@@ -431,6 +495,126 @@
     "Analysis/experiment_registry/sources/final_mixed_spec.md": {
       "sha256": "546420da94b24f2c13d08639bd7a35c357c27b4078c99cf58191e17aab289636",
       "bytes": 15664
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/manifest.json": {
+      "sha256": "fc5996ed862945bec4371bcb26d2492c21160f498359a8389b402725c74dbb00",
+      "bytes": 6688
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/README.md": {
+      "sha256": "a131690de24edbb5a04a00845f69a7810caf19f758a16266a0b5c06fd9483222",
+      "bytes": 1813
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/a149/run_record.json": {
+      "sha256": "5b59cd13f5b8d7c0db0d55700d782443da88145be037ae8cb3231ff5aa7b6b8a",
+      "bytes": 31037
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/a149/summary.json": {
+      "sha256": "5f5b31a351cea06b4877ecba83b643d886f7bf0fc7093bc3de1ab3661de102fe",
+      "bytes": 31661
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/b173/run_record.json": {
+      "sha256": "70559f302ec97427fad1e46c278be05d6c594a79941a5918a3f7a26e62dcf960",
+      "bytes": 31027
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/b173/summary.json": {
+      "sha256": "0009a58c7f1136fdef2b5cad11f8efeea3c66a9b3553e7781af254a1fbd38c47",
+      "bytes": 31661
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/c152/run_record.json": {
+      "sha256": "a0d0443f8e330eb248edbb9aa8dc5a89ea62e28ab4cc767c8c45fc3bac10950f",
+      "bytes": 33211
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/c152/summary.json": {
+      "sha256": "548fc6de1ddfe89f12480afc84e3aadc4f7e3dcc5d6a980bb0c8dedd8bb42884",
+      "bytes": 33827
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/run_record.json": {
+      "sha256": "d57e9db5a03423ab6e4225ef37194ca9789878621780b123e22911d1074ca6d9",
+      "bytes": 22257
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/summary.json": {
+      "sha256": "c65baa5a963d37531ae2ad37b0f81dcf5e53bad4619fce4c24b9193bdda67c7b",
+      "bytes": 58013
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25/run_record.json": {
+      "sha256": "e8fc6e957c4123af2dad029ac8b9e8b3d309633e1767e5ab00d0506804aab895",
+      "bytes": 23708
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25/summary.json": {
+      "sha256": "43f34eb1785cc43371c1ee142e96516d1c19ab353fb2a6bbcab0dfe1f0fba015",
+      "bytes": 59470
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/run_record.json": {
+      "sha256": "2241dfadeccf9a169196e8460e914357c960ad0745aceb1ca80a5cc064c1a3f8",
+      "bytes": 22216
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/summary.json": {
+      "sha256": "300d083b75edfe084a7387695d2e6530f4365536261294dad00e7bb67ae7314e",
+      "bytes": 58376
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50/run_record.json": {
+      "sha256": "ddb3e98f2e513e3ce369779e552f731a091b78e1e4a10b6dc23c9a7380127920",
+      "bytes": 23660
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50/summary.json": {
+      "sha256": "1400b8ce669ff8fb271163b6a55d65616b09ab9d92d7dc63061ab18b99a38678",
+      "bytes": 59833
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/e128/run_record.json": {
+      "sha256": "f04909750e0ffa035e5359e8e0038f728110088d5b9785ee49904bce9f2ed2ad",
+      "bytes": 22206
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/e128/summary.json": {
+      "sha256": "7f38aefe93f90bac8868a3def63f4ef2f1d51c3a624834f586e3f6a25a0322eb",
+      "bytes": 21247
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/run_record.json": {
+      "sha256": "cf3f15f0f8709adad3e165a29275bc771d403e855307a48f47cd2c32e3664a5a",
+      "bytes": 33153
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/summary.json": {
+      "sha256": "2667dc73f4f56b0716afd6d7046f2a86f38d56b0d1eea683df90d71d9f15379b",
+      "bytes": 33779
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/predictions.csv.gz": {
+      "sha256": "de5542508d8d2d01391fe1cc299d3f3b01cd8e98ed9c9bc0f2663d709ce878de",
+      "bytes": 20626781
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/run_record.json": {
+      "sha256": "394dac03dd3c42cb52e432d007251bef913155be2f3a1f773dfeb0f8fc48b490",
+      "bytes": 33174
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/summary.json": {
+      "sha256": "5f3392b95bdcf976f0c10a9e7b96fd8901000cf72c670c68b7d2944fbfab0d37",
+      "bytes": 33810
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/build_masks.py": {
+      "sha256": "d7087d511e38276f95778dd746c15466eedc8ffc2ea58a53ff1409e75caa385a",
+      "bytes": 6440
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/build_mixed_pool.py": {
+      "sha256": "e587199bc8e44cf600e05c8725d072a777ffbde01c1332352a04602654f3452c",
+      "bytes": 8474
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/extract_mixed_features.py": {
+      "sha256": "3ebbe0f25cbb56086c7db3fa58dd26cc8c2c218e391c62f0ab04519d5e56ca01",
+      "bytes": 11118
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/test_build_masks.py": {
+      "sha256": "d7418621b39df21249f6ba3d6370476a41e4fd9e64034f8baee65a1b3b14a612",
+      "bytes": 8042
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/metrics/summary.json": {
+      "sha256": "db8d7108db2d41f8e10a66762dec0c51fdab2e3ea8b14d823264e00f20289fe4",
+      "bytes": 25277
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/features/feature_audit.json": {
+      "sha256": "d30ceea6b735751942600c8f5c5a138b73ebb992c6d6957efe7399c813762b82",
+      "bytes": 63277
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/folds/summary.json": {
+      "sha256": "90c372aa6dfd77f048910c6e50e972a277013bc8a59880fe36c092b0e1f6700d",
+      "bytes": 17631
     },
     "Analysis/thermompnn_corrected/results_summary.json": {
       "sha256": "65dc30e179f74f89fa5d6a6d4951f358d0369b3a2778cb8948dda2263467fcb8",

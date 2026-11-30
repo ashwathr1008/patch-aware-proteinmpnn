@@ -51,7 +51,7 @@ The CSV retains source keys, feature/order conventions, seed aggregation, SDs an
 
 ## kirti_cv84_pooled_predictions
 
-68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. Aggregate-only lineage pending.
+68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. S3 predictions recomputed; other nine arms have summaries/configs/fit records only. Tensor/checkpoint lineage remains incomplete.
 
 | Model | Phase | MAE (kcal/mol) | Accuracy | Median Spearman |
 | --- | --- | ---: | ---: | ---: |
@@ -75,6 +75,12 @@ The CSV retains source keys, feature/order conventions, seed aggregation, SDs an
 | e128/local_mean | out_of_fold_test | — | 67.41% | 0.4803 |
 | e128/whole_chain_mean | out_of_fold_test | — | 69.70% | 0.4831 |
 | frozen_ProteinMPNN | out_of_fold_test | — | 69.73% | 0.5010 |
+| s24/local_attention | out_of_fold_test | — | 68.77% | 0.4660 |
+| s24/local_mean | out_of_fold_test | — | 69.31% | 0.4954 |
+| s24/whole_chain_mean | out_of_fold_test | — | 69.84% | 0.5017 |
+| s3/local_attention | out_of_fold_test | — | 69.75% | 0.4837 |
+| s3/local_mean | out_of_fold_test | — | 69.94% | 0.4847 |
+| s3/whole_chain_mean | out_of_fold_test | — | 70.11% | 0.5015 |
 
 ## duration_validation_1500
 
@@ -100,4 +106,4 @@ Validation-only continuation on 1,500 swaps. Not new test performance or six new
 
 For duration rows, MAE is the **selected validation MAE**, not test MAE. Every selected epoch remains 1; epoch 30 MAEs are separately available in results.csv.
 
-The 24-fit full-mixed 173-channel proposal and S3/S24 code modes have no completed result rows in the inspected artifacts. See registry.json for status, and the feature audit for the limits of the summary-only claim.
+The [Kirti follow-up audit](kirti_update_20261130/README.md) adds S3/S24 results and correctly defined S3 uncertainty. The 24-fit full-mixed173-channel study has preparation code but no completed results in the inspected push. Earlier audit snapshots are retained as dated evidence.

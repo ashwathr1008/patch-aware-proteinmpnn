@@ -1,0 +1,34 @@
+{
+  "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+  "status": "mixed_pipeline_source_added_no_completed_run_artifacts",
+  "mask_cli_smoke": {
+    "dataset_loader_called": false,
+    "exception_type": "NameError",
+    "message": "name 'parents' is not defined"
+  },
+  "findings": [
+    {
+      "severity": "blocks_mask_cli",
+      "file": "Code/scorer/build_masks.py",
+      "finding": "main imports load_dataset but never calls it; parents and all_pairs are undefined.",
+      "suggested_change": "Load the supplied manifest before using parents: _, parents, all_pairs = load_dataset(str(args.manifest))."
+    },
+    {
+      "severity": "acceptance_gate_incomplete",
+      "file": "Code/scorer/build_masks.py",
+      "finding": "The recorded-mask gate counts missing rows but only rejects mismatches; it does not assert the expected checked-row count. This remains relevant after fixing the earlier CLI failure.",
+      "suggested_change": "Reject missing expected rows and require complete expected-mask coverage before publishing a cohort."
+    },
+    {
+      "severity": "documented_protocol_difference",
+      "file": "Code/scorer/extract_mixed_features.py",
+      "finding": "The new extractor explicitly keeps decoder states from the first fixed decoding order plus order-averaged engineered features, and uses swap_orders_v1. The full-mixed specification requested averaging head predictions across orders; the corrected pilot used stability_orders_v1.",
+      "interpretation": "Document and resolve the feature/order protocol before treating a new run as a reproduction of the earlier corrected pilot."
+    }
+  ],
+  "limits": [
+    "Source smoke check only; no training, inference, or full-pool regeneration performed.",
+    "No claim about unpushed fixes or jobs on Kirti's computer.",
+    "Copied upstream sources are preserved without edits."
+  ]
+}
