@@ -49,7 +49,7 @@ def write_json(path, payload):
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def build_cohort(pool, members, manifest_pairs, parents):
+def build_cohort(pool, members, manifest_pairs, parents, held_out=True):
     """Every pair to featurize: the resolved training pool plus the frozen val/test swaps.
 
     The held-out swaps are deliberately taken from `cohort_members.csv` rather than
@@ -61,6 +61,13 @@ def build_cohort(pool, members, manifest_pairs, parents):
         cohort.append((pair, "train"))
         seen.add(pair["pair_id"])
     held = 0
+    if not held_out:
+        # Cross-validation mode: the whole pool is the cohort and `partition` carves the
+        # folds, so appending the pilot's fixed validation and test swaps would put their
+        # families back in play and defeat the point of holding them out.
+        print("cohort: %d pairs (cross-validation, no fixed held-out split)" % len(cohort),
+              flush=True)
+        return cohort
     for row in members:
         if row["split"] == "train" or row["pair_id"] in seen:
             continue
@@ -92,8 +99,10 @@ def run(args):
     with args.members.open(newline="", encoding="utf-8-sig") as handle:
         members = [r for r in csv.DictReader(handle) if r["condition"] == "swap"]
     family_of = {r["parent_id"]: r["hssp_family"] for r in members}
+    component_of = {r["parent_id"]: r["component"] for r in members}
     split_of = {r["parent_id"]: r["split"] for r in members}
-    cohort = build_cohort(pool, members, manifest_pairs, by_parent)
+    cohort = build_cohort(pool, members, manifest_pairs, by_parent,
+                          held_out=not args.cross_validation)
 
     # Which distinct arrangements each parent needs, in a deterministic order.
     needed = defaultdict(list)
@@ -152,7 +161,13 @@ def run(args):
         a, b = pair["variant_sequence"], pair["reference_sequence"]
         manifest.append({
             "contrast_id": pair["pair_id"], "domain": pair["parent_id"],
-            "family": family_of.get(pair["parent_id"]),
+            # `partition` groups folds by this column. Grouping by component rather than
+            # HSSP family is strictly safer: 55 components carry 56 families, so one
+            # component holds two, and grouping by family would split it across folds.
+            "family": (component_of.get(pair["parent_id"]) if args.group_by == "component"
+                       else family_of.get(pair["parent_id"])),
+            "hssp_family": family_of.get(pair["parent_id"]),
+            "component": component_of.get(pair["parent_id"]),
             "split": split,
             # A = variant, B = reference, d = stability(A) - stability(B) = -ddg, per the
             # cohort audit's ranking_orientation. Getting this sign backwards would invert
@@ -191,6 +206,8 @@ def run(args):
         "order_averaging": "feature_level",
         "state_width": width, "max_length": args.max_length,
         "contrasts_featurized": len(manifest), "split_counts": dict(counts),
+        "grouping": args.group_by, "cross_validation": bool(args.cross_validation),
+        "components": len({r["component"] for r in manifest}),
         "single_substitutions": sum(1 for r in manifest if r["changed_sites"] == 1),
         "two_site_changes": sum(1 for r in manifest if r["changed_sites"] == 2),
         "arrangements_featurized": filled, "forward_passes": passes,
@@ -216,6 +233,11 @@ def main():
     parser.add_argument("--order-seed", type=int, default=137)
     parser.add_argument("--max-length", type=int, default=72)
     parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--cross-validation", action="store_true",
+                        help="emit the whole pool as one cohort for grouped k-fold, instead "
+                             "of the pool plus the pilot's fixed validation and test swaps")
+    parser.add_argument("--group-by", choices=("family", "component"), default="family",
+                        help="what the `family` column carries, i.e. what folds group on")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--require-cuda", action="store_true")
     run(parser.parse_args())
