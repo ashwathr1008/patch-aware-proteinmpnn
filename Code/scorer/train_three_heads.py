@@ -327,6 +327,113 @@ def assert_properties(head, states, lengths, rows, mean, scale, max_length, head
     return worst
 
 
+TOLERANCE = 1e-12
+MAE_RESET = 0.001          # kcal/mol; the spec's patience-reset threshold for regression
+
+
+def pair_mae(rows, q):
+    """Pair-weighted mean absolute error in kcal/mol.
+
+    `d` is stability(A) - stability(B) = -ddg, so |q - d| equals |(-q) - ddg|: regressing q
+    onto d and reporting the error against ddg are the same number. The published prediction
+    of ddg is -q.
+    """
+    return statistics.fmean(abs(value - row["d"]) for row, value in zip(rows, q))
+
+
+def zero_predictor_mae(rows):
+    """The energy reference: predict no change at all."""
+    return statistics.fmean(abs(row["d"]) for row in rows)
+
+
+class RankingSelection:
+    """Save and reset together, on family-weighted accuracy, tie-broken by hinge loss."""
+
+    def __init__(self):
+        self.accuracy, self.loss = -1.0, float("inf")
+
+    def measure(self, rows, q):
+        accuracy, _ = family_macro_accuracy(rows, q)
+        loss = statistics.fmean(max(0.0, margin(r["d"]) - (1 if r["d"] > 0 else -1) * v)
+                                for r, v in zip(rows, q))
+        return {"val_family_macro_accuracy": accuracy, "val_ranking_loss": loss,
+                "val_mae": pair_mae(rows, q)}
+
+    def improved(self, m):
+        a, l = m["val_family_macro_accuracy"], m["val_ranking_loss"]
+        return (a > self.accuracy + TOLERANCE
+                or (abs(a - self.accuracy) <= TOLERANCE and l < self.loss))
+
+    def accept(self, m):
+        self.accuracy, self.loss = m["val_family_macro_accuracy"], m["val_ranking_loss"]
+        return True      # for ranking, every save also resets patience
+
+
+class RegressionSelection:
+    """Save on any strictly lower validation MAE; reset patience only on a real gain.
+
+    The spec keeps these two apart on purpose: a checkpoint is kept whenever the model is
+    better at all, but the patience clock only restarts when MAE falls more than 0.001
+    kcal/mol below the MAE at the last reset, and that reset value becomes the new
+    reference. Collapsing them -- resetting on any improvement -- would let a run drift
+    almost indefinitely on improvements too small to mean anything.
+    """
+
+    def __init__(self):
+        self.best, self.reference = float("inf"), float("inf")
+
+    def measure(self, rows, q):
+        accuracy, _ = family_macro_accuracy(rows, q)
+        return {"val_mae": pair_mae(rows, q), "val_family_macro_accuracy": accuracy,
+                "val_ranking_loss": None}
+
+    def improved(self, m):
+        return m["val_mae"] < self.best
+
+    def accept(self, m):
+        self.best = m["val_mae"]
+        if m["val_mae"] < self.reference - MAE_RESET:
+            self.reference = m["val_mae"]
+            return True
+        return False
+
+
+def make_sampler(train_rows, args, rng):
+    """Batches of row indices, in whichever scheme the objective calls for.
+
+    Ranking draws a parent uniformly and then a pair within it, with replacement, so that
+    large parents do not dominate. Regression shuffles every training pair and consumes them
+    without replacement, reshuffling when the pass runs out; the cursor is deliberately kept
+    across epoch boundaries, since validation is indexed by cumulative optimizer step rather
+    than by pass.
+    """
+    if args.objective == "ranking":
+        by_domain = defaultdict(list)
+        for index, row in enumerate(train_rows):
+            by_domain[row["domain"]].append(index)
+        domains = sorted(by_domain)
+
+        def draw():
+            return [rng.choice(by_domain[rng.choice(domains)])
+                    for _ in range(args.batch_size)]
+        return draw
+
+    state = {"order": [], "cursor": 0}
+
+    def draw():
+        batch = []
+        while len(batch) < args.batch_size:
+            if state["cursor"] >= len(state["order"]):
+                state["order"] = list(range(len(train_rows)))
+                rng.shuffle(state["order"])
+                state["cursor"] = 0
+            take = min(args.batch_size - len(batch), len(state["order"]) - state["cursor"])
+            batch.extend(state["order"][state["cursor"]:state["cursor"] + take])
+            state["cursor"] += take
+        return batch
+    return draw
+
+
 def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scale, torch,
         device, cache=None):
     # Seed BEFORE building the head. Built first, the head drew its initial weights from
@@ -344,13 +451,13 @@ def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scal
                       head_name, torch, device, cache)
     optimizer = torch.optim.AdamW(head.parameters(), lr=args.lr,
                                   weight_decay=args.weight_decay)
-    by_domain = defaultdict(list)
-    for index, row in enumerate(train_rows):
-        by_domain[row["domain"]].append(index)
-    domains = sorted(by_domain)
     rng = random.Random(seed)
+    draw = make_sampler(train_rows, args, rng)
+    selection = (RegressionSelection() if args.objective == "regression"
+                 else RankingSelection())
 
-    best = {"accuracy": -1.0, "loss": float("inf"), "state": None, "epoch": 0}
+    best = {"accuracy": -1.0, "loss": float("inf"), "mae": float("inf"),
+            "state": None, "epoch": 0}
     history, stale = [], 0
     # Exactly --max-steps updates per epoch, independent of how large the training split
     # is. The old `min(max_steps, len(train_rows) // batch_size)` coupled training length to
@@ -366,8 +473,7 @@ def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scal
         head.train()
         losses = []
         for _ in range(steps):
-            index = [rng.choice(by_domain[rng.choice(domains)])
-                     for _ in range(args.batch_size)]
+            index = draw()
             xa, ma = gather(states, lengths, train_rows, index, "row_a", mean, scale,
                             args.max_length, head_name, torch, device, cache)
             xb, mb = gather(states, lengths, train_rows, index, "row_b", mean, scale,
@@ -375,7 +481,10 @@ def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scal
             d = torch.tensor([train_rows[i]["d"] for i in index], device=device)
             m = torch.tensor([margin(train_rows[i]["d"]) for i in index], device=device)
             q = head(xa, ma) - head(xb, mb)
-            loss = torch.clamp(m - torch.sign(d) * q, min=0).mean()
+            # Regression predicts the signed energy change directly, so the error is
+            # against d itself; ranking only needs the sign to clear a margin.
+            loss = (((q - d) ** 2).mean() if args.objective == "regression"
+                    else torch.clamp(m - torch.sign(d) * q, min=0).mean())
             if not torch.isfinite(loss):
                 raise RuntimeError("Nonfinite training loss")
             optimizer.zero_grad(set_to_none=True)
@@ -385,22 +494,23 @@ def fit(states, lengths, train_rows, val_rows, head_name, args, seed, mean, scal
 
         q_val = contrast_scores(head, states, lengths, val_rows, mean, scale,
                                 args.max_length, head_name, torch, device, cache=cache)
-        accuracy, _ = family_macro_accuracy(val_rows, q_val)
-        val_loss = statistics.fmean(
-            max(0.0, margin(r["d"]) - (1 if r["d"] > 0 else -1) * v)
-            for r, v in zip(val_rows, q_val))
-        history.append({"epoch": epoch, "train_loss": statistics.fmean(losses),
-                        "val_family_macro_accuracy": accuracy, "val_ranking_loss": val_loss})
-        better = (accuracy > best["accuracy"] + 1e-12
-                  or (abs(accuracy - best["accuracy"]) <= 1e-12 and val_loss < best["loss"]))
-        if better:
-            best = {"accuracy": accuracy, "loss": val_loss, "epoch": epoch,
+        measured = selection.measure(val_rows, q_val)
+        history.append({"epoch": epoch, "train_loss": statistics.fmean(losses), **measured})
+        if selection.improved(measured):
+            reset = selection.accept(measured)
+            best = {"accuracy": measured["val_family_macro_accuracy"],
+                    "loss": measured["val_ranking_loss"], "mae": measured["val_mae"],
+                    "epoch": epoch,
                     "state": {k: v.detach().clone() for k, v in head.state_dict().items()}}
-            stale = 0
+            if reset:
+                stale = 0
+            else:
+                # Saved, but the gain was too small to restart the patience clock.
+                stale += 1
         else:
             stale += 1
-            if stale >= args.patience:
-                break
+        if stale >= args.patience:
+            break
     head.load_state_dict(best["state"])
     best["steps"] = steps
     return head, history, best
@@ -497,8 +607,15 @@ def run(args):
                                 # from the artifacts rather than re-derived by hand.
                                 "steps_per_epoch": best["steps"],
                                 "selected_epoch": best["epoch"],
+                                "objective": args.objective,
+                                # Patience is counted in optimizer updates by the spec; the
+                                # loop counts validations, which are max_steps apart.
+                                "patience_updates": args.patience * args.max_steps,
                                 "val_family_macro_accuracy": best["accuracy"],
+                                "val_mae": best["mae"],
                                 "test_family_macro_accuracy": accuracy,
+                                "test_mae": pair_mae(test_rows, q_test),
+                                "test_zero_predictor_mae": zero_predictor_mae(test_rows),
                                 "epochs_run": len(history)})
                 print(json.dumps(records[-1]), flush=True)
 
@@ -592,6 +709,9 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--bootstrap-seed", type=int, default=7)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--objective", choices=("ranking", "regression"), default="ranking",
+                        help="ranking fits a signed preference with a hinge loss; "
+                             "regression fits the energy change in kcal/mol with MSE")
     parser.add_argument("--channels", default="",
                         help="column-slice the feature tensor: a named set (%s) or an "
                              "explicit list like 0-148,170-172"
