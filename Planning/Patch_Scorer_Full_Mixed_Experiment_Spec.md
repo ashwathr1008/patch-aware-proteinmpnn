@@ -2,7 +2,7 @@
 
 ## Scope and evidence
 
-Run one bounded maximum-data experiment on the corrected original split. The primary question is whether the patch-local mean head, trained on the full eligible mixed pool, ranks two arrangements of the same residues more accurately than frozen ProteinMPNN on held-out families. A matched whole-chain mean head measures the incremental value of reading the changed sites and their neighbors.
+Run the final combined-intervention experiment on the corrected original split: train with the complete 173-channel feature representation and the full audited mixed pool. Use the same 173 channels for the small mixed-pool control and every learned head and objective. The primary question is whether the patch-local mean head, trained on the full eligible mixed pool, ranks two arrangements of the same residues more accurately than frozen ProteinMPNN on held-out families. A matched whole-chain mean head measures the incremental value of reading the changed sites and their neighbors.
 
 The pilot matched training counts. Its mixed arm used 26,408 comparisons, including 6,347 swaps, drawn from 111,900 uncertainty-screened candidates among 224,010 source comparisons on the corrected training parents. The extra rows broaden mutation supervision within those parents. They add no independent training families. Report the exact mutation mix of the expansion after structural checks. The pilot mixed whole-chain ranking head reached 76.68% versus 75.06% for swap-only whole-chain and 74.61% for frozen. The mixed-versus-swap accuracy contrast was inconclusive. A separate full-cohort regression experiment favored swap-only training for energy error. Improvement from additional data is an open question. The pilot results continue to describe the training regimes actually tested.
 
@@ -26,7 +26,7 @@ Run the four cells above under both ranking and regression with seeds 137, 271 a
 
 ## Training and comparable validation
 
-Reuse the frozen vanilla ProteinMPNN features, 149 channels and eight fixed decoding orders. Apply the same residue scorer, with whole-chain or local averaging. Match seeded initial weights, sampled pair IDs, endpoint orientations and decoding orders across heads within each pool, seed and objective. Train with one shared order per pair; average endpoint predictions across all eight orders before scoring validation or test pairs. Verify frozen decisions against the published reference.
+Use frozen vanilla ProteinMPNN and eight fixed decoding orders. Supply the full b173 representation per residue: 128 decoder channels, 21 identity indicators, 21 amino-acid log probabilities, log probability of the placed residue, entropy and top-two margin. Reproduce the clean rerun’s exact channel ordering, transformations and normalization convention; fit any learned preprocessing on training data only and share it across matched heads. Verify feature parity on shared inputs under matched decoding orders. A 149-channel cache alone is insufficient: reuse verified matching channels and compute the missing output features for each endpoint and order. Assert 173 finite inputs at every valid residue and record checkpoint, extractor, preprocessing, decoding orders and cache fingerprints. Apply the same residue scorer, with whole-chain or local averaging. Match seeded initial weights, sampled pair IDs, endpoint orientations and decoding orders across heads within each pool, seed and objective. Train with one shared order per pair; average endpoint predictions across all eight orders before scoring validation or test pairs. Verify frozen decisions against the published reference.
 
 | Pilot setting | Ranking | Regression |
 |---|---|---|
@@ -48,6 +48,8 @@ Finish all 24 fits, freeze the validation-selected checkpoint hashes and verify 
 ## Endpoints, inference and figure
 
 **Primary:** patch-local mean trained on the full audited pool minus frozen ProteinMPNN in held-out swap-ranking accuracy, expressed in percentage points. Score each correctly preferred endpoint as one, an incorrect preference as zero and a predicted tie within the pilot tolerance as one half. Average within parent, equally over parents within HSSP family, and equally over test families. Average seed-specific accuracies for learned heads.
+
+**Combined intervention and attribution.** The primary contrast establishes how the full-data, 173-channel patch scorer performs against frozen ProteinMPNN. Compare full versus small within b173 to isolate the effect of expanded pool access at fixed representation and maximum update budget. Historical 149-channel scores and the separate clean-rerun feature ablation provide context. A feature-by-data interaction or an isolated feature effect on this mixed cohort requires matched 149-channel controls under the same split, pools and training schedule. Neither is a prespecified claim of this 24-fit run.
 
 **Key secondary:** full-pool local minus full-pool whole-chain (locality effect). **Supporting:** full-pool whole-chain minus frozen, full minus small mixed pool within each head, and the difference between those two size gains (does local pooling benefit more from expansion?). The architecture-by-pool contrast is exploratory. Keep all paired differences signed and state which direction favors local pooling.
 
