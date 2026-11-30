@@ -109,11 +109,24 @@ def draw(table, order, overall, out_stem, title):
     import matplotlib.pyplot as plt
 
     rows = len(order)
-    height = 1.6 + 0.42 * (rows + 1)
+    height = 2.1 + 0.44 * (rows + 1)
     figure, (left, right) = plt.subplots(
         1, 2, figsize=(12.6, height), sharey=True,
         gridspec_kw={"width_ratios": [1.45, 1.0], "wspace": 0.08})
     positions = {family: rows - index for index, family in enumerate(order)}
+
+    # Reserve a text gutter on the right of panel A so the per-family annotations never
+    # land on a marker. Without it the widest effect collides with its own label, which the
+    # renderer reports as a text overlap and a reader sees as a smudge.
+    spread = []
+    for family in order:
+        entry = table[family]
+        spread.append(entry["by_head"]["local_mean"] - entry["frozen"])
+        spread.append(entry["by_head"]["whole_chain_mean"] - entry["frozen"])
+    spread += list(overall["local_minus_frozen"][1:])
+    low, high = min(spread), max(spread)
+    pad = 0.08 * (high - low)
+    gutter = low - pad + 1.62 * (high - low + 2 * pad)
 
     for axis in (left, right):
         axis.axvline(0.0, color=MUTED, linewidth=1.0, zorder=1)
@@ -136,10 +149,10 @@ def draw(table, order, overall, out_stem, title):
         left.scatter([a], [y], s=78, color=BLUE, marker="o", zorder=4,
                      edgecolors="white", linewidths=1.0)
         # Absolute accuracies as text: a +2 pp gain reads differently at 55% than at 84%.
-        left.text(0.995, y, "frozen %.0f%%  n=%d  %dp" % (100 * entry["frozen"],
-                                                          entry["pairs"], entry["parents"]),
-                  transform=left.get_yaxis_transform(), ha="right", va="center",
-                  fontsize=7.5, color=MUTED)
+        left.text(high + pad * 1.9, y, "frozen %.0f%%   n=%d   %d parent%s"
+                  % (100 * entry["frozen"], entry["pairs"], entry["parents"],
+                     "" if entry["parents"] == 1 else "s"),
+                  ha="left", va="center", fontsize=7.5, color=MUTED)
 
         seeds = sorted(entry["by_seed"])
         marks = [entry["by_seed"][s]["local_mean"] - entry["by_seed"][s]["whole_chain_mean"]
@@ -167,6 +180,8 @@ def draw(table, order, overall, out_stem, title):
     left.set_yticks([positions[f] for f in order] + [0])
     left.set_yticklabels(labels, fontsize=9, color=INK)
     left.set_ylim(-0.7, rows + 0.7)
+    left.set_xlim(low - pad, gutter)
+    left.set_xticks([t for t in left.get_xticks() if low - pad <= t <= high + pad])
     left.set_xlabel("accuracy minus frozen ProteinMPNN", fontsize=9, color=MUTED)
     right.set_xlabel("local_mean minus whole_chain_mean", fontsize=9, color=MUTED)
     left.set_title("A   each head against frozen", fontsize=10, color=INK, loc="left")
@@ -181,9 +196,9 @@ def draw(table, order, overall, out_stem, title):
                    markerfacecolor="none", label="single seed"),
     ]
     figure.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
-                  fontsize=9, bbox_to_anchor=(0.5, -0.005))
+                  fontsize=9, bbox_to_anchor=(0.5, 0.0))
     figure.suptitle(title, fontsize=12, color=INK, x=0.012, ha="left")
-    figure.tight_layout(rect=(0, 0.045, 1, 0.97))
+    figure.subplots_adjust(left=0.10, right=0.995, top=0.90, bottom=0.145, wspace=0.08)
     for suffix in ("pdf", "png"):
         figure.savefig("%s.%s" % (out_stem, suffix), dpi=200,
                        facecolor="white", bbox_inches="tight")
