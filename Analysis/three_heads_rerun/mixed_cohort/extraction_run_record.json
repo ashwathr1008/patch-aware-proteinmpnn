@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "frozen_full_chain_decoder_states_mixed_cohort",
+  "model_type": "vanilla",
+  "model_name": "v_48_020",
+  "upstream_commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+  "checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+  "pool_sha256": "8b746168889c4a33727aa0d5537b68729221824f26c54265409b147cf9b99def",
+  "manifest_sha256": "9452bbbd86ccf714afd1add30e0868b78707644c890aa896f40698664bc6a8c4",
+  "device": "cuda",
+  "batch_size": 64,
+  "order_seed": 137,
+  "orders_per_arrangement": 8,
+  "order_generator": "swap_orders_v1",
+  "order_averaging": "feature_level",
+  "state_width": 173,
+  "max_length": 72,
+  "contrasts_featurized": 113737,
+  "split_counts": {
+    "train": 111900,
+    "validation": 952,
+    "test": 885
+  },
+  "single_substitutions": 43729,
+  "two_site_changes": 70008,
+  "arrangements_featurized": 114704,
+  "forward_passes": 14904,
+  "domains": 139,
+  "families": 64,
+  "cache_bytes": 2857506048,
+  "elapsed_seconds": 790.7366584436968
+}

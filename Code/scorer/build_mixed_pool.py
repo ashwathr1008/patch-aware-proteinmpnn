@@ -35,8 +35,18 @@ is that the cohort is reproducible from recorded provenance.
 """
 import csv, json, math, statistics, sys
 from collections import Counter
+from pathlib import Path
 
 RAW, MANIFEST, MEMBERS = sys.argv[1], sys.argv[2], sys.argv[3]
+# "train" reproduces the audited 111,900 pool and is gated on its five counts. "development"
+# widens the same rule to every train+validation parent, for the 55-component grouped CV.
+# No audited reference exists for that selection, so it is gated differently: the
+# development pool, restricted back to the 98 training parents, must reproduce the audited
+# pool exactly -- same count and same pair IDs. That checks the rule on the wider run
+# without pretending a reference exists where none does.
+SELECTION = sys.argv[5] if len(sys.argv) > 5 else "train"
+if SELECTION not in ("train", "development"):
+    raise SystemExit("selection must be 'train' or 'development'")
 VALUE_TOLERANCE, DUPLICATE_TOLERANCE = 1e-8, 1e-9
 
 
@@ -74,8 +84,11 @@ def aggregate_distinct(values):
 
 split = {r["parent_id"]: r["split"] for r in csv.DictReader(open(MEMBERS))}
 train = {p for p, s in split.items() if s == "train"}
-pairs = [p for p in json.load(open(MANIFEST))["pairs"] if p["parent_id"] in train]
-print("mixed_source_train_pairs: %d (audit 224010)" % len(pairs), flush=True)
+wanted = train if SELECTION == "train" else {p for p, s in split.items() if s != "test"}
+pairs = [p for p in json.load(open(MANIFEST))["pairs"] if p["parent_id"] in wanted]
+print("selection: %s (%d parents)" % (SELECTION, len(wanted)), flush=True)
+print("mixed_source_pairs: %d%s"
+      % (len(pairs), " (audit 224010)" if SELECTION == "train" else ""), flush=True)
 
 need = {}
 for p in pairs:
@@ -160,19 +173,39 @@ for p in pairs:
         resolved.append(p)
 
 print()
-print("%-52s %9s %9s" % ("", "computed", "audit"))
 expect = {"reference:conflicting_replicates": 86624,
           "variant:conflicting_replicates": 4029, "unresolved": 22980}
-for reason in sorted(set(counts) | set(expect)):
-    want = expect.get(reason, 0)
-    print("%-52s %9d %9d %s" % (reason, counts[reason], want,
-                                "OK" if counts[reason] == want else "<-- MISMATCH"))
-matched = all(counts[r] == w for r, w in expect.items()) and not (set(counts) - set(expect))
-ok = len(resolved) == 111900 and matched and len(pairs) == 224010
-print("%-52s %9d %9d %s" % ("mixed_resolved_train_pool", len(resolved), 111900,
-                            "OK" if len(resolved) == 111900 else "<-- MISMATCH"))
+if SELECTION == "train":
+    print("%-52s %9s %9s" % ("", "computed", "audit"))
+    for reason in sorted(set(counts) | set(expect)):
+        want = expect.get(reason, 0)
+        print("%-52s %9d %9d %s" % (reason, counts[reason], want,
+                                    "OK" if counts[reason] == want else "<-- MISMATCH"))
+    matched = (all(counts[r] == w for r, w in expect.items())
+               and not (set(counts) - set(expect)))
+    ok = len(resolved) == 111900 and matched and len(pairs) == 224010
+    print("%-52s %9d %9d %s" % ("mixed_resolved_pool", len(resolved), 111900,
+                                "OK" if len(resolved) == 111900 else "<-- MISMATCH"))
+else:
+    for reason in sorted(counts):
+        print("%-52s %9d" % (reason, counts[reason]))
+    print("%-52s %9d" % ("mixed_resolved_pool", len(resolved)))
+    # The gate for the wider selection: restricting back to the audited training parents
+    # must reproduce that pool exactly, pair for pair.
+    restricted = sorted(p["pair_id"] for p in resolved if p["parent_id"] in train)
+    audited = json.loads(Path(sys.argv[6]).read_text())["pairs"] if len(sys.argv) > 6 else None
+    print()
+    print("%-52s %9d %9d %s" % ("  restricted to the 98 training parents",
+                                len(restricted), 111900,
+                                "OK" if len(restricted) == 111900 else "<-- MISMATCH"))
+    ok = len(restricted) == 111900
+    if audited is not None:
+        same = sorted(p["pair_id"] for p in audited) == restricted
+        print("%-52s %9s %9s %s" % ("  identical pair IDs to the audited pool",
+                                    "", "", "OK" if same else "<-- MISMATCH"))
+        ok = ok and same
 if not ok:
-    raise SystemExit("\nRefusing to write: the reconstruction does not match the audit.")
+    raise SystemExit("\nRefusing to write: the reconstruction does not match its gate.")
 if ok:
     with open(sys.argv[4], "w", encoding="utf-8") as handle:
         json.dump({"mixed_resolved_train_pool": len(resolved), "pairs": resolved}, handle)

@@ -1,0 +1,270 @@
+{
+  "heads": {
+    "whole_chain_mean": {
+      "family_macro_accuracy": 0.7516722723284579,
+      "families": 8,
+      "flat_accuracy": 0.7209039548022599,
+      "per_domain_spearman": {
+        "domains": 11,
+        "median": 0.6492717808507282,
+        "p25": 0.3736732684101105,
+        "p75": 0.7806007226738934,
+        "excluded": 9
+      }
+    },
+    "local_mean": {
+      "family_macro_accuracy": 0.7348968613935056,
+      "families": 8,
+      "flat_accuracy": 0.7254237288135593,
+      "per_domain_spearman": {
+        "domains": 11,
+        "median": 0.5678635953026197,
+        "p25": 0.35747893642630485,
+        "p75": 0.7003018108651912,
+        "excluded": 9
+      }
+    }
+  },
+  "contrasts": 885,
+  "comparisons": [
+    {
+      "contrast": "whole_chain_mean vs frozen",
+      "domains": 11,
+      "a_median": 0.6492717808507282,
+      "b_median": 0.5265258215962442,
+      "sign_test": {
+        "n": 11,
+        "wins": 8,
+        "losses": 3,
+        "ties": 0,
+        "p_value": 0.2265625
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "observed_mean_difference": 0.027916375267082544,
+        "ci95": [
+          -0.010191244134530111,
+          0.06431377464230348
+        ],
+        "draws": 10000,
+        "family_wins": 5,
+        "family_ties": 0,
+        "family_losses": 3
+      }
+    },
+    {
+      "contrast": "local_mean vs frozen",
+      "domains": 11,
+      "a_median": 0.5678635953026197,
+      "b_median": 0.5265258215962442,
+      "sign_test": {
+        "n": 11,
+        "wins": 4,
+        "losses": 7,
+        "ties": 0,
+        "p_value": 0.548828125
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "observed_mean_difference": 0.008041021216666805,
+        "ci95": [
+          -0.058033543151722294,
+          0.08436056263150409
+        ],
+        "draws": 10000,
+        "family_wins": 3,
+        "family_ties": 1,
+        "family_losses": 4
+      }
+    },
+    {
+      "contrast": "local_mean vs whole_chain_mean",
+      "domains": 11,
+      "a_median": 0.5678635953026197,
+      "b_median": 0.6492717808507282,
+      "sign_test": {
+        "n": 11,
+        "wins": 3,
+        "losses": 8,
+        "ties": 0,
+        "p_value": 0.2265625
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "observed_mean_difference": -0.01987535405041574,
+        "ci95": [
+          -0.08775303319575008,
+          0.044635249056678566
+        ],
+        "draws": 10000,
+        "family_wins": 3,
+        "family_ties": 0,
+        "family_losses": 5
+      }
+    }
+  ],
+  "domains": 20,
+  "families": 8,
+  "frozen": {
+    "family_macro_accuracy": 0.7287449622885949,
+    "families": 8,
+    "flat_accuracy": 0.6903954802259887,
+    "per_domain_spearman": {
+      "domains": 11,
+      "median": 0.5265258215962442,
+      "p25": 0.36863989495568444,
+      "p75": 0.7240993184031159,
+      "excluded": 9
+    }
+  },
+  "runs": [
+    {
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 1,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6625585144606598,
+      "val_mae": 0.6617846902050698,
+      "test_family_macro_accuracy": 0.7378425436185283,
+      "test_mae": 0.691498062613716,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 9
+    },
+    {
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 8,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6473558854975894,
+      "val_mae": 0.6719683308098329,
+      "test_family_macro_accuracy": 0.7142676684092254,
+      "test_mae": 0.6939513691904244,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 9
+    },
+    {
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 18,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6725101938183504,
+      "val_mae": 0.6552843637729953,
+      "test_family_macro_accuracy": 0.7571947434987834,
+      "test_mae": 0.7152307836367069,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 21
+    },
+    {
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6386497106338058,
+      "val_mae": 0.6822589391946562,
+      "test_family_macro_accuracy": 0.6779200806781551,
+      "test_mae": 0.6879331739536294,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 13
+    },
+    {
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 6,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6659233138244487,
+      "val_mae": 0.6700198557389987,
+      "test_family_macro_accuracy": 0.7659271049299989,
+      "test_mae": 0.6515785492098541,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 14
+    },
+    {
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6466356372316784,
+      "val_mae": 0.681862542830215,
+      "test_family_macro_accuracy": 0.7158384970647526,
+      "test_mae": 0.6745817378116791,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 13
+    }
+  ],
+  "subsamples": [],
+  "device": "cuda",
+  "config": {
+    "states": "/home/kirti/work/runs/mixed173/decoder_states.npy",
+    "lengths": "/home/kirti/work/runs/mixed173/lengths.npy",
+    "contrasts": "/home/kirti/work/runs/mixed173/contrasts.csv",
+    "frozen": "/home/kirti/work/runs/mixed173/frozen_contrasts.csv",
+    "output": "/home/kirti/work/runs/reg-full",
+    "heads": "whole_chain_mean,local_mean",
+    "folds": 0,
+    "fold_seed": 7,
+    "seeds": "137,271,409",
+    "hidden": 64,
+    "batch_size": 64,
+    "epochs": 60,
+    "max_steps": 400,
+    "patience": 8,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "max_length": 72,
+    "train_fraction": 1.0,
+    "bootstrap": 10000,
+    "bootstrap_seed": 7,
+    "device": "cuda",
+    "objective": "regression",
+    "channels": "",
+    "resident": "auto"
+  }
+}
