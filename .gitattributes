@@ -21,3 +21,4 @@ Analysis/paired_*/** -text whitespace=cr-at-eol
 *.pdf binary
 *.docx binary
 *.png binary
+Analysis/three_heads_rerun/runs/**/*.csv.gz filter=lfs diff=lfs merge=lfs -text
