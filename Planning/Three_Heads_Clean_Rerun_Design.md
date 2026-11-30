@@ -49,23 +49,48 @@ Prespecified contrasts at 173 channels, family bootstrap over 84 families,
    `whole_chain_mean` — an order of magnitude more than locality (0.02) or
    attention (0.005), and the largest effect measured anywhere in this project.
 
-## Why this is being re-run rather than reported as-is
+## Correction: the existing campaigns do not need re-running
 
-Three gaps, in order of how much they threaten a claim:
+**This section supersedes an earlier draft of this document, which claimed the two
+campaigns lacked provenance. They do not.** `run()` writes
+`summary["config"] = vars(args)` and `summary["runs"] = records`, so every flag and
+every per-fit record was captured. Diffing the two `summary.json` config blocks shows
+they differ in exactly four keys, all of them paths:
 
-- **No provenance.** `runs/fullchain` carries a `run_record.json`; `runs/th-cv` and
-  `runs/th-cv-nested` carry only `predictions.csv` and `summary.json`. Neither
-  records its `--states` path, its flags, or a feature hash.
-- **The channel effect is cross-run.** Finding 3 compares two separate invocations.
-  Reading the driver establishes that no nesting option exists and that
-  `fit_channel_standardizer` runs per fold on training arrangements in both paths,
-  so the validation scheme cannot have differed — but the remaining flags
-  (`--epochs`, `--max-steps`, `--patience`) are unrecorded and so unproven equal.
-- **Two endpoints are missing.** The three-heads campaigns do not emit the
-  wild-type-restoring versus genuine-double-mutant split, although `cv-nb8` does
-  (14,481 and 53,792 contrasts). ProteinMPNN's native-sequence training makes
-  WT-restoring contrasts its structural easy wins, so an aggregate that silently
-  mixes them overstates every arm equally.
+| Flag | `th-cv` | `th-cv-nested` |
+| --- | --- | --- |
+| `states` | `runs/fullchain/decoder_states.npy` | `runs/fullchain2/decoder_states.npy` |
+| `lengths` | `runs/fullchain/lengths.npy` | `runs/fullchain2/lengths.npy` |
+| `contrasts` | `runs/fullchain/contrasts.csv` | `runs/fullchain2/contrasts.csv` |
+| `output` | `runs/th-cv` | `runs/th-cv-nested` |
+
+Every hyperparameter is identical: `epochs` 60, `max_steps` 400, `patience` 10, `lr`
+0.001, `weight_decay` 1e-4, `batch_size` 64, `hidden` 64, `folds` 8, `fold_seed` 7,
+`seeds` 7,17,27, `max_length` 72, `bootstrap` 10000, `bootstrap_seed` 7. The
+`lengths.npy` and `contrasts.csv` files are byte-identical across the two directories
+(md5 `8cf424b8` and `e4db7ee1`), so the only substantive difference is the feature
+tensor.
+
+**The +0.128 channel effect is therefore already a clean within-design contrast**, and
+the `B173`/`A149` re-run would reproduce numbers that already exist. It is cancelled.
+
+What is genuinely missing is small and needs no GPU:
+
+- **Input hashes and driver commit.** Paths were recorded, not SHA-256 digests, and
+  the driver commit was not recorded. Both are recoverable now: the files are on disk
+  and `train_three_heads.py` is at `eb106f7`.
+- **Fold-to-family assignment.** Not written out, but deterministic from
+  `fold_seed = 7` and the cohort, so it can be reproduced exactly.
+- **The subgroup endpoints.** `summary.json` has no WT-restoring versus
+  genuine-double split, although `predictions.csv` carries `restores_wild_type` on
+  every row, so the split is recomputable offline. This matters because
+  ProteinMPNN's native-sequence training makes the 14,481 WT-restoring contrasts its
+  structural easy wins, and an aggregate mixing them with the 53,792 genuine doubles
+  overstates every arm equally.
+
+The remaining arms — `D-curve`, `E-capacity`, `C152` — are untouched by this
+correction. They answer questions no run has answered, and they are now the whole of
+the compute budget.
 
 ## Goals
 
@@ -348,18 +373,21 @@ frozen reference.
 Run in this order and cut from the back if the week tightens. Each arm's findings
 stand without the arms after it.
 
-| Order | Arm | Fits | Needs a patch | Carries |
+| Order | Arm | Fits | Needs | Carries |
 | ---: | --- | ---: | --- | --- |
-| 1 | `B173` | 72 | no | both co-primary endpoints |
-| 2 | `A149` | 72 | no | the channel ablation, the bridge to Ashwath |
-| 3 | `D-curve` | 96 | `--train-fraction` | the data-scaling leg of the thesis |
-| 4 | `E-capacity` | 48 | no | whether the flat curve is a capacity artefact |
-| 5 | `C152` | 72 | `--channels` | which of the 24 channels carry the signal |
+| 0 | Recover provenance and subgroups | **0** | no GPU | both co-primary endpoints and the channel ablation, from existing artifacts |
+| 1 | `D-curve` | 96 | `--train-fraction` | the data-scaling leg of the thesis |
+| 2 | `E-capacity` | 48 | no patch | whether the flat curve is a capacity artefact |
+| 3 | `C152` | 72 | `--channels` | which of the 24 channels carry the signal |
 
-**360 fits** if everything runs, plus the frozen reference. At the logged epoch counts
-that is well inside the available time on one GPU; the 25 November session completed
-feature extraction plus four CV campaigns in under six hours. Arms 1 and 2 need no
-code change and should be launched before any patch is written.
+**216 fits**, down from 360: `B173` and `A149` are cancelled because the existing
+campaigns already satisfy them, as shown above. Arm 0 is pure post-processing over
+`runs/th-cv` and `runs/th-cv-nested` and should be finished before any GPU work
+starts, since it is what the report's spine rests on.
+
+At the logged epoch counts the three remaining arms sit well inside the available time
+on one GPU; the 25 November session completed feature extraction plus four CV
+campaigns in under six hours.
 
 ### Endpoints
 
