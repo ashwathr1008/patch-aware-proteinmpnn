@@ -36,16 +36,38 @@ IDENTITY_CHANNELS = 21  # one-hot of the placed residue, immediately after the s
 NESTING_CHANNEL = STATE_CHANNELS + IDENTITY_CHANNELS + 21  # log p(placed), if present
 
 
-def continuous_channels(width):
-    """Channels to standardise: the decoder state and every log-probability channel.
+def is_continuous(original):
+    """Whether an original channel index is continuous rather than part of the one-hot.
 
-    The 21-dim identity one-hot in between is left alone -- dividing a one-hot by its own
-    standard deviation amplifies rare amino acids whose variance is near zero and buys
-    nothing. Everything after it (the log-probability vector, log p(placed), entropy and the
-    margin) is continuous and is scaled.
+    Classification by original index, not by position. The identity one-hot occupies
+    channels 128..148 of the extracted tensor; everything below it is decoder state and
+    everything above it is a log-probability, an entropy or a margin. Deciding this from the
+    original index is what lets a column slice drop the state or the one-hot entirely and
+    still standardise the right columns.
     """
-    return (list(range(STATE_CHANNELS))
-            + list(range(STATE_CHANNELS + IDENTITY_CHANNELS, width)))
+    return not (STATE_CHANNELS <= original < STATE_CHANNELS + IDENTITY_CHANNELS)
+
+
+def continuous_channels(width, selection=None):
+    """Positions to standardise, in the (possibly sliced) tensor of this width.
+
+    The 21-dim identity one-hot is left alone -- dividing a one-hot by its own standard
+    deviation amplifies rare amino acids whose variance is near zero and buys nothing.
+    Everything else (the decoder state, the log-probability vector, log p(placed), entropy
+    and the margin) is continuous and is scaled.
+
+    `selection` is the list of ORIGINAL channel indices the tensor was sliced down to. With
+    it, positions are classified by where each channel came from, so an arbitrary slice --
+    the three summaries alone, the sequence block alone -- is handled correctly. Without it
+    the tensor is unsliced and position equals original index.
+    """
+    if selection is None:
+        return [c for c in range(width) if is_continuous(c)]
+    if len(selection) != width:
+        raise ValueError("selection of %d channels does not match width %d"
+                         % (len(selection), width))
+    return [position for position, original in enumerate(selection)
+            if is_continuous(original)]
 
 
 # The C152 arm: everything the 149-channel ablation had, plus the three scalar summaries but
@@ -57,8 +79,18 @@ def continuous_channels(width):
 # dropping 149:170 keeps the identity one-hot at 128:149 and lands the three summaries
 # immediately after it, exactly where a 152-wide tensor expects continuous channels to start.
 CHANNEL_SETS = {
+    # 149 + the three scalar summaries: is the gain sequence confidence or residue identity?
     "c152": (list(range(STATE_CHANNELS + IDENTITY_CHANNELS))
              + list(range(NESTING_CHANNEL, NESTING_CHANNEL + 3))),
+    # The three summaries ALONE -- no decoder state, no identity. c152 showed the summaries
+    # carry the whole 24-channel gain; this asks the harder question of whether the 128-dim
+    # decoder state contributes anything once they are present. If three channels match the
+    # frozen reference, the patch-aware readout is doing no work at all.
+    "s3": list(range(NESTING_CHANNEL, NESTING_CHANNEL + 3)),
+    # The whole sequence-conditioned block alone: the 21-dim log-probability vector plus the
+    # three summaries, still with no decoder state. Separates "the summaries suffice" from
+    # "anything sequence-conditioned suffices".
+    "s24": list(range(STATE_CHANNELS + IDENTITY_CHANNELS, NESTING_CHANNEL + 3)),
 }
 
 
@@ -87,13 +119,11 @@ def parse_channels(spec, width):
         raise ValueError("Channels must be strictly increasing and unique: %r" % spec)
     if channels[0] < 0 or channels[-1] >= width:
         raise ValueError("Channel selection %r outside a %d-channel tensor" % (spec, width))
-    if channels[:STATE_CHANNELS + IDENTITY_CHANNELS] != list(
-            range(STATE_CHANNELS + IDENTITY_CHANNELS)):
-        raise ValueError(
-            "A channel selection must keep the %d decoder-state and %d identity channels "
-            "first and in order; `continuous_channels` places the one-hot block by position, "
-            "so reordering or dropping them would standardise the wrong columns: %r"
-            % (STATE_CHANNELS, IDENTITY_CHANNELS, spec))
+    # No constraint on WHICH channels are kept any more: `continuous_channels` classifies
+    # them by original index, so dropping the decoder state or the one-hot is safe. The
+    # strictly-increasing and in-range checks above still stand, because the slice has to be
+    # order-preserving for `ChannelSlice` to be a view and for the selection to line up with
+    # the standardiser's positions.
     return channels
 
 
@@ -166,7 +196,9 @@ def fit_channel_standardizer(states, lengths, rows, max_length):
     """
     import numpy
     width = states.shape[2]
-    channels = numpy.asarray(continuous_channels(width))
+    # A ChannelSlice carries the original indices it kept; a raw mmap has none, and then
+    # position is the original index.
+    channels = numpy.asarray(continuous_channels(width, getattr(states, "channels", None)))
     used = sorted({r["row_a"] for r in rows} | {r["row_b"] for r in rows})
     sample = used[:: max(1, len(used) // 20000)]  # 20k arrangements is ample for the moments
     total = numpy.zeros(len(channels), dtype=numpy.float64)

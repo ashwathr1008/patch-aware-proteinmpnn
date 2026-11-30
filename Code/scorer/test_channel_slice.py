@@ -60,14 +60,70 @@ class ParseChannels(unittest.TestCase):
             with self.assertRaises(ValueError):
                 t3.parse_channels(spec, WIDTH)
 
-    def test_disturbing_the_state_or_identity_block_is_refused(self):
-        """The case that would silently standardise the wrong columns."""
-        for spec in ("0-127,170-172",        # identity one-hot dropped
-                     "1-148,170-172",        # state block truncated at the front
-                     "0-100,110-148,170-172"):  # a hole inside the protected prefix
-            with self.assertRaises(ValueError) as caught:
-                t3.parse_channels(spec, WIDTH)
-            self.assertIn("continuous_channels", str(caught.exception))
+    def test_s3_is_the_three_scalar_summaries_alone(self):
+        channels = t3.parse_channels("s3", WIDTH)
+        self.assertEqual(channels, [170, 171, 172])
+        self.assertEqual(channels, t3.parse_channels("170-172", WIDTH))
+
+    def test_s24_is_the_whole_sequence_conditioned_block(self):
+        channels = t3.parse_channels("s24", WIDTH)
+        self.assertEqual(channels, list(range(149, 173)))
+        self.assertEqual(len(channels), 24)
+
+    def test_dropping_the_state_or_identity_block_is_now_allowed(self):
+        """Previously refused, because the one-hot was located by position.
+
+        `continuous_channels` classifies by ORIGINAL index now, so these selections are
+        expressible and standardise correctly. The arms that answer whether the decoder
+        state contributes anything require exactly this.
+        """
+        for spec in ("0-127,170-172",           # identity one-hot dropped
+                     "1-148,170-172",           # state truncated at the front
+                     "0-100,110-148,170-172",   # a hole inside the old protected prefix
+                     "s3", "s24"):
+            channels = t3.parse_channels(spec, WIDTH)
+            self.assertTrue(channels, spec)
+
+
+class ClassifyByOriginalIndex(unittest.TestCase):
+    """The one-hot must be found by where a channel came from, not where it landed."""
+
+    def test_an_unsliced_tensor_classifies_by_position(self):
+        continuous = t3.continuous_channels(WIDTH)
+        self.assertEqual(continuous, list(range(128)) + list(range(149, 173)))
+        self.assertNotIn(128, continuous)
+        self.assertNotIn(148, continuous)
+
+    def test_the_summaries_alone_are_all_continuous(self):
+        """Three channels, all of them scaled; no one-hot survives the slice."""
+        selection = t3.CHANNEL_SETS["s3"]
+        self.assertEqual(t3.continuous_channels(len(selection), selection), [0, 1, 2])
+
+    def test_the_sequence_block_alone_is_all_continuous(self):
+        selection = t3.CHANNEL_SETS["s24"]
+        self.assertEqual(t3.continuous_channels(len(selection), selection),
+                         list(range(24)))
+
+    def test_the_one_hot_is_still_protected_when_it_survives_a_slice(self):
+        """Identity + the three summaries: positions 0..20 are one-hot, 21..23 are not."""
+        selection = list(range(128, 149)) + [170, 171, 172]
+        self.assertEqual(t3.continuous_channels(len(selection), selection), [21, 22, 23])
+
+    def test_a_selection_whose_length_disagrees_with_the_width_raises(self):
+        """Guards against passing the original width alongside a sliced selection."""
+        with self.assertRaises(ValueError):
+            t3.continuous_channels(WIDTH, t3.CHANNEL_SETS["s3"])
+
+    def test_dropping_the_state_shifts_the_one_hot_and_is_handled(self):
+        """The case the old positional rule got wrong.
+
+        Without the decoder state the one-hot sits at positions 0..20. A positional rule
+        would have scaled it and left the summaries raw -- plausible numbers, wrong model.
+        """
+        selection = t3.parse_channels("128-148,170-172", WIDTH)
+        continuous = t3.continuous_channels(len(selection), selection)
+        self.assertEqual(continuous, [21, 22, 23])
+        self.assertFalse(set(continuous) & set(range(21)))
 
 
 class Invariant(unittest.TestCase):
@@ -77,7 +133,7 @@ class Invariant(unittest.TestCase):
         That is the whole reason C152 drops a *contiguous* block after the one-hot rather
         than, say, the entropy channel: the invariant has to survive the slice.
         """
-        continuous = t3.continuous_channels(len(C152))
+        continuous = t3.continuous_channels(len(C152), C152)
         self.assertEqual(continuous, list(range(128)) + [149, 150, 151])
         one_hot = [c for c in range(len(C152)) if c not in set(continuous)]
         self.assertEqual(one_hot, list(range(128, 149)))
