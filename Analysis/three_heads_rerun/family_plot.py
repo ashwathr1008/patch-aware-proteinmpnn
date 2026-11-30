@@ -52,6 +52,15 @@ def load(path):
     return rows
 
 
+def mae_of(rows, q):
+    """Pair-weighted MAE in kcal/mol. Lower is better, so differences invert in sign."""
+    return statistics.fmean(abs(value - row["d"]) for row, value in zip(rows, q))
+
+
+def zero_mae_of(rows):
+    return statistics.fmean(abs(row["d"]) for row in rows)
+
+
 def accuracy_of(rows, q):
     """Tie-aware sign accuracy, averaged within parent then over parents."""
     by_parent = defaultdict(list)
@@ -64,8 +73,16 @@ def accuracy_of(rows, q):
     return statistics.fmean(statistics.fmean(v) for v in by_parent.values())
 
 
-def per_family(rows):
-    """Everything a row of the figure needs, per family."""
+def per_family(rows, metric="accuracy"):
+    """Everything a row of the figure needs, per family.
+
+    For `accuracy` the reference is frozen ProteinMPNN and larger is better. For `mae` the
+    reference is the zero-ddG predictor and SMALLER is better, so the figure plots the
+    reference minus the head rather than the head minus the reference -- keeping "right is
+    better" true in both panels. Flipping one and not the other is the obvious way to get a
+    figure that is exactly backwards while looking fine.
+    """
+    score = mae_of if metric == "mae" else accuracy_of
     families = sorted({r["family"] for r in rows})
     out = {}
     for family in families:
@@ -75,18 +92,34 @@ def per_family(rows):
         entry = {"family": family,
                  "parents": len({r["domain"] for r in members}),
                  "pairs": len({r["contrast_id"] for r in members}),
-                 "frozen": accuracy_of(frozen_rows, [r["q_frozen"] for r in frozen_rows]),
+                 "frozen": (zero_mae_of(frozen_rows) if metric == "mae"
+                            else accuracy_of(frozen_rows,
+                                             [r["q_frozen"] for r in frozen_rows])),
                  "by_head": {}, "by_seed": defaultdict(dict)}
         for head in HEADS:
             per_seed = {}
             for seed in sorted({r["seed"] for r in members}):
                 picked = [r for r in members if r["head"] == head and r["seed"] == seed]
-                per_seed[seed] = accuracy_of(picked, [r["q_learned"] for r in picked])
+                per_seed[seed] = score(picked, [r["q_learned"] for r in picked])
             entry["by_head"][head] = statistics.fmean(per_seed.values())
             for seed, value in per_seed.items():
                 entry["by_seed"][seed][head] = value
         out[family] = entry
     return out
+
+
+def gain(entry, head, metric):
+    """Head versus its reference, signed so that positive always means better."""
+    if metric == "mae":
+        return entry["frozen"] - entry["by_head"][head]
+    return entry["by_head"][head] - entry["frozen"]
+
+
+def locality(entry, metric, seed=None):
+    """local_mean versus whole_chain_mean, signed so positive always favours locality."""
+    source = entry["by_seed"][seed] if seed is not None else entry["by_head"]
+    delta = source["local_mean"] - source["whole_chain_mean"]
+    return -delta if metric == "mae" else delta
 
 
 def bootstrap(values, draws, seed):
@@ -103,7 +136,7 @@ def bootstrap(values, draws, seed):
     return statistics.fmean(values.values()), lo, hi
 
 
-def draw(table, order, overall, out_stem, title):
+def draw(table, order, overall, out_stem, title, metric="accuracy"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -121,8 +154,8 @@ def draw(table, order, overall, out_stem, title):
     spread = []
     for family in order:
         entry = table[family]
-        spread.append(entry["by_head"]["local_mean"] - entry["frozen"])
-        spread.append(entry["by_head"]["whole_chain_mean"] - entry["frozen"])
+        spread.append(gain(entry, "local_mean", metric))
+        spread.append(gain(entry, "whole_chain_mean", metric))
     spread += list(overall["local_minus_frozen"][1:])
     low, high = min(spread), max(spread)
     pad = 0.08 * (high - low)
@@ -140,8 +173,8 @@ def draw(table, order, overall, out_stem, title):
     for family in order:
         y = positions[family]
         entry = table[family]
-        a = entry["by_head"]["local_mean"] - entry["frozen"]
-        b = entry["by_head"]["whole_chain_mean"] - entry["frozen"]
+        a = gain(entry, "local_mean", metric)
+        b = gain(entry, "whole_chain_mean", metric)
         left.plot([b, a], [y, y], color=GRID, linewidth=2.0, zorder=2,
                   solid_capstyle="round")
         left.scatter([b], [y], s=64, color=ORANGE, marker="s", zorder=3,
@@ -149,14 +182,15 @@ def draw(table, order, overall, out_stem, title):
         left.scatter([a], [y], s=78, color=BLUE, marker="o", zorder=4,
                      edgecolors="white", linewidths=1.0)
         # Absolute accuracies as text: a +2 pp gain reads differently at 55% than at 84%.
-        left.text(high + pad * 1.9, y, "frozen %.0f%%   n=%d   %d parent%s"
-                  % (100 * entry["frozen"], entry["pairs"], entry["parents"],
+        reference = ("zero %.2f" % entry["frozen"] if metric == "mae"
+                     else "frozen %.0f%%" % (100 * entry["frozen"]))
+        left.text(high + pad * 1.9, y, "%s   n=%d   %d parent%s"
+                  % (reference, entry["pairs"], entry["parents"],
                      "" if entry["parents"] == 1 else "s"),
                   ha="left", va="center", fontsize=7.5, color=MUTED)
 
         seeds = sorted(entry["by_seed"])
-        marks = [entry["by_seed"][s]["local_mean"] - entry["by_seed"][s]["whole_chain_mean"]
-                 for s in seeds]
+        marks = [locality(entry, metric, s) for s in seeds]
         right.scatter(marks, [y] * len(marks), s=26, facecolors="none",
                       edgecolors=MUTED, linewidths=1.0, zorder=3)
         right.scatter([statistics.fmean(marks)], [y], s=78, color=BLUE, marker="o",
@@ -182,9 +216,12 @@ def draw(table, order, overall, out_stem, title):
     left.set_ylim(-0.7, rows + 0.7)
     left.set_xlim(low - pad, gutter)
     left.set_xticks([t for t in left.get_xticks() if low - pad <= t <= high + pad])
-    left.set_xlabel("accuracy minus frozen ProteinMPNN", fontsize=9, color=MUTED)
-    right.set_xlabel("local_mean minus whole_chain_mean", fontsize=9, color=MUTED)
-    left.set_title("A   each head against frozen", fontsize=10, color=INK, loc="left")
+    left.set_xlabel("MAE improvement over the zero-ddG predictor, kcal/mol"
+                    if metric == "mae" else "accuracy minus frozen ProteinMPNN",
+                    fontsize=9, color=MUTED)
+    right.set_xlabel("locality gain (positive favours local_mean)", fontsize=9, color=MUTED)
+    left.set_title("A   each head against its reference" if metric == "mae"
+                   else "A   each head against frozen", fontsize=10, color=INK, loc="left")
     right.set_title("B   locality effect, by seed", fontsize=10, color=INK, loc="left")
 
     handles = [
@@ -211,23 +248,22 @@ def main():
     parser.add_argument("--small", type=Path, help="small-pool run, for the companion table")
     parser.add_argument("--out", required=True, type=Path, help="output stem")
     parser.add_argument("--title", default="Per-family effects on the held-out swaps")
+    parser.add_argument("--metric", choices=("accuracy", "mae"), default="accuracy")
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
-    table = per_family(load(args.full / "predictions.csv"))
-    order = sorted(table, key=lambda f: table[f]["by_head"]["local_mean"] - table[f]["frozen"],
-                   reverse=True)
+    metric = args.metric
+    table = per_family(load(args.full / "predictions.csv"), metric)
+    order = sorted(table, key=lambda f: gain(table[f], "local_mean", metric), reverse=True)
     overall = {
         "local_minus_frozen": bootstrap(
-            {f: table[f]["by_head"]["local_mean"] - table[f]["frozen"] for f in table},
-            args.draws, args.seed),
+            {f: gain(table[f], "local_mean", metric) for f in table}, args.draws, args.seed),
         "whole_minus_frozen": bootstrap(
-            {f: table[f]["by_head"]["whole_chain_mean"] - table[f]["frozen"] for f in table},
+            {f: gain(table[f], "whole_chain_mean", metric) for f in table},
             args.draws, args.seed),
         "local_minus_whole": bootstrap(
-            {f: table[f]["by_head"]["local_mean"] - table[f]["by_head"]["whole_chain_mean"]
-             for f in table}, args.draws, args.seed),
+            {f: locality(table[f], metric) for f in table}, args.draws, args.seed),
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -246,28 +282,29 @@ def main():
                       "frozen_accuracy": e["frozen"],
                       "local_mean_accuracy": e["by_head"]["local_mean"],
                       "whole_chain_mean_accuracy": e["by_head"]["whole_chain_mean"],
-                      "local_minus_frozen": e["by_head"]["local_mean"] - e["frozen"],
-                      "whole_minus_frozen": e["by_head"]["whole_chain_mean"] - e["frozen"],
-                      "local_minus_whole": (e["by_head"]["local_mean"]
-                                            - e["by_head"]["whole_chain_mean"])}
+                      "local_minus_frozen": gain(e, "local_mean", metric),
+                      "whole_minus_frozen": gain(e, "whole_chain_mean", metric),
+                      "local_minus_whole": locality(e, metric)}
             for s in seeds:
-                record["local_minus_whole_seed_%d" % s] = (e["by_seed"][s]["local_mean"]
-                                                           - e["by_seed"][s]["whole_chain_mean"])
+                record["local_minus_whole_seed_%d" % s] = locality(e, metric, s)
             writer.writerow(record)
 
-    summary = {"overall": {k: {"mean": v[0], "ci95": [v[1], v[2]]}
+    summary = {"metric": metric, "overall": {k: {"mean": v[0], "ci95": [v[1], v[2]]}
                            for k, v in overall.items()},
                "families": len(table), "draws": args.draws}
     if args.small:
-        other = per_family(load(args.small / "predictions.csv"))
+        other = per_family(load(args.small / "predictions.csv"), metric)
         summary["small_to_full_gain"] = {
             head: bootstrap({f: table[f]["by_head"][head] - other[f]["by_head"][head]
                              for f in table if f in other}, args.draws, args.seed)[0]
             for head in HEADS}
+        if metric == "mae":
+            summary["small_to_full_gain"] = {h: -v for h, v
+                                             in summary["small_to_full_gain"].items()}
     Path(str(args.out) + ".json").write_text(json.dumps(summary, indent=2) + "\n",
                                              encoding="utf-8")
 
-    draw(table, order, overall, str(args.out), args.title)
+    draw(table, order, overall, str(args.out), args.title, metric)
     print("families: %d" % len(table))
     for key, (mean, lo, hi) in overall.items():
         print("  %-20s %+.4f  CI95 [%+.4f, %+.4f]" % (key, mean, lo, hi))
