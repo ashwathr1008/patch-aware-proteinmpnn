@@ -48,6 +48,78 @@ def continuous_channels(width):
             + list(range(STATE_CHANNELS + IDENTITY_CHANNELS, width)))
 
 
+# The C152 arm: everything the 149-channel ablation had, plus the three scalar summaries but
+# not the 21-dim amino-acid log-probability vector. If the summaries alone recover most of the
+# 173-vs-149 gain, the gain is about sequence confidence rather than about which residue the
+# model preferred -- a much simpler story, and a much cheaper feature set.
+#
+# This slice is chosen so the layout invariant `continuous_channels` depends on still holds:
+# dropping 149:170 keeps the identity one-hot at 128:149 and lands the three summaries
+# immediately after it, exactly where a 152-wide tensor expects continuous channels to start.
+CHANNEL_SETS = {
+    "c152": (list(range(STATE_CHANNELS + IDENTITY_CHANNELS))
+             + list(range(NESTING_CHANNEL, NESTING_CHANNEL + 3))),
+}
+
+
+def parse_channels(spec, width):
+    """A named channel set, or an explicit `0-148,170-172` style list.
+
+    Validated hard rather than clipped. A silently truncated or reordered channel list would
+    still train and still publish plausible numbers, while standardising the wrong columns.
+    """
+    if spec in CHANNEL_SETS:
+        channels = list(CHANNEL_SETS[spec])
+    else:
+        channels = []
+        for part in spec.split(","):
+            part = part.strip()
+            if not part:
+                continue
+            if "-" in part.lstrip("-"):
+                start, stop = part.split("-", 1)
+                channels.extend(range(int(start), int(stop) + 1))
+            else:
+                channels.append(int(part))
+    if not channels:
+        raise ValueError("Empty channel selection: %r" % spec)
+    if sorted(channels) != channels or len(set(channels)) != len(channels):
+        raise ValueError("Channels must be strictly increasing and unique: %r" % spec)
+    if channels[0] < 0 or channels[-1] >= width:
+        raise ValueError("Channel selection %r outside a %d-channel tensor" % (spec, width))
+    if channels[:STATE_CHANNELS + IDENTITY_CHANNELS] != list(
+            range(STATE_CHANNELS + IDENTITY_CHANNELS)):
+        raise ValueError(
+            "A channel selection must keep the %d decoder-state and %d identity channels "
+            "first and in order; `continuous_channels` places the one-hot block by position, "
+            "so reordering or dropping them would standardise the wrong columns: %r"
+            % (STATE_CHANNELS, IDENTITY_CHANNELS, spec))
+    return channels
+
+
+class ChannelSlice:
+    """A read-only, column-sliced view of the arrangement tensor.
+
+    Presented as a view rather than applied at each use site so that everything downstream --
+    `fit_channel_standardizer`, `gather`, `DeviceCache`, `head.build` via `states.shape[2]` --
+    sees a tensor of the sliced width and needs no knowledge of the slice. The three indexing
+    forms the driver uses (a scalar arrangement, a `[row, :length, :]` block, and a
+    `[start:stop]` chunk) all pass through.
+    """
+
+    def __init__(self, states, channels):
+        self.states = states
+        self.channels = list(channels)
+        self.shape = (states.shape[0], states.shape[1], len(self.channels))
+
+    def __len__(self):
+        return self.shape[0]
+
+    def __getitem__(self, key):
+        import numpy
+        return numpy.asarray(self.states[key])[..., self.channels]
+
+
 def load_cohort(states_path, lengths_path, contrasts_path, frozen_path, resolved_only=True):
     import numpy
     states = numpy.load(states_path, mmap_mode="r")
@@ -300,6 +372,9 @@ def run(args):
     device = "cuda" if (args.device != "cpu" and torch.cuda.is_available()) else "cpu"
     states, lengths, rows = load_cohort(args.states, args.lengths, args.contrasts,
                                         args.frozen)
+    if args.channels:
+        channels = parse_channels(args.channels, states.shape[2])
+        states = ChannelSlice(states, channels)
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     heads = [h for h in args.heads.split(",") if h.strip()]
     for name in heads:
@@ -315,6 +390,7 @@ def run(args):
     print(json.dumps({"device": device, "resident": bool(cache),
                       "arrangements": int(states.shape[0]),
                       "channels": int(states.shape[2]),
+                      "channel_selection": args.channels or None,
                       "cohort_contrasts": len(rows)}), flush=True)
 
     folds = args.folds if args.folds > 1 else 1
@@ -465,6 +541,10 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--bootstrap-seed", type=int, default=7)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--channels", default="",
+                        help="column-slice the feature tensor: a named set (%s) or an "
+                             "explicit list like 0-148,170-172"
+                             % ",".join(sorted(CHANNEL_SETS)))
     parser.add_argument("--resident", choices=("auto", "on", "off"), default="auto",
                         help="hold the feature tensor and pooling masks on the device; "
                              "auto means on for cuda, off for cpu")
