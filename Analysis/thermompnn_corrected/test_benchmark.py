@@ -3,6 +3,7 @@ import unittest
 
 from bench_common import mutations
 from infer_cpu import predict_model
+from evaluate_thermo import validate_native
 
 
 class FakeModel:
@@ -31,6 +32,27 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(values[0]["prediction"], 2.)
         self.assertEqual(failed[0]["pair_id"], "unsupported")
         self.assertNotIn("prediction", failed[0])
+
+    def test_native_anchoring_and_truth_guard(self):
+        truth = {"p": dict(parent_id="parent", target=2.)}
+        rows = [dict(mode=mode, pair_id="p", parent_id="parent", member=1, target=2.,
+                     reference_anchor_ddg=1., variant_anchor_ddg=3., prediction=2.) for mode in ("epistatic", "additive")]
+        values, failed = validate_native(rows, [], truth)
+        self.assertEqual(values["epistatic"]["p"], 2.)
+        rows[0]["prediction"] = -2.
+        with self.assertRaisesRegex(ValueError, "anchored subtraction"):
+            validate_native(rows, [], truth)
+        rows[0]["prediction"], rows[0]["target"] = 2., 999.
+        with self.assertRaisesRegex(ValueError, "experimental target"):
+            validate_native(rows, [], truth)
+
+    def test_failed_predictions_not_imputed(self):
+        truth = {"p": dict(parent_id="parent", target=0.)}
+        failures = [dict(mode=mode, pair_id="p", parent_id="parent", reason="unsupported") for mode in ("epistatic", "additive")]
+        values, failed = validate_native([], failures, truth)
+        self.assertEqual(values, {"epistatic": {}, "additive": {}})
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            validate_native([], failures[:1], truth)
 
 
 if __name__ == "__main__":

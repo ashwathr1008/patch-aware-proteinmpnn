@@ -1,0 +1,34 @@
+{
+  "status": "published_corrected_thermompnn_results_verified",
+  "cohorts": {
+    "full": 1500,
+    "screened": 885
+  },
+  "primary_contrast": [
+    {
+      "cohort": "full",
+      "left": "ours_full/swap/regression/whole_chain_mean",
+      "right": "thermompnn_d_epistatic_m1",
+      "primary": true,
+      "metric": "pair_weighted_mae",
+      "difference": 0.048829639878325004,
+      "interval_95_percentile": [
+        0.006734315649099035,
+        0.108120854842966
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 1500,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    }
+  ],
+  "parity_passed": true,
+  "overlap_status": "complete_with_checkpoint_provenance_gap"
+}

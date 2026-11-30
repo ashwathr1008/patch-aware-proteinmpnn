@@ -22,6 +22,11 @@ swaps. There is no uncertainty filtering in this extension. The test set has
 match the separate resolved experiment, but these six local heads are trained
 on the full swap cohort with the original regression protocol.
 
+Here, “full” or “all-measured” refers to the original corrected 40,492-pair
+training cohort before uncertainty screening. It does not mean using every
+row in the raw MegaScale release; the mixed arm remains matched in training
+count to the swap arm.
+
 The six original whole-chain checkpoint bytes, selected epochs, and prediction
 values must remain identical. Reuse requires source dataset/configuration/hash
 checks and training/validation inference parity before selection. All six new

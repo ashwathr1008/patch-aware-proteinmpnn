@@ -1,5 +1,13 @@
 # Common swap benchmark: our heads and ThermoMPNN-D
 
+**November 29 follow-up:** this folder preserves the earlier 23-parent benchmark.
+The separate [corrected-cohort comparison](../thermompnn_corrected/README.md)
+evaluates the fixed released models on the corrected 21-parent test cohort.
+Its [overlap audit](../thermompnn_overlap/README.md) finds every corrected test
+parent in the authors' published training/validation partitions, while exact
+checkpoint-specific membership remains unverified. That audit covers the
+corrected cohort; it does not certify the complete older cohort below.
+
 ## Goal and current status
 
 Compare predictions against **experimental DDG**, on identical composition-preserving sequence pairs and reference backbones. ThermoMPNN-D predictions are a baseline, not experimental ground truth. This folder includes a CPU-only native-model loader and parent-anchored adapter. Both the smoke check and full member-1 run completed without failures; the full run covers 1,500 pairs per mode in 351.55 seconds. The checkpoint-specific overlap audit is still outstanding, so all comparisons remain descriptive. No ThermoMPNN retraining has been performed.

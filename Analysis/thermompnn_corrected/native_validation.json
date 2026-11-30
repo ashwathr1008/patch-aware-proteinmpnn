@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "tests": 5,
+  "elapsed_seconds": 6.247,
+  "source": "Analysis/comparison/test_cpu_adapter.py",
+  "source_sha256": "7b8098824968bdf142ba30066295e89d2130f4f83a9fa641031bb97bb1231c2c",
+  "adapter_sha256": "0cfb1b4fead1bfedd4727bcf736bdaf44b64e4abd96122c193e6ecac96751f43",
+  "execution": "Existing five real-checkpoint tests executed successfully by coordinating agent before corrected benchmark inference.",
+  "torch_version": "2.7.0+cu128",
+  "execution_device": "cpu",
+  "checks": [
+    "official double-mutant fast helper parity",
+    "official single-mutant table parity",
+    "zero/single/double alignment and frozen CPU",
+    "pair reversal, label independence and batch invariance",
+    "native forwards do not read label placeholder"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run_directory": "results/member1_full",
+  "files": {
+    "protocol.json": "fd8bbdaef10c6309fba82e7915eb0f6ebd1c3ee9abf49b8d8dd832df6e00ffe8",
+    "inputs/manifest.json": "48bf741cecd89a9f10989efa7cbbdc9a7bbb8607905f5dcb8f7cdef75b580cb8",
+    "inputs/head_results_manifest.json": "2b4de67956e2aa4d2fc60070edd0a29b1823106397226554bbe62e69ba8a1e85",
+    "overlap_snapshot.json": "765dcf51e25aa8bb037b70e2066f07af6b2eb341248d3d439dff58eb3ec0d02e",
+    "native_validation.json": "364d7e46d2a5f89cd31e855ea82504f30581df8075665fbc81f8e7d78ae8a243",
+    "results/member1_full/run_record.json": "558a5b4917dd7882f049a38d9420d6a428729e03f28da18c06f492bbff22d45e",
+    "results/member1_full/predictions.csv": "ce01ecdedc8bf92de0ebde751bfe48d161359e9181e4bc658d27b1c47ec74d87",
+    "results/member1_full/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "overlap_source": {
+    "source": "Analysis/thermompnn_overlap/summary.json",
+    "sha256": "765dcf51e25aa8bb037b70e2066f07af6b2eb341248d3d439dff58eb3ec0d02e"
+  },
+  "code_sha256": {
+    "bench_common.py": "ecd38a6348fc2234365a088ad807f061597c1c88bc410bab9837e14ff03bae7d",
+    "prepare_inputs.py": "32a9f993b5d0b0a089dc0fdf842786ab7ce18cf6e691241b613571d00077c4a2",
+    "infer_cpu.py": "80d254f5c900d52a16cdd0287e93e8aee185f7220dec6e3cb46e75005bdb39d2",
+    "evaluate_thermo.py": "ef19e830e4c8ce23c9fd748cdf4323fbf935392402d120c15ae8734b6ef8a44d",
+    "publish_results.py": "986936aee0eee9b0da8979c338e86ef36ef42d4f7e2c5e8eb22042f097d89a2c",
+    "verify_published.py": "ee09fcfef25a62bd1d267fbe38ee1003e1fd629ccfc76bee25724cfb9da231e4"
+  },
+  "shared_metric_sha256": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67",
+  "preserved_head_results": "Analysis/full_local_heads and Analysis/local_heads; all source hashes verified and files unchanged.",
+  "requirements": "Python standard library and committed benchmark/prior result tables only; no checkpoints, Torch, vendor checkout or full dataset required for verification."
+}

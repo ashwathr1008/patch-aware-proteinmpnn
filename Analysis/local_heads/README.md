@@ -19,6 +19,13 @@ compares both model architecture and training objective on this common subset.
 | Local attention on swaps | Allow those local residues to attend to one another before averaging | 26,408 swaps |
 | Whole-chain mean on mixed data | Use an equal-size mixture of eligible mutation comparisons from the same training parents | 26,408 comparisons, including 6,347 swaps |
 
+The eligible screened mixed-training pool contained **111,900 pairs**. It was
+sampled to match the **26,408** eligible screened swap-training pairs, so the
+swap-versus-mixed comparison changes training composition at a fixed sample
+count. These are controlled comparisons, not runs using every available mixed
+example. The separate all-measured regression comparison uses **40,492**
+training pairs per configuration.
+
 Each configuration is fitted with MSE regression and with the ranking protocol,
 using seeds 137, 271, and 409. All 24 fits use exactly the same 952 validation
 swaps and 885 test swaps. The test subset contains 20 parents, eight HSSP

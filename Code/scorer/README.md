@@ -238,8 +238,13 @@ contains 21 parents in eight components. These counts are verified in
 The earlier 10k benchmark used different examples and partitions. A historical
 numerical comparison is useful, but it is not a controlled before/after estimate
 of the effect of fixing leakage. The expanded local-head experiment below keeps
-these all-measured results as a separate baseline. A checkpoint-specific
-ThermoMPNN-D overlap audit remains separate.
+these all-measured results as a separate baseline. The separate
+[corrected ThermoMPNN-D benchmark](../../Analysis/thermompnn_corrected/README.md)
+now includes a [checkpoint and overlap audit](../../Analysis/thermompnn_overlap/README.md).
+All 21 corrected test-parent sequences occur in the authors' published training
+or validation partitions. Exact released-checkpoint membership remains
+unverified, so those baseline results are descriptive rather than clean
+external validation.
 
 The six November 28 fits and held-out evaluations are complete. All runs selected
 epoch 1 and stopped at epoch 9. Independently recomputed test MAE (mean plus/minus
@@ -266,6 +271,14 @@ The publication manifest records hashes of these tables and their local source
 artifacts. Published report paths are relative to the repository. Original local
 run records remain unchanged. Model checkpoints, full prepared manifests, and
 the feature cache are excluded from Git under the repository's storage policy.
+
+The separate [thirty-epoch duration check](../../Analysis/training_duration/README.md)
+resumes these six trajectories from their original epoch-nine optimizer/RNG
+states and runs through epoch 30 with early stopping disabled. It keeps the
+original data and optimizer settings, selects on the same validation set, and
+does not score the test set. The linked report contains all curves, checkpoint
+choices, source hashes, and reproduction commands; raw continuation checkpoints
+remain under `Results/family-duration-20261129/`.
 
 ## Matched local heads with ranking and regression
 

@@ -6,13 +6,21 @@ Course project for 02-741 Generative AI for Biomedicine, Fall 2026.
 
 We investigate whether explicitly scoring local arrangements of residues on protein surfaces adds useful information beyond amino-acid composition and frozen ProteinMPNN. The eventual motivation is improved developability while preserving structural and functional compatibility. Native-versus-permuted patches provide compatibility controls; they are not measured aggregation labels.
 
-## Stability comparisons — November 28
+## Stability comparisons — November 28–29
 
 The corrected family split supports three linked result bundles:
 
 - [Original corrected whole-chain comparison](Analysis/family_retraining/summary.json): six completed all-measured swap-only/mixed regression fits. Mean test MAE is 0.549/0.609 kcal/mol on the same 1,500 swaps.
 - [Matched ranking and regression](Analysis/local_heads/README.md): all 24 fits and the validation control are complete. The validation-selected ranking head scored 72.43% on test versus 74.61% for frozen ProteinMPNN; the uncertainty interval includes no difference.
 - [All-measured local-head extension](Analysis/full_local_heads/README.md): all six new local fits are complete alongside the six unchanged whole-chain fits, evaluated on the original 1,500 test swaps. Local-mean MAE is 0.542 versus 0.549 for swap-trained whole-chain; the paired interval includes no difference. Whole-chain remains the validation-selected readout.
+
+The [corrected ThermoMPNN comparison](Analysis/thermompnn_corrected/README.md)
+adds fixed released member-1 predictions on both test cohorts. ThermoMPNN-D's
+full-cohort MAE is 0.500 versus 0.549 for the selected whole-chain head, but the
+[overlap audit](Analysis/thermompnn_overlap/README.md) finds all 21 parent
+sequences in published training/validation partitions. Exact checkpoint
+membership remains unverified; this is a descriptive comparison rather than
+clean external validation.
 
 The two cohorts are reported separately. [Training and reproduction instructions](Code/scorer/README.md)
 and the result bundles retain configurations, audits, per-pair predictions and

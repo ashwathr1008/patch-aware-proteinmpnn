@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-29",
+  "status": "complete_with_checkpoint_provenance_gap",
+  "official_source_revision": "df9a75aaddb674a7c4c193005031fc0536d325fb",
+  "checkpoint_specific_membership": "unverified",
+  "unseen_protein_claim_supported": false,
+  "inference_or_training_performed": false,
+  "published_archive": {
+    "url": "https://zenodo.org/records/13345274/files/Megascale.tar.gz?download=1",
+    "md5": "935d9c165f80431d3f5fdacbe01b95da",
+    "members": [
+      {
+        "name": "Megascale/NOTE.txt",
+        "bytes": 2084,
+        "sha256": "02694526fe635fe9e0dff62ce241d37f796e52b2dbae5483598b2bc9102b1980"
+      },
+      {
+        "name": "Megascale/compile.py",
+        "bytes": 2407,
+        "sha256": "bf2319fd2ab13a4665b1419a9e74241751da32d9d77ba44455ef82d4202fdfda"
+      },
+      {
+        "name": "Megascale/splits.pkl",
+        "bytes": 19850,
+        "sha256": "6477700cddc997c0c764d4036bce56eacc19a187c627a346c1053db6a34450a0"
+      },
+      {
+        "name": "Megascale/csv/Megascale-S-full.csv",
+        "bytes": 26441813,
+        "sha256": "f937c58e4607ff3bde54a25745968bb123a0a4a01140a87e44c42d612ef6c65e"
+      },
+      {
+        "name": "Megascale/csv/Megascale-D-train.csv",
+        "bytes": 11281487,
+        "sha256": "83eb681d2e61e728620276984d0b9e1ab372be808295c12cff24dd74f9d25f3e"
+      },
+      {
+        "name": "Megascale/csv/Megascale-D-val.csv",
+        "bytes": 1376122,
+        "sha256": "05d84384a3bfaf1d17e48d8da1334c1c3babdeeaf24940e3a57c796740f82cc5"
+      },
+      {
+        "name": "Megascale/csv/Megascale-D-test.csv",
+        "bytes": 2513861,
+        "sha256": "a0738d3e2039ff31f55a85543173c82235b28eb8848e6af75b0c3e72b16e0174"
+      }
+    ]
+  },
+  "source_artifacts": [
+    {
+      "path": "Analysis/thermompnn_corrected/inputs/common_test_pairs.csv",
+      "sha256": "49f0613731327a0137c1d7f1419bfe7e7b17e5c3fcd7ab6e653d42662ae2ac54",
+      "bytes": 473942
+    },
+    {
+      "path": "Analysis/thermompnn_corrected/inputs/parents.json",
+      "sha256": "b967859c7898c10661105528a13ebbcb3cc249f90fb4c478a7bd7df213430463",
+      "bytes": 191613
+    },
+    {
+      "path": "Data/raw/megascale/Processed_K50_dG_datasets.zip",
+      "sha256": "e1c52e14d27b18b846cd87c719eb3f3adae6f736e700962bb7da82fd031488e9",
+      "bytes": 1013678473
+    },
+    {
+      "path": "Runs/thermompnn-overlap-20261129/Megascale.tar.gz",
+      "sha256": "4adfc26c7fdda627e948c423da2159c212c0d580fdbf656f096e67a13b3c7fe9",
+      "bytes": 34418203
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/README.md",
+      "sha256": "f5162d54ab5afe12d280c7db7a2fa87d8b5ee9b6e43fed3f34b273ced5116051",
+      "bytes": 5105
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/examples/configs/train_single.yaml",
+      "sha256": "45246caf2959e6130f84a957861f5f6e21988b08443a4a4dc30aadc22107af9f",
+      "bytes": 474
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/examples/configs/train_epistatic.yaml",
+      "sha256": "ebe6b7586039fe2dd24c2366af8a7dcf25bb7185f447c4052992bb285a634584",
+      "bytes": 584
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/examples/configs/local.yaml",
+      "sha256": "308bc77ad3d073f42fed9fd29dcbb260b5a75de16e6241383c6e0f90fba27259",
+      "bytes": 884
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/thermompnn/train_thermompnn.py",
+      "sha256": "004ede33ea68fbe7f7661e80e193b3e6749d24cdfe306bcb80368c6fa649c2ac",
+      "bytes": 5375
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/thermompnn/datasets/v2_datasets.py",
+      "sha256": "8796b33957da760e40c9d24705c3d46a48027806ce4458aafe123d42e32e7445",
+      "bytes": 49003
+    },
+    {
+      "path": "Runs/vendor/ThermoMPNN-D/thermompnn/parsers.py",
+      "sha256": "7c3449222dd763ec93045d9d5c23027d31185c1e72344d6ee725237c2a20357e",
+      "bytes": 366
+    },
+    {
+      "path": "Analysis/thermompnn_overlap/audit.py",
+      "sha256": "7efd8774723a9f5cebe33a9fe122536765ba453aa822940472edfae5ee76b1c7",
+      "bytes": 24929
+    }
+  ],
+  "checkpoint_metadata": "checkpoint_metadata.json",
+  "source_raw_csv": {
+    "member": "Processed_K50_dG_datasets/Tsuboyama2023_Dataset2_Dataset3_20230416.csv",
+    "uncompressed_bytes": 697658024,
+    "crc32": "9ac87977"
+  },
+  "endpoint_match_definition": "Exact full amino-acid sequence and parent identifier; mutant records and wild-type parent anchors are counted separately. No predicted values enter this audit.",
+  "conditional_recipe_exposure": "Raw single records are candidates for additive direct supervision and epistatic augmentation anchors; raw native-double records are candidates for epistatic direct supervision. Hidden-single encodings can make these categories overlap. Candidate availability is not checkpoint-certified membership.",
+  "published_split_parent_counts": {
+    "train": 239,
+    "val": 31,
+    "test": 28,
+    "train_s669": 232,
+    "cv_train_0": 188,
+    "cv_val_0": 59,
+    "cv_test_0": 51,
+    "cv_train_1": 176,
+    "cv_val_1": 63,
+    "cv_test_1": 59,
+    "cv_train_2": 172,
+    "cv_val_2": 63,
+    "cv_test_2": 63,
+    "cv_train_3": 173,
+    "cv_val_3": 62,
+    "cv_test_3": 63,
+    "cv_train_4": 185,
+    "cv_val_4": 51,
+    "cv_test_4": 62,
+    "train_aug": 37,
+    "train_ptmul": 210,
+    "test_cdna2": 18,
+    "train_cdna": 116,
+    "de_novo_aug": 39
+  },
+  "published_table_counts": {
+    "Megascale-S-full": {
+      "rows": 271231,
+      "parents": 298,
+      "split_rows": {
+        "train": 215731,
+        "train_ptmul": 186617,
+        "val": 27328,
+        "test": 28172
+      }
+    },
+    "Megascale-D-train": {
+      "rows": 85253,
+      "parents": 90,
+      "split_rows": {
+        "train": 85253,
+        "train_ptmul": 85253,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "Megascale-D-val": {
+      "rows": 10282,
+      "parents": 17,
+      "split_rows": {
+        "train": 0,
+        "train_ptmul": 0,
+        "val": 10282,
+        "test": 0
+      }
+    },
+    "Megascale-D-test": {
+      "rows": 18574,
+      "parents": 20,
+      "split_rows": {
+        "train": 0,
+        "train_ptmul": 0,
+        "val": 0,
+        "test": 18574
+      }
+    }
+  },
+  "raw_recipe_counts": {
+    "train": {
+      "single_before_dedup": 215731,
+      "double_before_dedup": 118632,
+      "double_pinned_after_dedup": 115501,
+      "double_both_sites_changed_after_dedup": 109280,
+      "additive_batches_256": 843,
+      "epistatic_pinned_rows": 331232,
+      "epistatic_pinned_batches_256": 1294,
+      "epistatic_no_dedup_rows": 334363,
+      "epistatic_no_dedup_batches_256": 1307
+    },
+    "train_ptmul": {
+      "single_before_dedup": 186617,
+      "double_before_dedup": 91841,
+      "double_pinned_after_dedup": 90073,
+      "double_both_sites_changed_after_dedup": 85253,
+      "additive_batches_256": 729,
+      "epistatic_pinned_rows": 276690,
+      "epistatic_pinned_batches_256": 1081,
+      "epistatic_no_dedup_rows": 278458,
+      "epistatic_no_dedup_batches_256": 1088
+    },
+    "val": {
+      "single_before_dedup": 27328,
+      "double_before_dedup": 10841,
+      "double_pinned_after_dedup": 10836,
+      "double_both_sites_changed_after_dedup": 10282,
+      "additive_batches_256": 107,
+      "epistatic_pinned_rows": 38164,
+      "epistatic_pinned_batches_256": 150,
+      "epistatic_no_dedup_rows": 38169,
+      "epistatic_no_dedup_batches_256": 150
+    },
+    "test": {
+      "single_before_dedup": 28172,
+      "double_before_dedup": 20834,
+      "double_pinned_after_dedup": 19671,
+      "double_both_sites_changed_after_dedup": 18574,
+      "additive_batches_256": 111,
+      "epistatic_pinned_rows": 47843,
+      "epistatic_pinned_batches_256": 187,
+      "epistatic_no_dedup_rows": 49006,
+      "epistatic_no_dedup_batches_256": 192
+    }
+  },
+  "checkpoint_recipe_evidence": {
+    "additive": "729 train and 107 validation batches match train_ptmul single rows at example batch size256; this is supporting evidence, not a checkpoint-bound manifest.",
+    "epistatic": "1088 train and150 validation batches match train_ptmul/val with one augmented double per eligible single anchor plus native-eligible direct doubles before deduplication. Current pinned code deduplicates and predicts1081/150; exact training filter version is unresolved.",
+    "example_configs": "Both examples request train/val. Published compile.py uses train_ptmul/val/test for double tables. These cannot be assumed interchangeable.",
+    "augmentation": "Pinned code pairs each single-mutant anchor with one different-position single mutant within the same parent, using exponent3 effect weighting when configured. Released checkpoint does not save seed or sampled pairs; exact augmentation membership cannot be recovered.",
+    "hidden_single_filter": "Pinned loader uses Python list `or`, so only first mutation identity is checked; published compile.py checks both. The audit preserves this distinction rather than silently correcting source behavior."
+  },
+  "homology_screen": {
+    "method": "Gotoh global alignment algorithm",
+    "implementation": "Biopython 1.88",
+    "matrix": "BLOSUM62",
+    "gap_open": -11,
+    "gap_extend": -1,
+    "terminal_gaps": "same penalties",
+    "identity_denominator": "paired nongap residues",
+    "coverage": "paired nongap residues divided separately by full query and target lengths",
+    "primary_identity": 0.3,
+    "sensitivity_identity": 0.25,
+    "minimum_both_coverages": 0.8,
+    "candidate_screen": "none; all21 query parents against241 published train_ptmul/val parents",
+    "alignments_computed": 5061,
+    "limitation": "Declared sequence-similarity screens, not the authors' unspecified similarity calculation or proof of absence of remote homology."
+  },
+  "cohorts": {
+    "full": {
+      "pairs": 1500,
+      "parents": 21,
+      "exact_published_parent_sequences": 21,
+      "published_partition_evidence": {
+        "train_ptmul": {
+          "unique_query_endpoints": 2612,
+          "exact_published_mutant_endpoints": 2594,
+          "parent_anchor_endpoints": 5,
+          "raw_eligible_single_endpoints": 252,
+          "raw_eligible_double_endpoints": 2484,
+          "raw_eligible_mutant_endpoints": 2599,
+          "pairs": 1311,
+          "both_published_mutant_endpoints": 1290,
+          "pairs_either_additive_single_candidate": 259,
+          "pairs_both_additive_single_candidates": 0,
+          "pairs_either_epistatic_direct_candidate": 1311,
+          "pairs_both_epistatic_direct_candidates": 1180,
+          "either_published_mutant_endpoint": 1311
+        },
+        "val": {
+          "unique_query_endpoints": 378,
+          "exact_published_mutant_endpoints": 372,
+          "parent_anchor_endpoints": 2,
+          "raw_eligible_single_endpoints": 37,
+          "raw_eligible_double_endpoints": 347,
+          "raw_eligible_mutant_endpoints": 375,
+          "pairs": 189,
+          "both_published_mutant_endpoints": 183,
+          "pairs_either_additive_single_candidate": 37,
+          "pairs_both_additive_single_candidates": 0,
+          "pairs_either_epistatic_direct_candidate": 189,
+          "pairs_both_epistatic_direct_candidates": 158,
+          "either_published_mutant_endpoint": 189
+        }
+      },
+      "parent_published_split_counts": {
+        "train_ptmul": 15,
+        "val": 6
+      },
+      "pair_published_split_counts": {
+        "train_ptmul": 1311,
+        "val": 189
+      },
+      "both_published_mutant_endpoints": 1473,
+      "either_published_mutant_endpoint": 1500,
+      "parent_anchor_pairs": 10,
+      "certified_unseen_pairs": 0
+    },
+    "screened": {
+      "pairs": 885,
+      "parents": 20,
+      "exact_published_parent_sequences": 20,
+      "published_partition_evidence": {
+        "train_ptmul": {
+          "unique_query_endpoints": 1559,
+          "exact_published_mutant_endpoints": 1553,
+          "parent_anchor_endpoints": 0,
+          "raw_eligible_single_endpoints": 135,
+          "raw_eligible_double_endpoints": 1490,
+          "raw_eligible_mutant_endpoints": 1556,
+          "pairs": 780,
+          "both_published_mutant_endpoints": 774,
+          "pairs_either_additive_single_candidate": 136,
+          "pairs_both_additive_single_candidates": 0,
+          "pairs_either_epistatic_direct_candidate": 780,
+          "pairs_both_epistatic_direct_candidates": 711,
+          "either_published_mutant_endpoint": 780
+        },
+        "val": {
+          "unique_query_endpoints": 210,
+          "exact_published_mutant_endpoints": 207,
+          "parent_anchor_endpoints": 0,
+          "raw_eligible_single_endpoints": 15,
+          "raw_eligible_double_endpoints": 197,
+          "raw_eligible_mutant_endpoints": 210,
+          "pairs": 105,
+          "both_published_mutant_endpoints": 102,
+          "pairs_either_additive_single_candidate": 15,
+          "pairs_both_additive_single_candidates": 0,
+          "pairs_either_epistatic_direct_candidate": 105,
+          "pairs_both_epistatic_direct_candidates": 92,
+          "either_published_mutant_endpoint": 105
+        }
+      },
+      "parent_published_split_counts": {
+        "train_ptmul": 15,
+        "val": 5
+      },
+      "pair_published_split_counts": {
+        "train_ptmul": 780,
+        "val": 105
+      },
+      "both_published_mutant_endpoints": 876,
+      "either_published_mutant_endpoint": 885,
+      "parent_anchor_pairs": 0,
+      "certified_unseen_pairs": 0
+    }
+  },
+  "limitations": [
+    "Checkpoint weights lack saved runtime config, source-data/split hashes and augmentation draws. Filename and batch-count agreement do not certify exact training membership.",
+    "All corrected test parents are exact sequence matches in author-published train_ptmul or validation data. This rules out calling them unseen under that supported recipe scenario, but checkpoint-specific membership remains formally unverified.",
+    "Published endpoint matches denote source measurement availability, not proof of the exact pairwise contrast being a supervised training example.",
+    "No novelty guarantee follows from inherited generic clean labels; this audit uses pinned checkpoint metadata, author data and explicit alignment thresholds.",
+    "ProteinMPNN backbone pretraining overlap is outside this supervised-head audit."
+  ],
+  "output_files": [
+    {
+      "path": "checkpoint_metadata.json",
+      "sha256": "8bcc58ff335163bcd7eeaa914d3ca48490e9b751617310dbdbc5e0bda14d9c10",
+      "bytes": 1842
+    },
+    {
+      "path": "parent_overlap.csv",
+      "sha256": "5a171ddaa078214465a579b08f792e170fbf88c4d9c595457a014aace640c556",
+      "bytes": 5522
+    },
+    {
+      "path": "endpoint_overlap.csv",
+      "sha256": "4c3b02ffffb52bb4631363d0c343619d14c93bb559382dd943d1d6e07bcca9e1",
+      "bytes": 417492
+    },
+    {
+      "path": "pair_overlap.csv",
+      "sha256": "9dc7fadcdd089c33ce2990c437bf279968e578d768ba60144fbbcc76888a9f41",
+      "bytes": 297687
+    },
+    {
+      "path": "homology_hits.csv",
+      "sha256": "cb020253fd1b05979ec3cde859c1eb8b82a9a71586f6203ab70c0c0124325cf1",
+      "bytes": 39496
+    }
+  ]
+}
