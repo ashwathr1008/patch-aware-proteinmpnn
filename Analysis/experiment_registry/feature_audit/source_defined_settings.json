@@ -1,0 +1,157 @@
+{
+  "status": "SOURCE_DEFINED_DEFAULTS_AND_LAUNCHER_INTENT_ONLY_NOT_ACTUAL_SAVED_CONFIGS",
+  "driver_defaults": {
+    "--folds": 0,
+    "--fold-seed": 7,
+    "--seeds": "7,17,27",
+    "--hidden": 64,
+    "--batch-size": 64,
+    "--epochs": 60,
+    "--max-steps": 400,
+    "--patience": 10,
+    "--lr": 0.001,
+    "--weight-decay": 0.0001,
+    "--max-length": 72,
+    "--train-fraction": 1.0,
+    "--bootstrap": 10000,
+    "--bootstrap-seed": 7,
+    "--device": "cuda",
+    "--channels": "",
+    "--resident": "auto"
+  },
+  "extractor_defaults": {
+    "--model-type": "vanilla",
+    "--device": "cuda",
+    "--batch-size": 64,
+    "--order-seed": 137,
+    "--orders": 8,
+    "--neighbours": 8,
+    "--max-length": 72,
+    "--limit-domains": 0
+  },
+  "launcher_overrides": {
+    "folds": 8,
+    "fold_seed": 7,
+    "seeds": [
+      7,
+      17,
+      27
+    ],
+    "heads": [
+      "whole_chain_mean",
+      "local_mean",
+      "local_attention"
+    ]
+  },
+  "arm_inputs": {
+    "a149": "fullchain/decoder_states.npy",
+    "b173": "fullchain2/decoder_states.npy",
+    "c152": "fullchain2/decoder_states.npy with --channels c152",
+    "s3": "173-channel tensor with --channels s3; no launch line in pinned launcher",
+    "s24": "173-channel tensor with --channels s24; no launch line in pinned launcher"
+  },
+  "common_launcher_inputs": [
+    "fullchain/lengths.npy",
+    "fullchain/contrasts.csv",
+    "frozen/frozen_contrasts.csv"
+  ],
+  "launcher_runs_root": "Remote $RUNS, default $HOME/work/runs; not an available local directory",
+  "preprocessing": {
+    "scope": "Per fold and per training subsample/seed; shared across matched heads",
+    "population": "Valid residue positions of selected training arrangement rows",
+    "arrangement_sampling": "sorted used row IDs sliced by stride max(1,len(used)//20000); not a strict 20000-row cap",
+    "accumulation": "float64 moments; float32 mean/scale; scale floor0.001",
+    "continuous": "All original channels except identity128:149; includes log-probabilities and summaries",
+    "identity": "No rescaling: mean0,scale1",
+    "cached_dtype": "Pinned extractor writes float16; trainer converts to float32",
+    "actual_fitted_mean_scale_obtained": false
+  },
+  "pinned_extractor_order_behavior": {
+    "decoder_state": "First fixed decoding order only",
+    "extra24": "Arithmetic mean of each per-order log-probability vector and the three per-order summaries",
+    "default_orders": 8,
+    "default_order_seed": 137,
+    "trainer": "One fused tensor row per endpoint; no train-time random-order draw and no eight-head-prediction averaging",
+    "actual_saved_tensor_order_provenance_verified": false
+  },
+  "source_training": {
+    "objective": "clipped effect-magnitude margin hinge",
+    "sampler": "Uniform domain then uniform contrast, with replacement",
+    "epochs_max": 60,
+    "updates_per_epoch": 400,
+    "patience": 10,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "checkpoint": "Highest family-macro validation accuracy; lower pair-weighted hinge breaks ties",
+    "folds": "Eight HSSP-family buckets shuffled with seed7; test bucketk, validation bucket(k+1)%8",
+    "scoring": "Published endpoint script averages q across seeds per contrast, then computes metrics"
+  },
+  "artifacts_written_by_pinned_trainer": [
+    "predictions.csv",
+    "summary.json containing config and per-fit runs"
+  ],
+  "not_persisted_by_pinned_trainer": [
+    "learned head checkpoint",
+    "fitted normalization arrays",
+    "complete per-epoch histories"
+  ],
+  "evidence": {
+    "trainer": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/train_three_heads.py",
+      "git_blob_sha1": "19705a0d90b4ac44f6f3da15e72981fb9ba35209",
+      "sha256": "a82622606ca6d56e73caaa05f426e9692557c36cb9c3625e596b297de1ca7fa5",
+      "bytes": 31617,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/train_three_heads.py"
+    },
+    "extractor": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/extract_fullchain_features.py",
+      "git_blob_sha1": "2d51a183594569bb9b69eb48806fb8c6a6bc888d",
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "bytes": 15909,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/extract_fullchain_features.py"
+    },
+    "launcher": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/run_rerun_campaigns.sh",
+      "git_blob_sha1": "7cd9648552acf7e7da509c6ff84de8c33166105c",
+      "sha256": "3a5ae7664be2932f8711fb8cf158b785282bd03890b437da6c28169bbd4ebace",
+      "bytes": 4813,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/run_rerun_campaigns.sh"
+    },
+    "heads": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/three_heads.py",
+      "git_blob_sha1": "5ad9b3f459db50f27207af686c479d92dd10eebf",
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "bytes": 5519,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/three_heads.py"
+    },
+    "folds": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "bytes": 24855,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/train_patch_head.py"
+    },
+    "orders": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scoring/score_swaps_full.py",
+      "git_blob_sha1": "51723004be7f5a3bace0c9ebb21f27b38b9ccea9",
+      "sha256": "7db6e6d7ad1f1c4e72727eac0cb89001371715755295eca6c85383c144de0646",
+      "bytes": 12360,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scoring/score_swaps_full.py"
+    },
+    "recovery": {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/recover_provenance.py",
+      "git_blob_sha1": "a65a4a311e5b866ebe07ea84f1630ccf2629221f",
+      "sha256": "f338f66c502ba47d7415f2a14e3c38e0a2eab8093871ccae3f2636118706f9a5",
+      "bytes": 7914,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/recover_provenance.py"
+    }
+  }
+}

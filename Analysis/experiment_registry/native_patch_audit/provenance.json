@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "raw": {
+      "path": "Analysis/paired_expanded/pair_scores.csv",
+      "sha256": "2a6fb87849e98fccc164da4eb8c82ede6902dc5957ed099f97c2fca3e329a37f"
+    },
+    "pairs": {
+      "path": "Analysis/paired_expanded/pair_summary.csv",
+      "sha256": "1ce9b21281174ab4d1e20f9a654e3ab400447909b48a8468cc2b1c14e8915b9e"
+    },
+    "decomposition": {
+      "path": "Analysis/decomposition/first_order_scores.csv",
+      "sha256": "7f97295559d91046b64edaef773ef89ab3e6b61cef2fb04984dc249d0c16bb7a"
+    },
+    "legacy_record": {
+      "path": "Analysis/paired_expanded/run_record.json",
+      "sha256": "18d99fc1dc4c705483554e0ff68741f624b753c1b68497355c986069070f6751"
+    }
+  },
+  "protocol_sha256": "58a4fe4c719c4e897abf0976f8e328fe7c416d49f72210bd91ffd9b5a6450695",
+  "script_sha256": "2357ba07806ecaf87c04b6e30361d051426009e689fc1ae552f161371ef3388d",
+  "historical_group_discrepancy": {
+    "recorded": 6,
+    "observed": 7,
+    "mapping": {
+      "1CRN:A": "crambin",
+      "1ENH:A": "engrailed_homeodomain",
+      "1L2Y:A": "trp_cage",
+      "1SHG:A": "spectrin_sh3",
+      "1UBQ:A": "ubiquitin",
+      "1VII:A": "villin_headpiece",
+      "2CI2:I": "barley_ci2"
+    },
+    "disposition": "Historical record preserved; source chains and current table mapping define this retrospective analysis."
+  }
+}

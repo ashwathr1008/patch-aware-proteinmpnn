@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+  "audit_date": "2026-11-30",
+  "status": "metric_semantics_verified_corrected_intervals_not_recomputed",
+  "sources": {
+    "train_patch_head.py": {
+      "repository_path": "Code/scorer/train_patch_head.py",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "link": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/train_patch_head.py"
+    },
+    "publish.py": {
+      "repository_path": "Analysis/three_heads_rerun/publish.py",
+      "sha256": "1923e8314a66d02544a00d7cc458dae06f6e4e41e694d0211387e6ee68088caf",
+      "link": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/three_heads_rerun/publish.py"
+    },
+    "endpoints.json": {
+      "repository_path": "Analysis/three_heads_rerun/endpoints.json",
+      "sha256": "68b4294d1cabc20d5843dbd98929a2d55494ebe143eb6a25cb81380d9c951554",
+      "link": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/three_heads_rerun/endpoints.json"
+    },
+    "design.md": {
+      "repository_path": "Planning/Three_Heads_Clean_Rerun_Design.md",
+      "sha256": "1f49f3f0d3bdd997d190518d27dbfb6f5d2778a924ca450fa46c8c9ce34a4611",
+      "link": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Planning/Three_Heads_Clean_Rerun_Design.md"
+    }
+  },
+  "code_trace": {
+    "family_macro_accuracy": {
+      "first_line": 129,
+      "last_line": 138
+    },
+    "per_domain_spearman": {
+      "first_line": 147,
+      "last_line": 164
+    },
+    "paired_sign_test": {
+      "first_line": 167,
+      "last_line": 176
+    },
+    "bootstrap_family_difference": {
+      "first_line": 179,
+      "last_line": 202
+    },
+    "compare": {
+      "first_line": 499,
+      "last_line": 512
+    }
+  },
+  "publisher_trace": {
+    "seed_pooling_lines": [
+      85,
+      101
+    ],
+    "endpoint_lines": [
+      209,
+      217
+    ],
+    "within_arm_lines": [
+      220,
+      236
+    ],
+    "cross_arm_lines": [
+      239,
+      253
+    ]
+  },
+  "metric_definitions": {
+    "displayed_accuracy": "Mean over families of mean over domains of mean pair correctness; ties within 1e-8 receive 0.5.",
+    "family_bootstrap": "Mean over families of mean pair correctness difference within each family; resample families, retaining their pair-derived differences.",
+    "reported_spearman": "Median eligible within-domain Spearman; at least 20 contrasts and nonconstant labels/predictions. No Spearman bootstrap is implemented by the cited function.",
+    "sign_test": "Exact paired domain-level sign test of Spearman differences; a different test from the family bootstrap, without family clustering in its binomial null.",
+    "seed_aggregation": "Average the three q scores per contrast, then compute metrics once. These are ensemble metrics, not mean per-seed metrics."
+  },
+  "planning_wording": {
+    "path": "design.md",
+    "lines": [
+      492,
+      495
+    ],
+    "excerpt": "Spearman, 95% CI [\u22120.034, \u22120.013]",
+    "assessment": "The cited current bootstrap implementation supplies accuracy intervals, not Spearman intervals. The planning number also predates these rerun endpoints; do not transfer it to current results."
+  },
+  "audited_arms": [
+    "a149",
+    "b173",
+    "c152",
+    "d25",
+    "d25-stepcoupled",
+    "d50",
+    "d50-stepcoupled",
+    "e128"
+  ],
+  "interval_rows": 49,
+  "interval_rows_with_different_displayed_accuracy_weighting": 49,
+  "example": {
+    "source_pointer": "/within_arm/5",
+    "arm": "b173",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.005733764188530772,
+      "ci95": [
+        -0.0037373853947649644,
+        0.015109534176568124
+      ],
+      "draws": 10000,
+      "family_wins": 47,
+      "family_ties": 1,
+      "family_losses": 36
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.005349015015146175,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4915485749261482,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.00945772452361976,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 94,
+        "losses": 105,
+        "ties": 0,
+        "p_value": 0.47849120098254727
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  "artifact_availability": {
+    "checked_date": "2026-11-30",
+    "pinned_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+    "git_tree_inventory": "The pinned tree contains Analysis/three_heads_rerun/endpoints.json and its publisher, but no per-arm predictions.csv or complete rerun campaign histories.",
+    "workspace_inventory": "Read-only filename search across available workspace roots found 23 prediction CSV/JSON artifacts, all belonging to the other existing experiments; no Kirti rerun campaign prediction file was identified.",
+    "search_patterns": [
+      "*predictions*.csv",
+      "*predictions*.json"
+    ],
+    "search_exclusions": [
+      "virtual environments",
+      "site-packages",
+      ".git",
+      "validation-named files"
+    ],
+    "complete_kirti_predictions_available": false,
+    "aggregate_endpoints_available": true,
+    "remote_compute_searched": false,
+    "limitation": "Absence applies to the inspected Git tree and local expected-name artifacts, not to Kirti's remote machine or all possible alternate filenames.",
+    "required_for_recomputation": [
+      "Each campaign's complete predictions.csv with contrast_id, domain, family, fold, seed, head, d, q_learned and q_frozen",
+      "Run records linking predictions to feature/cohort hashes and source revision",
+      "Audited corrected-component membership for the intended inference unit"
+    ]
+  },
+  "counterexamples": {
+    "accuracy_is_not_spearman": {
+      "experimental_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "model_a": [
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "model_b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "model_a_accuracy": 1.0,
+      "model_b_accuracy": 1.0,
+      "model_a_spearman": -1.0,
+      "model_b_spearman": 1.0,
+      "difference_in_spearman": -2.0,
+      "legacy_accuracy_bootstrap": {
+        "families": 1,
+        "observed_mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "draws": 200,
+        "family_wins": 0,
+        "family_ties": 1,
+        "family_losses": 0
+      }
+    },
+    "unequal_domain_weighting": {
+      "domain_sizes": [
+        9,
+        1
+      ],
+      "model_a_parent_then_family_accuracy": 0.5,
+      "model_b_parent_then_family_accuracy": 0.5,
+      "parent_then_family_accuracy_difference": 0.0,
+      "legacy_accuracy_bootstrap": {
+        "families": 1,
+        "observed_mean_difference": 0.8,
+        "ci95": [
+          0.8,
+          0.8
+        ],
+        "draws": 200,
+        "family_wins": 1,
+        "family_ties": 0,
+        "family_losses": 0
+      }
+    },
+    "seed_pooling_is_not_seed_metric_average": {
+      "target": 1.0,
+      "seed_scores": [
+        3.0,
+        -1.0,
+        -1.0
+      ],
+      "accuracy_of_mean_score": 1.0,
+      "mean_per_seed_accuracy": 0.3333333333333333
+    },
+    "purpose": "Synthetic mathematical counterexamples, not experimental estimates."
+  },
+  "disposition": [
+    "Preserve the existing interval numbers with the explicit equal-family, pair-within-family accuracy label.",
+    "Do not attach those intervals to median Spearman or to equal-domain accuracy point estimates.",
+    "Retrieve complete predictions, labels, domain/family/fold IDs and all seeds to recompute matching paired intervals; no retraining is needed for this analysis.",
+    "A future Spearman interval must specify difference of medians versus mean/median paired differences and bootstrap that exact statistic using intact audited independent groups.",
+    "Raw campaigns and source-hash records are still required for independent numerical reproduction; this audit traces committed code and aggregates, not unseen run artifacts."
+  ],
+  "originals_modified": false,
+  "new_model_inference": false,
+  "new_training": false
+}

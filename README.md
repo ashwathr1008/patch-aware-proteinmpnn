@@ -4,6 +4,11 @@ Course project for 02-741 Generative AI for Biomedicine, Fall 2026.
 
 **Team:** Ashwath Raghuram, Kirti Hargunani, and Vani Nigam.
 
+**Current experiment index (November 30):** the [central registry and audit](Analysis/experiment_registry/README.md)
+links every stability/readout result bundle, separates incompatible cohorts and seed aggregation,
+and records pending run artifacts. Start with its [results table](Analysis/experiment_registry/RESULTS.md)
+and [midreport feedback checklist](Analysis/experiment_registry/FEEDBACK.md).
+
 We investigate whether explicitly scoring local arrangements of residues on protein surfaces adds useful information beyond amino-acid composition and frozen ProteinMPNN. The eventual motivation is improved developability while preserving structural and functional compatibility. Native-versus-permuted patches provide compatibility controls; they are not measured aggregation labels.
 
 ## Stability comparisons — November 28–29

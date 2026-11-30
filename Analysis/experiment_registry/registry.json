@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-30",
+  "scope": "Stability/readout experiments; earlier native-permutation compatibility controls are a separate endpoint and remain in Analysis/paired_expanded",
+  "source_revisions": {
+    "corrected_results": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+    "kirti_aggregate_and_code": "93da2aa8f61e6e13d365896d643e68295024d356",
+    "latest_mixed_spec": "868bde6984a615f945ea54477c7347556f511591"
+  },
+  "comparison_groups": {
+    "corrected_full_1500": "1,500 all-measured swaps; 21 parents; 8 components. Mean seed metrics. Thermo comparison has published-source overlap.",
+    "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. Not a controlled filtering comparison with the full cohort.",
+    "legacy_1500": "1,500 different legacy swaps; 23 parents; 19 inherited groups. Historical only; pair-weighted accuracy.",
+    "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. Seed-ensemble scores, not mean seed metrics. Aggregate-only lineage pending.",
+    "duration_validation_1500": "Validation-only continuation on 1,500 swaps. Not new test performance or six new independent fits.",
+    "native_compatibility_85": "85 native-versus-permuted pairs on seven source domains, with overlapping patches. Compatibility control only; no experimental stability labels."
+  },
+  "experiments": [
+    {
+      "id": "legacy_10k",
+      "question": "Swap-only versus mixed whole-chain regression on the legacy cohort",
+      "status": "completed_historical",
+      "source": "Analysis/comparison/README.md",
+      "new_learned_fits": 2,
+      "training_pairs_per_fit": 7000,
+      "original_maximum_epochs": 30,
+      "comparison_group": "legacy_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "seeds": "one historical seed per head; retain source config",
+      "limitations": "Different split/rows from corrected cohorts; older Thermo overlap unresolved for the complete legacy cohort."
+    },
+    {
+      "id": "corrected_whole_chain",
+      "question": "Training composition at matched count under corrected components",
+      "status": "completed_verified",
+      "source": "Analysis/family_retraining/summary.json",
+      "new_learned_fits": 6,
+      "training_pairs_per_fit": 40492,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "comparison_group": "corrected_full_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "note": "Canonical family-weighted accuracy is taken from the later full-local evaluator on identical original predictions; original report also contains pair-weighted accuracy."
+    },
+    {
+      "id": "screened_heads",
+      "question": "Readout locality and ranking/regression on the same resolved swaps",
+      "status": "completed_verified",
+      "source": "Analysis/local_heads/README.md",
+      "new_learned_fits": 24,
+      "validation_only_control_fits": 1,
+      "training_pairs_per_fit": 26408,
+      "mixed_eligible_pool": 111900,
+      "mixed_selected_pairs": 26408,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "comparison_group": "corrected_screened_885",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "limitations": "Ranking/regression differ in loss, sampling, regularization and selection; not a loss-only ablation."
+    },
+    {
+      "id": "full_local_extension",
+      "question": "Local versus whole-chain regression without uncertainty screening",
+      "status": "completed_verified",
+      "source": "Analysis/full_local_heads/README.md",
+      "new_learned_fits": 6,
+      "reused_learned_fits": 6,
+      "training_pairs_per_fit": 40492,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "comparison_group": "corrected_full_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "note": "The six reused whole-chain fits are not six additional trained models."
+    },
+    {
+      "id": "duration_check",
+      "question": "Does continued training through epoch30 improve validation selection?",
+      "status": "completed_verified_validation_only",
+      "source": "Analysis/training_duration/README.md",
+      "new_learned_fits": 0,
+      "continued_existing_fits": 6,
+      "additional_epochs_per_fit": 21,
+      "test_inference": false,
+      "comparison_group": "duration_validation_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27"
+    },
+    {
+      "id": "thermompnn_corrected",
+      "question": "Fixed released member1 models on the corrected common pairs",
+      "status": "completed_verified_overlap_limited",
+      "source": "Analysis/thermompnn_corrected/README.md",
+      "new_learned_fits": 0,
+      "released_checkpoints": 2,
+      "comparison_groups": [
+        "corrected_full_1500",
+        "corrected_screened_885"
+      ],
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "limitations": "All21 full-test parents match published author training/validation sequences; exact checkpoint membership remains unverified."
+    },
+    {
+      "id": "full_mixed_173_proposal",
+      "question": "Expanded mixed pool access at fixed173 features under both objectives",
+      "status": "specified_no_results_in_inspected_sources",
+      "source": "Analysis/experiment_registry/sources/final_mixed_spec.md",
+      "proposed_learned_fits": 24,
+      "training_pools": [
+        26408,
+        111900
+      ],
+      "feature_width": 173,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "objectives": [
+        "ranking",
+        "regression"
+      ],
+      "source_commit": "868bde6984a615f945ea54477c7347556f511591",
+      "comparison_group": "proposed_corrected_screened_885",
+      "note": "Specification is not evidence that a job is absent elsewhere or that any fit completed. Actual feature convention requires resolving feature audit findings."
+    },
+    {
+      "id": "kirti_a149",
+      "question": "ablation: 149 channels (no sequence-conditioned block)",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 149,
+      "expected_fit_cells": 72,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_b173",
+      "question": "primary: 173 channels, full data",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 72,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_c152",
+      "question": "ablation: 149 + the three scalar summaries, no log-prob vector",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 152,
+      "expected_fit_cells": 72,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_d25",
+      "question": "data curve: 25%, 400 steps/epoch",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_d25-stepcoupled",
+      "question": "25% under the old step rule (154-222 steps/epoch)",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_d50",
+      "question": "data curve: 50% of each family's training rows, 400 steps/epoch",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_d50-stepcoupled",
+      "question": "50% under the old step rule (399/308/338 on three folds)",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_e128",
+      "question": "capacity: --hidden 128 at full data",
+      "status": "published_aggregate_outputs_raw_runs_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "completed_fit_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "Expected cells are protocol arithmetic, not verified completion markers. See feature and fold audits."
+    },
+    {
+      "id": "kirti_reference",
+      "question": "Frozen reference on Kirti's common CV cohort",
+      "status": "aggregate_available_raw_predictions_unavailable",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "new_learned_fits": 0,
+      "comparison_group": "kirti_cv84_pooled_predictions"
+    },
+    {
+      "id": "kirti_s3",
+      "question": "Summary-only/output-only feature ablation",
+      "status": "implemented_results_not_found_in_inspected_sources",
+      "source": "Analysis/experiment_registry/sources/kirti/train_three_heads.py",
+      "feature_width": 3,
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "new_learned_fits": null,
+      "note": "No result row is generated from implemented code alone."
+    },
+    {
+      "id": "kirti_s24",
+      "question": "Summary-only/output-only feature ablation",
+      "status": "implemented_results_not_found_in_inspected_sources",
+      "source": "Analysis/experiment_registry/sources/kirti/train_three_heads.py",
+      "feature_width": 24,
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "new_learned_fits": null,
+      "note": "No result row is generated from implemented code alone."
+    },
+    {
+      "id": "native_patch_control",
+      "question": "Native-versus-permuted compatibility and algebraic decomposition controls",
+      "status": "completed_saved_scores_domain_bootstrap_added",
+      "source": "Analysis/experiment_registry/native_patch_audit/README.md",
+      "new_learned_fits": 0,
+      "frozen_checkpoints": 2,
+      "pairs": 85,
+      "source_domains": 7,
+      "comparison_group": "native_compatibility_85",
+      "note": "No experimental stability labels. Seven observed groups differ from six in the historical run record."
+    }
+  ],
+  "audit_summary": {
+    "metric_status": "metric_semantics_verified_corrected_intervals_not_recomputed",
+    "intervals_relabelled": 49,
+    "fold_status": "conditional_reconstruction_known_constraints_only",
+    "feature_answer": "Published C152 retains149 original channels and adds3 summaries, giving152 inputs per residue. S3 is the separate3-input implementation; its results are unavailable.",
+    "actual_kirti_run_artifacts_verified": false,
+    "native_domain_bootstrap_status": "native_patch_domain_bootstrap_complete",
+    "artifact_handoff": "Analysis/experiment_registry/ARTIFACT_REQUEST.md",
+    "feedback": "Analysis/experiment_registry/FEEDBACK.md"
+  },
+  "reporting_rules": [
+    "Never rank models across comparison groups as if evaluated on one common test set.",
+    "Mean(seed metrics) and metric(mean seed predictions) are different estimands.",
+    "A code mode, proposal, or expected fit count is not evidence of completed training.",
+    "Ranking scores and frozen likelihoods have no calibrated kcal/mol MAE.",
+    "All Kirti confidence intervals are catalogued separately with their actual metric in metric_audit; no Spearman CI is inferred.",
+    "Compatible saved predictions must be rescored before harmonized cross-study comparisons; no new inference was performed."
+  ],
+  "row_count": 52,
+  "source_files": {
+    "Analysis/experiment_registry/sources/kirti/manifest.json": {
+      "sha256": "29499860263fde2d84aa8349f233f102b89f96e2d122b9f5f94d31e0837932f2",
+      "bytes": 6727
+    },
+    "Analysis/experiment_registry/sources/kirti/endpoints.json": {
+      "sha256": "68b4294d1cabc20d5843dbd98929a2d55494ebe143eb6a25cb81380d9c951554",
+      "bytes": 52006
+    },
+    "Analysis/experiment_registry/sources/kirti/train_three_heads.py": {
+      "sha256": "a82622606ca6d56e73caaa05f426e9692557c36cb9c3625e596b297de1ca7fa5",
+      "bytes": 31617
+    },
+    "Analysis/experiment_registry/sources/kirti/train_patch_head.py": {
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "bytes": 24855
+    },
+    "Analysis/experiment_registry/sources/kirti/three_heads.py": {
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "bytes": 5519
+    },
+    "Analysis/experiment_registry/sources/kirti/extract_patch_features.py": {
+      "sha256": "8031da97d394ae9b256678a3ea7e170d6ba052bab05a59ba732336b8bdee9fa5",
+      "bytes": 19697
+    },
+    "Analysis/experiment_registry/sources/kirti/extract_fullchain_features.py": {
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "bytes": 15909
+    },
+    "Analysis/experiment_registry/sources/kirti/extract_swap_contrasts.py": {
+      "sha256": "5271a33e4bb7e256ea6119dc0c34b0b25c7e0fc0d7307340593b9d3dab823f77",
+      "bytes": 13198
+    },
+    "Analysis/experiment_registry/sources/kirti/publish.py": {
+      "sha256": "1923e8314a66d02544a00d7cc458dae06f6e4e41e694d0211387e6ee68088caf",
+      "bytes": 12809
+    },
+    "Analysis/experiment_registry/sources/kirti/subgroup_endpoints.py": {
+      "sha256": "030204deda936f61ae17451dadcab38072fab247eaff94898e98529d5f8d0f0a",
+      "bytes": 9742
+    },
+    "Analysis/experiment_registry/sources/kirti/design.md": {
+      "sha256": "1f49f3f0d3bdd997d190518d27dbfb6f5d2778a924ca450fa46c8c9ce34a4611",
+      "bytes": 30518
+    },
+    "Analysis/experiment_registry/sources/kirti/plan.md": {
+      "sha256": "765dda0a211666d223080140249142d4fee668b300ff4d3c9e30829b595d880d",
+      "bytes": 20683
+    },
+    "Analysis/experiment_registry/sources/kirti/swap_contrasts_summary.json": {
+      "sha256": "729f65946d7c3a98cdfc912438da3919a438fe706ca46f3871f16d78bfcd7b42",
+      "bytes": 182943
+    },
+    "Analysis/experiment_registry/sources/final_mixed_spec_provenance.json": {
+      "sha256": "81fd8d2e71855ee0c17b489639fe1fe447743ba90483a1b0309a80110b41610d",
+      "bytes": 458
+    },
+    "Analysis/experiment_registry/sources/final_mixed_spec.md": {
+      "sha256": "546420da94b24f2c13d08639bd7a35c357c27b4078c99cf58191e17aab289636",
+      "bytes": 15664
+    },
+    "Analysis/thermompnn_corrected/results_summary.json": {
+      "sha256": "65dc30e179f74f89fa5d6a6d4951f358d0369b3a2778cb8948dda2263467fcb8",
+      "bytes": 229343
+    },
+    "Analysis/comparison/results/full_cpu_member1/metrics.json": {
+      "sha256": "3130a4d91e71b1d6ae25034cfb20d9fb78e5ac3e70e031f8741a2c5c94b9db86",
+      "bytes": 16917
+    },
+    "Analysis/training_duration/published/report.json": {
+      "sha256": "0b466dbd2d6f799bfd19cc98ea7c46e5dd6c0493c88df12a01a9ef71195a97cf",
+      "bytes": 4865
+    },
+    "Analysis/experiment_registry/native_patch_audit/summary.json": {
+      "sha256": "a5ebd08615b3b7a0a52939d0d2948044353c9d0d25576a50a00f9c3c28e5cdc9",
+      "bytes": 6968
+    },
+    "Analysis/experiment_registry/metric_audit/audit_report.json": {
+      "sha256": "25390cd89f8b4a8fb3cedf5b70436e3806de299d75273c74d1de0690a54159a0",
+      "bytes": 9508
+    },
+    "Analysis/experiment_registry/fold_audit/summary.json": {
+      "sha256": "ccd414bd6bca34deef0883ef6903dd4af00ef1ae5d96fe3e333b5538466ff2ee",
+      "bytes": 8824
+    },
+    "Analysis/experiment_registry/feature_audit/feature_audit.json": {
+      "sha256": "0aae25d61cda367528d4d3375cd5eaf99e05b135480ae2797ee4aedbbb157ab4",
+      "bytes": 40121
+    }
+  }
+}

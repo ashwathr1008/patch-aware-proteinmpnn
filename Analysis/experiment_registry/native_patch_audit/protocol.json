@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "scope": "Retrospective uncertainty analysis of the existing original-versus-permuted native-patch compatibility pilot; no new training or inference.",
+  "inputs": "85 pairs on seven source protein chains, 17 overlapping patches, two frozen checkpoints, eight shared orders per pair/checkpoint.",
+  "unit": "Resample seven intact source protein chains with replacement. Retain every nested patch, permutation and both checkpoints together. Do not resample pairs or decoding orders independently.",
+  "draws": 10000,
+  "seed": 137,
+  "tie_tolerance": 1e-8,
+  "primary_metric": "Original-input preference from the eight-order-averaged full-chain per-residue NLL gap: 1 if positive, 0 if negative, 0.5 within tie tolerance.",
+  "weightings": {
+    "pair_weighted": "Sum pair contributions across sampled domains divided by the total number of their pairs; recompute denominator for each bootstrap draw.",
+    "equal_domain": "Average each domain's mean, weighting the seven sampled domains equally."
+  },
+  "descriptive_secondary_metrics": "Mean full gap delta_F, unconditional first-order gap delta_U, and residual R=delta_F-delta_U, all in nats per chain, under both weightings.",
+  "interval": "Pointwise percentile 95% interval using linear interpolation at quantiles 0.025 and 0.975 of 10000 bootstrap estimates; no multiple-comparison correction.",
+  "interpretation": "Conditional retrospective description of seven convenience-sampled protein chains and fixed checkpoints/orders. A ceiling effect and seven clusters limit inference. It is not measured stability, model-training uncertainty, or clean external generalization evidence.",
+  "legacy_group_discrepancy": "The current scored tables contain seven distinct groups, one per source chain, whereas the historical run_record says six. Use observed source-chain IDs and preserve/report the historical inconsistency."
+}

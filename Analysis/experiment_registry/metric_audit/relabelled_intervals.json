@@ -1,0 +1,1864 @@
+[
+  {
+    "source_pointer": "/within_arm/0",
+    "arm": "a149",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.05514022734631152,
+      "ci95": [
+        -0.07142538859873546,
+        -0.03918625393611953
+      ],
+      "draws": 10000,
+      "family_wins": 17,
+      "family_ties": 1,
+      "family_losses": 66
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.0560917412591484,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.3476931841837126,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.15331311526605534,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 49,
+        "losses": 150,
+        "ties": 0,
+        "p_value": 4.156469445902307e-13
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/1",
+    "arm": "a149",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.06390290089908408,
+      "ci95": [
+        -0.08191664244994126,
+        -0.04660072041447345
+      ],
+      "draws": 10000,
+      "family_wins": 9,
+      "family_ties": 1,
+      "family_losses": 74
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.06291386944626287,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.3380188094123008,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.16298749003746715,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 48,
+        "losses": 151,
+        "ties": 0,
+        "p_value": 1.332101826100671e-13
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/2",
+    "arm": "a149",
+    "contrast": "local_attention vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.06837808779138038,
+      "ci95": [
+        -0.08425650782477148,
+        -0.052701159336197734
+      ],
+      "draws": 10000,
+      "family_wins": 12,
+      "family_ties": 0,
+      "family_losses": 72
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.0669395200031544,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.334437504265342,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.1665687951844259,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 37,
+        "losses": 162,
+        "ties": 0,
+        "p_value": 7.481752650893163e-20
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/3",
+    "arm": "a149",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.008762673552772564,
+      "ci95": [
+        -0.02316118478651429,
+        0.005480145641362659
+      ],
+      "draws": 10000,
+      "family_wins": 39,
+      "family_ties": 0,
+      "family_losses": 45
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.0068221281871144734,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.3380188094123008,
+      "b_median": 0.3476931841837126,
+      "difference_of_reported_medians": -0.009674374771411809,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 94,
+        "losses": 105,
+        "ties": 0,
+        "p_value": 0.47849120098254727
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/4",
+    "arm": "a149",
+    "contrast": "local_attention vs local_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.004475186892296298,
+      "ci95": [
+        -0.018292171370820037,
+        0.011610709193946004
+      ],
+      "draws": 10000,
+      "family_wins": 31,
+      "family_ties": 0,
+      "family_losses": 53
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.004025650556891525,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.334437504265342,
+      "b_median": 0.3380188094123008,
+      "difference_of_reported_medians": -0.0035813051469587576,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 90,
+        "losses": 109,
+        "ties": 0,
+        "p_value": 0.2018426032987926
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/5",
+    "arm": "b173",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.005733764188530772,
+      "ci95": [
+        -0.0037373853947649644,
+        0.015109534176568124
+      ],
+      "draws": 10000,
+      "family_wins": 47,
+      "family_ties": 1,
+      "family_losses": 36
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.005349015015146175,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4915485749261482,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.00945772452361976,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 94,
+        "losses": 105,
+        "ties": 0,
+        "p_value": 0.47849120098254727
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/6",
+    "arm": "b173",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.007974181012067417,
+      "ci95": [
+        -0.019489166274063982,
+        0.0031963307179477024
+      ],
+      "draws": 10000,
+      "family_wins": 38,
+      "family_ties": 1,
+      "family_losses": 45
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.008529105404997739,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4756131737119924,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.025393125737775524,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 92,
+        "losses": 107,
+        "ties": 0,
+        "p_value": 0.32099040312889326
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/7",
+    "arm": "b173",
+    "contrast": "local_attention vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.019780326364577713,
+      "ci95": [
+        -0.03484932681786075,
+        -0.005196562368510793
+      ],
+      "draws": 10000,
+      "family_wins": 30,
+      "family_ties": 1,
+      "family_losses": 53
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.020809745180224604,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4736392138846505,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.02736708556511741,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 77,
+        "losses": 122,
+        "ties": 0,
+        "p_value": 0.0017440122687696665
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/8",
+    "arm": "b173",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.013707945200598188,
+      "ci95": [
+        -0.02539126277533585,
+        -0.0024034543004251415
+      ],
+      "draws": 10000,
+      "family_wins": 29,
+      "family_ties": 3,
+      "family_losses": 52
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.013878120420143913,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4756131737119924,
+      "b_median": 0.4915485749261482,
+      "difference_of_reported_medians": -0.015935401214155764,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 92,
+        "losses": 107,
+        "ties": 0,
+        "p_value": 0.32099040312889326
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/9",
+    "arm": "b173",
+    "contrast": "local_attention vs local_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.011806145352510298,
+      "ci95": [
+        -0.02413569727616007,
+        0.00014877808968889145
+      ],
+      "draws": 10000,
+      "family_wins": 35,
+      "family_ties": 0,
+      "family_losses": 49
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.012280639775226865,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4736392138846505,
+      "b_median": 0.4756131737119924,
+      "difference_of_reported_medians": -0.001973959827341887,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 84,
+        "losses": 115,
+        "ties": 0,
+        "p_value": 0.033187915594627464
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/10",
+    "arm": "c152",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.0018810897671715707,
+      "ci95": [
+        -0.007812645265394077,
+        0.011689908228000475
+      ],
+      "draws": 10000,
+      "family_wins": 46,
+      "family_ties": 0,
+      "family_losses": 38
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.0020873472113981384,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.5011643105028319,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": 0.0001580110530640111,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 100,
+        "losses": 99,
+        "ties": 0,
+        "p_value": 1.0
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/11",
+    "arm": "c152",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.004471173826546723,
+      "ci95": [
+        -0.014383353390304589,
+        0.005365489631892012
+      ],
+      "draws": 10000,
+      "family_wins": 39,
+      "family_ties": 3,
+      "family_losses": 42
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.004618257474810372,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4791955617198336,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.02181073772993436,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 94,
+        "losses": 105,
+        "ties": 0,
+        "p_value": 0.47849120098254727
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/12",
+    "arm": "c152",
+    "contrast": "local_attention vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.014037772673555356,
+      "ci95": [
+        -0.028507757900994298,
+        -0.00028537793879807966
+      ],
+      "draws": 10000,
+      "family_wins": 36,
+      "family_ties": 4,
+      "family_losses": 44
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.014116460860537638,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4730793593339969,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.027926940115771015,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 87,
+        "losses": 112,
+        "ties": 0,
+        "p_value": 0.08863025090616296
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/13",
+    "arm": "c152",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.006352263593718294,
+      "ci95": [
+        -0.016139248293109493,
+        0.003568472410861382
+      ],
+      "draws": 10000,
+      "family_wins": 30,
+      "family_ties": 2,
+      "family_losses": 52
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.006705604686208511,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4791955617198336,
+      "b_median": 0.5011643105028319,
+      "difference_of_reported_medians": -0.02196874878299837,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 87,
+        "losses": 112,
+        "ties": 0,
+        "p_value": 0.08863025090616296
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/14",
+    "arm": "c152",
+    "contrast": "local_attention vs local_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.009566598847008632,
+      "ci95": [
+        -0.019554332300146967,
+        -0.00048728306294796274
+      ],
+      "draws": 10000,
+      "family_wins": 32,
+      "family_ties": 5,
+      "family_losses": 47
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.009498203385727266,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4730793593339969,
+      "b_median": 0.4791955617198336,
+      "difference_of_reported_medians": -0.006116202385836655,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 95,
+        "losses": 104,
+        "ties": 0,
+        "p_value": 0.5707535104620824
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/15",
+    "arm": "d25",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.0048998391892727455,
+      "ci95": [
+        -0.003591820725840854,
+        0.013635704488143987
+      ],
+      "draws": 10000,
+      "family_wins": 46,
+      "family_ties": 2,
+      "family_losses": 36
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.0056521997338861985,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.5026737148410104,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": 0.0016674153912424883,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 97,
+        "losses": 102,
+        "ties": 0,
+        "p_value": 0.776837706894034
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/16",
+    "arm": "d25",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.017956418355212188,
+      "ci95": [
+        -0.03052663496440212,
+        -0.005574022197934984
+      ],
+      "draws": 10000,
+      "family_wins": 31,
+      "family_ties": 3,
+      "family_losses": 50
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.018952256972605386,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4871877179673857,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.013818581482382242,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 77,
+        "losses": 122,
+        "ties": 0,
+        "p_value": 0.0017440122687696665
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/17",
+    "arm": "d25",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.022856257544484934,
+      "ci95": [
+        -0.03318358301387425,
+        -0.01297615487385544
+      ],
+      "draws": 10000,
+      "family_wins": 21,
+      "family_ties": 5,
+      "family_losses": 58
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.024604456706491584,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4871877179673857,
+      "b_median": 0.5026737148410104,
+      "difference_of_reported_medians": -0.01548599687362473,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 72,
+        "losses": 127,
+        "ties": 0,
+        "p_value": 0.00011790194533226099
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/18",
+    "arm": "d25-stepcoupled",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.004315335020457785,
+      "ci95": [
+        -0.004592423829219685,
+        0.013445342878560997
+      ],
+      "draws": 10000,
+      "family_wins": 43,
+      "family_ties": 5,
+      "family_losses": 36
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.005204928670360709,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.49894979522392363,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.0020565042258443023,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 94,
+        "losses": 105,
+        "ties": 0,
+        "p_value": 0.47849120098254727
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/19",
+    "arm": "d25-stepcoupled",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.00927898801750338,
+      "ci95": [
+        -0.018864451656973792,
+        0.00022921801523818566
+      ],
+      "draws": 10000,
+      "family_wins": 32,
+      "family_ties": 3,
+      "family_losses": 49
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.010074803487622352,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.46535992235862356,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.03564637709114438,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 83,
+        "losses": 116,
+        "ties": 0,
+        "p_value": 0.023062898871225347
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/20",
+    "arm": "d25-stepcoupled",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.013594323037961164,
+      "ci95": [
+        -0.022954517434687332,
+        -0.004584964031821089
+      ],
+      "draws": 10000,
+      "family_wins": 26,
+      "family_ties": 2,
+      "family_losses": 56
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.015279732157983061,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.46535992235862356,
+      "b_median": 0.49894979522392363,
+      "difference_of_reported_medians": -0.033589872865300074,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 83,
+        "losses": 116,
+        "ties": 0,
+        "p_value": 0.023062898871225347
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/21",
+    "arm": "d50",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.0048589068536804185,
+      "ci95": [
+        -0.005060423833710894,
+        0.01476307317894433
+      ],
+      "draws": 10000,
+      "family_wins": 47,
+      "family_ties": 3,
+      "family_losses": 34
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.004286157292376469,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.48203360963469916,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.018972689815068777,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 99,
+        "losses": 100,
+        "ties": 0,
+        "p_value": 1.0
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/22",
+    "arm": "d50",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.01000386586769483,
+      "ci95": [
+        -0.020688344631041338,
+        0.000625006474790377
+      ],
+      "draws": 10000,
+      "family_wins": 31,
+      "family_ties": 2,
+      "family_losses": 51
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.010545791647245006,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.47335459449135836,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.027651704958409573,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 87,
+        "losses": 112,
+        "ties": 0,
+        "p_value": 0.08863025090616296
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/23",
+    "arm": "d50",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.014862772721375248,
+      "ci95": [
+        -0.023858683875210618,
+        -0.005683480781901565
+      ],
+      "draws": 10000,
+      "family_wins": 26,
+      "family_ties": 4,
+      "family_losses": 54
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.014831948939621475,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.47335459449135836,
+      "b_median": 0.48203360963469916,
+      "difference_of_reported_medians": -0.008679015143340796,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 82,
+        "losses": 117,
+        "ties": 0,
+        "p_value": 0.0157309902094514
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/24",
+    "arm": "d50-stepcoupled",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.005036769219016372,
+      "ci95": [
+        -0.004557319601580479,
+        0.014662847489895983
+      ],
+      "draws": 10000,
+      "family_wins": 47,
+      "family_ties": 3,
+      "family_losses": 34
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.004567174910378946,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.47952127659574467,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.02148502285402326,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 100,
+        "losses": 99,
+        "ties": 0,
+        "p_value": 1.0
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/25",
+    "arm": "d50-stepcoupled",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.010038823500819164,
+      "ci95": [
+        -0.02085254632035674,
+        0.0007742117380840392
+      ],
+      "draws": 10000,
+      "family_wins": 32,
+      "family_ties": 3,
+      "family_losses": 49
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.010478375652726801,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4781334780249593,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.02287282142480862,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 87,
+        "losses": 112,
+        "ties": 0,
+        "p_value": 0.08863025090616296
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/26",
+    "arm": "d50-stepcoupled",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.015075592719835537,
+      "ci95": [
+        -0.0236438792398502,
+        -0.0066219319254829725
+      ],
+      "draws": 10000,
+      "family_wins": 28,
+      "family_ties": 1,
+      "family_losses": 55
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.015045550563105747,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4781334780249593,
+      "b_median": 0.47952127659574467,
+      "difference_of_reported_medians": -0.001387798570785359,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 85,
+        "losses": 114,
+        "ties": 0,
+        "p_value": 0.0468864676321715
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/27",
+    "arm": "e128",
+    "contrast": "whole_chain_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.0003746996443780405,
+      "ci95": [
+        -0.011014820726531805,
+        0.010383856975630577
+      ],
+      "draws": 10000,
+      "family_wins": 44,
+      "family_ties": 0,
+      "family_losses": 40
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.0003524343410121755,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4830556797853309,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.017950619664437006,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 84,
+        "losses": 115,
+        "ties": 0,
+        "p_value": 0.033187915594627464
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/28",
+    "arm": "e128",
+    "contrast": "local_mean vs frozen",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.022737045820965706,
+      "ci95": [
+        -0.036051962400963436,
+        -0.009780062384744334
+      ],
+      "draws": 10000,
+      "family_wins": 29,
+      "family_ties": 1,
+      "family_losses": 54
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.02324505109655295,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4802921822871031,
+      "b_median": 0.5010062994497679,
+      "difference_of_reported_medians": -0.020714117162664858,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 80,
+        "losses": 119,
+        "ties": 0,
+        "p_value": 0.006915280823282525
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/within_arm/29",
+    "arm": "e128",
+    "contrast": "local_mean vs whole_chain_mean",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.022362346176587666,
+      "ci95": [
+        -0.03298735683006219,
+        -0.011837783172732428
+      ],
+      "draws": 10000,
+      "family_wins": 23,
+      "family_ties": 0,
+      "family_losses": 61
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.022892616755540773,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4802921822871031,
+      "b_median": 0.4830556797853309,
+      "difference_of_reported_medians": -0.0027634974982278515,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 74,
+        "losses": 125,
+        "ties": 0,
+        "p_value": 0.00036808197227356746
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/0",
+    "arm": null,
+    "contrast": "channel effect: b173 - a149 [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.06087399153484229,
+      "ci95": [
+        0.04818650045587476,
+        0.0741297487938395
+      ],
+      "draws": 10000,
+      "family_wins": 71,
+      "family_ties": 1,
+      "family_losses": 12
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.06144075627429457,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4915485749261482,
+      "b_median": 0.3476931841837126,
+      "difference_of_reported_medians": 0.14385539074243558,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 166,
+        "losses": 33,
+        "ties": 0,
+        "p_value": 1.56134323902082e-22
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/1",
+    "arm": null,
+    "contrast": "channel effect: b173 - a149 [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.05592871988701666,
+      "ci95": [
+        0.04029456636630848,
+        0.07176297374539067
+      ],
+      "draws": 10000,
+      "family_wins": 74,
+      "family_ties": 0,
+      "family_losses": 10
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.05438476404126513,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4756131737119924,
+      "b_median": 0.3380188094123008,
+      "difference_of_reported_medians": 0.13759436429969163,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 155,
+        "losses": 44,
+        "ties": 0,
+        "p_value": 1.0692982222738588e-15
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/2",
+    "arm": null,
+    "contrast": "channel effect: b173 - a149 [local_attention]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.048597761426802666,
+      "ci95": [
+        0.03316000754019761,
+        0.06318033648812044
+      ],
+      "draws": 10000,
+      "family_wins": 74,
+      "family_ties": 2,
+      "family_losses": 8
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.04612977482292979,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4736392138846505,
+      "b_median": 0.334437504265342,
+      "difference_of_reported_medians": 0.1392017096193085,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 157,
+        "losses": 42,
+        "ties": 0,
+        "p_value": 8.081851755030689e-17
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/3",
+    "arm": null,
+    "contrast": "summaries alone: c152 - a149 [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.05702131711348309,
+      "ci95": [
+        0.044079109270516406,
+        0.07015643592068511
+      ],
+      "draws": 10000,
+      "family_wins": 69,
+      "family_ties": 1,
+      "family_losses": 14
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.058179088470546536,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.5011643105028319,
+      "b_median": 0.3476931841837126,
+      "difference_of_reported_medians": 0.15347112631911936,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 159,
+        "losses": 40,
+        "ties": 0,
+        "p_value": 5.425322301699288e-18
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/4",
+    "arm": null,
+    "contrast": "summaries alone: c152 - a149 [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.05943172707253736,
+      "ci95": [
+        0.045593060095725314,
+        0.07446107236336866
+      ],
+      "draws": 10000,
+      "family_wins": 68,
+      "family_ties": 3,
+      "family_losses": 13
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.0582956119714525,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4791955617198336,
+      "b_median": 0.3380188094123008,
+      "difference_of_reported_medians": 0.1411767523075328,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 162,
+        "losses": 37,
+        "ties": 0,
+        "p_value": 7.481752650893163e-20
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/5",
+    "arm": null,
+    "contrast": "summaries alone: c152 - a149 [local_attention]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.054340315117825035,
+      "ci95": [
+        0.037685175434955136,
+        0.07030052187767036
+      ],
+      "draws": 10000,
+      "family_wins": 72,
+      "family_ties": 1,
+      "family_losses": 11
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.05282305914261676,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4730793593339969,
+      "b_median": 0.334437504265342,
+      "difference_of_reported_medians": 0.1386418550686549,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 161,
+        "losses": 38,
+        "ties": 0,
+        "p_value": 3.2205649123929165e-19
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/6",
+    "arm": null,
+    "contrast": "log-prob vector beyond summaries: b173 - c152 [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.0038526744213592014,
+      "ci95": [
+        -0.0037680771670212023,
+        0.011317769353708942
+      ],
+      "draws": 10000,
+      "family_wins": 40,
+      "family_ties": 8,
+      "family_losses": 36
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.0032616678037480362,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4915485749261482,
+      "b_median": 0.5011643105028319,
+      "difference_of_reported_medians": -0.00961573557668377,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 98,
+        "losses": 101,
+        "ties": 0,
+        "p_value": 0.8873030419814871
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/7",
+    "arm": null,
+    "contrast": "log-prob vector beyond summaries: b173 - c152 [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.0035030071855206937,
+      "ci95": [
+        -0.014350019001836179,
+        0.006251937790788109
+      ],
+      "draws": 10000,
+      "family_wins": 39,
+      "family_ties": 4,
+      "family_losses": 41
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.003910847930187367,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4756131737119924,
+      "b_median": 0.4791955617198336,
+      "difference_of_reported_medians": -0.003582388007841164,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 92,
+        "losses": 107,
+        "ties": 0,
+        "p_value": 0.32099040312889326
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/8",
+    "arm": null,
+    "contrast": "log-prob vector beyond summaries: b173 - c152 [local_attention]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.0057425536910223575,
+      "ci95": [
+        -0.017333504024838114,
+        0.0054967837275856895
+      ],
+      "draws": 10000,
+      "family_wins": 32,
+      "family_ties": 2,
+      "family_losses": 50
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.006693284319686965,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4736392138846505,
+      "b_median": 0.4730793593339969,
+      "difference_of_reported_medians": 0.0005598545506536046,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 82,
+        "losses": 117,
+        "ties": 0,
+        "p_value": 0.0157309902094514
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/9",
+    "arm": null,
+    "contrast": "data 50%: d50 - b173 [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.0008748573348503532,
+      "ci95": [
+        -0.00667747924902234,
+        0.0050562587644798615
+      ],
+      "draws": 10000,
+      "family_wins": 36,
+      "family_ties": 2,
+      "family_losses": 46
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.0010628577227697056,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.48203360963469916,
+      "b_median": 0.4915485749261482,
+      "difference_of_reported_medians": -0.009514965291449018,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 98,
+        "losses": 101,
+        "ties": 0,
+        "p_value": 0.8873030419814871
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/10",
+    "arm": null,
+    "contrast": "data 50%: d50 - b173 [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.0020296848556274126,
+      "ci95": [
+        -0.008875427720580706,
+        0.0050360404365712656
+      ],
+      "draws": 10000,
+      "family_wins": 37,
+      "family_ties": 7,
+      "family_losses": 40
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.0020166862422472676,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.47335459449135836,
+      "b_median": 0.4756131737119924,
+      "difference_of_reported_medians": -0.0022585792206340494,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 91,
+        "losses": 108,
+        "ties": 0,
+        "p_value": 0.25665059122063894
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/11",
+    "arm": null,
+    "contrast": "data 25%: d25 - b173 [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.0008339249992580266,
+      "ci95": [
+        -0.007466655052372751,
+        0.006029019748259587
+      ],
+      "draws": 10000,
+      "family_wins": 36,
+      "family_ties": 7,
+      "family_losses": 41
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.00030318471874002384,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.5026737148410104,
+      "b_median": 0.4915485749261482,
+      "difference_of_reported_medians": 0.011125139914862248,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 98,
+        "losses": 101,
+        "ties": 0,
+        "p_value": 0.8873030419814871
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/12",
+    "arm": null,
+    "contrast": "data 25%: d25 - b173 [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.009982237343144771,
+      "ci95": [
+        -0.019396188097606022,
+        -0.001269599249538558
+      ],
+      "draws": 10000,
+      "family_wins": 33,
+      "family_ties": 5,
+      "family_losses": 46
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.010423151567607647,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4871877179673857,
+      "b_median": 0.4756131737119924,
+      "difference_of_reported_medians": 0.011574544255393282,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 80,
+        "losses": 119,
+        "ties": 0,
+        "p_value": 0.006915280823282525
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/13",
+    "arm": null,
+    "contrast": "capacity: e128 - b173 [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.006108463832908813,
+      "ci95": [
+        -0.01266774823620346,
+        0.0009935674775547174
+      ],
+      "draws": 10000,
+      "family_wins": 34,
+      "family_ties": 3,
+      "family_losses": 47
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.00570144935615835,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4830556797853309,
+      "b_median": 0.4915485749261482,
+      "difference_of_reported_medians": -0.008492895140817247,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 82,
+        "losses": 117,
+        "ties": 0,
+        "p_value": 0.0157309902094514
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/14",
+    "arm": null,
+    "contrast": "capacity: e128 - b173 [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.014762864808898293,
+      "ci95": [
+        -0.023061065301055134,
+        -0.0068570614168052225
+      ],
+      "draws": 10000,
+      "family_wins": 28,
+      "family_ties": 2,
+      "family_losses": 54
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.01471594569155521,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4802921822871031,
+      "b_median": 0.4756131737119924,
+      "difference_of_reported_medians": 0.004679008575110666,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 70,
+        "losses": 129,
+        "ties": 0,
+        "p_value": 3.4765103210156076e-05
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/15",
+    "arm": null,
+    "contrast": "step budget at 50%: d50 - d50-stepcoupled [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.00017786236533595283,
+      "ci95": [
+        -0.001718418628584032,
+        0.001428285253351028
+      ],
+      "draws": 10000,
+      "family_wins": 13,
+      "family_ties": 59,
+      "family_losses": 12
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.00028101761800247704,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.48203360963469916,
+      "b_median": 0.47952127659574467,
+      "difference_of_reported_medians": 0.002512333038954484,
+      "paired_domain_sign_test": {
+        "n": 88,
+        "wins": 53,
+        "losses": 35,
+        "ties": 111,
+        "p_value": 0.06934604368506442
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/16",
+    "arm": null,
+    "contrast": "step budget at 50%: d50 - d50-stepcoupled [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 3.495763312433551e-05,
+      "ci95": [
+        -0.003017076949003842,
+        0.0033116219953233635
+      ],
+      "draws": 10000,
+      "family_wins": 14,
+      "family_ties": 56,
+      "family_losses": 14
+    },
+    "displayed_parent_then_family_accuracy_difference": -6.741599451820512e-05,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.47335459449135836,
+      "b_median": 0.4781334780249593,
+      "difference_of_reported_medians": -0.004778883533600953,
+      "paired_domain_sign_test": {
+        "n": 88,
+        "wins": 47,
+        "losses": 41,
+        "ties": 111,
+        "p_value": 0.5942882951469405
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/17",
+    "arm": null,
+    "contrast": "step budget at 25%: d25 - d25-stepcoupled [whole_chain_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": 0.0005845041688149609,
+      "ci95": [
+        -0.003921988802415748,
+        0.004984626116101964
+      ],
+      "draws": 10000,
+      "family_wins": 37,
+      "family_ties": 9,
+      "family_losses": 38
+    },
+    "displayed_parent_then_family_accuracy_difference": 0.0004472710635254895,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.5026737148410104,
+      "b_median": 0.49894979522392363,
+      "difference_of_reported_medians": 0.0037239196170867905,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 94,
+        "losses": 105,
+        "ties": 0,
+        "p_value": 0.47849120098254727
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  },
+  {
+    "source_pointer": "/cross_arm/18",
+    "arm": null,
+    "contrast": "step budget at 25%: d25 - d25-stepcoupled [local_mean]",
+    "seed_aggregation": "mean_score_across_seeds_then_score_once",
+    "interval_metric": "equal_family_pair_accuracy_difference",
+    "interval_weighting": "Equal families; pairs equally weighted within each family, with no equal-domain averaging.",
+    "original_family_bootstrap": {
+      "families": 84,
+      "observed_mean_difference": -0.008677430337708809,
+      "ci95": [
+        -0.015027942867933306,
+        -0.002521775223368333
+      ],
+      "draws": 10000,
+      "family_wins": 28,
+      "family_ties": 8,
+      "family_losses": 48
+    },
+    "displayed_parent_then_family_accuracy_difference": -0.008877453484983033,
+    "displayed_accuracy_point_matches_interval_statistic": false,
+    "spearman": {
+      "a_median": 0.4871877179673857,
+      "b_median": 0.46535992235862356,
+      "difference_of_reported_medians": 0.021827795608762135,
+      "paired_domain_sign_test": {
+        "n": 199,
+        "wins": 87,
+        "losses": 112,
+        "ties": 0,
+        "p_value": 0.08863025090616296
+      },
+      "paired_domains": 199,
+      "family_cluster_interval": null
+    },
+    "corrected_parent_then_family_accuracy_interval": null,
+    "unavailable_reason": "Complete per-contrast campaign predictions were not available in the inspected Git/local artifacts; aggregate endpoints cannot reconstruct paired intervals."
+  }
+]

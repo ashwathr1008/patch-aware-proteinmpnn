@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-11-30",
+  "pinned_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+  "git_tree_inventory": "The pinned tree contains Analysis/three_heads_rerun/endpoints.json and its publisher, but no per-arm predictions.csv or complete rerun campaign histories.",
+  "workspace_inventory": "Read-only filename search across available workspace roots found 23 prediction CSV/JSON artifacts, all belonging to the other existing experiments; no Kirti rerun campaign prediction file was identified.",
+  "search_patterns": ["*predictions*.csv", "*predictions*.json"],
+  "search_exclusions": ["virtual environments", "site-packages", ".git", "validation-named files"],
+  "complete_kirti_predictions_available": false,
+  "aggregate_endpoints_available": true,
+  "remote_compute_searched": false,
+  "limitation": "Absence applies to the inspected Git tree and local expected-name artifacts, not to Kirti's remote machine or all possible alternate filenames.",
+  "required_for_recomputation": ["Each campaign's complete predictions.csv with contrast_id, domain, family, fold, seed, head, d, q_learned and q_frozen", "Run records linking predictions to feature/cohort hashes and source revision", "Audited corrected-component membership for the intended inference unit"]
+}

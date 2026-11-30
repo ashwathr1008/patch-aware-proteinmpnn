@@ -1,5 +1,10 @@
 # Experimental stability predictor
 
+For the current experiment inventory, comparison definitions, and outstanding artifact
+checks, start with the [central registry](../../Analysis/experiment_registry/README.md).
+The workflows below retain their original configurations; their results are not one
+interchangeable benchmark.
+
 This predictor is separate from `features.py` (conditional log probabilities) and
 from frozen-model likelihood scoring. It captures the final decoder hidden state
 at `W_out` using a temporary pre-hook, preserving the pinned upstream forward,
