@@ -67,7 +67,8 @@ def build_cohort(pool, members, manifest_pairs, parents):
         pair = by_id.get(row["pair_id"])
         if pair is None:
             raise ValueError("held-out pair %s is absent from the manifest" % row["pair_id"])
-        cohort.append((pair, row["split"]))
+        # The driver's committed-split path matches "val", not "validation".
+        cohort.append((pair, "val" if row["split"] == "validation" else row["split"]))
         seen.add(row["pair_id"])
         held += 1
     print("cohort: %d pairs (%d training, %d held out)" % (len(cohort), len(pool), held),

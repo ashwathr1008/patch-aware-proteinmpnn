@@ -97,9 +97,21 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--pilot-frozen", type=float, default=0.7461,
                         help="the pilot's reported frozen ranking accuracy")
+    parser.add_argument("--emit-frozen", type=Path,
+                        help="write contrast_id,q_frozen over every split, for --frozen")
     args = parser.parse_args()
 
-    states, lengths, rows = load(args.run_dir, {"test", "validation"})
+    if args.emit_frozen:
+        every = load(args.run_dir, {"train", "val", "validation", "test"})
+        values = frozen_scores(every[0], every[1], every[2])
+        with args.emit_frozen.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["contrast_id", "q_frozen"])
+            writer.writeheader()
+            for row, value in zip(every[2], values):
+                writer.writerow({"contrast_id": row["contrast_id"], "q_frozen": value})
+        print("wrote %s (%d contrasts)" % (args.emit_frozen, len(values)), flush=True)
+
+    states, lengths, rows = load(args.run_dir, {"test", "val", "validation"})
     q = frozen_scores(states, lengths, rows)
     by_id = {r["contrast_id"]: value for r, value in zip(rows, q)}
 
