@@ -83,12 +83,21 @@ def per_family(rows, metric="accuracy"):
     figure that is exactly backwards while looking fine.
     """
     score = mae_of if metric == "mae" else accuracy_of
-    families = sorted({r["family"] for r in rows})
+    # Index once. Filtering the whole prediction table per family is O(families x rows),
+    # which is tolerable for 8 families and 5,310 rows and not for 55 components and
+    # 779,040.
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row["family"]].append(row)
+    families = sorted(grouped)
     out = {}
     for family in families:
-        members = [r for r in rows if r["family"] == family]
-        frozen_rows = [r for r in members if r["head"] == HEADS[0]
-                       and r["seed"] == min(x["seed"] for x in members)]
+        members = grouped[family]
+        by_head_seed = defaultdict(list)
+        for row in members:
+            by_head_seed[(row["head"], row["seed"])].append(row)
+        first_seed = min(seed for _, seed in by_head_seed)
+        frozen_rows = by_head_seed[(HEADS[0], first_seed)]
         entry = {"family": family,
                  "parents": len({r["domain"] for r in members}),
                  "pairs": len({r["contrast_id"] for r in members}),
@@ -98,8 +107,8 @@ def per_family(rows, metric="accuracy"):
                  "by_head": {}, "by_seed": defaultdict(dict)}
         for head in HEADS:
             per_seed = {}
-            for seed in sorted({r["seed"] for r in members}):
-                picked = [r for r in members if r["head"] == head and r["seed"] == seed]
+            for seed in sorted({s for _, s in by_head_seed}):
+                picked = by_head_seed[(head, seed)]
                 per_seed[seed] = score(picked, [r["q_learned"] for r in picked])
             entry["by_head"][head] = statistics.fmean(per_seed.values())
             for seed, value in per_seed.items():
