@@ -151,7 +151,8 @@ def draw(table, order, overall, out_stem, title, metric="accuracy"):
     import matplotlib.pyplot as plt
 
     rows = len(order)
-    height = 2.1 + 0.44 * (rows + 1)
+    unit = "components" if rows > 20 else "families"
+    height = 1.9 + 0.34 * (rows + 1)
     figure, (left, right) = plt.subplots(
         1, 2, figsize=(12.6, height), sharey=True,
         gridspec_kw={"width_ratios": [1.45, 1.0], "wspace": 0.08})
@@ -219,7 +220,13 @@ def draw(table, order, overall, out_stem, title, metric="accuracy"):
     right.scatter([mean2], [y], s=96, color=BLUE, marker="D", zorder=4,
                   edgecolors="white", linewidths=1.0)
 
-    labels = [table[f]["family"] for f in order] + ["all families"]
+    def short(name):
+        """Component ids are long hashes; keep them identifiable, not legible in full."""
+        if name.startswith("family_") and len(name) > 18:
+            return name[:7] + "\u2026" + name[-6:]
+        return name
+
+    labels = [short(table[f]["family"]) for f in order] + ["all " + unit]
     left.set_yticks([positions[f] for f in order] + [0])
     left.set_yticklabels(labels, fontsize=9, color=INK)
     left.set_ylim(-0.7, rows + 0.7)
@@ -241,10 +248,14 @@ def draw(table, order, overall, out_stem, title, metric="accuracy"):
         plt.Line2D([], [], color=MUTED, marker="o", linestyle="", markersize=5,
                    markerfacecolor="none", label="single seed"),
     ]
+    # Margins in inches, not fractions. A fixed fraction that looks right on an 8-row
+    # figure reserves four inches of blank paper on a 55-row one.
+    bottom = min(0.16, 0.95 / height)
     figure.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
-                  fontsize=9, bbox_to_anchor=(0.5, 0.0))
-    figure.suptitle(title, fontsize=12, color=INK, x=0.012, ha="left")
-    figure.subplots_adjust(left=0.10, right=0.995, top=0.90, bottom=0.145, wspace=0.08)
+                  fontsize=9, bbox_to_anchor=(0.5, bottom * 0.12))
+    figure.suptitle(title, fontsize=12, color=INK, x=0.012, y=1 - 0.30 / height, ha="left")
+    figure.subplots_adjust(left=0.165, right=0.995, bottom=bottom,
+                           top=1 - min(0.12, 0.85 / height), wspace=0.08)
     for suffix in ("pdf", "png"):
         figure.savefig("%s.%s" % (out_stem, suffix), dpi=200,
                        facecolor="white", bbox_inches="tight")
