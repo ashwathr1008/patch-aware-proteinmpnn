@@ -19,6 +19,7 @@ would produce confident, meaningless rankings.
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import random
@@ -282,6 +283,57 @@ def fit(table, train_rows, val_rows, args, seed, torch, device):
                 break
     head.load_state_dict(best["state"])
     return head, history, best
+
+
+def subsample_within_family(rows, fraction, seed):
+    """Keep `fraction` of each family's contrasts, so coverage survives the draw.
+
+    A uniform draw over all training rows would empty the smallest families at 25%,
+    and then the learning curve would be measuring family coverage rather than
+    training size. Drawing within each family keeps every family present at every
+    fraction, so size is the only thing that changes.
+
+    Each family's draw is seeded on (seed, fraction, family), not on call order, so
+    one family's sample does not shift when a neighbouring family is added or
+    removed. At `fraction == 1.0` this is exactly the identity, including row order:
+    the 100% point of the curve comes from an already-finished campaign, so anything
+    else would make the curve's own endpoint incomparable.
+    """
+    if not rows:
+        raise ValueError("Cannot subsample an empty split")
+    if not 0.0 < fraction <= 1.0:
+        raise ValueError("train fraction must be in (0, 1], got %r" % (fraction,))
+    if fraction == 1.0:
+        return list(rows)
+
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row["family"]].append(row)
+    keep = set()
+    for family in sorted(grouped):
+        members = grouped[family]
+        # At least one, so no family can vanish however small the fraction is.
+        count = max(1, round(len(members) * fraction))
+        rng = random.Random("subsample|%s|%s|%s" % (seed, fraction, family))
+        for row in rng.sample(members, count):
+            keep.add(row["contrast_id"])
+    kept = [row for row in rows if row["contrast_id"] in keep]
+    if not kept:
+        raise ValueError("Subsample at fraction %r left no training rows" % (fraction,))
+    return kept
+
+
+def subsample_digest(rows):
+    """A compact, order-independent fingerprint of which rows a draw kept."""
+    identifiers = sorted(row["contrast_id"] for row in rows)
+    families = defaultdict(int)
+    for row in rows:
+        families[row["family"]] += 1
+    return {
+        "contrasts": len(identifiers),
+        "sha256": hashlib.sha256("\n".join(identifiers).encode("utf-8")).hexdigest(),
+        "families": dict(sorted(families.items())),
+    }
 
 
 def partition(rows, folds, fold_index, seed):

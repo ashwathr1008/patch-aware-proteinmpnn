@@ -28,7 +28,8 @@ sys.path.insert(0, str(HERE))
 import three_heads as th  # noqa: E402
 from train_patch_head import (  # noqa: E402
     TIE, bootstrap_family_difference, endpoint_block, family_macro_accuracy, flat_accuracy,
-    compare, margin, paired_sign_test, partition, per_domain_spearman)
+    compare, margin, paired_sign_test, partition, per_domain_spearman,
+    subsample_digest, subsample_within_family)
 
 STATE_CHANNELS = 128   # decoder hidden width
 IDENTITY_CHANNELS = 21  # one-hot of the placed residue, immediately after the state
@@ -234,7 +235,7 @@ def run(args):
             raise ValueError("Unknown head: " + name)
 
     folds = args.folds if args.folds > 1 else 1
-    predictions, records = [], []
+    predictions, records, subsamples = [], [], []
     for fold_index in range(folds):
         if args.folds > 1:
             train_rows, val_rows, test_rows = partition(rows, folds, fold_index,
@@ -245,11 +246,30 @@ def run(args):
             test_rows = [r for r in rows if r["split"] == "test"]
         if not (train_rows and val_rows and test_rows):
             raise ValueError("Empty partition in fold %d" % fold_index)
-        mean, scale = fit_channel_standardizer(states, lengths, train_rows, args.max_length)
+
+        # The subsample is drawn per seed, so the three seeds give three independent
+        # draws and the curve gets a variance estimate. The standardiser is fitted
+        # per draw rather than once per fold: fitting it on the full split while the
+        # fits saw a subsample would leak full-data moments into the small-data arm.
+        # At fraction 1.0 the draw is the identity, so this reproduces the published
+        # per-fold behaviour exactly. Cached per seed so heads share the work.
+        by_seed = {}
+        for seed in seeds:
+            seed_rows = subsample_within_family(train_rows, args.train_fraction, seed)
+            if not seed_rows:
+                raise ValueError("Fold %d seed %d has no training rows at fraction %r"
+                                 % (fold_index, seed, args.train_fraction))
+            by_seed[seed] = (seed_rows,) + fit_channel_standardizer(
+                states, lengths, seed_rows, args.max_length)
+            if args.train_fraction < 1.0:
+                subsamples.append({"fold": fold_index, "seed": seed,
+                                   "fraction": args.train_fraction,
+                                   **subsample_digest(seed_rows)})
 
         for name in heads:
             for seed in seeds:
-                head, history, best = fit(states, lengths, train_rows, val_rows, name,
+                train_rows_seed, mean, scale = by_seed[seed]
+                head, history, best = fit(states, lengths, train_rows_seed, val_rows, name,
                                           args, seed, mean, scale, torch, device)
                 q_test = contrast_scores(head, states, lengths, test_rows, mean, scale,
                                          args.max_length, name, torch, device)
@@ -263,7 +283,8 @@ def run(args):
                 accuracy, families = family_macro_accuracy(test_rows, q_test)
                 records.append({"head": name, "fold": fold_index, "seed": seed,
                                 "parameters": sum(p.numel() for p in head.parameters()),
-                                "train": len(train_rows), "test": len(test_rows),
+                                "train": len(train_rows_seed), "test": len(test_rows),
+                                "train_fraction": args.train_fraction,
                                 "test_families": families,
                                 "selected_epoch": best["epoch"],
                                 "val_family_macro_accuracy": best["accuracy"],
@@ -277,6 +298,7 @@ def run(args):
         writer.writerows(predictions)
     summary = summarize(predictions, heads, args)
     summary["runs"] = records
+    summary["subsamples"] = subsamples
     summary["device"] = device
     summary["config"] = {k: (str(v) if isinstance(v, Path) else v)
                          for k, v in vars(args).items()}
@@ -355,6 +377,8 @@ def main():
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--max-length", type=int, default=72)
+    parser.add_argument("--train-fraction", type=float, default=1.0,
+                        help="fraction of each family's training contrasts to keep")
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--bootstrap-seed", type=int, default=7)
     parser.add_argument("--device", default="cuda")
