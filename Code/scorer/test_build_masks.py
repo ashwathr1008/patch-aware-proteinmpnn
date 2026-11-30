@@ -32,9 +32,14 @@ def swap(sequence, i, j):
     return "".join(out)
 
 
-def substitute(sequence, i, residue):
+def substitute(sequence, i, residue=None):
+    """Replace position i. The default is guaranteed to differ from what is there.
+
+    Passing a literal is a trap: NATIVE[0] is already 'A', so `substitute(NATIVE, 0, "A")`
+    is a no-op and the test it feeds silently stops testing anything.
+    """
     out = list(sequence)
-    out[i] = residue
+    out[i] = residue if residue is not None else ("A" if out[i] != "A" else "C")
     return "".join(out)
 
 
@@ -44,7 +49,7 @@ NATIVE = "ACDEFGHIKLMNPQRSTVWY"       # 20 distinct residues, so changes are una
 class NeighbourCount(unittest.TestCase):
     def test_a_single_substitution_takes_nine_neighbours(self):
         p = parent(NATIVE)
-        sites, region = bm.local_region(p, NATIVE, substitute(NATIVE, 10, "A"))
+        sites, region = bm.local_region(p, NATIVE, substitute(NATIVE, 10))
         self.assertEqual(sites, [10])
         self.assertEqual(len(region), 10)
         self.assertIn(10, region)
@@ -58,8 +63,8 @@ class NeighbourCount(unittest.TestCase):
 
     def test_the_region_is_always_sorted_and_contains_every_changed_site(self):
         p = parent(NATIVE)
-        for variant in (substitute(NATIVE, 0, "A"), swap(NATIVE, 2, 17),
-                        substitute(NATIVE, 19, "A")):
+        for variant in (substitute(NATIVE, 0), swap(NATIVE, 2, 17),
+                        substitute(NATIVE, 19)):
             sites, region = bm.local_region(p, NATIVE, variant)
             self.assertEqual(region, sorted(region))
             self.assertEqual(len(set(region)), len(region))
@@ -70,12 +75,15 @@ class TieBreak(unittest.TestCase):
     def test_equidistant_neighbours_break_by_model_index(self):
         """Residues 9 and 11 are both one unit from site 10; 9 must win."""
         p = parent(NATIVE)
-        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 10, "A"))
-        self.assertEqual(region, [6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 10))
+        # Candidates sort by (distance, index): 9,11 then 8,12 then 7,13 then 6,14, and the
+        # ninth is 5 rather than 15 -- at equal distance the lower model index wins. Getting
+        # this backwards still yields ten plausible positions, which is why it is pinned.
+        self.assertEqual(region, [5, 6, 7, 8, 9, 10, 11, 12, 13, 14])
 
     def test_the_region_hugs_the_changed_site_at_a_chain_end(self):
         p = parent(NATIVE)
-        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 0, "C"))
+        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 0))
         self.assertEqual(region, list(range(10)))
 
     def test_two_distant_sites_each_pull_their_own_neighbours(self):
@@ -92,7 +100,7 @@ class ValidPositions(unittest.TestCase):
         coordinates[9] = [[float("nan")] * 3] * 4      # unresolved backbone
         coordinates[11] = [[0.0, 0.0, 0.0]] * 3        # only three atoms
         p = parent(NATIVE, coordinates)
-        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 10, "A"))
+        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 10))
         self.assertNotIn(9, region)
         self.assertNotIn(11, region)
         self.assertEqual(len(region), 10)
@@ -102,12 +110,12 @@ class ValidPositions(unittest.TestCase):
         coordinates[10] = [[float("inf")] * 3] * 4
         p = parent(NATIVE, coordinates)
         with self.assertRaises(ValueError):
-            bm.local_region(p, NATIVE, substitute(NATIVE, 10, "A"))
+            bm.local_region(p, NATIVE, substitute(NATIVE, 10))
 
     def test_a_short_chain_uses_every_valid_position(self):
         short = NATIVE[:6]
         p = parent(short)
-        sites, region = bm.local_region(p, short, substitute(short, 2, "A"))
+        sites, region = bm.local_region(p, short, substitute(short, 2))
         self.assertEqual(region, list(range(6)))
         self.assertEqual(sites, [2])
 
@@ -116,7 +124,7 @@ class ValidPositions(unittest.TestCase):
         for i in range(5, 20):
             coordinates[i] = [[float("nan")] * 3] * 4
         p = parent(NATIVE, coordinates)
-        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 2, "A"))
+        _, region = bm.local_region(p, NATIVE, substitute(NATIVE, 2))
         self.assertEqual(region, [0, 1, 2, 3, 4])
 
 
@@ -126,7 +134,8 @@ class Refusals(unittest.TestCase):
             bm.local_region(parent(NATIVE), NATIVE, NATIVE)
 
     def test_more_than_ten_changed_positions_is_refused(self):
-        variant = "".join("A" if i < 11 else c for i, c in enumerate(NATIVE))
+        variant = "".join(("A" if c != "A" else "C") if i < 11 else c
+                          for i, c in enumerate(NATIVE))
         with self.assertRaises(ValueError):
             bm.local_region(parent(NATIVE), NATIVE, variant)
 
@@ -136,15 +145,16 @@ class Refusals(unittest.TestCase):
 
     def test_a_reference_that_differs_from_the_parent_outside_the_sites_is_refused(self):
         """Guards the assumption that the reference is the parent's own sequence."""
-        drifted = substitute(NATIVE, 0, "A")
+        drifted = substitute(NATIVE, 0)
+        self.assertNotEqual(drifted, NATIVE)
         with self.assertRaises(ValueError):
-            bm.local_region(parent(NATIVE), drifted, substitute(drifted, 10, "C"))
+            bm.local_region(parent(NATIVE), drifted, substitute(drifted, 10))
 
     def test_a_coordinate_count_mismatch_is_refused(self):
         p = parent(NATIVE)
         p["coordinates"] = p["coordinates"][:-1]
         with self.assertRaises(ValueError):
-            bm.local_region(p, NATIVE, substitute(NATIVE, 10, "A"))
+            bm.local_region(p, NATIVE, substitute(NATIVE, 10))
 
 
 class SwapParity(unittest.TestCase):
