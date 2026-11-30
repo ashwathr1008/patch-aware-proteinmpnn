@@ -28,7 +28,7 @@ sys.path.insert(0, str(HERE))
 import three_heads as th  # noqa: E402
 from train_patch_head import (  # noqa: E402
     TIE, bootstrap_family_difference, endpoint_block, family_macro_accuracy, flat_accuracy,
-    margin, paired_sign_test, partition, per_domain_spearman)
+    compare, margin, paired_sign_test, partition, per_domain_spearman)
 
 STATE_CHANNELS = 128   # decoder hidden width
 IDENTITY_CHANNELS = 21  # one-hot of the placed residue, immediately after the state
@@ -300,20 +300,6 @@ def pooled(predictions, head_name):
     return rows, learned, frozen
 
 
-def compare(label, rows_a, qa, rows_b, qb, draws, seed):
-    """Paired per-domain Spearman sign test plus the family bootstrap, A minus B."""
-    da, _ = per_domain_spearman(rows_a, qa)
-    db, _ = per_domain_spearman(rows_b, qb)
-    amap = {r["domain"]: r["spearman"] for r in da}
-    bmap = {r["domain"]: r["spearman"] for r in db}
-    shared = sorted(set(amap) & set(bmap))
-    out = {"contrast": label, "domains": len(shared),
-           "a_median": statistics.median([amap[d] for d in shared]) if shared else None,
-           "b_median": statistics.median([bmap[d] for d in shared]) if shared else None,
-           "sign_test": paired_sign_test([amap[d] for d in shared], [bmap[d] for d in shared])}
-    if [r["contrast_id"] for r in rows_a] == [r["contrast_id"] for r in rows_b]:
-        out["family_bootstrap"] = bootstrap_family_difference(rows_a, qa, qb, draws, seed)
-    return out
 
 
 def summarize(predictions, heads, args):
