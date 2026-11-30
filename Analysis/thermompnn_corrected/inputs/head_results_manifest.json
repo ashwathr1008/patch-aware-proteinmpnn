@@ -1,0 +1,69 @@
+{
+  "sources": [
+    {
+      "path": "Analysis/full_local_heads/publication_manifest.json",
+      "sha256": "9c1640da8cafb48051de0d3c5e3ec523b07dcfac4f42c89323f3a3f031e6211a"
+    },
+    {
+      "path": "Analysis/full_local_heads/results_summary.json",
+      "sha256": "a33ee8ad5eb8dac8dee5c16dcf9a6990bbed97512aa37688546e900a29e14abf"
+    },
+    {
+      "path": "Analysis/full_local_heads/test_pairs.csv",
+      "sha256": "3ce68d6c33fc9fc500071cadd27f0922ccf3280c6671eb01b2c68b829c220de7"
+    },
+    {
+      "path": "Analysis/full_local_heads/test_predictions.csv",
+      "sha256": "15bfdfaa9096eb4af35cb5db663eb2104fa7dc460994d043a666761e7de5ec68"
+    },
+    {
+      "path": "Analysis/full_local_heads/checkpoint_registry.json",
+      "sha256": "c708f8ac268a3ab2417c76acfa638507994791f18b79fd07051e34540d712cf1"
+    },
+    {
+      "path": "Analysis/full_local_heads/validation_selection.json",
+      "sha256": "e65dcec062c0c952cb52b0adab02e8dc3063565a1282fd5984096e7f79f972ec"
+    },
+    {
+      "path": "Analysis/full_local_heads/training_history.csv",
+      "sha256": "fd109039b08024c3d927c09c41e76f1d21c38ec18b34111f9fc1d299c6b910c7"
+    },
+    {
+      "path": "Analysis/local_heads/publication_manifest.json",
+      "sha256": "4599d38638176ae59d4405343c9346fa83af884b2c0526751cc7bc25e80b288c"
+    },
+    {
+      "path": "Analysis/local_heads/results_summary.json",
+      "sha256": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347"
+    },
+    {
+      "path": "Analysis/local_heads/heldout_pairs.csv",
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026"
+    },
+    {
+      "path": "Analysis/local_heads/heldout_predictions.csv",
+      "sha256": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a"
+    },
+    {
+      "path": "Analysis/local_heads/checkpoint_registry.json",
+      "sha256": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19"
+    },
+    {
+      "path": "Analysis/local_heads/validation_selection.json",
+      "sha256": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3"
+    },
+    {
+      "path": "Analysis/local_heads/training_history.csv",
+      "sha256": "3b379437832c2de0285c81f5f5409deb3de810a06bab2e61a2cbf09409fa1cba"
+    },
+    {
+      "path": "Analysis/comparison/results/full_cpu_member1/predictions.csv",
+      "sha256": "355f8004a62451ace4d2c23d04fae715b4ab985a8d1e29b62e6301eb095d3563"
+    },
+    {
+      "path": "Analysis/comparison/results/full_cpu_member1/run_record.json",
+      "sha256": "feb2e4c2b4d2e2d011bad562d1412a184f145c40bb616d5aacaa913a5bda6680"
+    }
+  ],
+  "policy": "Existing head predictions, choices and legacy ThermoMPNN evidence fixed before corrected baseline inference."
+}

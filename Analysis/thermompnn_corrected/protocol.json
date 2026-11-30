@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "declared_before_corrected_thermompnn_inference",
+  "date": "2026-11-29",
+  "purpose": "Descriptive pretrained ThermoMPNN comparison on the fixed corrected full and uncertainty-screened test cohorts; no retraining or model selection.",
+  "upstream_revision": "df9a75aaddb674a7c4c193005031fc0536d325fb",
+  "members": [1],
+  "modes": ["epistatic", "additive"],
+  "expected_checkpoint_sha256": {
+    "epistatic": "b2c1a8f8cfd36c27fbda3758db2998aeec758f4d62acd5f8742860b73ed55804",
+    "additive": "38248de157190e1f9efe4378239f8db9ec9d8155a2942bfa4aed2f2042dd2277"
+  },
+  "base_checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+  "inference": {
+    "device": "cpu",
+    "threads": 4,
+    "batch_size": 16,
+    "seed": 137,
+    "adapter": "Analysis/comparison/cpu_adapter.py, imported unchanged",
+    "native_behavior": "Released upstream forward and decoder masking; frozen eval mode; no coordinate noise; no thresholds, distance cutoff, or disulfide penalty.",
+    "target_adaptation": "predicted_DDG(parent_to_variant) minus predicted_DDG(parent_to_reference), on the identical original parent backbone.",
+    "label_inputs": "Experimental labels never passed to the model; the native required DDG slot contains zeros.",
+    "coverage": "Attempt all 1500 full test pairs in both modes; record every unsupported/failed pair. Score all methods on each cohort's common complete-case set and disclose coverage. Never replace failures with zero.",
+    "parity": "Compare both anchored scores and the final DDG to every legacy shared pair. Report exact equality and numerical agreement at absolute/relative tolerance1e-6; investigate discrepancies before final reporting."
+  },
+  "cohorts": {
+    "full": {"pairs": 1500, "parents": 21, "corrected_components": 8, "ours": "Twelve original all-measured regression fits: six unchanged whole-chain fits plus six local fits."},
+    "screened": {"pairs": 885, "parents": 20, "corrected_components": 8, "ours": "Twenty-four resolved-cohort fits plus their frozen ProteinMPNN reference; exact subset of full test IDs and labels."}
+  },
+  "primary_contrast": "Full-cohort validation-selected swap regression architecture minus ThermoMPNN-D member1 pair-weighted MAE. Selection is inherited unchanged from the completed head experiment.",
+  "secondary_contrasts": "Each head configuration versus each ThermoMPNN comparator on its declared test cohort: MAE for regression only and parent-then-HSSP-family accuracy for every head. Epistatic versus additive MAE and accuracy on each cohort.",
+  "metrics": "MAE/RMSE in kcal/mol for calibrated regression/ThermoMPNN predictions only; tie-aware sign accuracy averaged within parents then HSSP families; within-parent exact-tie Spearman with at least20 pairs and nonconstant vectors. Report every seed and seed-mean/sampleSD, never best test seed.",
+  "uncertainty": "10000 paired corrected-component bootstrap draws seed137, retaining all nested families and the three fitted head seeds together. ThermoMPNN member1 is fixed. Pointwise95% intervals, no multiplicity adjustment; conditional on these fits/checkpoints, not complete training uncertainty.",
+  "overlap": "Checkpoint-specific audit is separate under Analysis/thermompnn_overlap. Unknown is not clean. Report overlap evidence/unknowns explicitly; no clean external-validation or unseen-protein superiority claim.",
+  "preservation": "Do not change any existing head, prediction, split, source report, or legacy ThermoMPNN result. Do not select ThermoMPNN members or tune methods using this test set."
+}

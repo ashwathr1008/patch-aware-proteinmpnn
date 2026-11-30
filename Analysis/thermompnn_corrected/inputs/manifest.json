@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "fd8bbdaef10c6309fba82e7915eb0f6ebd1c3ee9abf49b8d8dd832df6e00ffe8",
+  "exports": {
+    "inputs/structures/632e7c96dc93cb6218c42e57d7acd908215096e5d14162239d56b64781815480.pdb": "632e7c96dc93cb6218c42e57d7acd908215096e5d14162239d56b64781815480",
+    "inputs/structures/eef65517d20b2add323d7cd8a7815f2f87a4b52ce4e078f789614769c8928f3d.pdb": "eef65517d20b2add323d7cd8a7815f2f87a4b52ce4e078f789614769c8928f3d",
+    "inputs/structures/11b09e488be178d24aa7743e1cbb7261159fa39999db5e5ca810d1572e4fa7dc.pdb": "11b09e488be178d24aa7743e1cbb7261159fa39999db5e5ca810d1572e4fa7dc",
+    "inputs/structures/d1e7a2de3f44b2dd667a98d8054414d9d3dd54cdb0093ab7d1fd39297b35358c.pdb": "d1e7a2de3f44b2dd667a98d8054414d9d3dd54cdb0093ab7d1fd39297b35358c",
+    "inputs/structures/91836ca1d8fadaecf6be1a330bea925588af29169f4851547bc3adf8a8c52dc8.pdb": "91836ca1d8fadaecf6be1a330bea925588af29169f4851547bc3adf8a8c52dc8",
+    "inputs/structures/915d135b1c0ac20076cff7c55273436f99ebdf3ea1a2973cf780a6fcbde090e4.pdb": "915d135b1c0ac20076cff7c55273436f99ebdf3ea1a2973cf780a6fcbde090e4",
+    "inputs/structures/fe03dd7e2402b6f6c99d3fff09f3af785cabe80e0fb05dd2c1fe74be6bee91a1.pdb": "fe03dd7e2402b6f6c99d3fff09f3af785cabe80e0fb05dd2c1fe74be6bee91a1",
+    "inputs/structures/258ae45c8e9356fe274fd9228d87ad682e6e4b4038d1be818bda14f9c07fff17.pdb": "258ae45c8e9356fe274fd9228d87ad682e6e4b4038d1be818bda14f9c07fff17",
+    "inputs/structures/8cf9c97c6b126d981f178387e87773c053b306e47f9c6dcf948e64e69e9ae040.pdb": "8cf9c97c6b126d981f178387e87773c053b306e47f9c6dcf948e64e69e9ae040",
+    "inputs/structures/b0e3d13604dcd5a087e077577a731ea45e1bd5b23d89fab66dd4fa560007bf0e.pdb": "b0e3d13604dcd5a087e077577a731ea45e1bd5b23d89fab66dd4fa560007bf0e",
+    "inputs/structures/c255ce85e57d3ed60380e1356686d3f9f1503b0d51eee0abbc615e238ca77271.pdb": "c255ce85e57d3ed60380e1356686d3f9f1503b0d51eee0abbc615e238ca77271",
+    "inputs/structures/178c0141cc46672da872f59e22590b0a3110104f6f0b96202be2a37713807e12.pdb": "178c0141cc46672da872f59e22590b0a3110104f6f0b96202be2a37713807e12",
+    "inputs/structures/8703435f99774a7a5b312703dbc4bbe3ed985c7a79f903ab998a787eabdaa6ae.pdb": "8703435f99774a7a5b312703dbc4bbe3ed985c7a79f903ab998a787eabdaa6ae",
+    "inputs/structures/38e3149b137a5947311b82b289ebe9817fabacb933f362ed383efe59bdac12a0.pdb": "38e3149b137a5947311b82b289ebe9817fabacb933f362ed383efe59bdac12a0",
+    "inputs/structures/018db84ec8abdb2302c8d26d5049dbf0ddcee1f55d0e1441b3acffd858263a9e.pdb": "018db84ec8abdb2302c8d26d5049dbf0ddcee1f55d0e1441b3acffd858263a9e",
+    "inputs/structures/47f321aeb2d2d0e41fa79977ea60f6252018dc18409119cc18563e23a1667c02.pdb": "47f321aeb2d2d0e41fa79977ea60f6252018dc18409119cc18563e23a1667c02",
+    "inputs/structures/34f5886d52071a80458fe929a51a297afccb9d691c119087f4f3fa50b54e3193.pdb": "34f5886d52071a80458fe929a51a297afccb9d691c119087f4f3fa50b54e3193",
+    "inputs/structures/5d23639923872ef73d3dd32a341931af8aa33c9464e6e3fa839a764c0e29ad13.pdb": "5d23639923872ef73d3dd32a341931af8aa33c9464e6e3fa839a764c0e29ad13",
+    "inputs/structures/125884c38cf1d5164ece2bcedf4afc9dcfad11c7cacb5b27c8bc28358a96781e.pdb": "125884c38cf1d5164ece2bcedf4afc9dcfad11c7cacb5b27c8bc28358a96781e",
+    "inputs/structures/0560e3603f16ae719390ccfbffbcbdf92a515b152a978ce37580cf7bffe915c4.pdb": "0560e3603f16ae719390ccfbffbcbdf92a515b152a978ce37580cf7bffe915c4",
+    "inputs/structures/2e40d39b7c07472d84bded6c1cfd0918c90f0512480d5254091580cf2a75706a.pdb": "2e40d39b7c07472d84bded6c1cfd0918c90f0512480d5254091580cf2a75706a",
+    "inputs/common_test_pairs.csv": "49f0613731327a0137c1d7f1419bfe7e7b17e5c3fcd7ab6e653d42662ae2ac54",
+    "inputs/parents.json": "b967859c7898c10661105528a13ebbcb3cc249f90fb4c478a7bd7df213430463",
+    "inputs/mapping_audit.json": "7b4a685495a0341ca7b26677ce7ebc7bdc60ed8ebddb0413aa845aa6d8d54e82"
+  },
+  "sources": [
+    {
+      "path": "../Project-family-retrain-20261128/Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+      "sha256": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853"
+    },
+    {
+      "path": "Analysis/full_local_heads/test_pairs.csv",
+      "sha256": "3ce68d6c33fc9fc500071cadd27f0922ccf3280c6671eb01b2c68b829c220de7"
+    },
+    {
+      "path": "Analysis/local_heads/heldout_pairs.csv",
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026"
+    },
+    {
+      "path": "Analysis/comparison/inputs/common_swap_test.csv",
+      "sha256": "40a74ccd1cfbbd45a505fb797662b35eec7cc2f3876c262cd7245a6e7bd3d633"
+    }
+  ],
+  "full_pairs": 1500,
+  "screened_pairs": 885,
+  "full_parents": 21,
+  "screened_parents": 20,
+  "corrected_components": 8,
+  "legacy_shared_pairs": 12,
+  "overlap_status_at_preparation": "unknown",
+  "inference_started": false
+}
