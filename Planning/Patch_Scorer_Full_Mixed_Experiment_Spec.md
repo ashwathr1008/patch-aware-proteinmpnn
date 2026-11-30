@@ -6,6 +6,12 @@ Run the final combined-intervention experiment on the corrected original split: 
 
 The pilot matched training counts. Its mixed arm used 26,408 comparisons, including 6,347 swaps, drawn from 111,900 uncertainty-screened candidates among 224,010 source comparisons on the corrected training parents. The extra rows broaden mutation supervision within those parents. They add no independent training families. Report the exact mutation mix of the expansion after structural checks. The pilot mixed whole-chain ranking head reached 76.68% versus 75.06% for swap-only whole-chain and 74.61% for frozen. The mixed-versus-swap accuracy contrast was inconclusive. A separate full-cohort regression experiment favored swap-only training for energy error. Improvement from additional data is an open question. The pilot results continue to describe the training regimes actually tested.
 
+## Final feature choice for the 112K run
+
+Use 173 features per residue for all 24 fits. The original 149 channels comprise the 128-dimensional decoder state and 21 one-hot indicators of the residue actually present. The engineered block adds the 21 log probabilities produced by frozen ProteinMPNN and three summaries of that distribution: the log probability of the placed residue, entropy, and the top-two margin.
+
+In the separate family-held-out swap rerun, adding the 21 log probabilities to the three summaries yielded a paired whole-chain Spearman difference of −0.0026 (95% interval −0.0091 to +0.0038). The summaries captured most of the observed benefit on that cohort. For the final mixed-pool experiment, retain the complete engineered representation in both the 26,408-pair control and the full pool of up to 111,900 candidates. This tests whether access to additional mixed training pairs helps at fixed input features. The comparison with frozen ProteinMPNN evaluates the resulting scorer on the same held-out swaps.
+
 ## Cohorts and fit matrix
 
 Retain the corrected train, validation and test assignments. Preserve the exact pilot validation and test pair IDs (952 and 885 resolved swaps, respectively). Evaluate all arms on identical examples. The historical test includes eight previously inspected families and supports a retrospective internal comparison.
