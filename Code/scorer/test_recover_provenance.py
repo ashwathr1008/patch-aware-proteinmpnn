@@ -26,40 +26,76 @@ CONFIG = {
 }
 
 
-def cohort(families=8, per_family=5):
+def cohort(families=8, per_family=5, unresolved_family=None, zero_effect=0):
+    """A cohort shaped like the real one: most rows resolved, some not.
+
+    `unresolved_family` marks one family entirely unresolved, which the driver never
+    sees. That is the case that repermutes every fold if the recovered record reads
+    the file unfiltered, because `partition` shuffles the family list.
+    """
     rows = []
     for f in range(families):
         for i in range(per_family):
-            rows.append({"family": "fam%d" % f, "domain": "dom%d" % f,
-                         "contrast_id": "c%d_%d" % (f, i)})
+            resolved = "False" if "fam%d" % f == unresolved_family else "True"
+            rows.append({"contrast_id": "c%d_%d" % (f, i), "domain": "dom%d" % f,
+                         "family": "fam%d" % f, "resolved": resolved,
+                         "d": 0.0 if zero_effect and i < zero_effect else 1.0 + i})
     return rows
 
 
-def write_run(directory, rows, config=None, with_config=True, folds=4, seed=7):
-    """A minimal finished campaign: the four inputs, a summary and its predictions."""
+def eligible(rows, frozen_ids=None):
+    """The rows `train_three_heads.load_cohort` would keep."""
+    return [r for r in rows
+            if r["resolved"] == "True" and float(r["d"]) != 0.0
+            and (frozen_ids is None or r["contrast_id"] in frozen_ids)]
+
+
+def write_run(directory, rows, config=None, with_config=True, folds=4, seed=7,
+              drop_from_frozen=(), only_folds=None):
+    """A finished campaign: the four inputs, a summary and its predictions."""
     directory = Path(directory)
     settings = dict(CONFIG if config is None else config)
     settings["folds"], settings["fold_seed"] = folds, seed
-    for key in ("states", "lengths", "contrasts", "frozen"):
+    for key in ("states", "lengths"):
         path = directory / settings[key]
         path.write_bytes(key.encode() * 64)
         settings[key] = str(path)
-    with (directory / settings["contrasts"]).open("w", newline="", encoding="utf-8") as h:
-        writer = csv.DictWriter(h, fieldnames=["contrast_id", "domain", "family"])
+
+    contrasts_path = directory / settings["contrasts"]
+    with contrasts_path.open("w", newline="", encoding="utf-8") as h:
+        writer = csv.DictWriter(h, fieldnames=["contrast_id", "domain", "family",
+                                               "resolved", "d"])
         writer.writeheader()
         writer.writerows(rows)
+    settings["contrasts"] = str(contrasts_path)
+
+    frozen_ids = {r["contrast_id"] for r in rows} - set(drop_from_frozen)
+    frozen_path = directory / settings["frozen"]
+    with frozen_path.open("w", newline="", encoding="utf-8") as h:
+        writer = csv.DictWriter(h, fieldnames=["contrast_id", "q_frozen"])
+        writer.writeheader()
+        writer.writerows({"contrast_id": i, "q_frozen": 0.1} for i in sorted(frozen_ids))
+    settings["frozen"] = str(frozen_path)
+
     summary = {"families": 8, "domains": 8, "runs": [{"head": "local_mean", "fold": 0}]}
     if with_config:
         summary["config"] = settings
     (directory / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+
+    # Predictions come from the rows the driver would have fitted, so the fixture
+    # cannot make derived and observed agree by construction.
+    fitted = eligible(rows, frozen_ids)
     predictions = []
     for fold_index in range(folds):
-        _, _, test_rows = rp.partition(rows, folds, fold_index, seed)
+        if only_folds is not None and fold_index not in only_folds:
+            continue
+        _, _, test_rows = rp.partition(fitted, folds, fold_index, seed)
         for row in test_rows:
             predictions.append({"contrast_id": row["contrast_id"], "family": row["family"],
                                 "fold": fold_index, "head": "local_mean", "seed": 7})
     with (directory / "predictions.csv").open("w", newline="", encoding="utf-8") as h:
-        writer = csv.DictWriter(h, fieldnames=list(predictions[0]))
+        writer = csv.DictWriter(h, fieldnames=["contrast_id", "family", "fold",
+                                               "head", "seed"])
         writer.writeheader()
         writer.writerows(predictions)
     return settings
@@ -136,6 +172,79 @@ class Recover(unittest.TestCase):
             rp.recover(Path(directory), "eb106f7")
             with self.assertRaises(FileExistsError):
                 rp.recover(Path(directory), "eb106f7")
+
+
+class Filtering(unittest.TestCase):
+    """The recovered record must describe the rows the driver fitted, not the file."""
+
+    def test_cohort_contrasts_counts_only_eligible_rows(self):
+        rows = cohort(families=8, per_family=5, unresolved_family="fam3", zero_effect=1)
+        with tempfile.TemporaryDirectory() as directory:
+            write_run(directory, rows)
+            record = rp.recover(Path(directory), "eb106f7")
+            self.assertEqual(record["cohort_contrasts"], len(eligible(rows)))
+            self.assertLess(record["cohort_contrasts"], len(rows))
+
+    def test_rows_absent_from_the_frozen_reference_are_dropped(self):
+        rows = cohort(families=8, per_family=5)
+        dropped = [rows[0]["contrast_id"], rows[1]["contrast_id"]]
+        with tempfile.TemporaryDirectory() as directory:
+            write_run(directory, rows, drop_from_frozen=dropped)
+            record = rp.recover(Path(directory), "eb106f7")
+            self.assertEqual(record["cohort_contrasts"], len(rows) - len(dropped))
+
+    def test_an_entirely_unresolved_family_still_verifies(self):
+        """The repermutation case: unfiltered reading makes every fold disagree."""
+        rows = cohort(families=9, per_family=6, unresolved_family="fam8")
+        with tempfile.TemporaryDirectory() as directory:
+            write_run(directory, rows)
+            record = rp.recover(Path(directory), "eb106f7")
+            self.assertTrue(record["fold_assignment_verified"])
+            families = {f for split in record["fold_assignment"].values()
+                        for f in split["test"]}
+            self.assertNotIn("fam8", families)
+
+    def test_a_cohort_with_nothing_eligible_raises(self):
+        rows = cohort(families=4, per_family=4, unresolved_family=None)
+        for row in rows:
+            row["resolved"] = "False"
+        with tempfile.TemporaryDirectory() as directory:
+            write_run(directory, rows)
+            with self.assertRaises(ValueError):
+                rp.recover(Path(directory), "eb106f7")
+
+
+class VerificationCoverage(unittest.TestCase):
+    def test_a_campaign_missing_folds_is_not_verified(self):
+        rows = cohort(families=8, per_family=6)
+        with tempfile.TemporaryDirectory() as directory:
+            write_run(directory, rows, only_folds={0, 1})
+            record = rp.recover(Path(directory), "eb106f7")
+            self.assertFalse(record["fold_assignment_verified"])
+            self.assertEqual(record["folds_observed"], [0, 1])
+
+    def test_a_committed_split_campaign_raises_instead_of_keyerror(self):
+        rows = cohort(families=8, per_family=6)
+        with tempfile.TemporaryDirectory() as directory:
+            settings = dict(CONFIG)
+            write_run(directory, rows, config=settings, folds=4)
+            summary_path = Path(directory) / "summary.json"
+            summary = json.loads(summary_path.read_text())
+            summary["config"]["folds"] = 0
+            summary_path.write_text(json.dumps(summary))
+            with self.assertRaises(ValueError):
+                rp.recover(Path(directory), "eb106f7")
+
+
+class RecordShape(unittest.TestCase):
+    def test_fold_keys_survive_a_json_round_trip(self):
+        rows = cohort(families=8, per_family=6)
+        with tempfile.TemporaryDirectory() as directory:
+            write_run(directory, rows)
+            rp.recover(Path(directory), "eb106f7")
+            reloaded = json.loads(
+                (Path(directory) / "run_record.json").read_text(encoding="utf-8"))
+            self.assertEqual(sorted(reloaded["fold_assignment"]), ["0", "1", "2", "3"])
 
 
 class CompareConfigs(unittest.TestCase):

@@ -51,10 +51,34 @@ def fold_assignment(rows, folds, seed):
     return assignment
 
 
-def read_cohort_families(path):
+def read_cohort_families(path, frozen_path=None, resolved_only=True):
+    """The rows the driver actually fitted, not every row in the file.
+
+    `train_three_heads.load_cohort` drops rows three ways before `partition` sees
+    them: unresolved rows, zero-effect rows, and rows absent from the frozen
+    reference. Reading the file unfiltered gets both halves of the record wrong. It
+    overstates `cohort_contrasts` -- 98,505 instead of the 68,273 that were fitted --
+    and, worse, `partition` shuffles the *family list*, so dropping even one family
+    repermutes every fold. These filters must mirror `load_cohort` exactly.
+    """
+    keep_ids = None
+    if frozen_path is not None:
+        with Path(frozen_path).open(newline="", encoding="utf-8-sig") as handle:
+            keep_ids = {row["contrast_id"] for row in csv.DictReader(handle)}
+    rows = []
     with Path(path).open(newline="", encoding="utf-8-sig") as handle:
-        return [{"family": row["family"], "domain": row["domain"],
-                 "contrast_id": row["contrast_id"]} for row in csv.DictReader(handle)]
+        for row in csv.DictReader(handle):
+            if resolved_only and row.get("resolved") != "True":
+                continue
+            if "d" in row and float(row["d"]) == 0.0:
+                continue
+            if keep_ids is not None and row["contrast_id"] not in keep_ids:
+                continue
+            rows.append({"family": row["family"], "domain": row["domain"],
+                         "contrast_id": row["contrast_id"]})
+    if not rows:
+        raise ValueError("No eligible contrasts in %s after the driver's filters" % path)
+    return rows
 
 
 def observed_test_families(path):
@@ -92,11 +116,22 @@ def recover(run_dir, driver_commit, decoding_orders=1):
             raise ValueError("config is missing the %r input path" % key)
         digests[key] = sha256(path)
 
-    rows = read_cohort_families(config["contrasts"])
-    derived = fold_assignment(rows, int(config["folds"]), int(config["fold_seed"]))
+    folds = int(config["folds"])
+    if folds <= 1:
+        raise ValueError(
+            "%s used the committed split (folds=%s), which has no fold assignment to "
+            "recover; only k-fold campaigns are supported" % (run_dir, config["folds"]))
+
+    rows = read_cohort_families(config["contrasts"], config.get("frozen"))
+    derived = fold_assignment(rows, folds, int(config["fold_seed"]))
     observed = observed_test_families(run_dir / "predictions.csv")
-    verified = all(derived[index]["test"] == families
-                   for index, families in observed.items()) and bool(observed)
+    # Every fold must be present and agree. Checking only the folds that happen to
+    # appear would stamp a resumed or truncated campaign as verified while half its
+    # assignment went unchecked -- and the validation lists are inferred from the
+    # shuffle, so they are only trustworthy once every test bucket has matched.
+    verified = (set(observed) == set(range(folds))
+                and all(derived[index]["test"] == families
+                        for index, families in observed.items()))
 
     record = {
         "run_dir": str(run_dir),
@@ -105,7 +140,10 @@ def recover(run_dir, driver_commit, decoding_orders=1):
         "config": config,
         "input_sha256": digests,
         "cohort_contrasts": len(rows),
-        "fold_assignment": derived,
+        "folds_observed": sorted(observed),
+        # Keys are strings so that a consumer reading the JSON back indexes the same
+        # way this code wrote it; json.dumps would stringify them regardless.
+        "fold_assignment": {str(k): v for k, v in derived.items()},
         "fold_assignment_verified": verified,
         "runs": summary.get("runs", []),
     }

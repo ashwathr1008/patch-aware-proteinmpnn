@@ -155,5 +155,90 @@ class LocalityContrast(unittest.TestCase):
         self.assertIn("local_mean vs whole_chain_mean [genuine_double]", labels)
 
 
+class LoadPredictionsCoercion(unittest.TestCase):
+    """load_predictions must go through wild_flag, not an inline comparison.
+
+    A predictions.csv round-tripped through pandas or Excel renders the column as
+    1/0, and a stray leading space is equally plausible. An inline
+    `str(v).lower() == "true"` maps both to False, which puts the whole cohort in
+    genuine_double, empties the WT subgroup, and writes a subgroups.json whose
+    numbers look entirely reasonable.
+    """
+
+    def _write(self, rows):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        path = Path(directory.name) / "predictions.csv"
+        path.write_text(as_csv(rows), encoding="utf-8")
+        return path
+
+    def test_numeric_booleans_raise_rather_than_defaulting_to_genuine_double(self):
+        rows = cohort(domains=1, per_domain=21, seeds=(7,))
+        for r in rows:
+            r["restores_wild_type"] = "1" if r["restores_wild_type"] == "True" else "0"
+        with self.assertRaises(ValueError):
+            se.load_predictions(self._write(rows))
+
+    def test_surrounding_whitespace_is_tolerated_consistently(self):
+        rows = cohort(domains=1, per_domain=21, seeds=(7,))
+        expected = sum(1 for r in rows if r["restores_wild_type"] == "True")
+        for r in rows:
+            r["restores_wild_type"] = " %s " % r["restores_wild_type"]
+        loaded = se.load_predictions(self._write(rows))
+        self.assertEqual(sum(1 for r in loaded if r["restores_wild_type"]), expected)
+
+    def test_an_empty_cell_raises(self):
+        rows = cohort(domains=1, per_domain=21, seeds=(7,))
+        for r in rows:
+            r["restores_wild_type"] = ""
+        with self.assertRaises(ValueError):
+            se.load_predictions(self._write(rows))
+
+    def test_the_wt_subgroup_is_not_silently_emptied(self):
+        rows = cohort(domains=2, per_domain=25, seeds=(7,))
+        loaded = se.load_predictions(self._write(rows))
+        metrics = se.subgroup_metrics(loaded, [HEAD], draws=10, seed=7)
+        block = metrics["heads"][HEAD]
+        self.assertGreater(block["restores_wild_type"]["contrasts"], 0)
+        self.assertNotEqual(block["genuine_double"]["contrasts"], block["all"]["contrasts"])
+
+
+class BlockShape(unittest.TestCase):
+    """An empty subgroup must have the same shape as a populated one."""
+
+    def setUp(self):
+        rows = cohort(domains=2, per_domain=25, seeds=(7, 17))
+        for r in rows:
+            r["restores_wild_type"] = "False"
+        self.metrics = se.subgroup_metrics(rows, [HEAD], draws=10, seed=7)
+        self.block = self.metrics["heads"][HEAD]
+
+    def test_the_empty_subgroup_is_actually_empty(self):
+        self.assertEqual(self.block["restores_wild_type"]["contrasts"], 0)
+
+    def test_empty_and_populated_blocks_carry_the_same_keys(self):
+        self.assertEqual(sorted(self.block["restores_wild_type"]),
+                         sorted(k for k in self.block["genuine_double"]
+                                if k != "frozen"))
+
+    def test_domains_and_families_are_present_and_zero(self):
+        empty = self.block["restores_wild_type"]
+        self.assertEqual(empty["domains"], 0)
+        self.assertEqual(empty["families"], 0)
+
+    def test_standard_deviations_keep_one_type_across_both_paths(self):
+        empty = self.block["restores_wild_type"]["per_seed"]
+        full = self.block["genuine_double"]["per_seed"]
+        self.assertIsInstance(full["family_macro_accuracy_sd"], float)
+        self.assertIsInstance(empty["family_macro_accuracy_sd"], float)
+
+    def test_frozen_is_gated_the_same_way_in_both_paths(self):
+        self.assertNotIn("frozen", self.block["restores_wild_type"])
+        self.assertIn("frozen", self.block["genuine_double"])
+
+    def test_wild_type_gap_is_none_rather_than_zero_when_a_subgroup_is_empty(self):
+        self.assertIsNone(se.wild_type_gap(self.metrics, HEAD)["pooled"])
+
+
 if __name__ == "__main__":
     unittest.main()

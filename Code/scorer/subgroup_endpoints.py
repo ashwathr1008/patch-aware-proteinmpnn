@@ -43,7 +43,9 @@ def load_predictions(path):
                 "fold": int(row["fold"]), "seed": int(row["seed"]),
                 "d": float(row["d"]), "q_learned": float(row["q_learned"]),
                 "q_frozen": None if frozen in (None, "", "None") else float(frozen),
-                "restores_wild_type": str(row["restores_wild_type"]).lower() == "true",
+                # Via wild_flag, not an inline comparison: `"False"` is truthy and
+                # anything unrecognised must raise rather than default to a subgroup.
+                "restores_wild_type": wild_flag(row["restores_wild_type"]),
             })
     return out
 
@@ -132,28 +134,21 @@ def subgroup_metrics(predictions, heads, draws, seed):
         out["heads"][head] = {}
         for subgroup in SUBGROUPS:
             rows = select(predictions, head, subgroup)
-            if not rows:
-                out["heads"][head][subgroup] = {
-                    "contrasts": 0, "pooled": empty_block(),
-                    "per_seed": {"seeds": [], "family_macro_accuracy_by_seed": {},
-                                 "family_macro_accuracy_mean": None,
-                                 "family_macro_accuracy_sd": None,
-                                 "median_spearman_by_seed": {},
-                                 "median_spearman_mean": None,
-                                 "median_spearman_sd": None},
-                    "frozen": empty_block()}
-                cache[(head, subgroup)] = ([], [], [])
-                continue
-            pooled_rows, learned, frozen = pool_seeds(rows)
+            # One code path for empty and non-empty subgroups. Two paths drifted:
+            # the empty one omitted `domains`/`families`, returned None where the
+            # other returned 0.0 for a standard deviation, and emitted `frozen`
+            # unconditionally while the other gated it. `contrasts == 0` is the only
+            # gate a consumer needs, and the shapes must not differ otherwise.
+            pooled_rows, learned, frozen = pool_seeds(rows) if rows else ([], [], [])
             cache[(head, subgroup)] = (pooled_rows, learned, frozen)
             block = {
                 "contrasts": len(pooled_rows),
                 "domains": len({r["domain"] for r in pooled_rows}),
                 "families": len({r["family"] for r in pooled_rows}),
-                "pooled": endpoint_block(pooled_rows, learned),
+                "pooled": endpoint_block(pooled_rows, learned) if rows else empty_block(),
                 "per_seed": per_seed_block(rows),
             }
-            if all(v is not None for v in frozen):
+            if rows and all(v is not None for v in frozen):
                 block["frozen"] = endpoint_block(pooled_rows, frozen)
             out["heads"][head][subgroup] = block
 
