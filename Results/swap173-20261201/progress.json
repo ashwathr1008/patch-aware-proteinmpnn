@@ -1,12 +1,20 @@
 {
-  "updated_utc": "2026-12-01T17:39:49.572153+00:00",
+  "updated_utc": "2026-12-01T17:41:03.946367+00:00",
   "phase": "training",
-  "completed_fits": 9,
+  "completed_fits": 10,
   "expected_fits": 12,
   "completed_regression": 6,
-  "completed_ranking": 3,
+  "completed_ranking": 4,
   "test_results_available": false,
   "fits": [
+    {
+      "run_id": "swap/ranking/local_mean/seed-137",
+      "best_epoch": 6,
+      "epochs_run": 16,
+      "validation_mae": null,
+      "validation_accuracy": 0.7044551804454031,
+      "head_sha256": "378649df0d74f2a78f46c29997f246d6bc0e08621408e17c4159eaf58c136da1"
+    },
     {
       "run_id": "swap/ranking/whole_chain_mean/seed-137",
       "best_epoch": 13,
