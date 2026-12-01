@@ -1,0 +1,33 @@
+{
+  "fit": "swap/regression/whole_chain_mean/seed-409",
+  "files": {
+    "head.pt": {
+      "sha256": "c4ef0c4ebb0492619a351d6e4c5fdcf7a0506af76a1fc09cc54b89812fe6a3ef",
+      "bytes": 204761
+    },
+    "last.pt": {
+      "sha256": "6f7b849ee9a65b103a7daf3faee431b9ef8a9f517844b85146c413ba615b8081",
+      "bytes": 507090
+    },
+    "complete.json": {
+      "sha256": "6b81c976dd5204334812f6d4e04d2adda9eabccdc440ac08716bb0b1440e1ce6",
+      "bytes": 7577
+    },
+    "config.json": {
+      "sha256": "189b12c5825f7d2445457e469736498dbde374590004fa9145b7450eaa9bde5f",
+      "bytes": 826836
+    },
+    "signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "history.json": {
+      "sha256": "fc3ec4ccf4a11b70a0175499c60c5119d03f3ed8499540463385488dafe614b1",
+      "bytes": 47101
+    },
+    "validation_metrics.json": {
+      "sha256": "151b77c3897e9a2799e9150a027a33c8a6d9aab333fe4c634667942cc73febaf",
+      "bytes": 590956
+    }
+  }
+}
