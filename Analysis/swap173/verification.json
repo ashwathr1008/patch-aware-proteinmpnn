@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-12-01T17:46:20.863037+00:00",
+  "scientific_results_commit": "bd32cd97999d575f1592f093638b004ef1de932d",
+  "fit_count": 12,
+  "checkpoint_files_safely_loaded": 24,
+  "input_channels": 173,
+  "head_parameters": 15360,
+  "selected_weights_equal_resume_best_state": true,
+  "stopping_histories_replayed": true,
+  "publication_payload_hashes_and_git_bytes_verified": 84,
+  "fit_publication_manifests_verified": 12,
+  "tracked_scientific_and_run_artifacts_byte_compared": 131,
+  "git_byte_mismatches": [],
+  "analysis_export_checksums_verified": 11,
+  "independent_numerical_review": {
+    "model_summaries": 8,
+    "paired_contrasts": 15,
+    "bootstrap_draws": 10000,
+    "maximum_discrepancy": 0.0
+  },
+  "frozen_reference_maximum_score_error": 0.0,
+  "frozen_decisions_unchanged": true,
+  "common_epoch_sampling_matches_historical_149": true,
+  "unit_tests_passed": {
+    "engineered_features": 5,
+    "training_and_resume": 5,
+    "publication": 2,
+    "analysis": 9
+  },
+  "actual_upstream_feature_parity": {
+    "training_endpoints": 2,
+    "orders": 8,
+    "added_channels": 24,
+    "maximum_direct_error": 0.0
+  },
+  "confirmed_completed_fit_pushes": 12,
+  "failed_or_pending_fit_pushes": 0,
+  "test_scope": "Existing 885-swap internal test across 8 corrected components; no new external validation."
+}
