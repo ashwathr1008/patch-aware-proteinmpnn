@@ -116,6 +116,25 @@ def final_paths():
     return sorted(set(paths))
 
 
+def progress_paths():
+    fits = []
+    for path in sorted(RUN.glob("swap/*/*/seed-*/complete.json")):
+        value = json.loads(path.read_text())
+        fits.append(dict(run_id=path.parent.relative_to(RUN).as_posix(),
+                         best_epoch=value["best_epoch"], epochs_run=value["epochs_run"],
+                         validation_mae=value["validation"].get("mae"),
+                         validation_accuracy=value["validation"]["family_macro_accuracy"],
+                         head_sha256=value["head_sha256"]))
+    state = json.loads((RUN / "status.json").read_text()) if (RUN / "status.json").exists() else {}
+    path = RUN / "progress.json"
+    path.write_text(json.dumps(dict(updated_utc=datetime.now(timezone.utc).isoformat(),
+        phase=state.get("phase"), completed_fits=len(fits), expected_fits=12,
+        completed_regression=sum("/regression/" in f["run_id"] for f in fits),
+        completed_ranking=sum("/ranking/" in f["run_id"] for f in fits),
+        test_results_available=(RUN / "test_results.json").exists(), fits=fits), indent=2) + "\n")
+    return [path] + [RUN / name for name in ("runtime.json", "status.json") if (RUN / name).exists()]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fit", nargs="?", type=Path)
@@ -126,6 +145,8 @@ def main():
         parser.error("Choose a fit path, --final or --retry")
     try:
         paths = fit_paths(args.fit) if args.fit else final_paths() if args.final else []
+        if not args.retry:
+            paths = sorted(set(paths + progress_paths()))
         label = args.fit.relative_to(RUN).as_posix() if args.fit and args.fit.is_absolute() else str(args.fit)
         ok = publish(paths, "Publish swap173 analysis and held-out results" if args.final else
                      f"Publish completed swap173 fit {label}" if args.fit else "Retry swap173 publication")
