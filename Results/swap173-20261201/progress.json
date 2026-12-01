@@ -1,0 +1,19 @@
+{
+  "updated_utc": "2026-12-01T17:30:59.580673+00:00",
+  "phase": "training",
+  "completed_fits": 1,
+  "expected_fits": 12,
+  "completed_regression": 1,
+  "completed_ranking": 0,
+  "test_results_available": false,
+  "fits": [
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-137",
+      "best_epoch": 15,
+      "epochs_run": 23,
+      "validation_mae": 0.5932867408158833,
+      "validation_accuracy": 0.6816743625409164,
+      "head_sha256": "689b1e9a74f09851e96228a686a1b4e0f6e4e2a3e53cb93ad412ba21832990fb"
+    }
+  ]
+}
