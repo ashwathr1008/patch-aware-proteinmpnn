@@ -1,0 +1,5 @@
+{
+  "recorded_epochs": 213,
+  "recorded_training_validation_seconds": 1081.6379999999335,
+  "scope": "Sum of recorded epoch durations; excludes cache work, startup, test scoring, analysis and GitHub publishing."
+}

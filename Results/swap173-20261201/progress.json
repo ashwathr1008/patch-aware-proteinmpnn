@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-12-01T17:43:13.981601+00:00",
-  "phase": "training",
+  "updated_utc": "2026-12-01T17:43:50.993188+00:00",
+  "phase": "publishing_analysis",
   "completed_fits": 12,
   "expected_fits": 12,
   "completed_regression": 6,
   "completed_ranking": 6,
-  "test_results_available": false,
+  "test_results_available": true,
   "fits": [
     {
       "run_id": "swap/ranking/local_mean/seed-137",

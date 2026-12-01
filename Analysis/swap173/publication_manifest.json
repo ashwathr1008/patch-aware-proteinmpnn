@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "primary_fits": 12,
+  "source_selection_sha256": "272dce712079a4bfd8cd9152761a0bc0147b9e3d4bea701722a858846a78a6b5",
+  "historical_publication_sha256": "4599d38638176ae59d4405343c9346fa83af884b2c0526751cc7bc25e80b288c",
+  "exports": {
+    "results_summary.json": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+    "metrics_summary.csv": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+    "contrasts.csv": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+    "per_parent.csv": "f0633badda5639c375b29b9902a495297a9cfda44fd0f224b3e3bd0eeb23aa07",
+    "per_family.csv": "70bd6595b1bad2b36cae7963cabac585f3b6462b64baa66920ace4a40ff4e01f",
+    "heldout_predictions.csv": "3d10731d1ffdf811c5e106ca74e9704fa015f184dc8fd4632ecfa0c1fe6fd249",
+    "checkpoint_registry.json": "f2a2e4e3b74bf54cfa78760c689bbda490b7cb6e7b90940112fccd16d7cd5889",
+    "training_history.csv": "23c60bc60df094c8beab2ee9068d1acd55454d2fa82b92f892ece2ab2e6c1b36",
+    "compute_profile.json": "42f81d19851d6706bb33784c146a88f7c5c245b1f5ecca85afecf2c121e5e66e",
+    "README.md": "1c591af8036a31be4c7e01e67c72d3248edd3d3025fc1d852197e93749edfaa7",
+    "historical_frozen_source.json": "444b29700376c0ac8689d84e82b1702b6d454777f0672198b8995d5d3a0c86de"
+  },
+  "code_sha256": {
+    "analyze.py": "b84d49f5a6a2bc7d754c65b34ca53f9b785f114879c62e4f4fe806f7b64a87be",
+    "local_metrics.py": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67"
+  },
+  "test_opened_only_after_all_fit_checks": true
+}
