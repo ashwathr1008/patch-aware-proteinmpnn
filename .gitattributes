@@ -30,3 +30,4 @@ Results/scorer-cpu-benchmark-*/cache/**/*.sqlite filter=lfs diff=lfs merge=lfs -
 # Preserve checkpoint/provenance checksum identities across Windows and GitHub.
 Results/swap173-20261201/** -text whitespace=cr-at-eol
 Analysis/swap173/*.json -text whitespace=cr-at-eol
+Analysis/swap173/*.md -text whitespace=cr-at-eol

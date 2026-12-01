@@ -346,13 +346,13 @@ def render_readme(report):
         "The run uses **26,408 training swaps, 952 validation swaps and 885 test swaps**. "
         "These are the existing corrected, reconciled, uncertainty-screened partitions. "
         "Kirti's **68,273** contrasts belong to a broader, separately prepared family-CV cohort; "
-        "that total is not the training count on this fixed split. The separate68,171 two-site mixed-pool changes are not all composition-preserving swaps.", "",
+        "that total is not the training count on this fixed split. The separate 68,171 two-site mixed-pool changes are not all composition-preserving swaps.", "",
         "The fit matrix is whole-chain mean and patch-local mean, each under ranking and regression, "
-        "with seeds137/271/409. The primary comparison is the prespecified patch-local ranking head versus "
+        "with seeds 137/271/409. The primary comparison is the prespecified patch-local ranking head versus "
         "the existing frozen ProteinMPNN reference. Local versus whole-chain estimates the contribution of locality. "
         "Validation chooses checkpoints; its descriptive architecture choice does not replace the fixed primary head.", "",
-        "The173 residue inputs are128 decoder states,21 identity indicators,21 ProteinMPNN log probabilities "
-        "(includingX), and three summaries: placed-residue log probability, entropy and placed-minus-best margin. "
+        "The 173 residue inputs are 128 decoder states, 21 identity indicators, 21 ProteinMPNN log probabilities "
+        "(including X), and three summaries: placed-residue log probability, entropy and placed-minus-best margin. "
         "The implemented margin is not the best-minus-second-best gap. Features are unstandardized, matching the "
         "historical pipeline. The extra channels are reconstructed per decoding order from the frozen output projection. "
         "Training samples one order per pair; evaluation averages eight head predictions. A fused feature-average tensor is not used.", "",
@@ -388,7 +388,7 @@ def render_readme(report):
                       if lo > 0 else "The primary interval is below zero and favors frozen ProteinMPNN."
                       if hi < 0 else "The primary interval includes zero; superiority over frozen ProteinMPNN is unresolved.")
     lines += ["", interpretation, "", "## Evidence and limits", "",
-        "The173-versus149 comparisons are paired observational comparisons using identical held-out pair IDs, targets and seeds; the149 checkpoints and "
+        "The 173-versus-149 comparisons are paired observational comparisons using identical held-out pair IDs, targets and seeds; the 149 checkpoints and "
         "predictions are historical, verified outputs. Both representations use the corrected per-order pipeline, the same eight decoding orders and no "
         "channel standardization. The added dimensions also increase first-layer capacity. The held-out test was inspected "
         "in prior work, so this is a retrospective internal comparison, not new external validation.", "",
