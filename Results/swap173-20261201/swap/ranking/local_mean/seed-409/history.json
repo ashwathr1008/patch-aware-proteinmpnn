@@ -1,0 +1,2027 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5670920708113748,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6529925206357422,
+      "per_family_accuracy": {
+        "5UOI": 0.7454374664519592,
+        "1ENH": 0.5920634920634921,
+        "3DKM": 0.5897435897435898,
+        "1ORC": 0.68,
+        "2MCD": 0.6424242424242425,
+        "2EXD": 0.6764705882352942,
+        "2AMI": 0.5589140325670499,
+        "2MKY": 0.75,
+        "2JT1": 0.46153846153846156,
+        "2MXD": 0.8333333333333334
+      },
+      "pair_accuracy": 0.6449579831932774,
+      "ranking_loss": 0.5813669261403575,
+      "median_within_parent_spearman": 0.46462948815889993,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.5866571834992887
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.49156891495601174
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.46462948815889993
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": 0.05641025641025641
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7660098522167488
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.32492358988607944
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.6916971916971917
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.41913696060037525
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.04872080088987764
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4763737878342639
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.674255579136922
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8445587955021917
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": 0.09196310935441371
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.33173732560056346
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.7301587301587301
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7139203507489953
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.42782608695652175
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 0,
+    "sampling_sha256": "8281535bbcc8c125ba545e7499327ac15d9570322f58abae1b3166929b0c170e",
+    "seconds": 4.2960000000020955
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.5020195808836057,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6637711323998345,
+      "per_family_accuracy": {
+        "5UOI": 0.7899892646269457,
+        "1ENH": 0.6056878306878307,
+        "3DKM": 0.6153846153846154,
+        "1ORC": 0.72,
+        "2MCD": 0.6121212121212121,
+        "2EXD": 0.7058823529411765,
+        "2AMI": 0.5729765325670498,
+        "2MKY": 0.7777777777777778,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8148148148148148
+      },
+      "pair_accuracy": 0.6544117647058824,
+      "ranking_loss": 0.5671466078614393,
+      "median_within_parent_spearman": 0.42979373567608864,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.5903556187766714
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.5073313782991202
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.42979373567608864
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": 0.009914529914529915
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7669950738916256
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.3613225896082245
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7118437118437119
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.3983114446529081
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.06473859844271412
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4959901691021291
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.7065406135442793
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8508099866590433
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.06640316205533597
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.3097004300978585
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.8046398046398047
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7187066130800146
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.28
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 0,
+    "sampling_sha256": "c98b5531637a46c0b22707bad68fdfe36043e444b3946a9f8090f7a9678bcdf7",
+    "seconds": 3.9689999999973224
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.46836753628789135,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6678036239632031,
+      "per_family_accuracy": {
+        "5UOI": 0.8258856682769726,
+        "1ENH": 0.5866402116402116,
+        "3DKM": 0.5982905982905983,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6181818181818182,
+        "2EXD": 0.6176470588235294,
+        "2AMI": 0.5550945881226054,
+        "2MKY": 0.7777777777777778,
+        "2JT1": 0.5,
+        "2MXD": 0.8518518518518519
+      },
+      "pair_accuracy": 0.6565126050420168,
+      "ranking_loss": 0.5586597018581418,
+      "median_within_parent_spearman": 0.48968678380443087,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6188904694167852
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.39956011730205276
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.48968678380443087
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.04205128205128205
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7630541871921183
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.3874409558210614
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7655677655677655
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.3893058161350844
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.22625139043381534
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4740523067881281
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.7189529873303749
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8651419858967029
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.22028985507246376
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.28992641879842346
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.887057387057387
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7429667519181585
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.5217391304347826
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 0,
+    "sampling_sha256": "fbf1dd907dd45c7d00b1694b6a18b9533616d6f7b84cc66e10d81d0aa41b049a",
+    "seconds": 3.8910000000032596
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.4300398691175057,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6662970206236928,
+      "per_family_accuracy": {
+        "5UOI": 0.8831857219538379,
+        "1ENH": 0.5876984126984127,
+        "3DKM": 0.6153846153846154,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6303030303030303,
+        "2EXD": 0.6470588235294118,
+        "2AMI": 0.5523168103448276,
+        "2MKY": 0.7638888888888888,
+        "2JT1": 0.38461538461538464,
+        "2MXD": 0.8518518518518519
+      },
+      "pair_accuracy": 0.6607142857142857,
+      "ranking_loss": 0.5727215960510725,
+      "median_within_parent_spearman": 0.5173913043478261,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6333428165007112
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.35997067448680353
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.5266615737203972
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.06871794871794872
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7704433497536946
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.44567935537649345
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7808302808302808
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.30619136960600374
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.2720800889877642
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.45931931718002833
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.7049649495144382
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8734514960930055
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.24492753623188407
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.2618576630850155
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9151404151404151
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7198757763975155
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.5173913043478261
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 1,
+    "sampling_sha256": "29434e948df2ebb467c2cf6538c0462a4b4bb32aa1d94a0a43fe286d714ed650",
+    "seconds": 3.75
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.4063902934530727,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6854868007056297,
+      "per_family_accuracy": {
+        "5UOI": 0.8847289318303811,
+        "1ENH": 0.6222222222222222,
+        "3DKM": 0.5982905982905983,
+        "1ORC": 0.8,
+        "2MCD": 0.6424242424242425,
+        "2EXD": 0.7058823529411765,
+        "2AMI": 0.5439834770114943,
+        "2MKY": 0.7638888888888888,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8703703703703703
+      },
+      "pair_accuracy": 0.6775210084033614,
+      "ranking_loss": 0.5501459695012407,
+      "median_within_parent_spearman": 0.5602111697693803,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6708392603129445
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.3552052785923754
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.5376623376623376
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.11931623931623932
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7862068965517242
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.5602111697693803
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7905982905982906
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.35553470919324576
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.28231368186874306
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4886864531295915
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.6480802623962956
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8745950066704784
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.2870882740447958
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.2301398192689835
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9163614163614163
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7173182316404823
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.7617391304347826
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 0,
+    "sampling_sha256": "1f3a12ad044b9bff98dc4d83ea4352b43f63886a46972501aa61d808d3f91d2b",
+    "seconds": 4.14100000000326
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.3927501854445854,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.674246264213255,
+      "per_family_accuracy": {
+        "5UOI": 0.8569511540526034,
+        "1ENH": 0.5722222222222222,
+        "3DKM": 0.5982905982905983,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6424242424242425,
+        "2EXD": 0.7352941176470589,
+        "2AMI": 0.5517959770114943,
+        "2MKY": 0.7638888888888888,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8518518518518519
+      },
+      "pair_accuracy": 0.6754201680672269,
+      "ranking_loss": 0.5424709495693777,
+      "median_within_parent_spearman": 0.5862183939983329,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6619914651493599
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.3346774193548387
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.48174178762414055
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.04957264957264957
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7847290640394089
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.5862183939983329
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.8199023199023199
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.2816135084427767
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.332146829810901
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4871263323805199
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.6817801787896328
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8652182199352011
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.2914361001317523
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.28870506076818175
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9328449328449329
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7592619656558276
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.5904347826086956
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 1,
+    "sampling_sha256": "c6a075096cbb3bfdb4bdcd024b189b94e9a448cacab04aca1c41b7fae17c8cd7",
+    "seconds": 4.2960000000020955
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.3853312607914417,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6653980141961271,
+      "per_family_accuracy": {
+        "5UOI": 0.8666129898013956,
+        "1ENH": 0.5484126984126984,
+        "3DKM": 0.6068376068376068,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6363636363636364,
+        "2EXD": 0.6764705882352942,
+        "2AMI": 0.5523168103448276,
+        "2MKY": 0.7638888888888888,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8333333333333334
+      },
+      "pair_accuracy": 0.6649159663865546,
+      "ranking_loss": 0.5486824309790176,
+      "median_within_parent_spearman": 0.48333555953303237,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6629018492176387
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.28079178885630496
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.47135217723453016
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.07282051282051281
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7817733990147783
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.5110864128924701
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.8040293040293041
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.2634146341463415
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.3468298109010011
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.48333555953303237
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.6835487812721075
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8336573279969507
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.28616600790513835
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.336577799757227
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.931013431013431
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7562294483010595
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.4826086956521739
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 2,
+    "sampling_sha256": "0b2e67621901f4e5c72168d355b49c3a930f6654516b46168bc40002fb914410",
+    "seconds": 4.468000000008033
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.3780093120737749,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6579682999843104,
+      "per_family_accuracy": {
+        "5UOI": 0.832259796027912,
+        "1ENH": 0.5900793650793651,
+        "3DKM": 0.6068376068376068,
+        "1ORC": 0.76,
+        "2MCD": 0.6484848484848484,
+        "2EXD": 0.6176470588235294,
+        "2AMI": 0.5795737547892721,
+        "2MKY": 0.7083333333333334,
+        "2JT1": 0.38461538461538464,
+        "2MXD": 0.8518518518518519
+      },
+      "pair_accuracy": 0.6638655462184874,
+      "ranking_loss": 0.5539245140367334,
+      "median_within_parent_spearman": 0.5041400388996944,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6568990042674253
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.2532991202346041
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.4851031321619557
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.11931623931623932
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7876847290640394
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.5041400388996944
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7722832722832723
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.31444652908067544
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.4028921023359288
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.47355541901530734
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.577304006688533
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8450924337716791
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.1324110671936759
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.3513090260606333
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9151404151404151
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7299598100109609
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.68
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 3,
+    "sampling_sha256": "980f6edf97327fa7a7149457e01a490266fe8a62aebbff48d5394efc7a3edbfc",
+    "seconds": 4.765999999988708
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.364391297219342,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6638926337750657,
+      "per_family_accuracy": {
+        "5UOI": 0.8569511540526034,
+        "1ENH": 0.6043650793650793,
+        "3DKM": 0.6068376068376068,
+        "1ORC": 0.7866666666666666,
+        "2MCD": 0.6121212121212121,
+        "2EXD": 0.5882352941176471,
+        "2AMI": 0.5695043103448276,
+        "2MKY": 0.7777777777777778,
+        "2JT1": 0.38461538461538464,
+        "2MXD": 0.8518518518518519
+      },
+      "pair_accuracy": 0.6628151260504201,
+      "ranking_loss": 0.5748986900172075,
+      "median_within_parent_spearman": 0.49988876529477194,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6684210526315789
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.34457478005865105
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.4747135217723453
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.18700854700854702
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.8152709359605911
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.5113086968602389
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7515262515262515
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.20375234521575986
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.49988876529477194
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4801752464403067
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.5805196475657599
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8242043072231752
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.1976284584980237
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.2960107299674804
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9304029304029304
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7164048227986847
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.45652173913043476
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 4,
+    "sampling_sha256": "2aa7fab2e9a5c7bd946500abbc5be5a0ccd895b151598c4beef6289ffe0b2f33",
+    "seconds": 4.485000000000582
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.35987014042468046,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6711302182902238,
+      "per_family_accuracy": {
+        "5UOI": 0.8569511540526034,
+        "1ENH": 0.6222222222222222,
+        "3DKM": 0.5897435897435898,
+        "1ORC": 0.76,
+        "2MCD": 0.6303030303030303,
+        "2EXD": 0.6470588235294118,
+        "2AMI": 0.5662056992337164,
+        "2MKY": 0.7638888888888888,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8518518518518519
+      },
+      "pair_accuracy": 0.6638655462184874,
+      "ranking_loss": 0.5706836985186149,
+      "median_within_parent_spearman": 0.47408231368186876,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.7067425320056899
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.2961876832844575
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.42459893048128344
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.11931623931623932
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.81871921182266
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.4729647124201167
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.8028083028083028
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.19943714821763603
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.47408231368186876
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.4401330376940133
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.5720946684674255
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8186392224128073
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.22859025032938077
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.33459964932787845
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9267399267399268
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7268176835951772
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.5634782608695652
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 5,
+    "sampling_sha256": "6dffd97a8cc696d4b22089491ccd90a30e3c7c6dc4b47e65775de7189d6bff59",
+    "seconds": 4.422000000005937
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.3504086295444653,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6593603277096715,
+      "per_family_accuracy": {
+        "5UOI": 0.8569511540526034,
+        "1ENH": 0.560978835978836,
+        "3DKM": 0.5641025641025641,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6181818181818182,
+        "2EXD": 0.6176470588235294,
+        "2AMI": 0.5934626436781609,
+        "2MKY": 0.7777777777777778,
+        "2JT1": 0.46153846153846156,
+        "2MXD": 0.7962962962962963
+      },
+      "pair_accuracy": 0.6586134453781513,
+      "ranking_loss": 0.5498212923498811,
+      "median_within_parent_spearman": 0.5243604004449388,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6714082503556188
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.3618035190615836
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.39618029029793733
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.13162393162393163
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.7862068965517242
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.4467352042233954
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7356532356532357
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.24690431519699813
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.5243604004449388
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.46745117944060055
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.6029326644800309
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.7973699256718124
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.1927536231884058
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.3944312068216218
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9169719169719169
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7380708805261235
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.58
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 6,
+    "sampling_sha256": "4cbff8093b496b6f5f52b6a21c0232696b46d6bffe2f835c35b729ca8ae959fc",
+    "seconds": 4.7189999999973224
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.3490123088361277,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6540292506639471,
+      "per_family_accuracy": {
+        "5UOI": 0.8648684916800858,
+        "1ENH": 0.5747354497354498,
+        "3DKM": 0.5811965811965812,
+        "1ORC": 0.7066666666666667,
+        "2MCD": 0.6727272727272727,
+        "2EXD": 0.5882352941176471,
+        "2AMI": 0.5978029214559387,
+        "2MKY": 0.7361111111111112,
+        "2JT1": 0.38461538461538464,
+        "2MXD": 0.8333333333333334
+      },
+      "pair_accuracy": 0.6617647058823529,
+      "ranking_loss": 0.5599329807371418,
+      "median_within_parent_spearman": 0.5065628476084538,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.5896728307254623
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.374266862170088
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.3702062643239114
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.1541880341880342
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.8059113300492611
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.4110030564045568
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.746031746031746
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.21669793621013134
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.5065628476084538
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.48828840862340717
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.5894591292044504
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8079664570230608
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.09262187088274045
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.2916123424598001
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9004884004884005
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7372305443916697
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.7747826086956522
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 7,
+    "sampling_sha256": "f4167bd6fa58a3d6172d9add67371d77cffcefbe76c5e17b21388bf46d39bef1",
+    "seconds": 4.437999999994645
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.33694142812817285,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6646720384685805,
+      "per_family_accuracy": {
+        "5UOI": 0.8569511540526034,
+        "1ENH": 0.5652116402116402,
+        "3DKM": 0.6068376068376068,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6424242424242425,
+        "2EXD": 0.6176470588235294,
+        "2AMI": 0.5814236111111111,
+        "2MKY": 0.7916666666666666,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8148148148148148
+      },
+      "pair_accuracy": 0.6712184873949579,
+      "ranking_loss": 0.574101971605265,
+      "median_within_parent_spearman": 0.47671038922875536,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6365007112375534
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.46444281524926684
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.3653170359052712
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.08102564102564103
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.8064039408866995
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.4197277021394832
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.7216117216117216
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.2831144465290807
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.38064516129032255
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.47671038922875536
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.6348961347996656
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8046121593291404
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.1367588932806324
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.3549431281751562
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9444444444444444
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7411399342345634
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.528695652173913
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 8,
+    "sampling_sha256": "a905bed218d0ab5b031d1008014e8540508ed40626877c78e86e5482fa40967c",
+    "seconds": 4.717999999993481
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.3358892233524854,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.6548232574932534,
+      "per_family_accuracy": {
+        "5UOI": 0.866009125067096,
+        "1ENH": 0.5484126984126985,
+        "3DKM": 0.5897435897435898,
+        "1ORC": 0.7466666666666667,
+        "2MCD": 0.6848484848484848,
+        "2EXD": 0.6176470588235294,
+        "2AMI": 0.5761015325670498,
+        "2MKY": 0.7777777777777778,
+        "2JT1": 0.3076923076923077,
+        "2MXD": 0.8333333333333334
+      },
+      "pair_accuracy": 0.6659663865546218,
+      "ranking_loss": 0.5669376986132908,
+      "median_within_parent_spearman": 0.5104506718670692,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6262019914651493
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.3453079178885631
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.3995416348357525
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.16923076923076924
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.8024630541871921
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.36904695748819116
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.836996336996337
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.11801125703564729
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.474972191323693
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.5104506718670692
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.5305807447424271
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8042309891366495
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.14677206851119895
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.3170960152257639
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.9322344322344323
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7128242601388382
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.6930434782608695
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 9,
+    "sampling_sha256": "956ef94ff653a0a5e6098240003e497d1021510e09f026b771bdb091328fc418",
+    "seconds": 4.5
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.318716723290186,
+    "validation": {
+      "count": 952,
+      "family_macro_accuracy": 0.671244422747752,
+      "per_family_accuracy": {
+        "5UOI": 0.8536634460547504,
+        "1ENH": 0.6757936507936508,
+        "3DKM": 0.5555555555555556,
+        "1ORC": 0.7333333333333333,
+        "2MCD": 0.6606060606060606,
+        "2EXD": 0.6176470588235294,
+        "2AMI": 0.5816570881226053,
+        "2MKY": 0.7777777777777778,
+        "2JT1": 0.4230769230769231,
+        "2MXD": 0.8333333333333334
+      },
+      "pair_accuracy": 0.6680672268907563,
+      "ranking_loss": 0.583393784520943,
+      "median_within_parent_spearman": 0.47375310554858013,
+      "per_parent_spearman": [
+        {
+          "parent_id": "1ORC.pdb",
+          "count": 75,
+          "spearman": 0.6370128022759601
+        },
+        {
+          "parent_id": "2AMI.pdb",
+          "count": 32,
+          "spearman": -0.4208211143695015
+        },
+        {
+          "parent_id": "2EXD.pdb",
+          "count": 34,
+          "spearman": 0.41726508785332317
+        },
+        {
+          "parent_id": "2JT1.pdb",
+          "count": 26,
+          "spearman": -0.11863247863247864
+        },
+        {
+          "parent_id": "2K2A.pdb",
+          "count": 29,
+          "spearman": 0.8014778325123153
+        },
+        {
+          "parent_id": "2L7M.pdb",
+          "count": 60,
+          "spearman": 0.4333425951653237
+        },
+        {
+          "parent_id": "2L9R.pdb",
+          "count": 27,
+          "spearman": 0.8449328449328449
+        },
+        {
+          "parent_id": "2M0C.pdb",
+          "count": 40,
+          "spearman": 0.1973733583489681
+        },
+        {
+          "parent_id": "2M8U.pdb",
+          "count": 30,
+          "spearman": 0.45539488320355953
+        },
+        {
+          "parent_id": "2MCH.pdb",
+          "count": 165,
+          "spearman": 0.47375310554858013
+        },
+        {
+          "parent_id": "2MKY.pdb",
+          "count": 72,
+          "spearman": 0.5434433082513345
+        },
+        {
+          "parent_id": "2MXD.pdb",
+          "count": 54,
+          "spearman": 0.8066704783685916
+        },
+        {
+          "parent_id": "2RRT.pdb",
+          "count": 45,
+          "spearman": -0.057707509881422925
+        },
+        {
+          "parent_id": "3DKM.pdb",
+          "count": 117,
+          "spearman": 0.30478502600068935
+        },
+        {
+          "parent_id": "HHH_rd1_0244.pdb",
+          "count": 27,
+          "spearman": 0.931013431013431
+        },
+        {
+          "parent_id": "HHH_rd1_0493.pdb",
+          "count": 69,
+          "spearman": 0.7034709535988308
+        },
+        {
+          "parent_id": "HHH_rd1_0949.pdb",
+          "count": 24,
+          "spearman": 0.717391304347826
+        }
+      ],
+      "spearman_exclusions": [
+        {
+          "parent_id": "1ENH.pdb",
+          "count": 8,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2JWT.pdb",
+          "count": 5,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "2L7F.pdb",
+          "count": 10,
+          "reason": "below20"
+        },
+        {
+          "parent_id": "5Z2S.pdb",
+          "count": 3,
+          "reason": "below20"
+        }
+      ]
+    },
+    "stale_epochs": 10,
+    "sampling_sha256": "f5c82f77946587afc80b5bd1bd5dfffb10cfa24873cc7dccc7f88f6f798c1ce8",
+    "seconds": 4.5310000000026776
+  }
+]
