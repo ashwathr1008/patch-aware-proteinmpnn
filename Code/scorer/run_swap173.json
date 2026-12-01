@@ -1,0 +1,27 @@
+{
+  "data": "../Project-kirti-ranking-20261128/Data/processed/local_heads_20261128/stability_pairs.json",
+  "output": "Results/swap173-20261201",
+  "historical_frozen": "../Project-kirti-ranking-20261128/Results/local-heads-20261128/frozen/test_metrics.json",
+  "mpnn_dir": "../Project/Runs/psc-smoke-h100-20261104/vendor/ProteinMPNN",
+  "checkpoint": "../Project/Runs/psc-smoke-h100-20261104/vendor/ProteinMPNN/vanilla_model_weights/v_48_020.pt",
+  "cache_dir": "../Project-family-retrain-20261128/Data/cache/family_retrain_20261128",
+  "seeds": [137, 271, 409],
+  "orders": 8,
+  "order_seed": 137,
+  "maximum_epochs": 100,
+  "batch_size": 64,
+  "feature_batch_size": 128,
+  "hidden_width": 64,
+  "attention_heads": 4,
+  "threads": 8,
+  "device": "cuda",
+  "feature_memory_gib": 24,
+  "feature_store_device": "cpu",
+  "input_width": 173,
+  "feature_standardization": "none",
+  "heads": ["whole_chain_mean", "local_mean"],
+  "objectives": {
+    "regression": {"lr": 0.001, "weight_decay": 0.01, "patience": 8, "min_delta": 0.001},
+    "ranking": {"lr": 0.001, "weight_decay": 0.0001, "patience": 10}
+  }
+}
