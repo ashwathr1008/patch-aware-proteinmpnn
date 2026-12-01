@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from analyze import (HEADS, SEEDS, completion_gate, digest, expected_runs, prediction_values,
+                     historical_protocol_audit, historical_schedule_audit,
                      score, verify_frozen_parity, verify_history, write_json)
 
 
@@ -145,6 +146,39 @@ class AnalysisTests(unittest.TestCase):
         complete.update(best_epoch=3, validation=rows[2]["validation"])
         with self.assertRaisesRegex(ValueError, "Checkpoint"):
             verify_history(rows, complete, "ranking")
+
+    def test_historical_sampling_checks_common_epochs_and_reports_unequal_stops(self):
+        histories = {key: [dict(epoch=i, sampling_sha256=f"schedule-{i}") for i in (1, 2, 3)]
+                     for key in expected_runs()}
+        published = [dict(run_id=key, epoch=str(i), sampling_sha256=f"schedule-{i}")
+                     for key in expected_runs() for i in (1, 2)]
+        result = historical_schedule_audit(histories, published)
+        self.assertTrue(result["all_common_epoch_hashes_match"])
+        self.assertTrue(all(row["matching_common_epochs"] == 2 and row["epochs_173"] == 3
+                            and row["epochs_149"] == 2 for row in result["runs"].values()))
+        published[-1]["sampling_sha256"] = "different"
+        with self.assertRaisesRegex(ValueError, "149/173 sampled"):
+            historical_schedule_audit(histories, published)
+        with self.assertRaisesRegex(ValueError, "Missing historical"):
+            historical_schedule_audit(histories, published[:-2])
+
+    def test_historical_protocol_catches_optimizer_or_implementation_drift(self):
+        plan = dict(seeds=list(SEEDS), orders=8, order_seed=137, maximum_epochs=100, batch_size=64,
+                    hidden_width=64, attention_heads=4, objectives={"regression": {"lr": .001}},
+                    device="cuda", threads=8)
+        old = dict(plan=copy.deepcopy(plan), checkpoint_sha256="weights", source_sha256="source",
+                   datasets={"swap": "data"}, code={"train_local_heads.py": "training-code"})
+        new = dict(plan=copy.deepcopy(plan), checkpoint_sha256="weights", source_sha256="source",
+                   datasets={"swap": "data"}, code={"scorer/train_local_heads.py": "training-code"})
+        result = historical_protocol_audit(new, old)
+        self.assertEqual(result["matching_plan_fields"]["orders"], 8)
+        new["plan"]["objectives"]["regression"]["lr"] = .01
+        with self.assertRaisesRegex(ValueError, "protocol differs: objectives"):
+            historical_protocol_audit(new, old)
+        new["plan"] = copy.deepcopy(plan)
+        new["code"]["scorer/train_local_heads.py"] = "changed"
+        with self.assertRaisesRegex(ValueError, "implementation differs"):
+            historical_protocol_audit(new, old)
 
 
 if __name__ == "__main__":

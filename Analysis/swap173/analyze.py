@@ -17,7 +17,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "local_heads"))
-from evaluate_results import digest, load_publication, read_json, write_outputs
+from evaluate_results import digest, load_publication, read_csv, read_json, write_outputs
 from local_metrics import (aggregate_seed_metrics, correctness, finite, paired_bootstrap,
                            require_close, score, validate_predictions)
 
@@ -205,7 +205,54 @@ def family_energy_errors(truth, predictions, families):
         family["pair_weighted_rmse"] = math.sqrt(statistics.mean(v * v for v in values))
 
 
-def analyze(run, historical, draws=10000):
+def historical_schedule_audit(histories, published_rows):
+    """Pair the realized sampled pairs/orders across widths, not just the seeds."""
+    old = defaultdict(dict)
+    for row in published_rows:
+        run_id, epoch = row["run_id"], int(row["epoch"])
+        if epoch in old[run_id]:
+            raise ValueError("Duplicated historical sampling epoch")
+        old[run_id][epoch] = row["sampling_sha256"]
+    result = {}
+    for run_id in expected_runs():
+        current = {r["epoch"]: r["sampling_sha256"] for r in histories[run_id]}
+        if run_id not in old:
+            raise ValueError("Missing historical matched sampling history")
+        common = sorted(current.keys() & old[run_id].keys())
+        if not common:
+            raise ValueError("No common epochs for a historical feature comparison")
+        if any(current[epoch] != old[run_id][epoch] for epoch in common):
+            raise ValueError("149/173 sampled pair/order schedules differ: " + run_id)
+        result[run_id] = dict(matching_common_epochs=len(common), first_epoch=common[0], last_epoch=common[-1],
+                              epochs_173=len(current), epochs_149=len(old[run_id]))
+    return dict(all_common_epoch_hashes_match=True, runs=result,
+                scope="Exact sampled pair IDs and order indices match over every common epoch; widths may stop at different epochs. Same seed does not imply identical parameter initialization across input widths.")
+
+
+def historical_protocol_audit(signature, old_signature):
+    fields = ("seeds", "orders", "order_seed", "maximum_epochs", "batch_size", "hidden_width",
+              "attention_heads", "objectives", "device", "threads")
+    for key in fields:
+        if signature["plan"][key] != old_signature["plan"][key]:
+            raise ValueError("149/173 training protocol differs: " + key)
+    for key in ("checkpoint_sha256", "source_sha256"):
+        if signature[key] != old_signature[key]:
+            raise ValueError("149/173 frozen ProteinMPNN identity differs: " + key)
+    if signature["datasets"]["swap"] != old_signature["datasets"]["swap"]:
+        raise ValueError("149/173 source swap manifest differs")
+    shared = {}
+    for filename, expected in old_signature["code"].items():
+        if signature["code"].get("scorer/" + filename) != expected:
+            raise ValueError("149/173 shared training implementation differs: " + filename)
+        shared[filename] = expected
+    return dict(matching_plan_fields={key: signature["plan"][key] for key in fields},
+                matching_shared_code_sha256=shared, matching_backbone_checkpoint_sha256=signature["checkpoint_sha256"],
+                matching_backbone_source_sha256=signature["source_sha256"],
+                matching_swap_manifest_sha256=signature["datasets"]["swap"],
+                initialization_note="149 and173 input dimensions change parameter shapes and fan-in; shared seeds do not make their initialized weights identical.")
+
+
+def analyze(run, historical, draws=10000, archived_historical_frozen=None):
     signature, selection, test, registry, histories, sources = completion_gate(run)
     old_manifest, truth, old_registry, _, old_predictions = load_publication(historical)
     if signature["datasets"]["swap"] != old_manifest["source_dataset_sha256"]["swap"]:
@@ -214,6 +261,17 @@ def analyze(run, historical, draws=10000):
         raise ValueError("New and historical ProteinMPNN checkpoints differ")
     if len(truth["validation"]) != 952 or len(truth["test"]) != 885:
         raise ValueError("Expected exact corrected held-out cohort counts")
+    historical_source = ROOT / signature["plan"]["historical_frozen"]
+    if not historical_source.is_file():
+        historical_source = archived_historical_frozen or HERE / "historical_frozen_source.json"
+    historical_source_sha = digest(historical_source)
+    if historical_source_sha != signature["historical_frozen_sha256"]:
+        raise ValueError("Historical frozen provenance source changed")
+    expected_sources = [r for r in old_manifest["source_artifacts"] if r.get("role") == "frozen_reference"]
+    if len(expected_sources) != 1 or expected_sources[0]["sha256"] != historical_source_sha:
+        raise ValueError("Historical frozen source is not the published source artifact")
+    protocol_parity = historical_protocol_audit(signature, read_json(historical_source)["signature"])
+    schedule_parity = historical_schedule_audit(histories, read_csv(historical / "training_history.csv"))
     selection_sha = digest(run / "selection.json")
     models, by_model, parent_rows, family_rows, prediction_rows = {}, {}, [], [], []
     for width in (173, 149):
@@ -318,6 +376,8 @@ def analyze(run, historical, draws=10000):
         training_count=26408, validation_count=952, test_count=885, test_parents=frozen["parents"],
         test_hssp_families=frozen["hssp_families"], test_components=frozen["corrected_components"],
         models=models, frozen_baseline=frozen, zero_ddg_baseline=zero, frozen_historical_parity=parity,
+        historical_protocol_audit=protocol_parity, historical_sampling_audit=schedule_parity,
+        historical_frozen_source=source_record(historical_source),
         contrasts=contrasts, subgroups=subgroups,
         compute=dict(recorded_epochs=sum(r["epochs_run"] for r in registry.values()),
             recorded_training_validation_seconds=sum(r["recorded_training_validation_seconds"] for r in registry.values()),
@@ -408,7 +468,8 @@ def render_readme(report):
 
 
 def publish(run, historical, output=HERE, draws=10000):
-    report, parents, families, predictions, registry, histories = analyze(run, historical, draws)
+    report, parents, families, predictions, registry, histories = analyze(
+        run, historical, draws, archived_historical_frozen=output / "historical_frozen_source.json")
     output.mkdir(parents=True, exist_ok=True)
     write_outputs(output, report, parents, families)
     write_csv(output / "per_family.csv", families)
@@ -422,9 +483,12 @@ def publish(run, historical, output=HERE, draws=10000):
         for run_id, history in histories.items() for r in history]
     write_csv(output / "training_history.csv", history_rows)
     write_json(output / "compute_profile.json", report["compute"])
+    historical_bytes = (ROOT / report["historical_frozen_source"]["path"]).read_bytes()
+    (output / "historical_frozen_source.json").write_bytes(historical_bytes)
     (output / "README.md").write_text(render_readme(report), encoding="utf-8")
     names = ("results_summary.json", "metrics_summary.csv", "contrasts.csv", "per_parent.csv", "per_family.csv",
-             "heldout_predictions.csv", "checkpoint_registry.json", "training_history.csv", "compute_profile.json", "README.md")
+             "heldout_predictions.csv", "checkpoint_registry.json", "training_history.csv", "compute_profile.json", "README.md",
+             "historical_frozen_source.json")
     write_json(output / "publication_manifest.json", dict(schema_version=1, primary_fits=12,
         source_selection_sha256=report["selection_sha256"], historical_publication_sha256=report["historical_publication_sha256"],
         exports={name: digest(output / name) for name in names},
