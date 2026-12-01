@@ -20,10 +20,14 @@ The CSV retains source keys, feature/order conventions, seed aggregation, SDs an
 
 ## corrected_screened_885
 
-885 resolved swaps; 20 parents; 8 components. Mean seed metrics. Not a controlled filtering comparison with the full cohort.
+885 resolved swaps; 20 parents; 8 components. Mean seed metrics. The December 1 swap173 rows share the exact historical cohort, training settings and per-order pipeline with their 149-channel controls. Not a controlled filtering comparison with the full cohort.
 
 | Model | Phase | MAE (kcal/mol) | Accuracy | Median Spearman |
 | --- | --- | ---: | ---: | ---: |
+| features173/swap/ranking/local_mean | test | — | 73.73% | 0.6381 |
+| features173/swap/ranking/whole_chain_mean | test | — | 74.00% | 0.6060 |
+| features173/swap/regression/local_mean | test | 0.6612 | 73.29% | 0.6009 |
+| features173/swap/regression/whole_chain_mean | test | 0.6714 | 75.20% | 0.5988 |
 | frozen_ProteinMPNN | test | — | 74.61% | 0.5428 |
 | ours_screened/mixed/ranking/whole_chain_mean | test | — | 76.68% | 0.5492 |
 | ours_screened/mixed/regression/whole_chain_mean | test | 0.6678 | 74.39% | 0.5369 |
@@ -123,4 +127,6 @@ Validation-only continuation on 1,500 swaps. Not new test performance or six new
 
 For duration rows, MAE is the **selected validation MAE**, not test MAE. Every selected epoch remains 1; epoch 30 MAEs are separately available in results.csv.
 
-The [latest audit and interpretation](kirti_latest_20261130/README.md) verifies all ten CV prediction tables and24completed mixed-pool fits. It reports paired uncertainty and separates different feature/order protocols. Earlier audit snapshots remain dated evidence.
+The [December 1 swap173 study](../swap173/README.md) adds four aggregate settings from twelve completed fits. Its [paired contrasts](../swap173/contrasts.csv) compare the exact historical 149-channel controls, locality and the unchanged frozen reference; those historical rows are not duplicated here.
+
+The [November 30 Kirti audit](kirti_latest_20261130/README.md) verifies all ten CV prediction tables and 24 completed mixed-pool fits. Its distinct cohort, feature/order and seed-aggregation conventions remain explicit. See [standardization coverage](STANDARDIZATION.md) for what is matched and what remains separate.

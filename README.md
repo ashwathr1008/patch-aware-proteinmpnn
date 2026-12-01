@@ -4,13 +4,16 @@ Course project for 02-741 Generative AI for Biomedicine, Fall 2026.
 
 **Team:** Ashwath Raghuram, Kirti Hargunani, and Vani Nigam.
 
-**Current experiment index (November 30):** the [central registry and audit](Analysis/experiment_registry/README.md)
+**Current experiment index (December 1):** the [central registry and audit](Analysis/experiment_registry/README.md)
 links every stability/readout result bundle, separates incompatible cohorts and seed aggregation,
 and records pending run artifacts. Start with its [results table](Analysis/experiment_registry/RESULTS.md)
-and [midreport feedback checklist](Analysis/experiment_registry/FEEDBACK.md).
-The [current conclusions and remaining work](Analysis/experiment_registry/kirti_latest_20261130/README.md)
-include all ten CV prediction tables, the completed 24-fit larger mixed-pool experiment,
-and the tested mask-command fix. No additional training is required for the stated conclusions.
+and [standardization coverage](Analysis/experiment_registry/STANDARDIZATION.md).
+The [completed 173-feature rerun](Analysis/swap173/README.md) adds all 12 corrected swap-only fits,
+published checkpoints, MAE/RMSE and ranking analyses. Its four aggregate rows bring the registry
+to 72 entries without duplicating historical comparators. No additional training is needed for
+this comparison. The [November 30 audit](Analysis/experiment_registry/kirti_latest_20261130/README.md)
+retains Kirti's separate CV/mixed protocols; its feature benefit is not established in the new corrected run.
+The [feedback checklist](Analysis/experiment_registry/FEEDBACK.md) tracks final-report actions.
 
 We investigate whether explicitly scoring local arrangements of residues on protein surfaces adds useful information beyond amino-acid composition and frozen ProteinMPNN. The eventual motivation is improved developability while preserving structural and functional compatibility. Native-versus-permuted patches provide compatibility controls; they are not measured aggregation labels.
 

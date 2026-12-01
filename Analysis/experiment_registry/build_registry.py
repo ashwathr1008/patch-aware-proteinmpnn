@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 from latest_registry import apply_latest, LATEST_COMMIT
+from swap173_registry import apply_swap173, SWAP173_COMMIT
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -279,10 +280,11 @@ def build():
             native_preference_ci_low=pair["interval_95"][0],native_preference_ci_high=pair["interval_95"][1],
             native_preference_equal_domain=domain["point"],native_equal_domain_ci_low=domain["interval_95"][0],native_equal_domain_ci_high=domain["interval_95"][1]))
     latest_summary=apply_latest(ROOT,SOURCES,read,row,rows,experiments)
+    swap173_summary=apply_swap173(ROOT,SOURCES,read,row,rows,experiments)
     validate(rows, experiments)
     groups = {
         "corrected_full_1500": "1,500 all-measured swaps; 21 parents; 8 components. Mean seed metrics. Thermo comparison has published-source overlap.",
-        "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. Not a controlled filtering comparison with the full cohort.",
+        "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. The December 1 swap173 rows share the exact historical cohort, training settings and per-order pipeline with their 149-channel controls. Not a controlled filtering comparison with the full cohort.",
         "legacy_1500": "1,500 different legacy swaps; 23 parents; 19 inherited groups. Historical only; pair-weighted accuracy.",
         "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. All ten prediction tables and their seed-ensemble metrics now recomputed. Tensor/checkpoint lineage remains incomplete.",
         "kirti_mixed_173_screened_885": "Same885 corrected test swaps; 20 parents; 8 components. New173-channel mixed-pool protocol; mean seed metrics. Compare with this campaign's matching frozen reference; feature/order conventions differ from the earlier pilot.",
@@ -292,7 +294,7 @@ def build():
     metric_audit=read("Analysis/experiment_registry/metric_audit/audit_report.json")
     fold_audit=read("Analysis/experiment_registry/fold_audit/summary.json")
     feature_audit=read("Analysis/experiment_registry/feature_audit/feature_audit.json")
-    registry = dict(schema_version=2, audit_date="2026-11-30", scope="Stability/readout experiments; earlier native-permutation compatibility controls are a separate endpoint and remain in Analysis/paired_expanded",
+    registry = dict(schema_version=2, audit_date="2026-12-01", scope="Stability/readout experiments including the verified December 1 swap173 rerun; native-permutation compatibility controls remain a separate endpoint",
         source_revisions=dict(corrected_results=OUR_COMMIT,kirti_aggregate_and_code=KIRTI_COMMIT,kirti_followup=KIRTI_UPDATE,latest_mixed_spec="868bde6984a615f945ea54477c7347556f511591"),
         comparison_groups=groups, experiments=experiments,
         audit_summary=dict(metric_status=metric_audit["status"],intervals_relabelled=metric_audit["interval_rows"],
@@ -307,12 +309,16 @@ def build():
             "Mean(seed metrics) and metric(mean seed predictions) are different estimands.",
             "A code mode, proposal, or expected fit count is not evidence of completed training.",
             "Ranking scores and frozen likelihoods have no calibrated kcal/mol MAE.",
-            "Original Kirti intervals retain their accuracy labels in metric_audit. Matching accuracy and Spearman intervals are newly recomputed for S3 only; see the follow-up audit.",
-            "Compatible saved predictions must be rescored before harmonized cross-study comparisons; no new inference was performed."],
+            "Original Kirti intervals retain their accuracy labels in metric_audit; the November 30 all-ten-arm audit supplies matching accuracy and Spearman contrasts.",
+            "Compatible saved predictions must be rescored before harmonized cross-study comparisons; registry generation performs no inference.",
+            "The December 1 study adds twelve fitted swap173 heads and four aggregate rows. Historical 149 fits and frozen/zero references are reused comparisons, not additional models.",
+            "Verified compatibility of the swap173 and matched 149 comparison does not standardize all other cohorts or feature/order conventions."],
         row_count=len(rows), source_files=SOURCES.copy())
     rows.sort(key=lambda x:(x["comparison_group"],x["experiment_id"],x["model"]))
     registry["audit_summary"].update(latest_summary)
+    registry["audit_summary"].update(swap173_summary)
     registry["source_revisions"]["kirti_latest"]=LATEST_COMMIT
+    registry["source_revisions"]["corrected_swap173"]=SWAP173_COMMIT
     return {"registry.json":dump(registry), "results.csv":table_bytes(rows), "RESULTS.md":render(rows,groups).encode()}
 
 
@@ -367,7 +373,8 @@ def render(rows,groups):
                 lines.append(f"| {r['model']} | {r['phase']} | {fmt(r['mae_kcal_mol'])} | {fmt(r['accuracy'],True)} | {fmt(r['spearman'])} |")
         lines.append("")
     lines += ["For duration rows, MAE is the **selected validation MAE**, not test MAE. Every selected epoch remains 1; epoch 30 MAEs are separately available in results.csv.", "",
-              "The [latest audit and interpretation](kirti_latest_20261130/README.md) verifies all ten CV prediction tables and24completed mixed-pool fits. It reports paired uncertainty and separates different feature/order protocols. Earlier audit snapshots remain dated evidence.", ""]
+              "The [December 1 swap173 study](../swap173/README.md) adds four aggregate settings from twelve completed fits. Its [paired contrasts](../swap173/contrasts.csv) compare the exact historical 149-channel controls, locality and the unchanged frozen reference; those historical rows are not duplicated here.", "",
+              "The [November 30 Kirti audit](kirti_latest_20261130/README.md) verifies all ten CV prediction tables and 24 completed mixed-pool fits. Its distinct cohort, feature/order and seed-aggregation conventions remain explicit. See [standardization coverage](STANDARDIZATION.md) for what is matched and what remains separate.", ""]
     return "\n".join(lines)
 
 

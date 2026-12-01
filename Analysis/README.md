@@ -2,7 +2,8 @@
 
 **Current final-project entry point:** [experiment registry, results and reporting audits](experiment_registry/README.md).
 The registry covers trained heads, corrected stability benchmarks, Kirti's reported CV arms,
-feature/metric/fold checks, and the [midreport feedback checklist](experiment_registry/FEEDBACK.md).
+feature/metric/fold checks, the [completed 173-feature rerun](swap173/README.md), and the [midreport feedback checklist](experiment_registry/FEEDBACK.md).
+The [standardization checklist](experiment_registry/STANDARDIZATION.md) distinguishes matched tests, separate historical protocols and portable artifact gaps.
 The compatibility and generation studies below are the historical November 4 stage.
 
 ## Historical compatibility and decomposition studies
