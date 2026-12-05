@@ -1,5 +1,13 @@
 # Decomposing the arrangement gap: first-order burial versus joint structure
 
+**November 30 interpretation note:** this historical draft retains the original
+terminology and pair-level analyses. The [feedback checklist](../../Analysis/experiment_registry/FEEDBACK.md)
+and [domain-bootstrap audit](../../Analysis/experiment_registry/native_patch_audit/README.md)
+provide the current interpretation and clustered uncertainty. The unconditional
+term is a backbone-only model preference, not measured burial energy; the
+residual does not isolate physical coupling. Pair-level sign tests below should
+not be presented as if overlapping patches were independent domains.
+
 Draft results section, November 4, 2026. This supersedes the framing of
 [controlled_scoring_results.md](controlled_scoring_results.md), which it does not replace
 wholesale; the closing subsection lists the specific sentences there that must change.

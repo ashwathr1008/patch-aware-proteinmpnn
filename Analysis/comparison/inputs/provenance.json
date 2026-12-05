@@ -1,0 +1,48 @@
+{
+  "source_manifest": "Data/processed/vani_training_v3_10k/stability_pairs.json",
+  "source_manifest_sha256": "44d282ee58774a8322f1286b5247cc060c7f65d85806357763f525975d22b1a1",
+  "label_source": "Tsuboyama2023 Zenodo 7992926 v2_230420; Processed_K50_dG_datasets/Tsuboyama2023_Dataset2_Dataset3_20230416.csv",
+  "quality_policy": {
+    "version": "megascale_supervised_v1",
+    "source_filter": "require finite numeric dG_ML AND ddG_ML; never recover filtered labels from raw deltaG",
+    "sequence_filter": "canonical aa_seq; one/two substitutions verified against WT sequence and mutation name",
+    "replicates": "arithmetic mean dG_ML per WT_name/aa_seq; retain every row/name and replicate spread",
+    "reference": "unique WT sequence with at least one accepted measured WT row",
+    "target": "mean measured dG_ML(reference) - mean measured dG_ML(variant)",
+    "units": "kcal/mol",
+    "sign_convention": "positive_destabilizing",
+    "uncertainty": "retain source intervals; no significance-based target filtering or calibrated error claims",
+    "structures": "released AlphaFold models, exact full-chain sequence and complete N/CA/C/O; no gaps or insertions"
+  },
+  "pairs": 1500,
+  "parents": 23,
+  "homology_groups": 19,
+  "models": [
+    {
+      "model_id": "ours_swap_10k",
+      "checkpoint": "Results/stability-head-swaps-v3-10k/head.pt",
+      "checkpoint_sha256": "98604ce1f23eb8b9b57e7503aeaa0535da9b06c958781296d85330b288fdc209",
+      "metrics_sha256": "5c07870a87a51d633071b56da168a8b96691b879f608e2ab1d1eb347967337ab"
+    },
+    {
+      "model_id": "ours_mixed_10k",
+      "checkpoint": "Results/stability-head-mixed-v2-10k/head.pt",
+      "checkpoint_sha256": "d8f0b5e16801e1db1a03ab7a6c25c8724d42a46b6053b11fe32590ebae51f2d6",
+      "metrics_sha256": "3ef650ca39247416d4ba4e8c44095c02cfca6094c07b3d5661039df2a5348752"
+    },
+    {
+      "model_id": "thermompnn_d_epistatic",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "overlap_status": "unknown"
+    },
+    {
+      "model_id": "thermompnn_d_additive",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "overlap_status": "unknown"
+    }
+  ],
+  "thermompnn_inference_started": false,
+  "overlap_audit_complete": false
+}

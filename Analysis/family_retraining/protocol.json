@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "status": "complete",
+  "comparison": "same frozen ProteinMPNN whole-chain MSE head, swap-only versus equal-size naturally sampled mixed training",
+  "source_revisions": {
+    "scorer": "4752f89275e9cb78a60ec64efd2f1648007a901f",
+    "hssp_clustering_and_prior_audit": "fed0d573d4c7827653eeb400d369accd677b40ab"
+  },
+  "cohort_policy": "Use HSSP-covered swap-capable parents for both heads; report exclusions. Union HSSP families, all inherited v2 similarity groups, and exact reference/variant sequence links before excluding parents, retaining excluded-parent bridges.",
+  "split_policy": "Deterministic seed-137 allocation of whole union components, targeting 70/15/15 percent of eligible parents; do not inspect experimental effect values or predictions to choose the split.",
+  "training_policy": "Use all corrected training swaps and the same number of mixed training pairs. Same architecture, optimizer, orders, epoch budget, and three seeds.",
+  "validation_policy": "Identical composition-preserving validation pairs for both heads; minimum validation MAE selects every checkpoint. This changes the earlier mixed run's overall mixed validation criterion to the shared swap endpoint.",
+  "test_policy": "Evaluate all prespecified seeds only after training completes. No test-based seed selection or hyperparameter tuning. Historical test labels have been inspected, so this is a corrected internal evaluation, not a fresh blind external benchmark.",
+  "metrics": [
+    "pair_weighted_mae",
+    "rmse",
+    "within_protein_spearman",
+    "preference_accuracy",
+    "parent_macro_mae",
+    "family_macro_mae",
+    "paired_family_bootstrap_difference"
+  ],
+  "units": "kcal/mol",
+  "target": "measured_reference_dG_minus_measured_variant_dG; positive destabilizing",
+  "homology_limitation": "HSSP grouping is the repository's declared heuristic sequence-similarity clustering. Passing the combined rules does not prove all remote homologues are absent.",
+  "scope": "Retrain Vani's two MSE heads. Kirti's local ranking heads and ThermoMPNN-D retraining are separate experiments. ThermoMPNN-D checkpoint-specific training overlap remains unresolved.",
+  "actual_counts": {
+    "eligible_parents": 140,
+    "components": 63,
+    "training_per_head": 40492,
+    "shared_validation_swaps": 1500,
+    "shared_test_swaps": 1500,
+    "validation_components": 10,
+    "test_components": 8
+  },
+  "planned_cache": {
+    "unique_sequence_order_features": 817184,
+    "raw_gib": 27.589966356754303
+  },
+  "feature_cache_completed": {
+    "entries": 817184,
+    "elapsed_minutes": 26.8,
+    "disk_gib": 28.29,
+    "exit_code": 0
+  },
+  "training_completed": {
+    "fits": 6,
+    "epochs_per_fit": 9,
+    "selected_epoch_per_fit": 1,
+    "maximum_epochs": 100,
+    "early_stopping_patience": 8
+  },
+  "result_summary": "summary.json",
+  "checkpoints": [
+    {
+      "model": "mixed",
+      "seed": 137,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5584597178485987,
+      "head_sha256": "af7f65d87062fc9562d4f380b64f6a5942142f1a5c433746cf6c9515515dadc0",
+      "head_path": "Results/family-retrain-20261128/mixed/seed-137/head.pt",
+      "training_epoch_seconds": 142.21800000000167
+    },
+    {
+      "model": "mixed",
+      "seed": 271,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5642818822574192,
+      "head_sha256": "4b32a80c21a0f59fde72f15702abfa1694dcb16ca44bca0e8981ca85118ac04c",
+      "head_path": "Results/family-retrain-20261128/mixed/seed-271/head.pt",
+      "training_epoch_seconds": 77.9390000000003
+    },
+    {
+      "model": "mixed",
+      "seed": 409,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5632904784768855,
+      "head_sha256": "44f52eef20b52a4534b1e05a5f61b58a811778772b61dec90d8f33c4e070f848",
+      "head_path": "Results/family-retrain-20261128/mixed/seed-409/head.pt",
+      "training_epoch_seconds": 49.17099999999846
+    },
+    {
+      "model": "swap",
+      "seed": 137,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5323811284616823,
+      "head_sha256": "843104d3909d806f9ae68e68adf0e257889a9d0a8268e1447ee147dafa52859b",
+      "head_path": "Results/family-retrain-20261128/swap/seed-137/head.pt",
+      "training_epoch_seconds": 295.625
+    },
+    {
+      "model": "swap",
+      "seed": 271,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5328947989982775,
+      "head_sha256": "3915d24f5467922a7da4095b73097b5ac2022d96fab05316118d14e7920097b7",
+      "head_path": "Results/family-retrain-20261128/swap/seed-271/head.pt",
+      "training_epoch_seconds": 155.85700000000088
+    },
+    {
+      "model": "swap",
+      "seed": 409,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "best_validation_mae": 0.5281422623035722,
+      "head_sha256": "8cb41eb6ae390da5af45c9477ed099d375eb9483936f5b343e40ee9c0443381c",
+      "head_path": "Results/family-retrain-20261128/swap/seed-409/head.pt",
+      "training_epoch_seconds": 83.15400000000136
+    }
+  ],
+  "publication_note": "Repository-relative paths replace workstation paths in this published view; numerical results and recorded source hashes are unchanged. Original run artifacts remain local."
+}

@@ -1,0 +1,33 @@
+{
+  "fit": "swap/ranking/local_mean/seed-271",
+  "files": {
+    "head.pt": {
+      "sha256": "e5f3be30dd129ee2f9ac7a9f09f9fabf634df6a06e2e76c92b1ce6d2bd9ef8f6",
+      "bytes": 204697
+    },
+    "last.pt": {
+      "sha256": "6dc6f682b20a3b28bc5cd881c87af81ae96cf997a8e3be9dc64a25063f029e2c",
+      "bytes": 493394
+    },
+    "complete.json": {
+      "sha256": "08763d7bb26d787c73f2b666a624f2ba9abee64e6556e03d618cf203756f5a29",
+      "bytes": 7517
+    },
+    "config.json": {
+      "sha256": "5c38b4827d32a0da2511da672ce20e542762ae95d74385661d8af953713035b8",
+      "bytes": 826777
+    },
+    "signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "history.json": {
+      "sha256": "730e80e7441375a0dba6e13184ba21b3ab596b36df0f802e6c7690a588d1d441",
+      "bytes": 46223
+    },
+    "validation_metrics.json": {
+      "sha256": "3948ffb9537502c419264fa6041b2b10cff3dc8d73659e093189d059145a2562",
+      "bytes": 550825
+    }
+  }
+}

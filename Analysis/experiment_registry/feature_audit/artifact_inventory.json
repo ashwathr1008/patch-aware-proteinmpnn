@@ -1,0 +1,65 @@
+{
+  "audit_date": "2026-11-30",
+  "git_refs": {
+    "93da2aa8f61e6e13d365896d643e68295024d356": [],
+    "868bde6984a615f945ea54477c7347556f511591": []
+  },
+  "available_git_history_matching_campaign_artifacts": [],
+  "local_search": {
+    "roots": [
+      "Project",
+      "Project-family-retrain-20261128",
+      "Project-kirti-ranking-20261128",
+      "Project-midreport-20261106",
+      "Project-stability-audit-20261106"
+    ],
+    "excluded": [
+      ".venv",
+      "node_modules",
+      ".git",
+      "report-tools"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "matching_paths": []
+  },
+  "remote": {
+    "audit_date": "2026-11-30",
+    "repository": "ashwathr1008/patch-aware-proteinmpnn",
+    "method": "Read-only GitHub connector GET; no messages sent",
+    "queries": [
+      {
+        "url": "https://api.github.com/repos/ashwathr1008/patch-aware-proteinmpnn/releases?per_page=100",
+        "result": []
+      },
+      {
+        "url": "https://api.github.com/repos/ashwathr1008/patch-aware-proteinmpnn/actions/runs?head_sha=93da2aa8f61e6e13d365896d643e68295024d356&per_page=100",
+        "result": {
+          "total_count": 0,
+          "workflow_runs": []
+        }
+      }
+    ]
+  },
+  "obtained": [
+    "Pinned aggregate endpoints",
+    "Pinned implementation and source-defined settings",
+    "Exact channel slice definitions and formulas"
+  ],
+  "unavailable": [
+    "Actual per-arm summary.json including config/runs for A149,B173,C152,S3,S24",
+    "Per-arm pair-level predictions.csv for every head/fold/seed",
+    "Feature extraction run_record.json and input tensor/header/hash provenance for fullchain/fullchain2",
+    "lengths.npy,contrasts.csv,frozen_contrasts.csv and their full SHA256 hashes for the cited campaigns",
+    "Actual fitted preprocessing statistics or sufficient identified tensor inputs to reproduce them",
+    "Any S3/S24 aggregate endpoint results"
+  ],
+  "private_locations_not_accessible": [
+    "$HOME/work/runs/rerun/<arm>",
+    "$HOME/work/runs/th-cv",
+    "$HOME/work/runs/th-cv-nested",
+    "$HOME/work/runs/fullchain",
+    "$HOME/work/runs/fullchain2"
+  ],
+  "limitation": "Absence in inspected Git refs/history/local experiment folders and queried release/workflow listings does not prove absence on Kirti's private machine. No run artifacts are reconstructed or fabricated."
+}

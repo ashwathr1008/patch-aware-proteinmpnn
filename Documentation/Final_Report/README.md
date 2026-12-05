@@ -1,0 +1,44 @@
+# Final report and supporting evidence
+
+Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 15 pages.
+
+The main study uses **149 features**. The 173-feature extension is an exploratory comparison. The evidence snapshot is commit [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c), with additional retrospective baseline analyses published in [Analysis/final_report_audit](../../Analysis/final_report_audit/README.md). The [report manifest](report_manifest.json) records paths, checksums, cohort identities, and the table/figure crosswalk.
+
+## Read the repository in report order
+
+| Report item | Evidence |
+| --- | --- |
+| Methods and Table 1: cohort | [Cohort audit](../../Analysis/local_heads/cohort_audit.json), [held-out pairs](../../Analysis/local_heads/heldout_pairs.csv), [protocol](../../Analysis/local_heads/protocol.json) |
+| Figure 1: 149-feature architecture | [Readout implementation](../../Code/scorer/local_heads.py), [decoder features](../../Code/scorer/predictor.py), [protocol](../../Analysis/local_heads/protocol.json) |
+| Table 2: all eight main configurations | [Metrics](../../Analysis/local_heads/metrics_summary.csv), [validation selection](../../Analysis/local_heads/validation_selection.json), [full summaries](../../Analysis/local_heads/results_summary.json) |
+| Figure 2: attention ranking minus frozen, by family | [Per-family values](../../Analysis/local_heads/per_family.csv), [paired comparisons](../../Analysis/local_heads/contrasts.csv) |
+| Table 3: 149 versus 173 features | [Matched metrics](../../Analysis/swap173/metrics_summary.csv), [paired contrasts](../../Analysis/swap173/contrasts.csv) |
+| Appendix A, Table 4: seed variation and RMSE | [Main metrics](../../Analysis/local_heads/metrics_summary.csv) |
+| Appendix A, Table 5: regression versus zero | [New paired MAE analysis](../../Analysis/final_report_audit/regression_vs_zero.csv) |
+| Appendix B, Table 6: all heads versus frozen | [Complete accuracy and Spearman comparisons](../../Analysis/final_report_audit/all_heads_vs_frozen.csv) |
+| Appendix C: all-measured regression | [Separate 1,500-pair study](../../Analysis/full_local_heads/README.md) |
+| Appendix C: released stability models | [ThermoMPNN evaluation](../../Analysis/thermompnn_corrected/README.md), [overlap audit](../../Analysis/thermompnn_overlap/README.md) |
+| Appendix C: family CV and expanded mixed training | [Separate experiment guide](../../Analysis/experiment_registry/kirti_latest_20261130/README.md) |
+
+The additional paired baseline comparisons reuse existing predictions. They do not represent new fitted models. The [audit guide](../../Analysis/final_report_audit/README.md) documents reproduction, historical sources, and the complete 149-versus-173 evaluation coverage.
+
+## Interpret the results consistently
+
+- **Main target:** `y = G(A) - G(B)`, in kcal/mol, where greater published `dG_ML` means greater stability. Positive `y` favors arrangement A and means an A-to-B change is destabilizing. Canonical published prediction columns use this orientation. Some trainer-native fields use the opposite endpoint order.
+- **Main accuracy:** pairs within parent, parents within HSSP family, then equal family weights. Ties receive half credit. Reported model results average three seed-specific metrics, not an ensemble of predictions.
+- **Correlation:** median signed within-parent Spearman over 11 eligible parents, then averaged across fitted seeds.
+- **Energy errors:** pair-weighted MAE/RMSE only for regression and energy-valued references. Frozen likelihoods and ranking scores are not kcal/mol predictions.
+- **Intervals:** 10,000 paired bootstrap draws of eight intact components, conditional on completed fits. Secondary intervals are pointwise and unadjusted.
+- **Selection:** validation selected attention for ranking and whole-chain mean for regression. Higher descriptive test results from other heads do not replace those selections.
+
+## Keep the experimental settings separate
+
+| Setting | Test set / reference | Qualification |
+| --- | --- | --- |
+| Main 149 and exploratory 173 | Same 885 swaps, 20 parents, frozen accuracy 74.61% | Previously inspected test data, eight components |
+| All-measured regression | 1,500 swaps, 21 parents | Different filtering and training counts |
+| ThermoMPNN comparisons | Both 1,500 and 885-pair cohorts | Published train/validation source overlap, exact checkpoint membership unverified |
+| Family cross-validation | 68,273 contrasts, 208 domains, frozen 69.73% | Prediction ensembling across seeds and incomplete feature-cache/checkpoint provenance |
+| Expanded mixed training | Same 885 IDs, frozen 72.87% | Different feature/decoding-order implementation |
+
+The frozen reference from one pipeline must not be substituted for another's. The AlphaFold specification in `docs/` is a proposal and supplies no report result. The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.

@@ -1,0 +1,16 @@
+{
+  "full_pairs": 1500,
+  "screened_pairs": 885,
+  "parents": 21,
+  "endpoint_occurrences_by_mutation_count": {
+    "2": 2677,
+    "1": 313,
+    "0": 10
+  },
+  "unsupported_pairs": [],
+  "screened_is_exact_subset": true,
+  "legacy_shared_pairs": 12,
+  "structure_hashes_verified": true,
+  "experimental_targets_preserved": true,
+  "inference_started": false
+}

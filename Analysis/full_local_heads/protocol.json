@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "prespecified_before_new_full_cohort_fits",
+  "date": "2026-11-28",
+  "purpose": "Extend the original corrected all-measured regression comparison with local mean and local attention on the identical examples and training protocol.",
+  "cohort": "Original corrected full measured swap manifest and equal-size mixed manifest: 40,492 training, 1,500 shared validation swaps, 1,500 shared test swaps, 140 parent definitions. Preserve original source row order and every target. Include all composition-preserving rows, including reference_variant rows. Do not filter on resolved status or nonzero effect.",
+  "configurations": ["swap/whole_chain_mean", "swap/local_mean", "swap/local_attention", "mixed/whole_chain_mean"],
+  "primary_fits": 12,
+  "new_fits": 6,
+  "reused_fits": 6,
+  "reuse": "Copy the exact six original whole-chain checkpoint bytes only after verifying original complete/checkpoint/config/history hashes, dataset and upstream source/checkpoint identity, training and stopping settings, fixed orders, unchanged backbone and head-gradient evidence. Recompute validation predictions and MAE, and verify current versus original backend numerical parity on training inputs. Preserve original histories verbatim. Read original test predictions only after every new and reused fit completes and architecture selection is frozen.",
+  "seeds": [137, 271, 409],
+  "features": "Unchanged frozen vanilla v_48_020 final decoder128 states plus actual identity21 channels. No channel standardization. Eight deterministic orders per parent, order_seed137, shared endpoint order per training example and mean prediction over all eight orders at evaluation.",
+  "local_region": "Exactly the two exchanged positions plus eight nearest other same-chain CA positions, by minimum squared distance to either exchanged site, tie by model index. Same region for both sequence arrangements. Short chains include every available neighbour.",
+  "heads": "Whole-chain and local mean use identical Vani StabilityHead architecture: two64-wide linear/ReLU layers, masked mean, bias-free scalar. Local attention adds four16-wide Q/K/V attention heads, residual and LayerNorm before local mean; no dropout, positional embedding, extra feed-forward block or output projection.",
+  "training": {
+    "objective": "MSE on unchanged positive-destabilizing measured ddG in kcal/mol",
+    "sampler": "Preserve manifest pair order, copy training rows per epoch, shuffle with persistent random.Random(seed), draw one rng.randrange(8) per row in the same minibatch traversal as the original trainer.",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "maximum_epochs": 100,
+    "patience": 8,
+    "minimum_meaningful_validation_mae_improvement": 0.001,
+    "selection": "Retain every strictly smaller validation MAE; minimum meaningful improvement controls patience. Restore minimum-MAE checkpoint, not final weights."
+  },
+  "architecture_selection": "Lowest mean validation MAE across three seeds among swap-trained whole-chain, local mean and local attention. Exact ties prefer whole-chain, then local mean, then attention. Mixed whole-chain is a prespecified comparison.",
+  "test_gate": "All six new local fits and all six verified reused whole-chain fits must complete before architecture selection is frozen. Only then read/reuse old whole-chain test predictions and compute new local test predictions. Preserve all prespecified seeds; no test-driven seed or architecture selection.",
+  "metrics": "Primary regression MAE/RMSE on identical 1,500 swaps. Also report tie-aware ranking accuracy averaged within parent, then HSSP family; exact-zero targets excluded only from accuracy. Within-parent Spearman requires at least20 observations and nonconstant vectors. Raw score prediction is positive-destabilizing; stable-positive q=-prediction and d=-target.",
+  "comparisons": ["local mean minus whole-chain", "local attention minus local mean", "swap whole-chain minus mixed whole-chain"],
+  "uncertainty": "Paired resampling of intact corrected split components, keeping families, pairs, models and seeds together. Three seeds are repeated fits; compare mean seed-specific metrics, not metrics of averaged predictions.",
+  "limitations": [
+    "Original whole-chain test results and this internal test cohort have already been inspected; this is not a fresh blind external test.",
+    "These all-measured results and the resolved-only extension answer different cohort-specific questions and are reported separately.",
+    "Attention adds parameters; an observed difference does not establish a physical interaction mechanism.",
+    "Declared HSSP/sequence safeguards do not establish separation of every remote homologue."
+  ]
+}

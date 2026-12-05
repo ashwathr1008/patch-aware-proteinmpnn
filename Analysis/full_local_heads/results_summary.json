@@ -1,0 +1,1538 @@
+{
+  "status": "completed_full_cohort_predictions_independently_verified",
+  "primary_fits": 12,
+  "reused_fits": 6,
+  "new_fits": 6,
+  "seeds": [
+    137,
+    271,
+    409
+  ],
+  "test_count": 1500,
+  "test_parents": 21,
+  "test_hssp_families": 8,
+  "test_components": 8,
+  "selected_architecture": "whole_chain_mean",
+  "models": {
+    "swap/regression/whole_chain_mean": {
+      "condition": "swap",
+      "objective": "regression",
+      "head": "whole_chain_mean",
+      "reused_original_fits": true,
+      "per_seed": [
+        {
+          "seed": 137,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5451258421114585,
+          "rmse": 0.7145214464634206,
+          "ranking_loss": 0.49720072978749685,
+          "pair_weighted_accuracy_diagnostic": 0.6353333333333333,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6736477610213042,
+          "median_within_parent_spearman": 0.35751027866605756,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5614594116459019,
+          "parent_then_family_macro_mae": 0.5269197441520328
+        },
+        {
+          "seed": 271,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5494713463241636,
+          "rmse": 0.7198462537858089,
+          "ranking_loss": 0.4967672125427568,
+          "pair_weighted_accuracy_diagnostic": 0.6286666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6580927564307884,
+          "median_within_parent_spearman": 0.3835294874268442,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5661309983590086,
+          "parent_then_family_macro_mae": 0.5409047043536874
+        },
+        {
+          "seed": 409,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5510891345448983,
+          "rmse": 0.721457008529929,
+          "ranking_loss": 0.5102526985487028,
+          "pair_weighted_accuracy_diagnostic": 0.6313333333333333,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.664470158559468,
+          "median_within_parent_spearman": 0.2870290848180295,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5659838945398222,
+          "parent_then_family_macro_mae": 0.5384122967980651
+        }
+      ],
+      "aggregate": {
+        "parent_then_family_accuracy": {
+          "mean": 0.6654035586705201,
+          "sd": 0.007819396957453074,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.3426896169703104,
+          "sd": 0.04992815774430968,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.6317777777777778,
+          "sd": 0.003355481971231413,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.5485621076601734,
+          "sd": 0.003083869383218238,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.7186082362597195,
+          "sd": 0.0036297411534124313,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.5645247681815776,
+          "sd": 0.0026556953706161662,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.5354122484345951,
+          "sd": 0.007459557332565738,
+          "seed_count": 3
+        }
+      }
+    },
+    "swap/regression/local_mean": {
+      "condition": "swap",
+      "objective": "regression",
+      "head": "local_mean",
+      "reused_original_fits": false,
+      "per_seed": [
+        {
+          "seed": 137,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5323859241876543,
+          "rmse": 0.7044796334911064,
+          "ranking_loss": 0.4775569673458667,
+          "pair_weighted_accuracy_diagnostic": 0.6386666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6694530963280397,
+          "median_within_parent_spearman": 0.4769861600904917,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5494723216253107,
+          "parent_then_family_macro_mae": 0.5067395887079944
+        },
+        {
+          "seed": 271,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5451046237174738,
+          "rmse": 0.723913089445636,
+          "ranking_loss": 0.4705484507398121,
+          "pair_weighted_accuracy_diagnostic": 0.648,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.692040483739785,
+          "median_within_parent_spearman": 0.43400182731841025,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.585461350028118,
+          "parent_then_family_macro_mae": 0.5113733787758178
+        },
+        {
+          "seed": 409,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5477773618269253,
+          "rmse": 0.7276208027019397,
+          "ranking_loss": 0.4797110366832442,
+          "pair_weighted_accuracy_diagnostic": 0.6353333333333333,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6703695510070122,
+          "median_within_parent_spearman": 0.36918367346938774,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5711142979236081,
+          "parent_then_family_macro_mae": 0.5109773039362847
+        }
+      ],
+      "aggregate": {
+        "parent_then_family_accuracy": {
+          "mean": 0.677287710358279,
+          "sd": 0.012784491156444469,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.4267238869594299,
+          "sd": 0.05426850230405278,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.6406666666666667,
+          "sd": 0.0065659052011974185,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.5417559699106844,
+          "sd": 0.008224001452406576,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.718671175212894,
+          "sd": 0.01242926694253012,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.568682656525679,
+          "sd": 0.018117317717052137,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.5096967571400323,
+          "sd": 0.0025686285584352,
+          "seed_count": 3
+        }
+      }
+    },
+    "swap/regression/local_attention": {
+      "condition": "swap",
+      "objective": "regression",
+      "head": "local_attention",
+      "reused_original_fits": false,
+      "per_seed": [
+        {
+          "seed": 137,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5508179480614537,
+          "rmse": 0.7238388389778474,
+          "ranking_loss": 0.47150686871301817,
+          "pair_weighted_accuracy_diagnostic": 0.6206666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6596847693347826,
+          "median_within_parent_spearman": 0.2923469387755102,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5490130048005993,
+          "parent_then_family_macro_mae": 0.5218228325033843
+        },
+        {
+          "seed": 271,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5408079137926306,
+          "rmse": 0.7122384253914124,
+          "ranking_loss": 0.479293199856001,
+          "pair_weighted_accuracy_diagnostic": 0.6306666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.666374406387458,
+          "median_within_parent_spearman": 0.4053475935828877,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5669473743143327,
+          "parent_then_family_macro_mae": 0.5105372246812611
+        },
+        {
+          "seed": 409,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5849993031462348,
+          "rmse": 0.7633772639670271,
+          "ranking_loss": 0.5129381611757912,
+          "pair_weighted_accuracy_diagnostic": 0.6046666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6495881828347204,
+          "median_within_parent_spearman": 0.3616326530612245,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5763395056591788,
+          "parent_then_family_macro_mae": 0.5438667147627848
+        }
+      ],
+      "aggregate": {
+        "parent_then_family_accuracy": {
+          "mean": 0.658549119518987,
+          "sd": 0.008450538483949305,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.3531090618065408,
+          "sd": 0.05698048527901207,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.6186666666666667,
+          "sd": 0.013114877048604014,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.5588750550001064,
+          "sd": 0.02317126350495642,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.733151509445429,
+          "sd": 0.02681118378856144,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.5640999615913703,
+          "sd": 0.013883991922521861,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.5254089239824767,
+          "sd": 0.016951659692959618,
+          "seed_count": 3
+        }
+      }
+    },
+    "mixed/regression/whole_chain_mean": {
+      "condition": "mixed",
+      "objective": "regression",
+      "head": "whole_chain_mean",
+      "reused_original_fits": true,
+      "per_seed": [
+        {
+          "seed": 137,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.5963343697517047,
+          "rmse": 0.7948923747983223,
+          "ranking_loss": 0.4891073297649312,
+          "pair_weighted_accuracy_diagnostic": 0.6366666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6630655626575421,
+          "median_within_parent_spearman": 0.36979339942777295,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.5981480331607636,
+          "parent_then_family_macro_mae": 0.5702713389550562
+        },
+        {
+          "seed": 271,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.6223894618139766,
+          "rmse": 0.8216948055705029,
+          "ranking_loss": 0.492251839853959,
+          "pair_weighted_accuracy_diagnostic": 0.6246666666666667,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6550118504775495,
+          "median_within_parent_spearman": 0.3760204081632653,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.618476505291937,
+          "parent_then_family_macro_mae": 0.5914381128064308
+        },
+        {
+          "seed": 409,
+          "count": 1500,
+          "eligible_accuracy_pairs": 1500,
+          "zero_target_exclusions": 0,
+          "predicted_ties": 0,
+          "mae": 0.6097018927964459,
+          "rmse": 0.8085507631771769,
+          "ranking_loss": 0.4909136619123254,
+          "pair_weighted_accuracy_diagnostic": 0.6213333333333333,
+          "parents": 21,
+          "hssp_families": 8,
+          "corrected_components": 8,
+          "eligible_accuracy_families": 8,
+          "parent_then_family_accuracy": 0.6501437375868163,
+          "median_within_parent_spearman": 0.3614070351758794,
+          "spearman_eligible_parents": 13,
+          "spearman_exclusions": [
+            {
+              "parent_id": "1I6C.pdb",
+              "count": 15,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2KCF.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2M9F.pdb",
+              "count": 1,
+              "reasons": [
+                "fewer_than_20_contrasts",
+                "constant_experimental_targets",
+                "constant_predictions"
+              ]
+            },
+            {
+              "parent_id": "2MW9.pdb",
+              "count": 9,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWA.pdb",
+              "count": 13,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2MWB.pdb",
+              "count": 18,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "2N4R.pdb",
+              "count": 12,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            },
+            {
+              "parent_id": "5AHT.pdb",
+              "count": 6,
+              "reasons": [
+                "fewer_than_20_contrasts"
+              ]
+            }
+          ],
+          "parent_macro_mae": 0.6324067401561142,
+          "parent_then_family_macro_mae": 0.5829337037709201
+        }
+      ],
+      "aggregate": {
+        "parent_then_family_accuracy": {
+          "mean": 0.6560737169073027,
+          "sd": 0.006526029499288756,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.3690736142556392,
+          "sd": 0.007333228179842267,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.6275555555555555,
+          "sd": 0.008064554360721838,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.6094752414540424,
+          "sd": 0.013029024664825278,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.8083793145153341,
+          "sd": 0.013402037897540768,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.6163437595362716,
+          "sd": 0.017228644885540264,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.5815477185108023,
+          "sd": 0.010651234443704456,
+          "seed_count": 3
+        }
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "contrast": "locality_mae",
+      "left": "swap/regression/local_mean",
+      "right": "swap/regression/whole_chain_mean",
+      "metric": "pair_weighted_mae",
+      "difference": -0.0068061377494889885,
+      "interval_95_percentile": [
+        -0.044951466194724794,
+        0.021624722743549624
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 1500,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "contrast": "locality_accuracy",
+      "left": "swap/regression/local_mean",
+      "right": "swap/regression/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.011884151687758778,
+      "interval_95_percentile": [
+        -0.01262129849097248,
+        0.03490639168586605
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 1.1884151687758777,
+      "interval_95_percentage_points": [
+        -1.262129849097248,
+        3.4906391685866054
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": 0.01015966133330389,
+        "1K1V": -0.042666666666666665,
+        "1LP1": 0.041876046901172526,
+        "2JVD": 0.014367816091954033,
+        "2LVN": -0.0332380952380952,
+        "2MKX": 0.023809523809523798,
+        "2MYX": 0.011799410029498544,
+        "2RU9": 0.0689655172413793
+      },
+      "family_wins": 6,
+      "family_ties": 0,
+      "family_losses": 2
+    },
+    {
+      "contrast": "attention_mae",
+      "left": "swap/regression/local_attention",
+      "right": "swap/regression/local_mean",
+      "metric": "pair_weighted_mae",
+      "difference": 0.017119085089421907,
+      "interval_95_percentile": [
+        -0.011204380790673586,
+        0.052903239742787135
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 1500,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "contrast": "attention_accuracy",
+      "left": "swap/regression/local_attention",
+      "right": "swap/regression/local_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.018738590839291965,
+      "interval_95_percentile": [
+        -0.042563116856547366,
+        0.005228011998120252
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -1.8738590839291964,
+      "interval_95_percentage_points": [
+        -4.256311685654737,
+        0.5228011998120252
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.01880485100022918,
+        "1K1V": 0.005333333333333338,
+        "1LP1": -0.05527638190954772,
+        "2JVD": 0.011494252873563168,
+        "2LVN": 0.03891774891774893,
+        "2MKX": -0.0764411027568922,
+        "2MYX": -0.020648967551622415,
+        "2RU9": -0.03448275862068965
+      },
+      "family_wins": 3,
+      "family_ties": 0,
+      "family_losses": 5
+    },
+    {
+      "contrast": "swap_minus_mixed_mae",
+      "left": "swap/regression/whole_chain_mean",
+      "right": "mixed/regression/whole_chain_mean",
+      "metric": "pair_weighted_mae",
+      "difference": -0.06091313379386895,
+      "interval_95_percentile": [
+        -0.09709154882648913,
+        -0.02482294024107664
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 1500,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "contrast": "swap_minus_mixed_accuracy",
+      "left": "swap/regression/whole_chain_mean",
+      "right": "mixed/regression/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.00932984176321755,
+      "interval_95_percentile": [
+        -0.015625317781798476,
+        0.0344272164014588
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 0.932984176321755,
+      "interval_95_percentage_points": [
+        -1.5625317781798476,
+        3.44272164014588
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": 0.03130267392953238,
+        "1K1V": 0.005333333333333301,
+        "1LP1": -0.036850921273031835,
+        "2JVD": 0.06321839080459772,
+        "2LVN": 0.0020086580086579784,
+        "2MKX": 0.0025062656641604195,
+        "2MYX": 0.053097345132743334,
+        "2RU9": -0.045977011494252894
+      },
+      "family_wins": 6,
+      "family_ties": 0,
+      "family_losses": 2
+    }
+  ],
+  "zero_ddg_baseline": {
+    "count": 1500,
+    "eligible_accuracy_pairs": 1500,
+    "zero_target_exclusions": 0,
+    "predicted_ties": 1500,
+    "mae": 0.5957972312788833,
+    "rmse": 0.7866492260099948,
+    "ranking_loss": 0.5966506853188769,
+    "pair_weighted_accuracy_diagnostic": 0.5,
+    "parents": 21,
+    "hssp_families": 8,
+    "corrected_components": 8,
+    "eligible_accuracy_families": 8,
+    "parent_then_family_accuracy": 0.5,
+    "median_within_parent_spearman": null,
+    "spearman_eligible_parents": 0,
+    "spearman_exclusions": [
+      {
+        "parent_id": "1E0L.pdb",
+        "count": 72,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "1I6C.pdb",
+        "count": 15,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "1K1V.pdb",
+        "count": 125,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "1LP1.pdb",
+        "count": 199,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2JVD.pdb",
+        "count": 116,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2KCF.pdb",
+        "count": 6,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2LVN.pdb",
+        "count": 125,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2M8I.pdb",
+        "count": 34,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2M9F.pdb",
+        "count": 1,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_experimental_targets",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MW9.pdb",
+        "count": 9,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MWA.pdb",
+        "count": 13,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MWB.pdb",
+        "count": 18,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MYX.pdb",
+        "count": 113,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2N4R.pdb",
+        "count": 12,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2OP7.pdb",
+        "count": 64,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2RU9.pdb",
+        "count": 58,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2YSB.pdb",
+        "count": 49,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2YSF.pdb",
+        "count": 45,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "4G3O.pdb",
+        "count": 154,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "5AHT.pdb",
+        "count": 6,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "7BPM.pdb",
+        "count": 266,
+        "reasons": [
+          "constant_predictions"
+        ]
+      }
+    ],
+    "parent_macro_mae": 0.6272247007706003,
+    "parent_then_family_macro_mae": 0.6043343326047175
+  },
+  "methods": {
+    "primary": "Pair-weighted MAE in kcal/mol, mean and sample SD across all three seeds.",
+    "ranking": "Diagnostic sign accuracy: pairs within parents, parents within HSSP families, then equal families. Prediction ties within1e-8 receive half credit; exactly zero experimental targets excluded.",
+    "spearman": "Median within-parent Spearman, requiring at least20 contrasts and nonconstant vectors, computed separately by seed.",
+    "uncertainty": "10000 paired bootstrap draws seed137 over intact corrected components; all seeds and nested HSSP families retained together.",
+    "cohort": "Original corrected all-measured cohort; no uncertainty filtering, with all twelve models sharing exactly the original test pairs."
+  },
+  "limitations": [
+    "Six original whole-chain fits and prediction values are reused unchanged; only the six local fits are new.",
+    "This full-cohort regression extension is separate from the resolved-only ranking/regression experiment.",
+    "Prior test outcomes were already inspected; new architecture comparisons are retrospective internal evaluation.",
+    "Bootstrap intervals are pointwise 95% intervals with no multiple-comparison adjustment, conditional on these seeds and the held-out components.",
+    "Local attention adds parameters; predictive differences do not establish a physical interaction mechanism."
+  ],
+  "publication_sha256": "9c1640da8cafb48051de0d3c5e3ec523b07dcfac4f42c89323f3a3f031e6211a"
+}

@@ -22,9 +22,20 @@ Open a pull request into `main` and have another teammate review it when possibl
 
 For each experiment, record input identifiers, protein/homology grouping, code/model versions, configuration, seeds, outputs, failures and runtime. Keep related patches/variants in the same split. Label exploratory results and distinguish predicted compatibility from measured biological outcomes.
 
-Large inputs, downloaded model weights, raw output folders and private local configuration are ignored. Put small reviewed figures/tables in `Analysis/` and keep their generating code and provenance alongside them. Do not add whole `Runs/` or `Results/` trees to a commit.
+Large inputs, downloaded model weights, raw output folders and private local configuration are generally ignored or managed through Git LFS. Reviewed experiment bundles, including the published `Results/swap173-20261201` checkpoints, are deliberate exceptions. Put reviewed figures and tables in `Analysis/` with their generating code and provenance. Stage specific experiment files rather than entire `Runs/` or `Results/` trees.
 
-The current infrastructure check is:
+For changes to report navigation or saved stability results, run the numerical checks from the repository root:
+
+```bash
+python -B Analysis/local_heads/verify_published.py
+python -B Analysis/final_report_audit/verify_published.py
+```
+
+These checks use published predictions and Python's standard library. They do not train models or require GPU access. The [report guide](Documentation/Final_Report/README.md) distinguishes the main 149-feature study from the exploratory 173-feature extension and separate cohorts.
+
+Keep hash-pinned experiment artifacts and source snapshots at their recorded paths. Add dated follow-up analyses alongside them, with a source manifest, rather than silently rewriting historical protocols or changing reported model selection. Update the report manifest when a delivered PDF, source archive, or referenced evidence file changes.
+
+The historical infrastructure check is:
 
 ```bash
 python -m unittest discover -s Compute/psc -p test_bundle.py

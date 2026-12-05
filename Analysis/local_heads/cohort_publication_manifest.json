@@ -1,0 +1,48 @@
+{
+  "scientific_inputs_unchanged": true,
+  "scientific_preparation_code_sha256": "6d0350443936ff1368e17df2db1a5ca1f773044d66b63369647092d7125f7662",
+  "scientific_manifests": {
+    "swap": {
+      "file": "stability_pairs.json",
+      "sha256": "dcce1c66391aa0bef7cd36403c7301ee28f5b320d074f4e67f6e192d72db7a2d",
+      "loader_validated": true
+    },
+    "mixed": {
+      "file": "mixed_stability_pairs.json",
+      "sha256": "94e013d9be98422729a568ad0ededfadb1dc13e0824dddce892705cba825551f",
+      "loader_validated": true
+    }
+  },
+  "full_local_archives": {
+    "members": {
+      "path": "Results/local-heads-20261128/preparation/cohort_members.csv",
+      "bytes": 26040638,
+      "sha256": "2555907cf21220a0c9334988cc0390768ef9ee37e7312846cc3625bd7a1ca48c"
+    },
+    "endpoints": {
+      "path": "Results/local-heads-20261128/preparation/endpoint_audit.csv",
+      "bytes": 31622220,
+      "sha256": "88420c97e122d03bde96ed161cbdd20121c654bc929c5edd377db06681d70896"
+    }
+  },
+  "portable_views": {
+    "members": {
+      "path": "Analysis/local_heads/cohort_members.csv",
+      "bytes": 14135435,
+      "sha256": "81a57094d262061276cff7bda125e73dc374cc163ad2d951dfcb240187fbe5a3"
+    },
+    "heldout_provenance": {
+      "path": "Analysis/local_heads/cohort_holdout_provenance.csv",
+      "bytes": 871755,
+      "sha256": "96265c20e3641aabafe7082b36fb970315e0482dc8d10af1496db58efe7b8fbc"
+    },
+    "endpoint_summary": {
+      "path": "Analysis/local_heads/endpoint_audit_summary.json",
+      "bytes": 424,
+      "sha256": "d968215397cfc87422a4d3862a40e6d05192c9c98f88909b56e6b7d635a5fdb3"
+    }
+  },
+  "membership_rows": 56490,
+  "unique_heldout_rows": 1837,
+  "note": "Full local archives are preserved byte-for-byte. Portable views are derived from them; source row IDs and raw-source hashes enable reconstruction."
+}

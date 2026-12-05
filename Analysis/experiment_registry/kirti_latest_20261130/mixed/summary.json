@@ -1,0 +1,2558 @@
+{
+  "schema_version": 1,
+  "status": "recomputed_from_all_published_test_predictions",
+  "provenance": {
+    "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+    "input_files": [
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/extraction_run_record.json",
+        "sha256": "576fdf600bdcf254943bd6c3c19a84d036c7969ece9fab844347ce6dcde1faa2"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/mixed-full/summary.json",
+        "sha256": "365b0f1b5f932dd0a4666155be016de02d03895429cca410dca55f9526b0782b"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/mixed-full/predictions.csv.gz",
+        "sha256": "e7aadaeb98aca0aa4e35e23fda919ca4ae911f6d2104229f8683feff2e2cf332"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/mixed-small/summary.json",
+        "sha256": "0b5bf62694617c205e552eaaa5f9141bf9ccc91e5c65c9753899aaacf8ed483e"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/mixed-small/predictions.csv.gz",
+        "sha256": "e4060c1ac4dfabad6da301b853755d064e4531def12efc85b928838caa620563"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/reg-full/summary.json",
+        "sha256": "f11231c258ce618b5074a5303d668b74bcaccaa6bb2f73ee330cd34882cc3cd5"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/reg-full/predictions.csv.gz",
+        "sha256": "5ed4f85e08b9cc32790f427023c62d20f6fe52c2b61dab5d651c8eb9c406b35e"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/reg-small/summary.json",
+        "sha256": "c43f936847e9ba6709b492818703f6018a6b6dd43449d4f20c49b3998a75c263"
+      },
+      {
+        "path": "Analysis/three_heads_rerun/mixed_cohort/reg-small/predictions.csv.gz",
+        "sha256": "593510187ffaa31ccba0fae09633d19aac8d1097e4b0eb710a08cc0334974300"
+      }
+    ],
+    "common_truth": {
+      "path": "Analysis/local_heads/heldout_pairs.csv",
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026"
+    },
+    "metric_helper": {
+      "path": "Analysis/local_heads/local_metrics.py",
+      "sha256": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67"
+    },
+    "analysis_sha256": "2bd427e16c2869d779a10941f80fe002f3848d736c2d371da5c47de552ea7d79",
+    "protocol_sha256": "87a8ffee4425ba7e28119d407e4e3c01a0a720aeb55866b37e879e8f4c47c0e6"
+  },
+  "protocol": {
+    "analysis_scope": "Exploratory recomputation of all 24 published fixed-split fits; no new training or inference.",
+    "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+    "arms": [
+      "mixed-full",
+      "mixed-small",
+      "reg-full",
+      "reg-small"
+    ],
+    "heads": [
+      "whole_chain_mean",
+      "local_mean"
+    ],
+    "seeds": [
+      137,
+      271,
+      409
+    ],
+    "primary_aggregation": "Compute each seed's metric separately, then arithmetic mean across all three seeds; sample SD is descriptive training-seed variation. Published summary head metrics instead score the mean prediction ensemble and are retained separately.",
+    "orientation": "Native d and q are variant-minus-reference stability; negate both once into positive_destabilizing ddg canonical convention. Positive canonical score prefers reference A.",
+    "accuracy": "Pairs within parent, parents within HSSP family, families equally. Prediction absolute value <=1e-8 receives half credit; exactly zero experimental targets excluded.",
+    "mae": "Pair-weighted kcal/mol absolute error, averaged across three separate regression fits. No MAE interpretation for ranking or frozen log-likelihood scores.",
+    "spearman": "Descriptive median within-parent Spearman with >=20 contrasts and nonconstant target and prediction; mean of per-seed medians distinct from the ensemble median.",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 137,
+      "unit": "corrected component",
+      "components": 8,
+      "interval": "95% linear-interpolated percentile",
+      "pairing": "Resample all pairs, parents, families, models and three seeds together within each selected component. Preserve the family-weighted accuracy or pair-weighted MAE estimand."
+    },
+    "contrasts": [
+      "full minus small within each objective and head",
+      "local mean minus whole chain within each arm",
+      "every learned setting minus its matching frozen baseline for accuracy",
+      "every regression setting minus zero predictor for MAE"
+    ],
+    "uncertainty_limit": "Pointwise exploratory intervals, no multiple-comparison correction; conditional on these saved fits and observed components, not full training uncertainty. Eight clusters limit resolution. An interval including zero is not proof of no effect or equivalence.",
+    "comparison_limits": "The full-vs-small comparison changes pool size/composition under a common 400-update nominal epoch, not an equal number of full data passes. Ranking and regression also differ in weight decay and stopping rules. The frozen feature/order implementation differs from the earlier pilot; compare learned models against this campaign's own frozen scores. Source record parity cannot certify unprovided checkpoints/validation trajectories. Previously inspected held-out labels mean this is not untouched external validation."
+  },
+  "coverage": {
+    "prediction_rows": 21240,
+    "fits": 24,
+    "configurations": 8,
+    "seeds": [
+      137,
+      271,
+      409
+    ],
+    "test_pairs": 885,
+    "parents": 20,
+    "hssp_families": 8,
+    "corrected_components": 8,
+    "zero_target_pairs": 0,
+    "pair_id_sha256": "8bde50f10a728680222ac8f303adc3a0ea0ea83b75b4d1bc7bd11599bf0e202d"
+  },
+  "source_parity": {
+    "all_24_seed_accuracy": true,
+    "all_12_regression_seed_mae": true,
+    "all_8_head_ensemble_accuracy_and_spearman": true,
+    "all_4_frozen": true,
+    "exact_pilot_ids_and_targets_after_sign_conversion": true
+  },
+  "models": {
+    "mixed-full/whole_chain_mean": {
+      "objective": "ranking",
+      "training_pairs": 111900,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7165493307539385,
+          "sd": 0.004016792618826743,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.5614405094946237,
+          "sd": 0.007990099026529108,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.6937853107344633,
+          "sd": 0.007909604519774047,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "ranking_loss": 0.6147880402008009,
+        "pair_weighted_accuracy_diagnostic": 0.6915254237288135,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7160825388772393,
+        "median_within_parent_spearman": 0.5455399061032864,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ]
+      }
+    },
+    "mixed-full/local_mean": {
+      "objective": "ranking",
+      "training_pairs": 111900,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7305699036696731,
+          "sd": 0.01876266199620225,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.5548665616857836,
+          "sd": 0.02486829694194788,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.7088512241054614,
+          "sd": 0.006904068843624622,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "ranking_loss": 0.5779450544492694,
+        "pair_weighted_accuracy_diagnostic": 0.7220338983050848,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7347165441055536,
+        "median_within_parent_spearman": 0.6292307692307693,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ]
+      }
+    },
+    "mixed-small/whole_chain_mean": {
+      "objective": "ranking",
+      "training_pairs": 26408,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7055346649297018,
+          "sd": 0.011896824885683971,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.5238100031094842,
+          "sd": 0.03307115300873386,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.6764595103578155,
+          "sd": 0.009063057940125028,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "ranking_loss": 0.682150113435258,
+        "pair_weighted_accuracy_diagnostic": 0.6892655367231638,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7228599397035802,
+        "median_within_parent_spearman": 0.5409121395036888,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ]
+      }
+    },
+    "mixed-small/local_mean": {
+      "objective": "ranking",
+      "training_pairs": 26408,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7293645528958685,
+          "sd": 0.006878213039004234,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.6169779581819563,
+          "sd": 0.03792443674101618,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.7114877589453861,
+          "sd": 0.005095197460816804,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "ranking_loss": 0.6162207371151431,
+        "pair_weighted_accuracy_diagnostic": 0.7288135593220338,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7450862691067435,
+        "median_within_parent_spearman": 0.6291415157612341,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ]
+      }
+    },
+    "reg-full/whole_chain_mean": {
+      "objective": "regression",
+      "training_pairs": 111900,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7364349851755123,
+          "sd": 0.021498124558063568,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.5898217886981932,
+          "sd": 0.06435104098945052,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.7137476459510358,
+          "sd": 0.0172971186488965,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.7002267384802825,
+          "sd": 0.013051655319607844,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.9195582306318694,
+          "sd": 0.02328002099813879,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.7047902988870897,
+          "sd": 0.005797026640709282,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.6697452792465745,
+          "sd": 0.018215047414703547,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "mae": 0.6715633455532568,
+        "rmse": 0.8765951207831985,
+        "ranking_loss": 0.5288198765191152,
+        "pair_weighted_accuracy_diagnostic": 0.7209039548022599,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7516722723284579,
+        "median_within_parent_spearman": 0.6492717808507282,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ],
+        "parent_macro_mae": 0.6557976016642946,
+        "parent_then_family_macro_mae": 0.6378679728462482
+      }
+    },
+    "reg-full/local_mean": {
+      "objective": "regression",
+      "training_pairs": 111900,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7198952275576356,
+          "sd": 0.04414353719555187,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.49492770584165485,
+          "sd": 0.1336195486722922,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.7163841807909604,
+          "sd": 0.027422962936749364,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.6713644869917209,
+          "sd": 0.018389608810251184,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.8778163243443368,
+          "sd": 0.024621528623527452,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.6833780070694685,
+          "sd": 0.00676450857531349,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.6465539434923823,
+          "sd": 0.03358288781990777,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "mae": 0.6510102364731786,
+        "rmse": 0.8529761098275724,
+        "ranking_loss": 0.5325751803396639,
+        "pair_weighted_accuracy_diagnostic": 0.7254237288135593,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7348968613935056,
+        "median_within_parent_spearman": 0.5678635953026197,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ],
+        "parent_macro_mae": 0.6620049520102748,
+        "parent_then_family_macro_mae": 0.624022516648345
+      }
+    },
+    "reg-small/whole_chain_mean": {
+      "objective": "regression",
+      "training_pairs": 26408,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7487058493315625,
+          "sd": 0.0036865005419757756,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.5888494622943957,
+          "sd": 0.03743538840553849,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.7160075329566855,
+          "sd": 0.006620864719866996,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.7118455454875626,
+          "sd": 0.0028618726050808462,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.927135613944945,
+          "sd": 0.008198822340026404,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.7117627873442561,
+          "sd": 0.015145734558293393,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.6711419627848387,
+          "sd": 0.002952398412513906,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "mae": 0.7014630489520206,
+        "rmse": 0.9144899331087172,
+        "ranking_loss": 0.5380828561523533,
+        "pair_weighted_accuracy_diagnostic": 0.7197740112994351,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.7507540451002542,
+        "median_within_parent_spearman": 0.5947318599003992,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ],
+        "parent_macro_mae": 0.70311005205509,
+        "parent_then_family_macro_mae": 0.6607206033707917
+      }
+    },
+    "reg-small/local_mean": {
+      "objective": "regression",
+      "training_pairs": 26408,
+      "mean_seed": {
+        "parent_then_family_accuracy": {
+          "mean": 0.7222816432614899,
+          "sd": 0.0091177669429432,
+          "seed_count": 3
+        },
+        "median_within_parent_spearman": {
+          "mean": 0.5719882160354083,
+          "sd": 0.04613014915859325,
+          "seed_count": 3
+        },
+        "pair_weighted_accuracy_diagnostic": {
+          "mean": 0.7148775894538607,
+          "sd": 0.005339904662432298,
+          "seed_count": 3
+        },
+        "mae": {
+          "mean": 0.6788619249413297,
+          "sd": 0.004923434460164214,
+          "seed_count": 3
+        },
+        "rmse": {
+          "mean": 0.8875782127841679,
+          "sd": 0.012026165981981335,
+          "seed_count": 3
+        },
+        "parent_macro_mae": {
+          "mean": 0.6753817336984094,
+          "sd": 0.018380464509779926,
+          "seed_count": 3
+        },
+        "parent_then_family_macro_mae": {
+          "mean": 0.6520419399212748,
+          "sd": 0.006488909286774996,
+          "seed_count": 3
+        }
+      },
+      "source_ensemble": {
+        "count": 885,
+        "eligible_accuracy_pairs": 885,
+        "zero_target_exclusions": 0,
+        "predicted_ties": 0,
+        "mae": 0.6651011720682453,
+        "rmse": 0.8716249659664406,
+        "ranking_loss": 0.5376554104041995,
+        "pair_weighted_accuracy_diagnostic": 0.7254237288135593,
+        "parents": 20,
+        "hssp_families": 8,
+        "corrected_components": 8,
+        "eligible_accuracy_families": 8,
+        "parent_then_family_accuracy": 0.738016610051693,
+        "median_within_parent_spearman": 0.6653846153846154,
+        "spearman_eligible_parents": 11,
+        "spearman_exclusions": [
+          {
+            "parent_id": "1I6C.pdb",
+            "count": 5,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2KCF.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2M8I.pdb",
+            "count": 16,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MW9.pdb",
+            "count": 3,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWA.pdb",
+            "count": 2,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2MWB.pdb",
+            "count": 10,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "2N4R.pdb",
+            "count": 1,
+            "reasons": [
+              "fewer_than_20_contrasts",
+              "constant_experimental_targets",
+              "constant_predictions"
+            ]
+          },
+          {
+            "parent_id": "2YSF.pdb",
+            "count": 18,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          },
+          {
+            "parent_id": "5AHT.pdb",
+            "count": 6,
+            "reasons": [
+              "fewer_than_20_contrasts"
+            ]
+          }
+        ],
+        "parent_macro_mae": 0.6597785864891832,
+        "parent_then_family_macro_mae": 0.637316796029918
+      }
+    }
+  },
+  "frozen": {
+    "count": 885,
+    "eligible_accuracy_pairs": 885,
+    "zero_target_exclusions": 0,
+    "predicted_ties": 0,
+    "ranking_loss": 0.7943801988795497,
+    "pair_weighted_accuracy_diagnostic": 0.6903954802259887,
+    "parents": 20,
+    "hssp_families": 8,
+    "corrected_components": 8,
+    "eligible_accuracy_families": 8,
+    "parent_then_family_accuracy": 0.7287449622885949,
+    "median_within_parent_spearman": 0.5265258215962442,
+    "spearman_eligible_parents": 11,
+    "spearman_exclusions": [
+      {
+        "parent_id": "1I6C.pdb",
+        "count": 5,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "2KCF.pdb",
+        "count": 6,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "2M8I.pdb",
+        "count": 16,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "2MW9.pdb",
+        "count": 3,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "2MWA.pdb",
+        "count": 2,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "2MWB.pdb",
+        "count": 10,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "2N4R.pdb",
+        "count": 1,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_experimental_targets",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2YSF.pdb",
+        "count": 18,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      },
+      {
+        "parent_id": "5AHT.pdb",
+        "count": 6,
+        "reasons": [
+          "fewer_than_20_contrasts"
+        ]
+      }
+    ]
+  },
+  "zero": {
+    "count": 885,
+    "eligible_accuracy_pairs": 885,
+    "zero_target_exclusions": 0,
+    "predicted_ties": 885,
+    "mae": 0.8247978460480403,
+    "rmse": 0.9570256172694315,
+    "ranking_loss": 0.8156044965343958,
+    "pair_weighted_accuracy_diagnostic": 0.5,
+    "parents": 20,
+    "hssp_families": 8,
+    "corrected_components": 8,
+    "eligible_accuracy_families": 8,
+    "parent_then_family_accuracy": 0.5,
+    "median_within_parent_spearman": null,
+    "spearman_eligible_parents": 0,
+    "spearman_exclusions": [
+      {
+        "parent_id": "1E0L.pdb",
+        "count": 38,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "1I6C.pdb",
+        "count": 5,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "1K1V.pdb",
+        "count": 79,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "1LP1.pdb",
+        "count": 90,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2JVD.pdb",
+        "count": 71,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2KCF.pdb",
+        "count": 6,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2LVN.pdb",
+        "count": 79,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2M8I.pdb",
+        "count": 16,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MW9.pdb",
+        "count": 3,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MWA.pdb",
+        "count": 2,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MWB.pdb",
+        "count": 10,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2MYX.pdb",
+        "count": 81,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2N4R.pdb",
+        "count": 1,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_experimental_targets",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2OP7.pdb",
+        "count": 31,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2RU9.pdb",
+        "count": 45,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2YSB.pdb",
+        "count": 25,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "2YSF.pdb",
+        "count": 18,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "4G3O.pdb",
+        "count": 70,
+        "reasons": [
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "5AHT.pdb",
+        "count": 6,
+        "reasons": [
+          "fewer_than_20_contrasts",
+          "constant_predictions"
+        ]
+      },
+      {
+        "parent_id": "7BPM.pdb",
+        "count": 209,
+        "reasons": [
+          "constant_predictions"
+        ]
+      }
+    ],
+    "parent_macro_mae": 0.8900354708583096,
+    "parent_then_family_macro_mae": 0.8138838563178783
+  },
+  "contrasts": [
+    {
+      "category": "full_minus_small",
+      "left": "mixed-full/whole_chain_mean",
+      "right": "mixed-small/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.011014665824236589,
+      "interval_95_percentile": [
+        -0.016021610279015216,
+        0.041591303060504084
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 1.101466582423659,
+      "interval_95_percentage_points": [
+        -1.6021610279015215,
+        4.159130306050408
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.008598587268649519,
+        "1K1V": -0.025316455696202517,
+        "1LP1": -0.007407407407407418,
+        "2JVD": -0.014084507042253502,
+        "2LVN": 0.0670283303194696,
+        "2MKX": 0.027113237639553384,
+        "2MYX": 0.08641975308641973,
+        "2RU9": -0.037037037037037056
+      },
+      "family_wins": 3,
+      "family_ties": 0,
+      "family_losses": 5
+    },
+    {
+      "category": "full_minus_small",
+      "left": "mixed-full/local_mean",
+      "right": "mixed-small/local_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.0012053507738045608,
+      "interval_95_percentile": [
+        -0.022349308693128844,
+        0.02576960518842215
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 0.12053507738045607,
+      "interval_95_percentage_points": [
+        -2.234930869312884,
+        2.576960518842215
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.034736121591314006,
+        "1K1V": -0.016877637130801666,
+        "1LP1": -0.011111111111111108,
+        "2JVD": 0.004694835680751168,
+        "2LVN": 0.05280289330922239,
+        "2MKX": 0.02392344497607657,
+        "2MYX": -0.05349794238683133,
+        "2RU9": 0.044444444444444474
+      },
+      "family_wins": 4,
+      "family_ties": 0,
+      "family_losses": 4
+    },
+    {
+      "category": "full_minus_small",
+      "left": "reg-full/whole_chain_mean",
+      "right": "reg-small/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.012270864156050096,
+      "interval_95_percentile": [
+        -0.04077446088634454,
+        0.01507452863409757
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -1.2270864156050096,
+      "interval_95_percentage_points": [
+        -4.077446088634454,
+        1.507452863409757
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.08464269058248967,
+        "1K1V": 0.04641350210970463,
+        "1LP1": -0.04074074074074071,
+        "2JVD": 0.01877934272300467,
+        "2LVN": -0.010819770946353188,
+        "2MKX": 0.025518341307815013,
+        "2MYX": -0.008230452674897118,
+        "2RU9": -0.0444444444444444
+      },
+      "family_wins": 3,
+      "family_ties": 0,
+      "family_losses": 5
+    },
+    {
+      "category": "full_minus_small",
+      "left": "reg-full/whole_chain_mean",
+      "right": "reg-small/whole_chain_mean",
+      "metric": "pair_weighted_mae",
+      "difference": -0.011618807007280166,
+      "interval_95_percentile": [
+        -0.035289774411957534,
+        0.022645084824070356
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "full_minus_small",
+      "left": "reg-full/local_mean",
+      "right": "reg-small/local_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.002386415703854389,
+      "interval_95_percentile": [
+        -0.027072781065951946,
+        0.01893407219465277
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -0.2386415703854389,
+      "interval_95_percentage_points": [
+        -2.7072781065951945,
+        1.893407219465277
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.025572651386530827,
+        "1K1V": 0.016877637130801666,
+        "1LP1": -0.007407407407407418,
+        "2JVD": 0.009389671361502372,
+        "2LVN": 0.01802290536467747,
+        "2MKX": -0.0015948963317384453,
+        "2MYX": 0.04526748971193414,
+        "2RU9": -0.07407407407407407
+      },
+      "family_wins": 4,
+      "family_ties": 0,
+      "family_losses": 4
+    },
+    {
+      "category": "full_minus_small",
+      "left": "reg-full/local_mean",
+      "right": "reg-small/local_mean",
+      "metric": "pair_weighted_mae",
+      "difference": -0.007497437949608797,
+      "interval_95_percentile": [
+        -0.02127677179858976,
+        0.010179422573321592
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "local_minus_whole",
+      "left": "mixed-full/local_mean",
+      "right": "mixed-full/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.014020572915734676,
+      "interval_95_percentile": [
+        -0.04044222192810936,
+        0.0646874831363926
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 1.4020572915734675,
+      "interval_95_percentage_points": [
+        -4.044222192810936,
+        6.468748313639259
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": 0.009588442432245511,
+        "1K1V": 0.008438818565400852,
+        "1LP1": 0.05185185185185185,
+        "2JVD": 0.07042253521126762,
+        "2LVN": -0.051717902350813784,
+        "2MKX": 0.1371610845295056,
+        "2MYX": -0.1358024691358025,
+        "2RU9": 0.022222222222222254
+      },
+      "family_wins": 6,
+      "family_ties": 0,
+      "family_losses": 2
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "mixed-full/whole_chain_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.012195631534656463,
+      "interval_95_percentile": [
+        -0.043549526092542895,
+        0.019159209583648865
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -1.2195631534656464,
+      "interval_95_percentage_points": [
+        -4.35495260925429,
+        1.9159209583648866
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.08555657737533802,
+        "1K1V": 0.042194092827004225,
+        "1LP1": -0.0148148148148148,
+        "2JVD": -0.009389671361502408,
+        "2LVN": 0.02673297166968051,
+        "2MKX": 0.049441786283891585,
+        "2MYX": -0.06172839506172837,
+        "2RU9": -0.04444444444444443
+      },
+      "family_wins": 3,
+      "family_ties": 0,
+      "family_losses": 5
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "mixed-full/local_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.0018249413810782138,
+      "interval_95_percentile": [
+        -0.0721393409684549,
+        0.07400954742919999
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 0.18249413810782136,
+      "interval_95_percentage_points": [
+        -7.21393409684549,
+        7.400954742919999
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.07596813494309251,
+        "1K1V": 0.050632911392405076,
+        "1LP1": 0.037037037037037056,
+        "2JVD": 0.061032863849765216,
+        "2LVN": -0.024984930681133277,
+        "2MKX": 0.1866028708133972,
+        "2MYX": -0.19753086419753085,
+        "2RU9": -0.02222222222222218
+      },
+      "family_wins": 4,
+      "family_ties": 0,
+      "family_losses": 4
+    },
+    {
+      "category": "local_minus_whole",
+      "left": "mixed-small/local_mean",
+      "right": "mixed-small/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.023829887966166707,
+      "interval_95_percentile": [
+        -0.014471197136457323,
+        0.06583596928840815
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 2.3829887966166705,
+      "interval_95_percentage_points": [
+        -1.4471197136457323,
+        6.583596928840815
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": 0.035725976754909995,
+        "1K1V": 0.0,
+        "1LP1": 0.055555555555555546,
+        "2JVD": 0.051643192488262955,
+        "2LVN": -0.03749246534056657,
+        "2MKX": 0.14035087719298242,
+        "2MYX": 0.004115226337448578,
+        "2RU9": -0.05925925925925927
+      },
+      "family_wins": 5,
+      "family_ties": 1,
+      "family_losses": 2
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "mixed-small/whole_chain_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.023210297358893055,
+      "interval_95_percentile": [
+        -0.06821306353435622,
+        0.017002955598323544
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -2.3210297358893057,
+      "interval_95_percentage_points": [
+        -6.821306353435622,
+        1.7002955598323544
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.07695799010668851,
+        "1K1V": 0.06751054852320675,
+        "1LP1": -0.007407407407407381,
+        "2JVD": 0.004694835680751093,
+        "2LVN": -0.040295358649789094,
+        "2MKX": 0.022328548644338198,
+        "2MYX": -0.1481481481481481,
+        "2RU9": -0.007407407407407381
+      },
+      "family_wins": 3,
+      "family_ties": 0,
+      "family_losses": 5
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "mixed-small/local_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.0006195906072736538,
+      "interval_95_percentile": [
+        -0.06313865163785891,
+        0.06659690075432372
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 0.061959060727365387,
+      "interval_95_percentage_points": [
+        -6.3138651637858905,
+        6.659690075432372
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.04123201335177851,
+        "1K1V": 0.06751054852320675,
+        "1LP1": 0.04814814814814816,
+        "2JVD": 0.056338028169014044,
+        "2LVN": -0.07778782399035566,
+        "2MKX": 0.16267942583732062,
+        "2MYX": -0.14403292181069952,
+        "2RU9": -0.06666666666666665
+      },
+      "family_wins": 4,
+      "family_ties": 0,
+      "family_losses": 4
+    },
+    {
+      "category": "local_minus_whole",
+      "left": "reg-full/local_mean",
+      "right": "reg-full/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.016539757617876828,
+      "interval_95_percentile": [
+        -0.0813052820558523,
+        0.04127580911272171
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -1.653975761787683,
+      "interval_95_percentage_points": [
+        -8.13052820558523,
+        4.127580911272171
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": 0.036588287849252756,
+        "1K1V": -0.03797468354430381,
+        "1LP1": 0.033333333333333326,
+        "2JVD": 0.032863849765258246,
+        "2LVN": -0.02790837854128995,
+        "2MKX": 0.11802232854864432,
+        "2MYX": -0.09465020576131689,
+        "2RU9": -0.19259259259259262
+      },
+      "family_wins": 4,
+      "family_ties": 0,
+      "family_losses": 4
+    },
+    {
+      "category": "local_minus_whole",
+      "left": "reg-full/local_mean",
+      "right": "reg-full/whole_chain_mean",
+      "metric": "pair_weighted_mae",
+      "difference": -0.02886225148856155,
+      "interval_95_percentile": [
+        -0.08195489067072026,
+        0.019390773506854544
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "reg-full/whole_chain_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.007690022886917499,
+      "interval_95_percentile": [
+        -0.04088723910619864,
+        0.04875801559052046
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 0.7690022886917499,
+      "interval_95_percentage_points": [
+        -4.088723910619864,
+        4.8758015590520465
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.13487819384183278,
+        "1K1V": 0.050632911392405076,
+        "1LP1": -0.025925925925925908,
+        "2JVD": 0.04225352112676051,
+        "2LVN": 0.049125979505726315,
+        "2MKX": 0.08771929824561409,
+        "2MYX": -0.03703703703703698,
+        "2RU9": 0.029629629629629672
+      },
+      "family_wins": 5,
+      "family_ties": 0,
+      "family_losses": 3
+    },
+    {
+      "category": "regression_minus_zero",
+      "left": "reg-full/whole_chain_mean",
+      "right": "zero",
+      "metric": "pair_weighted_mae",
+      "difference": -0.12457110756775779,
+      "interval_95_percentile": [
+        -0.18244373668351888,
+        -0.06653359217648327
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "reg-full/local_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.008849734730959328,
+      "interval_95_percentile": [
+        -0.08404356960832811,
+        0.07095320225219347
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -0.8849734730959328,
+      "interval_95_percentage_points": [
+        -8.40435696083281,
+        7.095320225219346
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.09828990599258003,
+        "1K1V": 0.012658227848101259,
+        "1LP1": 0.007407407407407418,
+        "2JVD": 0.07511737089201875,
+        "2LVN": 0.021217600964436367,
+        "2MKX": 0.20574162679425842,
+        "2MYX": -0.13168724279835387,
+        "2RU9": -0.16296296296296295
+      },
+      "family_wins": 5,
+      "family_ties": 0,
+      "family_losses": 3
+    },
+    {
+      "category": "regression_minus_zero",
+      "left": "reg-full/local_mean",
+      "right": "zero",
+      "metric": "pair_weighted_mae",
+      "difference": -0.15343335905631933,
+      "interval_95_percentile": [
+        -0.21005684969795835,
+        -0.08926913239143865
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "local_minus_whole",
+      "left": "reg-small/local_mean",
+      "right": "reg-small/whole_chain_mean",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.026424206070072533,
+      "interval_95_percentile": [
+        -0.09011628756363778,
+        0.03911712935071285
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -2.6424206070072533,
+      "interval_95_percentage_points": [
+        -9.011628756363779,
+        3.911712935071285
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.022481751346706085,
+        "1K1V": -0.008438818565400852,
+        "1LP1": 3.700743415417188e-17,
+        "2JVD": 0.04225352112676054,
+        "2LVN": -0.056751054852320605,
+        "2MKX": 0.14513556618819778,
+        "2MYX": -0.14814814814814814,
+        "2RU9": -0.16296296296296295
+      },
+      "family_wins": 2,
+      "family_ties": 1,
+      "family_losses": 5
+    },
+    {
+      "category": "local_minus_whole",
+      "left": "reg-small/local_mean",
+      "right": "reg-small/whole_chain_mean",
+      "metric": "pair_weighted_mae",
+      "difference": -0.03298362054623293,
+      "interval_95_percentile": [
+        -0.1005661845918786,
+        0.04381445941749979
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "reg-small/whole_chain_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": 0.019960887042967595,
+      "interval_95_percentile": [
+        -0.00891898416509882,
+        0.04791805175293646
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": 1.9960887042967594,
+      "interval_95_percentage_points": [
+        -0.891898416509882,
+        4.791805175293646
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.05023550325934312,
+        "1K1V": 0.004219409282700444,
+        "1LP1": 0.0148148148148148,
+        "2JVD": 0.023474178403755836,
+        "2LVN": 0.059945750452079505,
+        "2MKX": 0.06220095693779907,
+        "2MYX": -0.02880658436213986,
+        "2RU9": 0.07407407407407407
+      },
+      "family_wins": 6,
+      "family_ties": 0,
+      "family_losses": 2
+    },
+    {
+      "category": "regression_minus_zero",
+      "left": "reg-small/whole_chain_mean",
+      "right": "zero",
+      "metric": "pair_weighted_mae",
+      "difference": -0.11295230056047761,
+      "interval_95_percentile": [
+        -0.17197385732055467,
+        -0.061148412034042594
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    },
+    {
+      "category": "learned_minus_matching_frozen",
+      "left": "reg-small/local_mean",
+      "right": "frozen",
+      "metric": "parent_then_hssp_family_accuracy",
+      "difference": -0.006463319027104941,
+      "interval_95_percentile": [
+        -0.07659477809486162,
+        0.07101110561574112
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 8,
+      "nested_unit": "HSSP family",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+      "difference_percentage_points": -0.6463319027104941,
+      "interval_95_percentage_points": [
+        -7.659477809486162,
+        7.101110561574112
+      ],
+      "family_mean_seed_differences": {
+        "1E0L": -0.0727172546060492,
+        "1K1V": -0.004219409282700408,
+        "1LP1": 0.014814814814814836,
+        "2JVD": 0.06572769953051638,
+        "2LVN": 0.0031946955997588975,
+        "2MKX": 0.20733652312599685,
+        "2MYX": -0.176954732510288,
+        "2RU9": -0.08888888888888886
+      },
+      "family_wins": 4,
+      "family_ties": 0,
+      "family_losses": 4
+    },
+    {
+      "category": "regression_minus_zero",
+      "left": "reg-small/local_mean",
+      "right": "zero",
+      "metric": "pair_weighted_mae",
+      "difference": -0.14593592110671055,
+      "interval_95_percentile": [
+        -0.2002773320632641,
+        -0.07813403202523345
+      ],
+      "draws": 10000,
+      "bootstrap_seed": 137,
+      "corrected_components": 8,
+      "nested_units": 885,
+      "nested_unit": "pair",
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+    }
+  ],
+  "fit_records": [
+    {
+      "arm": "mixed-full",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 2,
+      "val_family_macro_accuracy": 0.6971222085865618,
+      "test_family_macro_accuracy": 0.711929799123777,
+      "epochs_run": 12
+    },
+    {
+      "arm": "mixed-full",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "val_family_macro_accuracy": 0.6900528878609912,
+      "test_family_macro_accuracy": 0.7184991402090053,
+      "epochs_run": 15
+    },
+    {
+      "arm": "mixed-full",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "val_family_macro_accuracy": 0.6871505731863256,
+      "test_family_macro_accuracy": 0.719219052929033,
+      "epochs_run": 15
+    },
+    {
+      "arm": "mixed-full",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 34,
+      "val_family_macro_accuracy": 0.6964895197794244,
+      "test_family_macro_accuracy": 0.7469509548147948,
+      "epochs_run": 44
+    },
+    {
+      "arm": "mixed-full",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 13,
+      "val_family_macro_accuracy": 0.6865162924197138,
+      "test_family_macro_accuracy": 0.7346587656111299,
+      "epochs_run": 23
+    },
+    {
+      "arm": "mixed-full",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 6,
+      "val_family_macro_accuracy": 0.6576638678751041,
+      "test_family_macro_accuracy": 0.7100999905830946,
+      "epochs_run": 16
+    },
+    {
+      "arm": "mixed-small",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 3,
+      "val_family_macro_accuracy": 0.6833510121620174,
+      "test_family_macro_accuracy": 0.7044535781284268,
+      "epochs_run": 13
+    },
+    {
+      "arm": "mixed-small",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 6,
+      "val_family_macro_accuracy": 0.6787332087169025,
+      "test_family_macro_accuracy": 0.6942152808070907,
+      "epochs_run": 16
+    },
+    {
+      "arm": "mixed-small",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 12,
+      "val_family_macro_accuracy": 0.6888265429430656,
+      "test_family_macro_accuracy": 0.717935135853588,
+      "epochs_run": 22
+    },
+    {
+      "arm": "mixed-small",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 15,
+      "val_family_macro_accuracy": 0.6757731236858411,
+      "test_family_macro_accuracy": 0.7243079604895388,
+      "epochs_run": 25
+    },
+    {
+      "arm": "mixed-small",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 4,
+      "val_family_macro_accuracy": 0.6519962514945943,
+      "test_family_macro_accuracy": 0.7265887969181896,
+      "epochs_run": 14
+    },
+    {
+      "arm": "mixed-small",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 12,
+      "val_family_macro_accuracy": 0.6613543759998592,
+      "test_family_macro_accuracy": 0.7371969012798772,
+      "epochs_run": 22
+    },
+    {
+      "arm": "reg-full",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 1,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6625585144606598,
+      "val_mae": 0.6617846902050698,
+      "test_family_macro_accuracy": 0.7378425436185283,
+      "test_mae": 0.691498062613716,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 9
+    },
+    {
+      "arm": "reg-full",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 8,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6473558854975894,
+      "val_mae": 0.6719683308098329,
+      "test_family_macro_accuracy": 0.7142676684092254,
+      "test_mae": 0.6939513691904244,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 9
+    },
+    {
+      "arm": "reg-full",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 18,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6725101938183504,
+      "val_mae": 0.6552843637729953,
+      "test_family_macro_accuracy": 0.7571947434987834,
+      "test_mae": 0.7152307836367069,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 21
+    },
+    {
+      "arm": "reg-full",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6386497106338058,
+      "val_mae": 0.6822589391946562,
+      "test_family_macro_accuracy": 0.6779200806781551,
+      "test_mae": 0.6879331739536294,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 13
+    },
+    {
+      "arm": "reg-full",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 6,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6659233138244487,
+      "val_mae": 0.6700198557389987,
+      "test_family_macro_accuracy": 0.7659271049299989,
+      "test_mae": 0.6515785492098541,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 14
+    },
+    {
+      "arm": "reg-full",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6466356372316784,
+      "val_mae": 0.681862542830215,
+      "test_family_macro_accuracy": 0.7158384970647526,
+      "test_mae": 0.6745817378116791,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 13
+    },
+    {
+      "arm": "reg-small",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 3,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6552550872234091,
+      "val_mae": 0.6728189053149314,
+      "test_family_macro_accuracy": 0.7451355084901089,
+      "test_mae": 0.7113907487408089,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 11
+    },
+    {
+      "arm": "reg-small",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 2,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6660314889499388,
+      "val_mae": 0.6862471993416753,
+      "test_family_macro_accuracy": 0.7484835870752427,
+      "test_mae": 0.7092383037167469,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 10
+    },
+    {
+      "arm": "reg-small",
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 3,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6424679913667809,
+      "val_mae": 0.6718060179952594,
+      "test_family_macro_accuracy": 0.7524984524293358,
+      "test_mae": 0.7149075840051322,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 11
+    },
+    {
+      "arm": "reg-small",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 3,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.65341914367996,
+      "val_mae": 0.69287258698132,
+      "test_family_macro_accuracy": 0.718816207799767,
+      "test_mae": 0.6842876782939873,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 11
+    },
+    {
+      "arm": "reg-small",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 3,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6411320766332479,
+      "val_mae": 0.7126714443668415,
+      "test_family_macro_accuracy": 0.7326240498265255,
+      "test_mae": 0.677619118773727,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 11
+    },
+    {
+      "arm": "reg-small",
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 26408,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 3,
+      "objective": "regression",
+      "patience_updates": 3200,
+      "val_family_macro_accuracy": 0.6633619559543987,
+      "val_mae": 0.6836276438115143,
+      "test_family_macro_accuracy": 0.7154046721581773,
+      "test_mae": 0.6746789777562748,
+      "test_zero_predictor_mae": 0.8247978460480402,
+      "epochs_run": 11
+    }
+  ],
+  "evidence_limit": "Prediction and summary records verified; checkpoint binaries, full validation histories and realized feature tensors are not certified by these files."
+}

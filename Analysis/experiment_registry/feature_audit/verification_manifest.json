@@ -1,0 +1,31 @@
+{
+  "audit_date": "2026-11-30",
+  "scope": "Integrity of the dated captured audit; no refreshed Git, filesystem or remote discovery",
+  "inventory_refreshed": false,
+  "files": {
+    "feature_audit.json": {
+      "sha256": "0aae25d61cda367528d4d3375cd5eaf99e05b135480ae2797ee4aedbbb157ab4",
+      "bytes": 40121
+    },
+    "source_defined_settings.json": {
+      "sha256": "f6b7eca49d60fcf4c330a735361da613baeed927eb12f22a12e96860ecccd600",
+      "bytes": 6861
+    },
+    "reported_endpoints.json": {
+      "sha256": "cf7886cae3bf2301064cce75bd240734cd8d7ab1686b98f66348bcff201a46fa",
+      "bytes": 13983
+    },
+    "artifact_inventory.json": {
+      "sha256": "c8fbb16df75082eea02d60ed951707830ec315f4727a8d6a9b3f2b817c029acb",
+      "bytes": 2335
+    },
+    "remote_inventory.json": {
+      "sha256": "a34073f1c50b65f4e9b265a9536cd982c7e4e9ead1ce9a17f05805c4a26a580d",
+      "bytes": 559
+    },
+    "build_feature_audit.py": {
+      "sha256": "c0280fe40ab9555c0657bb3f27a3e2cba9d2deb9989423fcc33aa4d58ec106e9",
+      "bytes": 16589
+    }
+  }
+}

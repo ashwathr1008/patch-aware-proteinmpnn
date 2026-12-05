@@ -1,0 +1,176 @@
+{
+  "status": "native_patch_domain_bootstrap_complete",
+  "protocol": {
+    "date": "2026-11-30",
+    "scope": "Retrospective uncertainty analysis of the existing original-versus-permuted native-patch compatibility pilot; no new training or inference.",
+    "inputs": "85 pairs on seven source protein chains, 17 overlapping patches, two frozen checkpoints, eight shared orders per pair/checkpoint.",
+    "unit": "Resample seven intact source protein chains with replacement. Retain every nested patch, permutation and both checkpoints together. Do not resample pairs or decoding orders independently.",
+    "draws": 10000,
+    "seed": 137,
+    "tie_tolerance": 1e-08,
+    "primary_metric": "Original-input preference from the eight-order-averaged full-chain per-residue NLL gap: 1 if positive, 0 if negative, 0.5 within tie tolerance.",
+    "weightings": {
+      "pair_weighted": "Sum pair contributions across sampled domains divided by the total number of their pairs; recompute denominator for each bootstrap draw.",
+      "equal_domain": "Average each domain's mean, weighting the seven sampled domains equally."
+    },
+    "descriptive_secondary_metrics": "Mean full gap delta_F, unconditional first-order gap delta_U, and residual R=delta_F-delta_U, all in nats per chain, under both weightings.",
+    "interval": "Pointwise percentile 95% interval using linear interpolation at quantiles 0.025 and 0.975 of 10000 bootstrap estimates; no multiple-comparison correction.",
+    "interpretation": "Conditional retrospective description of seven convenience-sampled protein chains and fixed checkpoints/orders. A ceiling effect and seven clusters limit inference. It is not measured stability, model-training uncertainty, or clean external generalization evidence.",
+    "legacy_group_discrepancy": "The current scored tables contain seven distinct groups, one per source chain, whereas the historical run_record says six. Use observed source-chain IDs and preserve/report the historical inconsistency."
+  },
+  "validation": {
+    "raw_order_rows": 1360,
+    "pair_checkpoint_rows": 170,
+    "decomposition_rows": 170,
+    "pairs": 85,
+    "checkpoints": 2,
+    "orders_per_pair": 8,
+    "max_decomposition_absolute_error": 0.0,
+    "max_outside_unconditional_absolute_gap": 0.0,
+    "preference_rows_changed_by_1e_minus8_vs_1e_minus6_tolerance": 0,
+    "source_domains": 7,
+    "observed_groups": 7,
+    "patches": 17,
+    "legacy_record_groups": 6
+  },
+  "models": {
+    "soluble": {
+      "pair_weighted": {
+        "original_preference_fraction": {
+          "point": 0.9882352941176471,
+          "interval_95": [
+            0.9538461538461539,
+            1.0
+          ]
+        },
+        "mean_delta_F_nats_per_chain": {
+          "point": 15.084445922246532,
+          "interval_95": [
+            10.999790262008707,
+            19.585764306657673
+          ]
+        },
+        "mean_delta_U_nats_per_chain": {
+          "point": 13.380063311054426,
+          "interval_95": [
+            9.772308173477649,
+            17.613272107970943
+          ]
+        },
+        "mean_R_nats_per_chain": {
+          "point": 1.7043826111921048,
+          "interval_95": [
+            1.0901035776655914,
+            2.2172985484676517
+          ]
+        }
+      },
+      "equal_domain": {
+        "original_preference_fraction": {
+          "point": 0.9714285714285714,
+          "interval_95": [
+            0.9142857142857143,
+            1.0
+          ]
+        },
+        "mean_delta_F_nats_per_chain": {
+          "point": 14.523030899797698,
+          "interval_95": [
+            11.087564377495575,
+            18.50121823137271
+          ]
+        },
+        "mean_delta_U_nats_per_chain": {
+          "point": 12.882465851803621,
+          "interval_95": [
+            9.766507180815651,
+            16.64316887209813
+          ]
+        },
+        "mean_R_nats_per_chain": {
+          "point": 1.6405650479940783,
+          "interval_95": [
+            1.141817891083303,
+            2.1111876259912687
+          ]
+        }
+      }
+    },
+    "vanilla": {
+      "pair_weighted": {
+        "original_preference_fraction": {
+          "point": 0.9882352941176471,
+          "interval_95": [
+            0.9538461538461539,
+            1.0
+          ]
+        },
+        "mean_delta_F_nats_per_chain": {
+          "point": 15.368622405553127,
+          "interval_95": [
+            10.984604146244624,
+            20.21487536164466
+          ]
+        },
+        "mean_delta_U_nats_per_chain": {
+          "point": 13.633685271880205,
+          "interval_95": [
+            9.782266022775195,
+            18.315901919415122
+          ]
+        },
+        "mean_R_nats_per_chain": {
+          "point": 1.7349371336729211,
+          "interval_95": [
+            1.032586997626897,
+            2.3704719320925722
+          ]
+        }
+      },
+      "equal_domain": {
+        "original_preference_fraction": {
+          "point": 0.9714285714285714,
+          "interval_95": [
+            0.9142857142857143,
+            1.0
+          ]
+        },
+        "mean_delta_F_nats_per_chain": {
+          "point": 14.722660107476015,
+          "interval_95": [
+            11.040677780019385,
+            19.032387528896688
+          ]
+        },
+        "mean_delta_U_nats_per_chain": {
+          "point": 13.130312207625026,
+          "interval_95": [
+            9.755352711677551,
+            17.27034317368553
+          ]
+        },
+        "mean_R_nats_per_chain": {
+          "point": 1.5923478998509901,
+          "interval_95": [
+            1.0237787420994469,
+            2.1994794727790925
+          ]
+        }
+      }
+    }
+  },
+  "source_data_unchanged": true,
+  "new_training": false,
+  "new_inference": false,
+  "limitations": [
+    "Seven convenience-sampled source chains; bootstrap intervals are conditional, retrospective and pointwise.",
+    "The 84/85 original-preference count has a ceiling effect; an upper endpoint of 1 does not establish universal native preference.",
+    "All overlapping patches and permutations stay with their source chain; eight fixed decoding orders are averaged, not independent resamples.",
+    "Both frozen checkpoints use the same bootstrap draws; checkpoint/pretraining/structure/order uncertainty is not estimated.",
+    "Original-input preference is a ProteinMPNN compatibility diagnostic, not an experimentally measured stability or aggregation endpoint.",
+    "Delta_U is the model's unconditional first-order term; R is a defined residual, not an isolated causal coupling effect.",
+    "Chain-total gap means depend on chain length; pair and equal-domain weights answer different descriptive questions.",
+    "The historical development/diagnostic convenience panel is pooled only for this stated seven-domain descriptive analysis; this is not a new held-out evaluation.",
+    "Historical six-group metadata disagree with seven observed table groups; no upstream artifact is silently repaired."
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "publication_date": "2026-12-05",
+  "canonical_experiment_commit": "1ee46abf130c03ba5278aea6da155162c168a45c",
+  "repository": "https://github.com/ashwathr1008/patch-aware-proteinmpnn",
+  "main_experiment": "Analysis/local_heads",
+  "exploratory_feature_ablation": "Analysis/swap173",
+  "scope": "Retrospective saved-prediction reanalysis for the corrected screened 885-pair cohort. No training or model inference.",
+  "source_sha256": {
+    "Analysis/local_heads/checkpoint_registry.json": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19",
+    "Analysis/local_heads/cohort_audit.json": "1cfc1cbc30d95fe4b158f9dc8670f4ae4c099c4c3390cf4ab3909b946e0800f8",
+    "Analysis/local_heads/compute_profile.json": "c68c8655ec37fd07f64698ceff2f691260a2832bbf0127ecec60b717909fdabf",
+    "Analysis/local_heads/contrasts.csv": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+    "Analysis/local_heads/heldout_pairs.csv": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+    "Analysis/local_heads/heldout_predictions.csv": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a",
+    "Analysis/local_heads/local_metrics.py": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67",
+    "Analysis/local_heads/metrics_summary.csv": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+    "Analysis/local_heads/per_family.csv": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+    "Analysis/local_heads/per_parent.csv": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+    "Analysis/local_heads/protocol.json": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+    "Analysis/local_heads/results_summary.json": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+    "Analysis/local_heads/training_history.csv": "3b379437832c2de0285c81f5f5409deb3de810a06bab2e61a2cbf09409fa1cba",
+    "Analysis/local_heads/validation_selection.json": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+    "Analysis/swap173/analyze.py": "b84d49f5a6a2bc7d754c65b34ca53f9b785f114879c62e4f4fe806f7b64a87be",
+    "Analysis/swap173/contrasts.csv": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+    "Analysis/swap173/heldout_predictions.csv": "3d10731d1ffdf811c5e106ca74e9704fa015f184dc8fd4632ecfa0c1fe6fd249",
+    "Analysis/swap173/metrics_summary.csv": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+    "Analysis/swap173/per_family.csv": "70bd6595b1bad2b36cae7963cabac585f3b6462b64baa66920ace4a40ff4e01f",
+    "Analysis/swap173/protocol.json": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+    "Analysis/swap173/results_summary.json": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+    "Code/scorer/local_heads.py": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+    "Code/scorer/predictor.py": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9"
+  },
+  "published_file_sha256": {
+    "Analysis/final_report_audit/all_heads_vs_frozen.csv": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+    "Analysis/final_report_audit/all_heads_vs_frozen.json": "fdd175e21be7d1838367d03c0ce6927953d23391f7835c113541790b26a78652",
+    "Analysis/final_report_audit/check_evaluation_parity.py": "be04ea7465937609074200902c15fb138e63c2dbabe3687aadcd7150a2a7d146",
+    "Analysis/final_report_audit/compare_frozen.py": "c57db2b3daa7cfdca63e4043d8517605a695aa2654105f8af7931cf81c87ed4c",
+    "Analysis/final_report_audit/compare_regression_zero.py": "f0e621e20de4c04460c60cc73405aa3c0fa6abdbe4c07411cdb339abf71c4cd6",
+    "Analysis/final_report_audit/evaluation_parity.json": "a5d49c67fa57f46c97483efc068d593f6350602874b7abd1ee242f91b7917b8a",
+    "Analysis/final_report_audit/figures/architecture149.pdf": "911633434ce8f056e1c7c942bd2436e0e9199a4c72ea1d5c62b7dcf82d00c0b1",
+    "Analysis/final_report_audit/figures/architecture149.png": "74ade6cc96d1dba0e5a4f59a79b7712aaec78de0ab7ba127b01f713add3e51e2",
+    "Analysis/final_report_audit/figures/family_accuracy149.pdf": "f40b967cc36016578377a6db5e1efd60bdd635781225c4bec39ac9baad946d3d",
+    "Analysis/final_report_audit/figures/family_accuracy149.png": "5e4e8d98d2a7e647de36eccf8f925ae87b8bd8a9cde3216d973d86b7043af658",
+    "Analysis/final_report_audit/figures/figure_provenance149.json": "ecb61f95d2717d18efe80df78fb0673fc40d3818b802e3422fdd405507013594",
+    "Analysis/final_report_audit/historical/exploratory_spearman.json": "63f3c0656cf63fe97a69ecb10168303a2b7688c13774e1844ac7570a40de6e87",
+    "Analysis/final_report_audit/make_figures149.py": "ce1b31f3678abb8b4cb014b47fe99bf7e58f33425ade0748cc73cbe52d6e37f6",
+    "Analysis/final_report_audit/README.md": "2e93d62bc144906d62713b19e4a2c47438a6a1d0fddd9e39395dc368f9be4ab5",
+    "Analysis/final_report_audit/regression_vs_zero.csv": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+    "Analysis/final_report_audit/regression_vs_zero.json": "b3de11e2afb995f67cb6dca8c1659b730d6f17b49f5c2d5d76149d0107acfc84",
+    "Analysis/final_report_audit/verify_published.py": "1343adf3192c2e01a8df9d33292352b79feefc07bcfdd989bbe73944d8a10ee1"
+  },
+  "historical_numerical_validation": {
+    "status": "passed",
+    "exact_csv_sha256": {
+      "all_heads_vs_frozen.csv": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+      "regression_vs_zero.csv": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b"
+    },
+    "all_head_json_scientific_content": "exact match after excluding source paths and script hash",
+    "regression_zero_json_scientific_content": "exact match after excluding source paths and script hash",
+    "parity_numerical_model_checks": "exact match",
+    "report_figure_data_counts_captions": "exact match",
+    "all_canonical_inputs": "byte-identical to preserved canonical worktree",
+    "delivered_report_archive": {
+      "historical_workspace_path": "Final-report-20261204/Final_Report_LaTeX.zip",
+      "sha256": "47e23708f57bb57fdf5c710a039718c6dc10b5c3fd80bae8afa248bf8115953b",
+      "member_hashes_checked": 37
+    }
+  },
+  "historical_to_published_path_map": [
+    {
+      "historical_workspace_path": "Ranking-audit-20261204/compare_frozen.py",
+      "published_repository_path": "Analysis/final_report_audit/compare_frozen.py",
+      "original_sha256": "729d419efbbd2673c12e0f5885792dd7a4767b22a6799b8cb92e4ed07152999f",
+      "published_sha256": "c57db2b3daa7cfdca63e4043d8517605a695aa2654105f8af7931cf81c87ed4c",
+      "role": "portable script adaptation",
+      "byte_identical": false
+    },
+    {
+      "historical_workspace_path": "Ranking-audit-20261204/all_heads_vs_frozen.csv",
+      "published_repository_path": "Analysis/final_report_audit/all_heads_vs_frozen.csv",
+      "original_sha256": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+      "published_sha256": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+      "role": "byte-identical numeric result",
+      "byte_identical": true
+    },
+    {
+      "historical_workspace_path": "Ranking-audit-20261204/all_heads_vs_frozen.json",
+      "published_repository_path": "Analysis/final_report_audit/all_heads_vs_frozen.json",
+      "original_sha256": "bb509bd2b46a4f32f230d06831a2eeea7e9d7b59fa6074cb9af3a803b35d94a8",
+      "published_sha256": "fdd175e21be7d1838367d03c0ce6927953d23391f7835c113541790b26a78652",
+      "role": "identical scientific content with repository-relative provenance",
+      "byte_identical": false
+    },
+    {
+      "historical_workspace_path": "Report-work-archive-20261205/work/audit149/compare_regression_zero.py",
+      "published_repository_path": "Analysis/final_report_audit/compare_regression_zero.py",
+      "original_sha256": "f9b83bdd47adf971922e4f228b289d5e09f7b6d03a97ff27bad120cdae1be450",
+      "published_sha256": "f0e621e20de4c04460c60cc73405aa3c0fa6abdbe4c07411cdb339abf71c4cd6",
+      "role": "portable script adaptation",
+      "byte_identical": false,
+      "earlier_workspace_alias": "Final-report-20261204/work/audit149/compare_regression_zero.py"
+    },
+    {
+      "historical_workspace_path": "Report-work-archive-20261205/work/audit149/regression_vs_zero.csv",
+      "published_repository_path": "Analysis/final_report_audit/regression_vs_zero.csv",
+      "original_sha256": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+      "published_sha256": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+      "role": "byte-identical numeric result",
+      "byte_identical": true,
+      "earlier_workspace_alias": "Final-report-20261204/work/audit149/regression_vs_zero.csv"
+    },
+    {
+      "historical_workspace_path": "Report-work-archive-20261205/work/audit149/provenance.json",
+      "published_repository_path": "Analysis/final_report_audit/regression_vs_zero.json",
+      "original_sha256": "a9f208d78f24587f2974e0fec5f3b47aeb27c81b392f191a5cca9c3bff230fed",
+      "published_sha256": "b3de11e2afb995f67cb6dca8c1659b730d6f17b49f5c2d5d76149d0107acfc84",
+      "role": "identical scientific content with repository-relative provenance",
+      "byte_identical": false,
+      "earlier_workspace_alias": "Final-report-20261204/work/audit149/provenance.json"
+    },
+    {
+      "historical_workspace_path": "Report-work-archive-20261205/work/audit149/check_evaluation_parity.py",
+      "published_repository_path": "Analysis/final_report_audit/check_evaluation_parity.py",
+      "original_sha256": "c8c631924f0849a74787fb1942da6927d420380196c4e04ee8050b4c9c8d8dfe",
+      "published_sha256": "be04ea7465937609074200902c15fb138e63c2dbabe3687aadcd7150a2a7d146",
+      "role": "portable script adaptation and clarified prose",
+      "byte_identical": false,
+      "earlier_workspace_alias": "Final-report-20261204/work/audit149/check_evaluation_parity.py"
+    },
+    {
+      "historical_workspace_path": "Report-work-archive-20261205/work/audit149/evaluation_parity.json",
+      "published_repository_path": "Analysis/final_report_audit/evaluation_parity.json",
+      "original_sha256": "b5df35ba7128f03a0c580763eefd10ac16995dd85a762f1d6c5e0871132e4491",
+      "published_sha256": "a5d49c67fa57f46c97483efc068d593f6350602874b7abd1ee242f91b7917b8a",
+      "role": "identical numerical checks with clarified prose and new provenance",
+      "byte_identical": false,
+      "earlier_workspace_alias": "Final-report-20261204/work/audit149/evaluation_parity.json"
+    },
+    {
+      "historical_workspace_path": "Report-work-archive-20261205/work/make_figures149.py",
+      "published_repository_path": "Analysis/final_report_audit/make_figures149.py",
+      "original_sha256": "80f0a7c9ab3fdd7ef470c4fb85d376d9bbfb052b11577f06bb1a62f9fe8b59c7",
+      "published_sha256": "ce1b31f3678abb8b4cb014b47fe99bf7e58f33425ade0748cc73cbe52d6e37f6",
+      "role": "portable figure script with deterministic PDF date metadata",
+      "byte_identical": false
+    },
+    {
+      "historical_workspace_path": "Report-review-20261201/exploratory_spearman.json",
+      "published_repository_path": "Analysis/final_report_audit/historical/exploratory_spearman.json",
+      "original_sha256": "63f3c0656cf63fe97a69ecb10168303a2b7688c13774e1844ac7570a40de6e87",
+      "published_sha256": "63f3c0656cf63fe97a69ecb10168303a2b7688c13774e1844ac7570a40de6e87",
+      "role": "unmodified historical check reference",
+      "byte_identical": true
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/heldout_pairs.csv",
+      "published_repository_path": "Analysis/local_heads/heldout_pairs.csv",
+      "original_sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+      "published_sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/heldout_predictions.csv",
+      "published_repository_path": "Analysis/local_heads/heldout_predictions.csv",
+      "original_sha256": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a",
+      "published_sha256": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/results_summary.json",
+      "published_repository_path": "Analysis/local_heads/results_summary.json",
+      "original_sha256": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+      "published_sha256": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/contrasts.csv",
+      "published_repository_path": "Analysis/local_heads/contrasts.csv",
+      "original_sha256": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+      "published_sha256": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/local_metrics.py",
+      "published_repository_path": "Analysis/local_heads/local_metrics.py",
+      "original_sha256": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67",
+      "published_sha256": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/heldout_predictions.csv",
+      "published_repository_path": "Analysis/swap173/heldout_predictions.csv",
+      "original_sha256": "3d10731d1ffdf811c5e106ca74e9704fa015f184dc8fd4632ecfa0c1fe6fd249",
+      "published_sha256": "3d10731d1ffdf811c5e106ca74e9704fa015f184dc8fd4632ecfa0c1fe6fd249",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/results_summary.json",
+      "published_repository_path": "Analysis/swap173/results_summary.json",
+      "original_sha256": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+      "published_sha256": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/contrasts.csv",
+      "published_repository_path": "Analysis/swap173/contrasts.csv",
+      "original_sha256": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+      "published_sha256": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/checkpoint_registry.json",
+      "published_repository_path": "Analysis/local_heads/checkpoint_registry.json",
+      "original_sha256": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19",
+      "published_sha256": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/validation_selection.json",
+      "published_repository_path": "Analysis/local_heads/validation_selection.json",
+      "original_sha256": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+      "published_sha256": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/protocol.json",
+      "published_repository_path": "Analysis/local_heads/protocol.json",
+      "original_sha256": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+      "published_sha256": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/metrics_summary.csv",
+      "published_repository_path": "Analysis/local_heads/metrics_summary.csv",
+      "original_sha256": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+      "published_sha256": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/per_parent.csv",
+      "published_repository_path": "Analysis/local_heads/per_parent.csv",
+      "original_sha256": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+      "published_sha256": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/per_family.csv",
+      "published_repository_path": "Analysis/local_heads/per_family.csv",
+      "original_sha256": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+      "published_sha256": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/training_history.csv",
+      "published_repository_path": "Analysis/local_heads/training_history.csv",
+      "original_sha256": "3b379437832c2de0285c81f5f5409deb3de810a06bab2e61a2cbf09409fa1cba",
+      "published_sha256": "3b379437832c2de0285c81f5f5409deb3de810a06bab2e61a2cbf09409fa1cba",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/compute_profile.json",
+      "published_repository_path": "Analysis/local_heads/compute_profile.json",
+      "original_sha256": "c68c8655ec37fd07f64698ceff2f691260a2832bbf0127ecec60b717909fdabf",
+      "published_sha256": "c68c8655ec37fd07f64698ceff2f691260a2832bbf0127ecec60b717909fdabf",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/protocol.json",
+      "published_repository_path": "Analysis/swap173/protocol.json",
+      "original_sha256": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+      "published_sha256": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/analyze.py",
+      "published_repository_path": "Analysis/swap173/analyze.py",
+      "original_sha256": "b84d49f5a6a2bc7d754c65b34ca53f9b785f114879c62e4f4fe806f7b64a87be",
+      "published_sha256": "b84d49f5a6a2bc7d754c65b34ca53f9b785f114879c62e4f4fe806f7b64a87be",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/per_family.csv",
+      "published_repository_path": "Analysis/swap173/per_family.csv",
+      "original_sha256": "70bd6595b1bad2b36cae7963cabac585f3b6462b64baa66920ace4a40ff4e01f",
+      "published_sha256": "70bd6595b1bad2b36cae7963cabac585f3b6462b64baa66920ace4a40ff4e01f",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Code/scorer/predictor.py",
+      "published_repository_path": "Code/scorer/predictor.py",
+      "original_sha256": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+      "published_sha256": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Code/scorer/local_heads.py",
+      "published_repository_path": "Code/scorer/local_heads.py",
+      "original_sha256": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+      "published_sha256": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/local_heads/cohort_audit.json",
+      "published_repository_path": "Analysis/local_heads/cohort_audit.json",
+      "original_sha256": "1cfc1cbc30d95fe4b158f9dc8670f4ae4c099c4c3390cf4ab3909b946e0800f8",
+      "published_sha256": "1cfc1cbc30d95fe4b158f9dc8670f4ae4c099c4c3390cf4ab3909b946e0800f8",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    },
+    {
+      "historical_workspace_path": "Project-swap173-20261201/Analysis/swap173/metrics_summary.csv",
+      "published_repository_path": "Analysis/swap173/metrics_summary.csv",
+      "original_sha256": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+      "published_sha256": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+      "byte_identical": true,
+      "role": "canonical input reused in place"
+    }
+  ],
+  "report_crosswalk": [
+    {
+      "report_label": "tab:cohort",
+      "sources": [
+        "Analysis/local_heads/cohort_audit.json",
+        "Analysis/local_heads/heldout_pairs.csv",
+        "Analysis/local_heads/protocol.json"
+      ]
+    },
+    {
+      "report_label": "fig:workflow",
+      "sources": [
+        "Code/scorer/predictor.py",
+        "Code/scorer/local_heads.py",
+        "Analysis/local_heads/protocol.json",
+        "Analysis/local_heads/validation_selection.json",
+        "Analysis/final_report_audit/figures/architecture149.pdf"
+      ]
+    },
+    {
+      "report_label": "tab:results",
+      "sources": [
+        "Analysis/local_heads/metrics_summary.csv",
+        "Analysis/local_heads/results_summary.json",
+        "Analysis/local_heads/validation_selection.json"
+      ]
+    },
+    {
+      "report_label": "fig:family",
+      "sources": [
+        "Analysis/local_heads/per_family.csv",
+        "Analysis/local_heads/results_summary.json",
+        "Analysis/final_report_audit/figures/family_accuracy149.pdf"
+      ]
+    },
+    {
+      "report_label": "tab:feature_ablation",
+      "sources": [
+        "Analysis/swap173/metrics_summary.csv",
+        "Analysis/swap173/contrasts.csv",
+        "Analysis/swap173/protocol.json",
+        "Analysis/local_heads/metrics_summary.csv"
+      ]
+    },
+    {
+      "report_label": "tab:variation",
+      "sources": [
+        "Analysis/local_heads/metrics_summary.csv",
+        "Analysis/local_heads/results_summary.json"
+      ]
+    },
+    {
+      "report_label": "tab:zero",
+      "sources": [
+        "Analysis/final_report_audit/regression_vs_zero.csv",
+        "Analysis/final_report_audit/regression_vs_zero.json"
+      ]
+    },
+    {
+      "report_label": "tab:allheads",
+      "sources": [
+        "Analysis/final_report_audit/all_heads_vs_frozen.csv",
+        "Analysis/final_report_audit/all_heads_vs_frozen.json"
+      ]
+    }
+  ],
+  "verification": {
+    "command": "python -B Analysis/final_report_audit/verify_published.py",
+    "dependencies": "Python 3.10+ standard library and the preserved Analysis/local_heads/local_metrics.py",
+    "writes": "Temporary output directory only",
+    "regenerates": [
+      "all_heads_vs_frozen.csv",
+      "all_heads_vs_frozen.json",
+      "regression_vs_zero.csv",
+      "regression_vs_zero.json",
+      "evaluation_parity.json"
+    ],
+    "downloads": false,
+    "gpu": false,
+    "model_inference": false,
+    "figure_regeneration": "Optional separate make_figures149.py command",
+    "observed_status": "passed",
+    "observed_hash_entries_checked": 40,
+    "observed_figures": "Both regenerated PNGs visually inspected. Numeric content and captions match the delivered report."
+  },
+  "figure_build_environment": {
+    "python": "3.12.6",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.5",
+    "font": "DejaVu Sans",
+    "pdf_dates": "CreationDate and ModDate omitted"
+  },
+  "historical_notes": [
+    "Original workspace files and final report archive were not changed.",
+    "Historical records can retain their original workspace source paths. Runtime inputs in adapted scripts use the current repository root.",
+    "The bundled historical Spearman JSON is an independent prior check, not a new source of fitted predictions.",
+    "Mean-of-seed metrics and pointwise conditional component-bootstrap conventions are unchanged.",
+    "The manifest excludes its own hash to avoid self-reference."
+  ]
+}

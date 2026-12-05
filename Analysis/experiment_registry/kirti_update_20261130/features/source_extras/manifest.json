@@ -1,0 +1,116 @@
+{
+  "scope": "Exact declared-driver source snapshots; declaration does not establish executed source identity",
+  "driver_commits": {
+    "23a7186": "23a71868b605313a5690b84069a684581f149b77",
+    "d132e4b": "d132e4bad2924e45373155e487a44c6cbb430696",
+    "62895dc": "62895dcec5bcd62b6fbad52a0c03c8929c65322c"
+  },
+  "files": [
+    {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/features/source_extras/23a7186_train_three_heads.py",
+      "source_commit": "23a71868b605313a5690b84069a684581f149b77",
+      "source_path": "Code/scorer/train_three_heads.py",
+      "sha256": "65db0f02d5ec817b66def060d073720bb2f7dda433c3dfa510b973eb0353ec4e",
+      "git_blob_sha1": "7d674619da25ba96b1655d6d3786e0f06e1c2957",
+      "bytes": 24257
+    },
+    {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/features/source_extras/d132e4b_train_three_heads.py",
+      "source_commit": "d132e4bad2924e45373155e487a44c6cbb430696",
+      "source_path": "Code/scorer/train_three_heads.py",
+      "sha256": "534654c00adcece6c2fc73e0b87b83eeb471d9c4769451b25f5dc03a91f0f866",
+      "git_blob_sha1": "dcee7fd93cb94caa24dc1aaa31ad4ae104fc6e43",
+      "bytes": 29506
+    },
+    {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/features/source_extras/62895dc_train_three_heads.py",
+      "source_commit": "62895dcec5bcd62b6fbad52a0c03c8929c65322c",
+      "source_path": "Code/scorer/train_three_heads.py",
+      "sha256": "a82622606ca6d56e73caaa05f426e9692557c36cb9c3625e596b297de1ca7fa5",
+      "git_blob_sha1": "19705a0d90b4ac44f6f3da15e72981fb9ba35209",
+      "bytes": 31617
+    }
+  ],
+  "common_source_identity_checks": [
+    {
+      "source_commit": "23a71868b605313a5690b84069a684581f149b77",
+      "source_path": "Code/scorer/extract_fullchain_features.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/extract_fullchain_features.py",
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "git_blob_sha1": "2d51a183594569bb9b69eb48806fb8c6a6bc888d",
+      "bytes": 15909
+    },
+    {
+      "source_commit": "23a71868b605313a5690b84069a684581f149b77",
+      "source_path": "Code/scorer/three_heads.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/three_heads.py",
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "git_blob_sha1": "5ad9b3f459db50f27207af686c479d92dd10eebf",
+      "bytes": 5519
+    },
+    {
+      "source_commit": "23a71868b605313a5690b84069a684581f149b77",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/train_patch_head.py",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "bytes": 24855
+    },
+    {
+      "source_commit": "d132e4bad2924e45373155e487a44c6cbb430696",
+      "source_path": "Code/scorer/extract_fullchain_features.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/extract_fullchain_features.py",
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "git_blob_sha1": "2d51a183594569bb9b69eb48806fb8c6a6bc888d",
+      "bytes": 15909
+    },
+    {
+      "source_commit": "d132e4bad2924e45373155e487a44c6cbb430696",
+      "source_path": "Code/scorer/three_heads.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/three_heads.py",
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "git_blob_sha1": "5ad9b3f459db50f27207af686c479d92dd10eebf",
+      "bytes": 5519
+    },
+    {
+      "source_commit": "d132e4bad2924e45373155e487a44c6cbb430696",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/train_patch_head.py",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "bytes": 24855
+    },
+    {
+      "source_commit": "62895dcec5bcd62b6fbad52a0c03c8929c65322c",
+      "source_path": "Code/scorer/extract_fullchain_features.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/extract_fullchain_features.py",
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "git_blob_sha1": "2d51a183594569bb9b69eb48806fb8c6a6bc888d",
+      "bytes": 15909
+    },
+    {
+      "source_commit": "62895dcec5bcd62b6fbad52a0c03c8929c65322c",
+      "source_path": "Code/scorer/three_heads.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/three_heads.py",
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "git_blob_sha1": "5ad9b3f459db50f27207af686c479d92dd10eebf",
+      "bytes": 5519
+    },
+    {
+      "source_commit": "62895dcec5bcd62b6fbad52a0c03c8929c65322c",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "snapshot_path": "Analysis/experiment_registry/sources/kirti/train_patch_head.py",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "bytes": 24855
+    },
+    {
+      "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "source_path": "Code/scorer/recover_provenance.py",
+      "snapshot_path": "Analysis/experiment_registry/feature_audit/source_extras/recover_provenance.py",
+      "sha256": "f338f66c502ba47d7415f2a14e3c38e0a2eab8093871ccae3f2636118706f9a5",
+      "git_blob_sha1": "a65a4a311e5b866ebe07ea84f1630ccf2629221f",
+      "bytes": 7914
+    }
+  ]
+}

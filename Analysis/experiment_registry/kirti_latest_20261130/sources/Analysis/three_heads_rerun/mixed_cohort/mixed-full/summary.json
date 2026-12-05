@@ -1,0 +1,239 @@
+{
+  "heads": {
+    "whole_chain_mean": {
+      "family_macro_accuracy": 0.7160825388772393,
+      "families": 8,
+      "flat_accuracy": 0.6915254237288135,
+      "per_domain_spearman": {
+        "domains": 11,
+        "median": 0.5455399061032864,
+        "p25": 0.41612867928657404,
+        "p75": 0.7050065876152832,
+        "excluded": 9
+      }
+    },
+    "local_mean": {
+      "family_macro_accuracy": 0.7347165441055536,
+      "families": 8,
+      "flat_accuracy": 0.7220338983050848,
+      "per_domain_spearman": {
+        "domains": 11,
+        "median": 0.6292307692307693,
+        "p25": 0.32989289191820836,
+        "p75": 0.7843214756258234,
+        "excluded": 9
+      }
+    }
+  },
+  "contrasts": 885,
+  "comparisons": [
+    {
+      "contrast": "whole_chain_mean vs frozen",
+      "domains": 11,
+      "a_median": 0.5455399061032864,
+      "b_median": 0.5265258215962442,
+      "sign_test": {
+        "n": 11,
+        "wins": 6,
+        "losses": 5,
+        "ties": 0,
+        "p_value": 1.0
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "observed_mean_difference": -0.00864037069028907,
+        "ci95": [
+          -0.037387427369539705,
+          0.017702413310271004
+        ],
+        "draws": 10000,
+        "family_wins": 4,
+        "family_ties": 1,
+        "family_losses": 3
+      }
+    },
+    {
+      "contrast": "local_mean vs frozen",
+      "domains": 11,
+      "a_median": 0.6292307692307693,
+      "b_median": 0.5265258215962442,
+      "sign_test": {
+        "n": 11,
+        "wins": 6,
+        "losses": 5,
+        "ties": 0,
+        "p_value": 1.0
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "observed_mean_difference": 0.011799312455457914,
+        "ci95": [
+          -0.06459326832308776,
+          0.08166209772053537
+        ],
+        "draws": 10000,
+        "family_wins": 4,
+        "family_ties": 1,
+        "family_losses": 3
+      }
+    },
+    {
+      "contrast": "local_mean vs whole_chain_mean",
+      "domains": 11,
+      "a_median": 0.6292307692307693,
+      "b_median": 0.5455399061032864,
+      "sign_test": {
+        "n": 11,
+        "wins": 6,
+        "losses": 5,
+        "ties": 0,
+        "p_value": 1.0
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "observed_mean_difference": 0.020439683145746984,
+        "ci95": [
+          -0.03156342066870767,
+          0.06870015948963315
+        ],
+        "draws": 10000,
+        "family_wins": 5,
+        "family_ties": 1,
+        "family_losses": 2
+      }
+    }
+  ],
+  "domains": 20,
+  "families": 8,
+  "frozen": {
+    "family_macro_accuracy": 0.7287449622885949,
+    "families": 8,
+    "flat_accuracy": 0.6903954802259887,
+    "per_domain_spearman": {
+      "domains": 11,
+      "median": 0.5265258215962442,
+      "p25": 0.36863989495568444,
+      "p75": 0.7240993184031159,
+      "excluded": 9
+    }
+  },
+  "runs": [
+    {
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 2,
+      "val_family_macro_accuracy": 0.6971222085865618,
+      "test_family_macro_accuracy": 0.711929799123777,
+      "epochs_run": 12
+    },
+    {
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "val_family_macro_accuracy": 0.6900528878609912,
+      "test_family_macro_accuracy": 0.7184991402090053,
+      "epochs_run": 15
+    },
+    {
+      "head": "whole_chain_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 5,
+      "val_family_macro_accuracy": 0.6871505731863256,
+      "test_family_macro_accuracy": 0.719219052929033,
+      "epochs_run": 15
+    },
+    {
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 137,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 34,
+      "val_family_macro_accuracy": 0.6964895197794244,
+      "test_family_macro_accuracy": 0.7469509548147948,
+      "epochs_run": 44
+    },
+    {
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 271,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 13,
+      "val_family_macro_accuracy": 0.6865162924197138,
+      "test_family_macro_accuracy": 0.7346587656111299,
+      "epochs_run": 23
+    },
+    {
+      "head": "local_mean",
+      "fold": 0,
+      "seed": 409,
+      "parameters": 15360,
+      "train": 111900,
+      "test": 885,
+      "train_fraction": 1.0,
+      "test_families": 8,
+      "steps_per_epoch": 400,
+      "selected_epoch": 6,
+      "val_family_macro_accuracy": 0.6576638678751041,
+      "test_family_macro_accuracy": 0.7100999905830946,
+      "epochs_run": 16
+    }
+  ],
+  "subsamples": [],
+  "device": "cuda",
+  "config": {
+    "states": "/home/kirti/work/runs/mixed173/decoder_states.npy",
+    "lengths": "/home/kirti/work/runs/mixed173/lengths.npy",
+    "contrasts": "/home/kirti/work/runs/mixed173/contrasts.csv",
+    "frozen": "/home/kirti/work/runs/mixed173/frozen_contrasts.csv",
+    "output": "/home/kirti/work/runs/mixed-full",
+    "heads": "whole_chain_mean,local_mean",
+    "folds": 0,
+    "fold_seed": 7,
+    "seeds": "137,271,409",
+    "hidden": 64,
+    "batch_size": 64,
+    "epochs": 60,
+    "max_steps": 400,
+    "patience": 10,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "max_length": 72,
+    "train_fraction": 1.0,
+    "bootstrap": 10000,
+    "bootstrap_seed": 7,
+    "device": "cuda",
+    "channels": "",
+    "resident": "auto"
+  }
+}

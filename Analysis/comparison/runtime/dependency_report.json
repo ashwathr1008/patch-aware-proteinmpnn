@@ -1,0 +1,145 @@
+{
+  "python": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+  "executable": "C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "dependencies": {
+    "torch": {
+      "version": "2.15.0+cpu",
+      "path": "D:\\GenAI\\patch-aware-proteinmpnn\\Data\\cache\\scorer_test_packages\\torch\\__init__.py"
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "path": "D:\\GenAI\\patch-aware-proteinmpnn\\Data\\cache\\scorer_test_packages\\numpy\\__init__.py"
+    },
+    "omegaconf": {
+      "version": "2.3.0",
+      "path": "D:\\GenAI\\patch-aware-proteinmpnn\\Analysis\\comparison\\.deps\\omegaconf\\__init__.py"
+    },
+    "yaml": {
+      "version": "6.0.2",
+      "path": "D:\\GenAI\\patch-aware-proteinmpnn\\Analysis\\comparison\\.deps\\yaml\\__init__.py"
+    }
+  },
+  "cpu_arithmetic_check": true,
+  "checkpoints": {
+    "ThermoMPNN-D-ens1.ckpt": {
+      "safe_load": true,
+      "keys": [
+        "epoch",
+        "global_step",
+        "pytorch-lightning_version",
+        "state_dict",
+        "loops",
+        "callbacks",
+        "optimizer_states",
+        "lr_schedulers"
+      ],
+      "state_keys": 128,
+      "sample_keys": [
+        "model.prot_mpnn.features.embeddings.linear.weight",
+        "model.prot_mpnn.features.embeddings.linear.bias",
+        "model.prot_mpnn.features.edge_embedding.weight",
+        "model.prot_mpnn.features.norm_edges.weight"
+      ]
+    },
+    "ThermoMPNN-D-ens2.ckpt": {
+      "safe_load": true,
+      "keys": [
+        "epoch",
+        "global_step",
+        "pytorch-lightning_version",
+        "state_dict",
+        "loops",
+        "callbacks",
+        "optimizer_states",
+        "lr_schedulers"
+      ],
+      "state_keys": 128,
+      "sample_keys": [
+        "model.prot_mpnn.features.embeddings.linear.weight",
+        "model.prot_mpnn.features.embeddings.linear.bias",
+        "model.prot_mpnn.features.edge_embedding.weight",
+        "model.prot_mpnn.features.norm_edges.weight"
+      ]
+    },
+    "ThermoMPNN-D-ens3.ckpt": {
+      "safe_load": true,
+      "keys": [
+        "epoch",
+        "global_step",
+        "pytorch-lightning_version",
+        "state_dict",
+        "loops",
+        "callbacks",
+        "optimizer_states",
+        "lr_schedulers"
+      ],
+      "state_keys": 128,
+      "sample_keys": [
+        "model.prot_mpnn.features.embeddings.linear.weight",
+        "model.prot_mpnn.features.embeddings.linear.bias",
+        "model.prot_mpnn.features.edge_embedding.weight",
+        "model.prot_mpnn.features.norm_edges.weight"
+      ]
+    },
+    "ThermoMPNN-ens1.ckpt": {
+      "safe_load": true,
+      "keys": [
+        "epoch",
+        "global_step",
+        "pytorch-lightning_version",
+        "state_dict",
+        "loops",
+        "callbacks",
+        "optimizer_states",
+        "lr_schedulers"
+      ],
+      "state_keys": 128,
+      "sample_keys": [
+        "model.prot_mpnn.features.embeddings.linear.weight",
+        "model.prot_mpnn.features.embeddings.linear.bias",
+        "model.prot_mpnn.features.edge_embedding.weight",
+        "model.prot_mpnn.features.norm_edges.weight"
+      ]
+    },
+    "ThermoMPNN-ens2.ckpt": {
+      "safe_load": true,
+      "keys": [
+        "epoch",
+        "global_step",
+        "pytorch-lightning_version",
+        "state_dict",
+        "loops",
+        "callbacks",
+        "optimizer_states",
+        "lr_schedulers"
+      ],
+      "state_keys": 128,
+      "sample_keys": [
+        "model.prot_mpnn.features.embeddings.linear.weight",
+        "model.prot_mpnn.features.embeddings.linear.bias",
+        "model.prot_mpnn.features.edge_embedding.weight",
+        "model.prot_mpnn.features.norm_edges.weight"
+      ]
+    },
+    "ThermoMPNN-ens3.ckpt": {
+      "safe_load": true,
+      "keys": [
+        "epoch",
+        "global_step",
+        "pytorch-lightning_version",
+        "state_dict",
+        "loops",
+        "callbacks",
+        "optimizer_states",
+        "lr_schedulers"
+      ],
+      "state_keys": 128,
+      "sample_keys": [
+        "model.prot_mpnn.features.embeddings.linear.weight",
+        "model.prot_mpnn.features.embeddings.linear.bias",
+        "model.prot_mpnn.features.edge_embedding.weight",
+        "model.prot_mpnn.features.norm_edges.weight"
+      ]
+    }
+  }
+}

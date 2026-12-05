@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_epoch": 9,
+  "target_epoch": 30,
+  "protocol_sha256": "cc23bdfb99581725dd9115eef19054429b3a80aa9d08cfa698f4f8686ce2994e",
+  "code": {
+    "continue_family_heads.py": "731b176e2ae811fd2098336e1c845dec4701ee72e45d7b17b93922e6cdcd7cc6"
+  },
+  "original_code": {
+    "train_family_heads.py": "a8b2165d000146bf041339eeee4b89e97f0de7cd6f95c1468c644c8ec35648b1",
+    "cache.py": "9ef45fc9f468efc11007ce7f97f403841d8aa1ee515d432287f55b77135c752e",
+    "data.py": "9f2c33e9aa95130314c184a628acc53dfb156438d36f8597362d783714dfb0a8",
+    "predictor.py": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+    "train.py": "8b2274984e83bf3243faf6d8e110f67fcada7efe24895e3406cc2ab09975134e"
+  },
+  "datasets": {
+    "swap": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+    "mixed": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5"
+  },
+  "checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+  "proteinmpnn_source_sha256": "74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b",
+  "torch": "2.7.0+cu128",
+  "cuda": "12.8",
+  "raw_signature_sha256": "4692df941747345b5e73abcea63330c99ff8c6818c36f1a0a8fba14e0b5536e6",
+  "original_signature_sha256": "25e9b5f8840d10576391a194038965c532da329b14bebd1300ffe88a14a394dc"
+}

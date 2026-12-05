@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+  "scope": "Recompute saved S3 predictions only; no new training/inference or paired comparison to arms without prediction tables.",
+  "seed_aggregation": "Primary: arithmetic mean q across seeds7,17,27 before scoring, matching Kirti's ensemble. Individual seed metrics and their mean/SD are separate descriptive outputs.",
+  "accuracy": "Pair sign correctness, half credit for |q|<=1e-8; mean pairs within domain, domains within source family, families equally. Experimental zero labels are invalid for this resolved cohort.",
+  "spearman": "Tie-aware within-domain Spearman with at least20 contrasts and nonconstant target/prediction. Paired comparison uses common eligible domains and difference of their medians, not median of paired differences.",
+  "contrasts": "Each of three S3 heads minus frozen; each of two local S3 heads minus whole-chain. Report accuracy and difference of median domain Spearman for all five comparisons.",
+  "bootstrap": "10000 paired draws, seed137, linear percentile95% interval. Sample84 source families with replacement retaining all nested domains and models. Preserve domain weighting in accuracy and recompute both Spearman medians in every draw.",
+  "component_sensitivity": "Additionally resample intact groups from the fold audit's full known corrected-component mapping, retaining all nested source families. Preserve the same source-family point estimand. Explicitly uncovered families remain singleton resampling groups; this does not certify their independence.",
+  "legacy_parity": "Reproduce reported aggregate points and old pair-within-family accuracy bootstrap separately using original seed7 and floor-index percentile convention; do not relabel those as Spearman or nested-accuracy intervals.",
+  "limitations": "Pointwise exploratory intervals, no multiplicity adjustment; conditional on fixed fitted ensemble and reported folds. Training/feature uncertainty and unknown homology/endpoint links are not estimated. Domain-level Spearman sign-test p-values are not substitutes for cluster intervals."
+}

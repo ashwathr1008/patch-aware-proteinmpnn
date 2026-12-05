@@ -1,5 +1,10 @@
 # Controlled patch scoring: completed pilot
 
+**November 30 follow-up:** this is the historical midreport text. See the
+[feedback checklist](../../Analysis/experiment_registry/FEEDBACK.md) for completed
+supervised-head experiments, the tempered native-preference interpretation, and
+the new domain-level bootstrap for these saved compatibility scores.
+
 Frozen vanilla/soluble ProteinMPNN `v_48_020` use identical backbone coordinates, masks and eight verified decoding orders, evaluation mode and zero noise. Positive gaps mean **permuted minus original full-chain mean NLL**, in nats/residue. Arithmetic averaging across orders is not an order-marginalized joint likelihood. Patch-position terms are selected full-chain terms, not isolated patch likelihoods.
 
 First ubiquitin pair: six changed positions within A:6–13.

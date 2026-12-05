@@ -19,5 +19,17 @@ Analysis/paired_*/** -text whitespace=cr-at-eol
 *.pdb -text -whitespace
 *.fasta text eol=lf
 *.pdf binary
+# Audit snapshots preserve exact upstream Git bytes, including inert LFS pointers.
+Analysis/experiment_registry/kirti_latest_20261130/sources/** -text
 *.docx binary
 *.png binary
+Data/processed/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
+Data/processed/**/stability_pairs.json filter=lfs diff=lfs merge=lfs -text
+Data/raw/**/*.zip filter=lfs diff=lfs merge=lfs -text
+Results/scorer-cpu-benchmark-*/cache/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
+# Preserve checkpoint/provenance checksum identities across Windows and GitHub.
+Results/swap173-20261201/** -text whitespace=cr-at-eol
+Analysis/swap173/*.json -text whitespace=cr-at-eol
+Analysis/swap173/*.md -text whitespace=cr-at-eol
+# Keep the final-report audit's recorded source/output checksums platform independent.
+Analysis/final_report_audit/** -text whitespace=cr-at-eol

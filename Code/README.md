@@ -1,45 +1,65 @@
-# Shared implementation
+# Implementation and reproduction
 
-The [baseline runner](baseline/README.md) runs pinned, frozen vanilla and soluble ProteinMPNN checkpoints and validates every output. The November 4 local pilot is complete; see [actual results](../Analysis/README.md).
+The final report's main experiment trains small **149-feature stability heads on frozen ProteinMPNN**. Start with the [report evidence guide](../Documentation/Final_Report/README.md), [main results](../Analysis/local_heads/README.md), and [matched-head training instructions](scorer/README.md#matched-local-heads-with-ranking-and-regression).
 
-The [patch starter](patches/README.md) constructs one reproducible, backbone-only, composition-preserving patch permutation example and records its geometry, assignments, residue mapping, and invariant checks. The expanded compatibility comparison below is now implemented; training a new patch scorer and independent biological-outcome evaluation remain future work.
+## Main implementation
 
-Keep experiment parameters and dataset manifests separate from implementation. Existing compute/transfer utilities live in `Compute/psc/`.
+| Component | Source |
+| --- | --- |
+| Frozen decoder extraction and shared residue MLP | [scorer/predictor.py](scorer/predictor.py) |
+| Whole-chain mean, ten-residue local mean, and four-head local attention | [scorer/local_heads.py](scorer/local_heads.py) |
+| Corrected family split and uncertainty-screened cohort | [prepare_family_split.py](scorer/prepare_family_split.py), [prepare_local_cohort.py](scorer/prepare_local_cohort.py) |
+| Main ranking/regression training and selection | [train_local_heads.py](scorer/train_local_heads.py), [portable example configuration](scorer/run_local_heads.example.json) |
+| Frozen full-chain likelihood comparator | [frozen_local_baseline.py](scorer/frozen_local_baseline.py) |
+| Exploratory 173-feature training | [train_swap173.py](scorer/train_swap173.py), [study protocol and results](../Analysis/swap173/README.md) |
+| Published numerical verification | [Main verifier](../Analysis/local_heads/verify_published.py), [complete baseline audit](../Analysis/final_report_audit/README.md) |
 
-The [controlled scorer](scoring/README.md) compares existing original/permuted sequences under explicit shared decoding orders. The [multi-patch builder](patches/DATASET.md) expands the starter to several patches and distinct composition-preserving permutations, with a fixed spatial descriptor and full validation. These are compatibility diagnostics, without aggregation labels.
+The main input is 128 decoder values plus 21 residue-identity indicators. Local attention uses four heads of width 16, a residual connection, layer normalization, and local mean pooling after the shared 149→64→64 residue MLP. Ranking and regression have separate training protocols. The 173-feature extension adds output log probabilities and three distribution summaries.
 
-## Local setup
+Actual run configurations retain their original workstation paths. Adapt the example configuration to restored data, upstream ProteinMPNN weights, and a new output directory before retraining. The [data guide](../Data/README.md) distinguishes published evidence from files that require restoration or preparation.
 
-Run from the repository root. The verified local environment is Python 3.12.6, PyTorch 2.7.0+cu128, NumPy 2.0.2 and Matplotlib 3.9.4 on an RTX 4090 Laptop GPU. Create a project environment rather than modifying a homework environment:
+## Verify without running a model
+
+From the repository root:
+
+```powershell
+python -S -B Analysis/local_heads/verify_published.py
+python -S -B Analysis/experiment_registry/build_registry.py --check
+```
+
+These checks use published tables and provenance. They do not require a GPU or download model weights. See each study's README for its verification scope.
+
+## Recorded local environment
+
+The historical local environment used Python 3.12.6, PyTorch 2.7.0+cu128, NumPy 2.0.2, and Matplotlib 3.9.4 on an RTX 4090 Laptop GPU. The following preserves that setup:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.7.0 --index-url https://download.pytorch.org/whl/cu128
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe Code/prepare_development_data.py --data-dir Data --fetch-only
-.\.venv\Scripts\python.exe Compute/psc/prepare_smoke.py --output Runs/local-vendor
 ```
 
-The CUDA build above is the one tested on this laptop. For CPU-only Windows/Linux, install `torch==2.7.0` from `https://download.pytorch.org/whl/cpu` instead and pass `--device cpu`. Other hardware needs its own compatible installation; see [official version-specific packages](https://pytorch.org/get-started/previous-versions/). Linux/macOS environment executables use `.venv/bin/python`. CPU execution is supported by the wrapper but was not timed in this pilot.
+For the recorded CPU alternative, install `torch==2.7.0` from `https://download.pytorch.org/whl/cpu`. Other hardware needs a compatible build. Linux/macOS environments use `.venv/bin/python`. Data preparation has [additional requirements](scorer/requirements-preparation.txt). Model setup and feature extraction are separate from the lightweight numerical checks above.
 
-`--fetch-only` downloads missing raw structures and verifies the committed manifest hashes without changing it. The model-preparation command downloads pinned code/weights and creates a smoke-test directory; it does not execute a model or submit a job.
+## Historical generation and patch-compatibility pilot
+
+The [baseline runner](baseline/README.md) generates sequences using pinned vanilla and soluble ProteinMPNN checkpoints. The [patch builder](patches/README.md) constructs composition-preserving permutations, and the [controlled scorer](scoring/README.md) compares supplied arrangements with shared decoding orders. These are historical compatibility diagnostics, not the supervised stability experiment.
+
+The original preparation and demonstration commands remain:
 
 ```powershell
+.\.venv\Scripts\python.exe Code/prepare_development_data.py --data-dir Data --fetch-only
+.\.venv\Scripts\python.exe Compute/psc/prepare_smoke.py --output Runs/local-vendor
 .\.venv\Scripts\python.exe Code/baseline/run_baseline.py --manifest Data/development_manifest.json --mpnn-dir Runs/local-vendor/vendor/ProteinMPNN --output Results/my-baseline --samples 8 --seed 37 --temperature 0.1 --device cuda
 .\.venv\Scripts\python.exe Code/patches/starter.py --pdb Data/raw/1UBQ.pdb --chain A --output Results/my-patch --seed 7 --min-patch-size 8
 .\.venv\Scripts\python.exe Code/patches/visualize.py --manifest Results/my-patch/manifest.json --output Results/my-patch-figure
 .\.venv\Scripts\python.exe Analysis/summarize_baseline.py --run-dir Results/my-baseline --output Results/my-baseline-summary
 ```
 
-All output directories must be new. The runner verifies a real CUDA operation, checks input/model hashes and preserves failures. It redesigns the complete selected chain; no residue identities or disulfides are fixed. The example permutation is a separate input for later controlled scoring, not part of baseline generation.
+Preparation downloads and verifies inputs but does not submit a job. The baseline command performs model inference. Use new output directories. Baseline generation redesigns the selected chain without fixing residue identities or disulfides. The [expanded-patch instructions](patches/DATASET.md) and [PSC utilities](../Compute/psc/README.md) retain their original settings.
 
-## Checks
+Focused implementation checks are documented beside the relevant module. The historical archive-transfer check is:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s Code/baseline -p test_*.py -v
-.\.venv\Scripts\python.exe -m unittest discover -s Code -p test_*.py -v
-.\.venv\Scripts\python.exe -m unittest discover -s Analysis -p test_*.py -v
-.\.venv\Scripts\python.exe -m unittest discover -s Compute/psc -p test_bundle.py -v
+python -m unittest discover -s Compute/psc -p test_bundle.py
 ```
-
-These validate parsing, output accounting, patch invariants, report integrity and archive retrieval without launching inference or Slurm jobs.

@@ -1,0 +1,41 @@
+{
+  "scope": "Exact supplemental source blobs only; no campaign outputs reconstructed",
+  "files": [
+    {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/run_rerun_campaigns.sh",
+      "git_blob_sha1": "7cd9648552acf7e7da509c6ff84de8c33166105c",
+      "sha256": "3a5ae7664be2932f8711fb8cf158b785282bd03890b437da6c28169bbd4ebace",
+      "bytes": 4813,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/run_rerun_campaigns.sh",
+      "path": "Analysis/experiment_registry/feature_audit/source_extras/run_rerun_campaigns.sh"
+    },
+    {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/test_channel_slice.py",
+      "git_blob_sha1": "73c87f4938bb2acd5fe7fa86f165b78449686a30",
+      "sha256": "21227e3307acd051e47999a1d23d68356b2384e76613c19b5e9daca0d9a95bba",
+      "bytes": 10601,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/test_channel_slice.py",
+      "path": "Analysis/experiment_registry/feature_audit/source_extras/test_channel_slice.py"
+    },
+    {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scoring/score_swaps_full.py",
+      "git_blob_sha1": "51723004be7f5a3bace0c9ebb21f27b38b9ccea9",
+      "sha256": "7db6e6d7ad1f1c4e72727eac0cb89001371715755295eca6c85383c144de0646",
+      "bytes": 12360,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scoring/score_swaps_full.py",
+      "path": "Analysis/experiment_registry/feature_audit/source_extras/score_swaps_full.py"
+    },
+    {
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "source_path": "Code/scorer/recover_provenance.py",
+      "git_blob_sha1": "a65a4a311e5b866ebe07ea84f1630ccf2629221f",
+      "sha256": "f338f66c502ba47d7415f2a14e3c38e0a2eab8093871ccae3f2636118706f9a5",
+      "bytes": 7914,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/recover_provenance.py",
+      "path": "Analysis/experiment_registry/feature_audit/source_extras/recover_provenance.py"
+    }
+  ]
+}

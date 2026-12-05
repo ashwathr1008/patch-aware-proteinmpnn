@@ -1,0 +1,247 @@
+{
+  "status": "exploratory_retrospective_not_canonical",
+  "statistic": "Mean across three seeds of median eligible-parent signed Spearman, minus frozen median eligible-parent signed Spearman",
+  "learned_model": "features173/swap/ranking/local_mean",
+  "seeds": [
+    137,
+    271,
+    409
+  ],
+  "test_pairs": 885,
+  "total_parents": 20,
+  "eligible_parents": 11,
+  "components": 8,
+  "per_seed_medians": {
+    "features173/swap/ranking/local_mean/seed-137": 0.6630769230769231,
+    "features173/swap/ranking/local_mean/seed-271": 0.6269230769230769,
+    "features173/swap/ranking/local_mean/seed-409": 0.6243741765480896,
+    "frozen": 0.5427565392354124
+  },
+  "learned_mean": 0.6381247255160298,
+  "frozen_median": 0.5427565392354124,
+  "difference": 0.09536818628061738,
+  "percentile_95": [
+    -0.2660580980201233,
+    0.22314125033428647
+  ],
+  "bootstrap_draws_requested": 10000,
+  "bootstrap_draws_valid": 10000,
+  "empty_eligible_draws": 0,
+  "empty_eligible_draw_handling": "Drop draws with no eligible parents, without replacing them; report count. None occurred and all eight components contain eligible parents.",
+  "rng": "Python random.Random",
+  "bootstrap_seed": 137,
+  "cluster_counts": [
+    {
+      "component": "family_531e9f6d70531255fb05",
+      "hssp_families": [
+        "1E0L"
+      ],
+      "all_parents": 12,
+      "eligible_parents": 3
+    },
+    {
+      "component": "family_624d7cff221f52ce4726",
+      "hssp_families": [
+        "2JVD"
+      ],
+      "all_parents": 1,
+      "eligible_parents": 1
+    },
+    {
+      "component": "family_6bc05238e839fdfe105b",
+      "hssp_families": [
+        "2MYX"
+      ],
+      "all_parents": 1,
+      "eligible_parents": 1
+    },
+    {
+      "component": "family_8449dbde4cf4664a0507",
+      "hssp_families": [
+        "2RU9"
+      ],
+      "all_parents": 1,
+      "eligible_parents": 1
+    },
+    {
+      "component": "family_9abeff592d20f28be29f",
+      "hssp_families": [
+        "1K1V"
+      ],
+      "all_parents": 1,
+      "eligible_parents": 1
+    },
+    {
+      "component": "family_c58dddc81088c322d672",
+      "hssp_families": [
+        "2LVN"
+      ],
+      "all_parents": 2,
+      "eligible_parents": 2
+    },
+    {
+      "component": "family_d4748ea1f40857b49c38",
+      "hssp_families": [
+        "2MKX"
+      ],
+      "all_parents": 1,
+      "eligible_parents": 1
+    },
+    {
+      "component": "family_ff8991bd372ab06fb2e1",
+      "hssp_families": [
+        "1LP1"
+      ],
+      "all_parents": 1,
+      "eligible_parents": 1
+    }
+  ],
+  "eligible_parent_ids": [
+    "1E0L.pdb",
+    "1K1V.pdb",
+    "1LP1.pdb",
+    "2JVD.pdb",
+    "2LVN.pdb",
+    "2MYX.pdb",
+    "2OP7.pdb",
+    "2RU9.pdb",
+    "2YSB.pdb",
+    "4G3O.pdb",
+    "7BPM.pdb"
+  ],
+  "exclusions": {
+    "features173/swap/ranking/local_mean/seed-137": {
+      "2YSF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2M8I.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "1I6C.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWB.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2KCF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "5AHT.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWA.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2N4R.pdb": [
+        "fewer_than_20_contrasts",
+        "constant_experimental_targets",
+        "constant_predictions"
+      ],
+      "2MW9.pdb": [
+        "fewer_than_20_contrasts"
+      ]
+    },
+    "features173/swap/ranking/local_mean/seed-271": {
+      "2YSF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2M8I.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "1I6C.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWB.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2KCF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "5AHT.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWA.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2N4R.pdb": [
+        "fewer_than_20_contrasts",
+        "constant_experimental_targets",
+        "constant_predictions"
+      ],
+      "2MW9.pdb": [
+        "fewer_than_20_contrasts"
+      ]
+    },
+    "features173/swap/ranking/local_mean/seed-409": {
+      "2YSF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2M8I.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "1I6C.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWB.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2KCF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "5AHT.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWA.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2N4R.pdb": [
+        "fewer_than_20_contrasts",
+        "constant_experimental_targets",
+        "constant_predictions"
+      ],
+      "2MW9.pdb": [
+        "fewer_than_20_contrasts"
+      ]
+    },
+    "frozen": {
+      "2YSF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2M8I.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "1I6C.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWB.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2KCF.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "5AHT.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2MWA.pdb": [
+        "fewer_than_20_contrasts"
+      ],
+      "2N4R.pdb": [
+        "fewer_than_20_contrasts",
+        "constant_experimental_targets",
+        "constant_predictions"
+      ],
+      "2MW9.pdb": [
+        "fewer_than_20_contrasts"
+      ]
+    }
+  },
+  "design": "Sample eight intact corrected components with replacement per draw. Preserve all nested parents and all three fitted seeds together. Repeat parents when their component repeats; recompute each seed's median and then the seed mean. Reuse frozen predictions in the paired comparison.",
+  "eligibility": "At least 20 contrasts and nonconstant signed target/prediction vectors. Identical eligible set across all compared fits; eligibility is fixed before resampling.",
+  "interpretation": "The estimated signed rank correlation is higher descriptively, but the paired interval includes zero. This is not an absolute-magnitude or calibration metric. The interval is conditional on the fitted seeds, pointwise and unadjusted, with only eight held-out components on a previously inspected test set.",
+  "sources": {
+    "Project-swap173-20261201\\Analysis\\swap173\\heldout_predictions.csv": "3d10731d1ffdf811c5e106ca74e9704fa015f184dc8fd4632ecfa0c1fe6fd249",
+    "Project-swap173-20261201\\Analysis\\swap173\\results_summary.json": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+    "Project-swap173-20261201\\Analysis\\local_heads\\local_metrics.py": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67"
+  },
+  "script_sha256": "0e5b22e847cca8ff39cb5cea591560d94fa59161191dd0535d2efbd8c9b83d91"
+}

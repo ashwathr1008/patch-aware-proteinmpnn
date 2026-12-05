@@ -1,0 +1,11 @@
+{
+  "model": "swap",
+  "seed": 409,
+  "epochs_run": 30,
+  "best_epoch": 1,
+  "best_validation_mae": 0.5281422623035722,
+  "tests_scored": false,
+  "original_prefix_unchanged": true,
+  "original_updates": 5697,
+  "total_updates": 18990
+}

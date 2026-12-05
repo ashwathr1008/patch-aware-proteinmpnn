@@ -1,55 +1,56 @@
-# Data and manifests
+# Data, cohorts, and provenance
 
-[`development_manifest.json`](development_manifest.json) records three small public inputs: 1UBQ chain A (76 residues), 1VII chain A (36 deposited residues, PDB numbering 41–76), and 1CRN chain A (46 residues). They were selected for pipeline development, without a held-out split or formal homology clustering. Crambin's three disulfides are not constrained during redesign. None supplies an experimental solubility/aggregation label.
+The final report's main stability experiment uses the **final MegaScale release, v2_230420**, recorded in [megascale_manifest.json](megascale_manifest.json), from Zenodo record **7992926**. It uses measured composition-preserving sequence pairs and supplied parent backbones. Those backbones were predicted with AlphaFold and are structural inputs to ProteinMPNN, not a new AlphaFold scoring experiment.
 
-After cloning, run `python Code/prepare_development_data.py --data-dir Data --fetch-only` from the repository root to fetch missing files and verify their hashes. Without `--fetch-only`, the script creates a new development manifest only when one does not already exist.
+## Main 149-feature study and 173-feature extension
 
-[`compatibility_manifest.json`](compatibility_manifest.json) freezes seven sources before patch scoring. Three additional diagnostic groups are Trp-cage 1L2Y, engrailed homeodomain 1ENH and spectrin SH3 1SHG. The predeclared heuristic similarity screen places 2CI2 with 1UBQ in a conservative development group; this is not a claim of established homology. All 21 pairwise screens, grouping rules, chain IDs, observed lengths, input hashes and caveats are recorded. The panel has six groups and no claim of exclusion from ProteinMPNN training.
+| Partition | Swap pairs | Parents | HSSP families | Components |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 26,408 | 98 | 46 | 45 |
+| Validation | 952 | 21 | 10 | 10 |
+| Test | 885 | 20 | 8 | 8 |
 
-[`compatibility_pairs/`](compatibility_pairs/) contains the small curated input to the expanded experiment: 85 pairs, 17 patches, seven staged backbones, composition/geometry checks, descriptor contacts and source mappings. Eight selected patches contain noncontiguous sequence positions. 1L2Y and 1ENH yielded one patch each under the frozen rules; others yielded three. Requested patch/pair shortfalls are preserved in `metadata/summary.json`. No raw large dataset or model weights are included.
+The main study reconciles the filtered `dG_ML` measurements, excludes conflicting replicates, and retains exact two-site exchanges that pass its uncertainty screen. Related parents remain together in corrected connected-component partitions. The size-matched mixed-training control uses 26,408 mutation comparisons, including 6,347 swaps, from the same training parents. The exploratory 173-feature extension uses the same swap partitions.
 
-Verify raw inputs with `python Code/prepare_compatibility_inputs.py --data-dir Data --fetch-only`; regenerate the pair dataset into a new directory using [the builder commands](../Code/patches/DATASET.md). `first_pair/` preserves the exact original demonstration as a separate one-pair scoring input.
+| Record | Purpose |
+| --- | --- |
+| [Main protocol](../Analysis/local_heads/protocol.json) | Cohort, features, objectives, selection, and evaluation rules |
+| [Cohort audit](../Analysis/local_heads/cohort_audit.json) | Reconciliation, source hashes, eligibility, and split checks |
+| [Published membership](../Analysis/local_heads/cohort_members.csv), [held-out pairs](../Analysis/local_heads/heldout_pairs.csv), [exclusions](../Analysis/local_heads/cohort_exclusions.csv) | Compact records of the evaluated cohort |
+| [Cohort publication manifest](../Analysis/local_heads/cohort_publication_manifest.json) | Hashes and provenance of the full preparation |
+| [Preparation and training instructions](../Code/scorer/README.md#matched-local-heads-with-ranking-and-regression) | How to rebuild the corrected inputs and run the heads |
+| [Final report evidence guide](../Documentation/Final_Report/README.md) | Mapping from reported results to supporting files |
 
-Track small manifests here: structure source/identifier, chain and residue mapping, homology/complex group, split, patch identifiers, preprocessing configuration, and input hashes. Split by source protein/complex and close homologues before deriving patches or variants.
+The full main training manifests are expected under `Data/processed/local_heads_20261128/`. That directory and the feature cache are not included in the ordinary published tree. Saved-prediction verification uses the compact analysis bundles. Retraining requires restoring or preparing the full inputs and checking their recorded hashes. Some older large datasets are represented by Git LFS pointers, which are not the underlying data until retrieved.
 
-Keep large downloaded and processed datasets in ignored `raw/`, `processed/`, or `cache/` subdirectories. Record how to obtain or regenerate them. A local software smoke-test input is not automatically part of the biological evaluation set.
+The acquisition manifest is a dated record. Its original “no training” status describes acquisition time, not the completed project. The [main results](../Analysis/local_heads/README.md) record the subsequent fits.
 
-## RCSB structure metadata (for the eSOL candidate filter)
+## Separate stability datasets
 
-Not committed; ~11 MB, fetched per run. The candidate PDB identifiers come from the eSOL
-audit's `esol_mapped.csv`; metadata is fetched from the RCSB GraphQL API in batches of 100:
+The [all-measured regression study](../Analysis/full_local_heads/README.md) evaluates 1,500 test swaps without the main uncertainty screen. The [family-CV and expanded mixed study](../Analysis/experiment_registry/kirti_latest_20261130/README.md) uses different preparation and feature conventions. These datasets are not substitutes for the main cohort.
 
-```
-POST https://data.rcsb.org/graphql
-query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id exptl{method}
-  rcsb_entry_info{resolution_combined}
-  polymer_entities{entity_poly{rcsb_sample_sequence_length}
-    rcsb_polymer_entity{pdbx_mutation}
-    rcsb_polymer_entity_container_identifiers{auth_asym_ids
-      reference_sequence_identifiers{database_accession database_name}}}}}
-```
+The older Figure 4 workflow used Zenodo record **7401275**, `Data_tables_for_figs.zip`, and `dG_for_double_mutants_Fig4.csv`. Its source and extraction commands remain documented in the [historical experiment audits](../Analysis/experiment_registry/fold_audit/README.md). The corresponding scripts are [extract_swap_contrasts.py](../Analysis/extract_swap_contrasts.py) and [test_site_pair_geometry.py](../Analysis/test_site_pair_geometry.py). This workflow does not reconstruct the final-release uncertainty-screened cohort above.
 
-2,103 unique entries cover the 185 candidates in the 20–150 residue cohort. RCSB data is
-released under CC0. See [the filter](../Analysis/filter_structures.py) and
-[its results](../Analysis/structure_filter/).
+The six older `vani_training*` directories are described in the [historical preparation inventory](../Planning/final_report.md) and [file index](../Planning/data_processed_inventory.csv). Their names, pair counts, and original splits should not be interpreted as the final report's partitions.
 
-## Mega-scale folding stability (Tsuboyama et al. 2023)
+## Historical generation and compatibility inputs
 
-Not committed. Zenodo record 10.5281/zenodo.7401275, CC-BY-4.0. Only two of its files are
-needed; the 1 GB processed table is not:
+- [development_manifest.json](development_manifest.json) records 1UBQ, 1VII, and 1CRN for pipeline development. They do not form a held-out biological benchmark. Crambin's disulfides were not constrained during redesign.
+- [compatibility_manifest.json](compatibility_manifest.json) records the original seven-source panel and its historical grouping heuristic.
+- [compatibility_pairs/](compatibility_pairs/) contains 85 pairs from 17 patches with fixed geometry, preserved composition, staged backbones, and mapping checks. [first_pair/](first_pair/) preserves the original single-pair demonstration.
+- The [later domain-bootstrap audit](../Analysis/experiment_registry/native_patch_audit/README.md) explains the historical six-group/seven-source discrepancy.
 
-```bash
-# Data_tables_for_figs.zip (69 MB) -> dG_for_double_mutants_Fig4.csv
-# AlphaFold_model_PDBs.zip   (14 MB) -> 862 structures named by PDB identifier
-curl -s https://zenodo.org/api/records/7401275 | python3 -c "import json,sys;[print(f['key'],f['links']['self']) for f in json.load(sys.stdin)['files']]"
-```
+Fetch missing pilot inputs and verify hashes from the repository root:
 
-Regenerate the derived tables with:
-
-```bash
-python Analysis/extract_swap_contrasts.py --variants <dG_for_double_mutants_Fig4.csv> --output Results/swaps
-python Analysis/test_site_pair_geometry.py --pairs <site pairs csv> --structures <AlphaFold_model_PDBs> --output Results/geom
+```powershell
+python Code/prepare_development_data.py --data-dir Data --fetch-only
+python Code/prepare_compatibility_inputs.py --data-dir Data --fetch-only
 ```
 
-`swap_contrasts.csv` is about 10 MB and stays outside Git; the summary and the geometry test
-results are committed.
+The [patch-builder guide](../Code/patches/DATASET.md) gives regeneration commands. These pairs have no measured folding-stability or aggregation labels.
+
+## Historical eSOL investigation
+
+The [eSOL plan](../Planning/eSOL_Dataset_Plan.md), [candidate audit](../Analysis/esol_cohort/), and [structure filter](../Analysis/structure_filter/) concern solubility data. They are separate from the folding-stability experiment. The filter used RCSB metadata for 2,103 entries covering 185 candidates of 20–150 residues. Its approximately 11 MB metadata download was not committed. See [filter_structures.py](../Analysis/filter_structures.py) for the query and filtering implementation.
+
+Keep raw downloads, caches, and local run outputs separate from curated evidence. Preserve source identifiers, measured labels, structure mappings, partition assignments, and hashes when rebuilding data.

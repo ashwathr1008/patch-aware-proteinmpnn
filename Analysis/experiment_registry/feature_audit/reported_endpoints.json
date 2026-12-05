@@ -1,0 +1,480 @@
+{
+  "status": "Exact aggregate fields copied from the pinned endpoint artifact; not independently recomputed from predictions",
+  "metric_warning": "family_bootstrap is a ranking-accuracy difference pooling pairs within each family, not a Spearman interval. a_median/b_median/sign_test concern per-domain Spearman. family_macro_accuracy separately averages within domain then family.",
+  "source": {
+    "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+    "source_path": "Analysis/three_heads_rerun/endpoints.json",
+    "git_blob_sha1": "f619d4c39024fa8a2892f74fdd8bd54f67fdb288",
+    "sha256": "68b4294d1cabc20d5843dbd98929a2d55494ebe143eb6a25cb81380d9c951554",
+    "bytes": 52006,
+    "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/three_heads_rerun/endpoints.json"
+  },
+  "arms": {
+    "a149": {
+      "what": "ablation: 149 channels (no sequence-conditioned block)",
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "heads": {
+        "whole_chain_mean": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6412466008654816,
+            "families": 84,
+            "flat_accuracy": 0.6417471035401989,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.3476931841837126,
+              "p25": 0.18498650357057436,
+              "p75": 0.5193556187048363,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        },
+        "local_mean": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6344244726783671,
+            "families": 84,
+            "flat_accuracy": 0.6327977384910579,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.3380188094123008,
+              "p25": 0.1600503155381204,
+              "p75": 0.5148281543164891,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        },
+        "local_attention": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6303988221214756,
+            "families": 84,
+            "flat_accuracy": 0.6236286672623146,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.334437504265342,
+              "p25": 0.1440785711295175,
+              "p75": 0.48020943086315954,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        }
+      }
+    },
+    "b173": {
+      "what": "primary: 173 channels, full data",
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "heads": {
+        "whole_chain_mean": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.7026873571397761,
+            "families": 84,
+            "flat_accuracy": 0.6949013519253585,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.4915485749261482,
+              "p25": 0.33457895381740876,
+              "p75": 0.6329793349963942,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        },
+        "local_mean": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6888092367196322,
+            "families": 84,
+            "flat_accuracy": 0.6821437464297746,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.4756131737119924,
+              "p25": 0.2842597979584281,
+              "p75": 0.6248847926267281,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        },
+        "local_attention": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6765285969444054,
+            "families": 84,
+            "flat_accuracy": 0.6747469717164911,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.4736392138846505,
+              "p25": 0.2611649680253994,
+              "p75": 0.6000007475294152,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        }
+      }
+    },
+    "c152": {
+      "what": "ablation: 149 + the three scalar summaries, no log-prob vector",
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "heads": {
+        "whole_chain_mean": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6994256893360281,
+            "families": 84,
+            "flat_accuracy": 0.6932315849603796,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5011643105028319,
+              "p25": 0.3235482522377267,
+              "p75": 0.6233009708737864,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        },
+        "local_mean": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6927200846498196,
+            "families": 84,
+            "flat_accuracy": 0.6824220409239378,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.4791955617198336,
+              "p25": 0.3258836508491261,
+              "p75": 0.6110574944824748,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        },
+        "local_attention": {
+          "contrasts": 68273,
+          "learned": {
+            "family_macro_accuracy": 0.6832218812640923,
+            "families": 84,
+            "flat_accuracy": 0.6811038038463229,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.4730793593339969,
+              "p25": 0.3108964680531883,
+              "p75": 0.6148083357022589,
+              "excluded": 9
+            }
+          },
+          "frozen": {
+            "family_macro_accuracy": 0.69733834212463,
+            "families": 84,
+            "flat_accuracy": 0.6936856443982248,
+            "per_domain_spearman": {
+              "domains": 199,
+              "median": 0.5010062994497679,
+              "p25": 0.3400885229210341,
+              "p75": 0.6220608606282676,
+              "excluded": 9
+            }
+          }
+        }
+      }
+    }
+  },
+  "feature_contrasts": [
+    {
+      "contrast": "summaries alone: c152 - a149 [whole_chain_mean]",
+      "domains": 199,
+      "a_median": 0.5011643105028319,
+      "b_median": 0.3476931841837126,
+      "sign_test": {
+        "n": 199,
+        "wins": 159,
+        "losses": 40,
+        "ties": 0,
+        "p_value": 5.425322301699288e-18
+      },
+      "family_bootstrap": {
+        "families": 84,
+        "observed_mean_difference": 0.05702131711348309,
+        "ci95": [
+          0.044079109270516406,
+          0.07015643592068511
+        ],
+        "draws": 10000,
+        "family_wins": 69,
+        "family_ties": 1,
+        "family_losses": 14
+      }
+    },
+    {
+      "contrast": "summaries alone: c152 - a149 [local_mean]",
+      "domains": 199,
+      "a_median": 0.4791955617198336,
+      "b_median": 0.3380188094123008,
+      "sign_test": {
+        "n": 199,
+        "wins": 162,
+        "losses": 37,
+        "ties": 0,
+        "p_value": 7.481752650893163e-20
+      },
+      "family_bootstrap": {
+        "families": 84,
+        "observed_mean_difference": 0.05943172707253736,
+        "ci95": [
+          0.045593060095725314,
+          0.07446107236336866
+        ],
+        "draws": 10000,
+        "family_wins": 68,
+        "family_ties": 3,
+        "family_losses": 13
+      }
+    },
+    {
+      "contrast": "summaries alone: c152 - a149 [local_attention]",
+      "domains": 199,
+      "a_median": 0.4730793593339969,
+      "b_median": 0.334437504265342,
+      "sign_test": {
+        "n": 199,
+        "wins": 161,
+        "losses": 38,
+        "ties": 0,
+        "p_value": 3.2205649123929165e-19
+      },
+      "family_bootstrap": {
+        "families": 84,
+        "observed_mean_difference": 0.054340315117825035,
+        "ci95": [
+          0.037685175434955136,
+          0.07030052187767036
+        ],
+        "draws": 10000,
+        "family_wins": 72,
+        "family_ties": 1,
+        "family_losses": 11
+      }
+    },
+    {
+      "contrast": "log-prob vector beyond summaries: b173 - c152 [whole_chain_mean]",
+      "domains": 199,
+      "a_median": 0.4915485749261482,
+      "b_median": 0.5011643105028319,
+      "sign_test": {
+        "n": 199,
+        "wins": 98,
+        "losses": 101,
+        "ties": 0,
+        "p_value": 0.8873030419814871
+      },
+      "family_bootstrap": {
+        "families": 84,
+        "observed_mean_difference": 0.0038526744213592014,
+        "ci95": [
+          -0.0037680771670212023,
+          0.011317769353708942
+        ],
+        "draws": 10000,
+        "family_wins": 40,
+        "family_ties": 8,
+        "family_losses": 36
+      }
+    },
+    {
+      "contrast": "log-prob vector beyond summaries: b173 - c152 [local_mean]",
+      "domains": 199,
+      "a_median": 0.4756131737119924,
+      "b_median": 0.4791955617198336,
+      "sign_test": {
+        "n": 199,
+        "wins": 92,
+        "losses": 107,
+        "ties": 0,
+        "p_value": 0.32099040312889326
+      },
+      "family_bootstrap": {
+        "families": 84,
+        "observed_mean_difference": -0.0035030071855206937,
+        "ci95": [
+          -0.014350019001836179,
+          0.006251937790788109
+        ],
+        "draws": 10000,
+        "family_wins": 39,
+        "family_ties": 4,
+        "family_losses": 41
+      }
+    },
+    {
+      "contrast": "log-prob vector beyond summaries: b173 - c152 [local_attention]",
+      "domains": 199,
+      "a_median": 0.4736392138846505,
+      "b_median": 0.4730793593339969,
+      "sign_test": {
+        "n": 199,
+        "wins": 82,
+        "losses": 117,
+        "ties": 0,
+        "p_value": 0.0157309902094514
+      },
+      "family_bootstrap": {
+        "families": 84,
+        "observed_mean_difference": -0.0057425536910223575,
+        "ci95": [
+          -0.017333504024838114,
+          0.0054967837275856895
+        ],
+        "draws": 10000,
+        "family_wins": 32,
+        "family_ties": 2,
+        "family_losses": 50
+      }
+    }
+  ],
+  "reported_verification": {
+    "fit_counts": {
+      "a149": {
+        "expected": 72,
+        "observed": 72,
+        "ok": true
+      },
+      "b173": {
+        "expected": 72,
+        "observed": 72,
+        "ok": true
+      },
+      "c152": {
+        "expected": 72,
+        "observed": 72,
+        "ok": true
+      }
+    },
+    "eight_folds": {
+      "a149": true,
+      "b173": true,
+      "c152": true
+    },
+    "three_seeds": {
+      "a149": true,
+      "b173": true,
+      "c152": true
+    },
+    "pooled_heads_same_parameter_count": {
+      "a149": true,
+      "b173": true,
+      "c152": true
+    },
+    "steps_per_epoch": {
+      "a149": "not recorded (pre-fix build)",
+      "b173": "not recorded (pre-fix build)",
+      "c152": [
+        400
+      ]
+    }
+  }
+}

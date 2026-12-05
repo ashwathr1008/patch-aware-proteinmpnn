@@ -1,0 +1,56 @@
+{
+  "epistatic": {
+    "file": "ThermoMPNN-D-ens1.ckpt",
+    "sha256": "b2c1a8f8cfd36c27fbda3758db2998aeec758f4d62acd5f8742860b73ed55804",
+    "member": 1,
+    "epoch_index": 30,
+    "global_step": 33728,
+    "lightning_version": "2.1.2",
+    "checkpoint_keys": [
+      "callbacks",
+      "epoch",
+      "global_step",
+      "loops",
+      "lr_schedulers",
+      "optimizer_states",
+      "pytorch-lightning_version",
+      "state_dict"
+    ],
+    "hyper_parameters_present": false,
+    "original_checkpoint_path": "checkpoints/AB.SE.RANGE3.2_epoch=30_val_ddG_spearman=0.77.ckpt",
+    "selection_metric": "val_ddG_spearman",
+    "saved_best_score": 0.7742235064506531,
+    "training_batches_current_epoch": 1088,
+    "validation_batches_current_epoch": 150,
+    "checkpoint_training_manifest": "not embedded",
+    "augmentation_draws_or_seed": "not embedded",
+    "checkpoint_specific_membership_status": "unverified"
+  },
+  "additive": {
+    "file": "ThermoMPNN-ens1.ckpt",
+    "sha256": "38248de157190e1f9efe4378239f8db9ec9d8155a2942bfa4aed2f2042dd2277",
+    "member": 1,
+    "epoch_index": 98,
+    "global_step": 72171,
+    "lightning_version": "2.1.2",
+    "checkpoint_keys": [
+      "callbacks",
+      "epoch",
+      "global_step",
+      "loops",
+      "lr_schedulers",
+      "optimizer_states",
+      "pytorch-lightning_version",
+      "state_dict"
+    ],
+    "hyper_parameters_present": false,
+    "original_checkpoint_path": "checkpoints/AB.FS.ADDITIVE1_epoch=98_val_ddG_spearman=0.79.ckpt",
+    "selection_metric": "val_ddG_spearman",
+    "saved_best_score": 0.7915450930595398,
+    "training_batches_current_epoch": 729,
+    "validation_batches_current_epoch": 107,
+    "checkpoint_training_manifest": "not embedded",
+    "augmentation_draws_or_seed": "not embedded",
+    "checkpoint_specific_membership_status": "unverified"
+  }
+}

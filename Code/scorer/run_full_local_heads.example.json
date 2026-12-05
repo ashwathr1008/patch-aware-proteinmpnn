@@ -1,0 +1,27 @@
+{
+  "datasets": {
+    "swap": "Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+    "mixed": "Data/processed/family_retrain_20261128/mixed/stability_pairs.json"
+  },
+  "reuse_root": "Results/family-retrain-repeat",
+  "output": "Results/full-local-heads-repeat",
+  "mpnn_dir": "Runs/vendor/ProteinMPNN",
+  "checkpoint": "Runs/vendor/ProteinMPNN/vanilla_model_weights/v_48_020.pt",
+  "cache_dir": "Data/cache/family_retrain_repeat",
+  "seeds": [137, 271, 409],
+  "order_seed": 137,
+  "orders": 8,
+  "maximum_epochs": 100,
+  "patience": 8,
+  "min_delta": 0.001,
+  "batch_size": 64,
+  "hidden_width": 64,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "attention_heads": 4,
+  "feature_batch_size": 128,
+  "threads": 8,
+  "device": "cuda",
+  "feature_memory_gib": 24,
+  "feature_store_device": "cpu"
+}

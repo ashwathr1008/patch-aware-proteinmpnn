@@ -1,0 +1,114 @@
+{
+  "audit_date": "2026-11-30",
+  "scope": "Exact source and aggregate artifacts; not reconstructed run outputs",
+  "files": [
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_path": "Analysis/three_heads_rerun/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "f619d4c39024fa8a2892f74fdd8bd54f67fdb288",
+      "sha256": "68b4294d1cabc20d5843dbd98929a2d55494ebe143eb6a25cb81380d9c951554",
+      "bytes": 52006,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/three_heads_rerun/endpoints.json"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/train_three_heads.py",
+      "source_path": "Code/scorer/train_three_heads.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "19705a0d90b4ac44f6f3da15e72981fb9ba35209",
+      "sha256": "a82622606ca6d56e73caaa05f426e9692557c36cb9c3625e596b297de1ca7fa5",
+      "bytes": 31617,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/train_three_heads.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/train_patch_head.py",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "bytes": 24855,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/train_patch_head.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/three_heads.py",
+      "source_path": "Code/scorer/three_heads.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "5ad9b3f459db50f27207af686c479d92dd10eebf",
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "bytes": 5519,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/three_heads.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/extract_patch_features.py",
+      "source_path": "Code/scorer/extract_patch_features.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "2d5fe6a59d9fe01c76c3dbd7aa10ca17e933d972",
+      "sha256": "8031da97d394ae9b256678a3ea7e170d6ba052bab05a59ba732336b8bdee9fa5",
+      "bytes": 19697,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/extract_patch_features.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/extract_fullchain_features.py",
+      "source_path": "Code/scorer/extract_fullchain_features.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "2d51a183594569bb9b69eb48806fb8c6a6bc888d",
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "bytes": 15909,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/extract_fullchain_features.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/extract_swap_contrasts.py",
+      "source_path": "Analysis/extract_swap_contrasts.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "1d023082c226bb0a6b04423dcab3a6dad2ce7053",
+      "sha256": "5271a33e4bb7e256ea6119dc0c34b0b25c7e0fc0d7307340593b9d3dab823f77",
+      "bytes": 13198,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/extract_swap_contrasts.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/publish.py",
+      "source_path": "Analysis/three_heads_rerun/publish.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "1805a11993090cba6c3a71f8389e4cac056972da",
+      "sha256": "1923e8314a66d02544a00d7cc458dae06f6e4e41e694d0211387e6ee68088caf",
+      "bytes": 12809,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/three_heads_rerun/publish.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/subgroup_endpoints.py",
+      "source_path": "Code/scorer/subgroup_endpoints.py",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "0b254354dd223d38c8a592d2894830d2d32302c9",
+      "sha256": "030204deda936f61ae17451dadcab38072fab247eaff94898e98529d5f8d0f0a",
+      "bytes": 9742,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Code/scorer/subgroup_endpoints.py"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/design.md",
+      "source_path": "Planning/Three_Heads_Clean_Rerun_Design.md",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "ab2ca78719f4eefc5460aff80d935e287e2aab88",
+      "sha256": "1f49f3f0d3bdd997d190518d27dbfb6f5d2778a924ca450fa46c8c9ce34a4611",
+      "bytes": 30518,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Planning/Three_Heads_Clean_Rerun_Design.md"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/plan.md",
+      "source_path": "Planning/Three_Heads_Clean_Rerun_Plan.md",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "e439685a289fa46f0d1ef942bd3d41973d7d08f9",
+      "sha256": "765dda0a211666d223080140249142d4fee668b300ff4d3c9e30829b595d880d",
+      "bytes": 20683,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Planning/Three_Heads_Clean_Rerun_Plan.md"
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/swap_contrasts_summary.json",
+      "source_path": "Analysis/stability_swaps/swap_contrasts_summary.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "git_blob_sha1": "0b833708760bcc9e7d6e41f3658965d7e4ce83a3",
+      "sha256": "729f65946d7c3a98cdfc912438da3919a438fe706ca46f3871f16d78bfcd7b42",
+      "bytes": 182943,
+      "url": "https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/93da2aa8f61e6e13d365896d643e68295024d356/Analysis/stability_swaps/swap_contrasts_summary.json"
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "primary_fits": 12,
+  "reused_fits": 6,
+  "new_fits": 6,
+  "seeds": [
+    137,
+    271,
+    409
+  ],
+  "source_run": "Results/full-local-heads-20261128",
+  "source_artifacts": [
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-137/complete.json",
+      "role": "completed_fit",
+      "sha256": "12cd192300b975f772ca0eb9302b00be0834b80309b498be4601f00125d3d8a7"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-137/head.pt",
+      "role": "completed_fit",
+      "sha256": "af7f65d87062fc9562d4f380b64f6a5942142f1a5c433746cf6c9515515dadc0"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-137/config.json",
+      "role": "completed_fit",
+      "sha256": "a7bcf0fec6130309c9c5d214762caf5b588210694a079b339756dd322ad94341"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-137/history.json",
+      "role": "completed_fit",
+      "sha256": "97b33b8d0c31de79712790f9f70a3014da2ca94d5e706047af7bca1bf96780fe"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-137/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "5c25724d4361ed41df5b1a37aece0e9b414745d67417646d3f5c234069b32426"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-271/complete.json",
+      "role": "completed_fit",
+      "sha256": "0bb816845a8c124a6ba1eae2024470ea8024d32c7209b35234547dbe65d308e0"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-271/head.pt",
+      "role": "completed_fit",
+      "sha256": "4b32a80c21a0f59fde72f15702abfa1694dcb16ca44bca0e8981ca85118ac04c"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-271/config.json",
+      "role": "completed_fit",
+      "sha256": "e8db94f3c15a39f211315bb41e9a9154ee1c179b287d0de28c57f4b74354dbac"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-271/history.json",
+      "role": "completed_fit",
+      "sha256": "f0637b7d4232dd724f46a00e11dfd56e6afa35405ff91fbf3b4d51736b2a46be"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-271/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "c7254243b799e085ccdb199452155bb3c862e2584101f9bc0e81e789fe9d5ccc"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-409/complete.json",
+      "role": "completed_fit",
+      "sha256": "8bbe15e4ca5e988cb1bf3b8c91b46bdc817440f82b214c02b28e6983abc4f922"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-409/head.pt",
+      "role": "completed_fit",
+      "sha256": "44f52eef20b52a4534b1e05a5f61b58a811778772b61dec90d8f33c4e070f848"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-409/config.json",
+      "role": "completed_fit",
+      "sha256": "a88e906d273d9c6959220ba55b47db43651f9f6b86813ecd475bd0851d94c0e9"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-409/history.json",
+      "role": "completed_fit",
+      "sha256": "5dab90e8ee1acd2412d8c07e753d74af0479d0c0dbebde8abf458022111ae525"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-409/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "91657d9d66251a0e48cc8fd6b64a717401fc955841d6d2f84a50558f29aad8cc"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-137/complete.json",
+      "role": "completed_fit",
+      "sha256": "00e95e90cfdcc76d93011bfe19ef71566d69d4db132ac8dbf27cf4abdf100ae9"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-137/head.pt",
+      "role": "completed_fit",
+      "sha256": "80dea4faf1a346dc43ddff0e1dbfa57c4798e62062c5780fbcc44791797e57d0"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-137/config.json",
+      "role": "completed_fit",
+      "sha256": "407d318106151c8ce0dedf7cbd4f7e6782d88348f277b7a70caf3cf5036b87f7"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-137/history.json",
+      "role": "completed_fit",
+      "sha256": "7e1e1ae0db67eaa845e7ac4140a60fdded1693e444c596c9461600f33f1adfd9"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-137/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "118586786ba958c611bfda58292944fdf8b4951704ea88b8d12f4464b4026422"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-271/complete.json",
+      "role": "completed_fit",
+      "sha256": "55cc09f6d91a6b58533002b1b909646488d8fcee28f8570d4528e428dec75ad6"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-271/head.pt",
+      "role": "completed_fit",
+      "sha256": "df917be37602e7f8bd5950d2644b893040a8cf79618b13bb61686046ef6b024a"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-271/config.json",
+      "role": "completed_fit",
+      "sha256": "bce7a9eb4900ed80378608e7b678f08ba759aedc6690f08af8d3341e3d586205"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-271/history.json",
+      "role": "completed_fit",
+      "sha256": "a81a59095c1afcd76cd25ea89e9bd6cb143923c7d774a1f3beb33f984ff19c88"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-271/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "6ea53f1d27e71fffa095896b9bf16c13090a0281954f8ff8500b9154bd3ace7d"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-409/complete.json",
+      "role": "completed_fit",
+      "sha256": "9886e6287915a440c2af96a12f02d35f07c8c67b9c8e27a0b00e34f50f485901"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-409/head.pt",
+      "role": "completed_fit",
+      "sha256": "057e4e9cf8b7587cab4f073e699a5e1b8d67fbe26f6dc53fcdea34b46ec08cba"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-409/config.json",
+      "role": "completed_fit",
+      "sha256": "6157b6617ca5b13d6d9069a2ab656aaee391651d2c4b3c15e4080430b4a2f07e"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-409/history.json",
+      "role": "completed_fit",
+      "sha256": "dfd9a8cda941a120ba246d83c84c985c6fbffe7e8e6a39d1c0a945d4c236720d"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-409/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "64f3cc8cdae7a659eb56780a3213f2f6a33ea45ae9fb704284550c784b534bd7"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-137/complete.json",
+      "role": "completed_fit",
+      "sha256": "2bcbe38c919ab43791a523e8369397ec00a5791423031bbfb986395306123cc4"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-137/head.pt",
+      "role": "completed_fit",
+      "sha256": "62a51049f14fd761d48fea8d01374eae4372b72c7f0d3d0f33a850f4df768cf2"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-137/config.json",
+      "role": "completed_fit",
+      "sha256": "dcffc77d6ebf8e46c02a4412f386902642a9e5c7ebc7928f7548604460b6bb2b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-137/history.json",
+      "role": "completed_fit",
+      "sha256": "d14dadcd57243f5472eee7351c8c1d89f896379391737cb05f4e609878968e3b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-137/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "dd7f24b424b7be4f89d490a355636b5b3958bb9af8f331b6afac44725b6f552d"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-271/complete.json",
+      "role": "completed_fit",
+      "sha256": "f459a59aa54703247a4996be18423d3fc9431455f799ae52a4545eee15ec8587"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-271/head.pt",
+      "role": "completed_fit",
+      "sha256": "37f23d71f66bf76b8017bcf6880f081adf4091e432f07b16eaf91275fed6ae04"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-271/config.json",
+      "role": "completed_fit",
+      "sha256": "8bf4a39528cdd336a48c2968d901d7b5a28ed71ec8c01f0102f2630d53440db5"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-271/history.json",
+      "role": "completed_fit",
+      "sha256": "a51a1aaa4353d9960769030bc74c15184bf22cbd68ec170dc2f7057db5db4d5a"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-271/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "64ac424ee8fb982e6037f6d8afb867aa892193e931783f1c4ba1d4fa1d646391"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-409/complete.json",
+      "role": "completed_fit",
+      "sha256": "39ab330134c1fd885f503134aa47b65ecf9fca4dae9921e00ad8a910b2f718e9"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-409/head.pt",
+      "role": "completed_fit",
+      "sha256": "3c6145a11ac2b171fa2302bcd732442f2006770c5d221fff884af3872b25a6b3"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-409/config.json",
+      "role": "completed_fit",
+      "sha256": "4d37fceb6a4a9c304d61a85c7228082051da0c1e7f06d1b332f70375c74a0f0e"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-409/history.json",
+      "role": "completed_fit",
+      "sha256": "dd36bdc47b2d66f562480550360096f33b7cbe24fb6ccafd4397b6073ffe205c"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-409/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "77f07b53e53da87c48cc4511c6736ffdf6bbf4dd6d18714572969dcae2956c29"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-137/complete.json",
+      "role": "completed_fit",
+      "sha256": "dd470e7907d4eaafd3ece7e5ea38e485a3c836ab25c93a018859770331b686be"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-137/head.pt",
+      "role": "completed_fit",
+      "sha256": "843104d3909d806f9ae68e68adf0e257889a9d0a8268e1447ee147dafa52859b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-137/config.json",
+      "role": "completed_fit",
+      "sha256": "1cd3c7dbe98c64e915649f3eb08b6ed3515bc2e4016c03903faf0227c384284b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-137/history.json",
+      "role": "completed_fit",
+      "sha256": "9f56625b2483277ade9358bd98100908e6a5eff11ccdaf64720e597c862f402b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-137/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "530d4a5d0eb5c1a1dcd987664853fad7bed9ff4f2c26a0b39c0a6f9b41d8dfb6"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-271/complete.json",
+      "role": "completed_fit",
+      "sha256": "cbdce8b448423a0629975e1c67dcc88ac4573f6877354fe4812631ee2c433d18"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-271/head.pt",
+      "role": "completed_fit",
+      "sha256": "3915d24f5467922a7da4095b73097b5ac2022d96fab05316118d14e7920097b7"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-271/config.json",
+      "role": "completed_fit",
+      "sha256": "d74de31d3da2f541fbe12ac4b29cf38223bd28259d59280d8822bdb1a8ebe493"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-271/history.json",
+      "role": "completed_fit",
+      "sha256": "cf43dfd65eb88456d115da93fedc32fe3a23d7f6e7ae4f99975737b086f0a926"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-271/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "23401c27da29bb9cb6a69df4c895a74cea7af8d1fa9a4d59cd84151868c65d3c"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-409/complete.json",
+      "role": "completed_fit",
+      "sha256": "f6a2e65d449ab936836789d5a116aad204dff3f57621554e8d97bc75a256c26d"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-409/head.pt",
+      "role": "completed_fit",
+      "sha256": "8cb41eb6ae390da5af45c9477ed099d375eb9483936f5b343e40ee9c0443381c"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-409/config.json",
+      "role": "completed_fit",
+      "sha256": "b7d2f681d9e526e150eee47c26b258f9047f372f417fe4aaff84da59e3c4b9ba"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-409/history.json",
+      "role": "completed_fit",
+      "sha256": "47735d6bc3097342ffe8546619e2af379ffdcfc5cc094db670b2b534b6eef731"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-409/validation_metrics.json",
+      "role": "completed_fit",
+      "sha256": "65c94ddbf8d47567b76b6914175313b0f4dfd1266e1ccc34690bd6ee4b7ad233"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/selection.json",
+      "role": "experiment_gate",
+      "sha256": "f88e6e41d1b360ab1242fb344e5109568d660d22b2a0e0c34ceae2645316bc7b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/test_results.json",
+      "role": "experiment_gate",
+      "sha256": "f9e29458b4c8bab9ff7e3c59663e495fbf3d108698b371e6e26776323e7d149d"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+      "role": "original_full_dataset",
+      "sha256": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Data/processed/family_retrain_20261128/mixed/stability_pairs.json",
+      "role": "original_full_dataset",
+      "sha256": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Results/family-retrain-20261128/mixed/seed-137/test_metrics.json",
+      "role": "unchanged_original_test",
+      "sha256": "7c6b06cda10297126150928214d3ae15cd303c6fcdf3d4678e416b718fbd306d"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-137/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "325d6111f172328426fddfceef96d063f58fdff48f1666181e48b5aa86a1b636"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Results/family-retrain-20261128/mixed/seed-271/test_metrics.json",
+      "role": "unchanged_original_test",
+      "sha256": "7f320109443f5b75f0bd1133fb4bbc8664ab96398abf7845959bf51b603cd5e2"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-271/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "523bd20f9d22d3144e8c92759e5e4f597dc3464cd2d2f94d533128de3346ef29"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Results/family-retrain-20261128/mixed/seed-409/test_metrics.json",
+      "role": "unchanged_original_test",
+      "sha256": "e19984f26ac94fc28f7bce91dfc5b44821f18449f85d888ebe2a8b6d6afd4231"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/mixed/regression/whole_chain_mean/seed-409/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "fa705bccf2918262a2e220e601311b8f41fd1c1ed570189a4ab857d40744f985"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-137/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "fb06b9cbb1adc5ee5bd0aefbdb04c186a820316ef4e14f35a4513067720c844f"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-271/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "842743d5de95490a0800ad1b29590e602aabd9e348f594650f8f6b47f88d289b"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_attention/seed-409/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "e73fd3a079f4374177137e747e590a41736485124ff9b8f9ce48a7fb92139cd7"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-137/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "0b271b9d85a11a8340073a3b83a7d4e65048b2ec6449c7381f9d0d2c729fb720"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-271/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "2070b5554d6f841b0fc9f74c44a34268a7a3ce2c801bcc919ba0b36627820fba"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/local_mean/seed-409/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "8d17061c5217fdc06837631381d72b616386a9174c9ffbdb21936f4c5f96ffb6"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Results/family-retrain-20261128/swap/seed-137/test_metrics.json",
+      "role": "unchanged_original_test",
+      "sha256": "9b87f7b6b9d8becd0e9f6b2dcefe66607d28c7d583ba6e7fb23b70a4fbcde8b9"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-137/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "a4055769e3f0808c22ea11fc50d7772516ac77ebc8e14a67714664822f2b4eb4"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Results/family-retrain-20261128/swap/seed-271/test_metrics.json",
+      "role": "unchanged_original_test",
+      "sha256": "e5821ed30996acaa311b6df5684950586029687248e7a832190c3adcf1787f67"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-271/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "030dc0c973046470e31baf3164fda290db0d110ce2951054a33ea2b34923430f"
+    },
+    {
+      "path": "../Project-family-retrain-20261128/Results/family-retrain-20261128/swap/seed-409/test_metrics.json",
+      "role": "unchanged_original_test",
+      "sha256": "87173893217230ef56a8cb57f056ef42d8096998816dc301d3abcde76c17c2ad"
+    },
+    {
+      "path": "Results/full-local-heads-20261128/swap/regression/whole_chain_mean/seed-409/test_metrics.json",
+      "role": "full_test_predictions",
+      "sha256": "675163860863e8eff7340ee37108b91a5cdb7cbfb61e26791d5d64a7c6835154"
+    }
+  ],
+  "dataset_sha256": {
+    "swap": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+    "mixed": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5"
+  },
+  "source_code_sha256": {
+    "train_full_local_heads.py": "44a7c9acf80eb5d74aac26a020a86f379b228ca2b269f5f38e56407a223563b6",
+    "train_local_heads.py": "f92505f6982717d5f956beab29719472515763fbaa01c9b49bba5fbfe9598101",
+    "local_heads.py": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+    "train_family_heads.py": "a8b2165d000146bf041339eeee4b89e97f0de7cd6f95c1468c644c8ec35648b1",
+    "cache.py": "9ef45fc9f468efc11007ce7f97f403841d8aa1ee515d432287f55b77135c752e",
+    "data.py": "9f2c33e9aa95130314c184a628acc53dfb156438d36f8597362d783714dfb0a8",
+    "predictor.py": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+    "train.py": "8b2274984e83bf3243faf6d8e110f67fcada7efe24895e3406cc2ab09975134e"
+  },
+  "source_protocol_sha256": "f663476f288f5ae71fe8f23e875a747a4ae3d4a52f1fefe37d4fbffe72139a9d",
+  "original_bundle_sha256": {
+    "publication_manifest.json": "932ba527724158c8192fbba848bca3a736e600a236ed0a2932a4a9387bde3952",
+    "test_pairs.csv": "e21e139a080a83d25774b9391f91e63fc49e2dd0aa224addd38604f46466957b",
+    "test_predictions.csv": "0894f52738f84817fae0927273116492ade45629089a813ae1afa94fc4601b7c",
+    "summary.json": "9bb467faeb2f62aaade329dac9cf4bebe156eff6bb1e694bbeb758a0cd3bccd0"
+  },
+  "original_verification": {
+    "status": "published_results_verified",
+    "test_pairs": 1500,
+    "prediction_rows": 9000,
+    "models": [
+      "swap",
+      "mixed"
+    ],
+    "seeds": [
+      137,
+      271,
+      409
+    ],
+    "fits": 6,
+    "history_rows": 54,
+    "parents": 21,
+    "corrected_components": 8,
+    "mae_mean": {
+      "swap": 0.5485621076601734,
+      "mixed": 0.6094752414540424
+    },
+    "paired_mae_difference": -0.06091313379386895,
+    "bootstrap_interval": [
+      -0.09718656023103571,
+      -0.025261285950749265
+    ],
+    "requirements": "Python standard library and published files only; no Torch, checkpoints, Results, or full datasets."
+  },
+  "cohort": "original_all_measured_corrected_splits_no_uncertainty_filter",
+  "exports": {
+    "test_pairs.csv": "3ce68d6c33fc9fc500071cadd27f0922ccf3280c6671eb01b2c68b829c220de7",
+    "test_predictions.csv": "15bfdfaa9096eb4af35cb5db663eb2104fa7dc460994d043a666761e7de5ec68",
+    "training_history.csv": "fd109039b08024c3d927c09c41e76f1d21c38ec18b34111f9fc1d299c6b910c7",
+    "checkpoint_registry.json": "c708f8ac268a3ab2417c76acfa638507994791f18b79fd07051e34540d712cf1",
+    "validation_selection.json": "e65dcec062c0c952cb52b0adab02e8dc3063565a1282fd5984096e7f79f972ec"
+  },
+  "analysis_code_sha256": {
+    "full_evaluate.py": "e43567f8f0347a115a06f648461ad8dddd4ed8c954475c730c7bca9284dc5a39",
+    "publish_full_results.py": "c6b71c9e7ea67a917b346c81411a5bcbb78a785e4daf19046f369ba785e2741a",
+    "verify_full_published.py": "6dd252dbc5c7d8c25a4b3f7ff5aede23b2ef829fc5d33cc06fe37220533da678"
+  },
+  "shared_metric_source_sha256": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67"
+}

@@ -1,0 +1,5 @@
+stage,model,mae_mean,mae_sd,training_pairs,training_swaps,seeds,seed_count,test_pairs,test_parents,reported_test_groups,grouping,cohort,validation_endpoint
+original_vani_10k,swap,0.5367732513192958,,7000,7000,137,1,1500,23,19,inherited_similarity_groups,Original common 1500 all-measured swaps; known cross-partition HSSP relationships.,swap MAE
+corrected_all_measured,swap,0.5485621076601734,0.003083869383218238,40492,40492,137;271;409,3,1500,21,8,corrected_union_components,Corrected common 1500 all-measured swaps; 140-parent eligible cohort.,shared swap MAE
+original_vani_10k,mixed,0.574501458408574,,7000,737,137,1,1500,23,19,inherited_similarity_groups,Original common 1500 all-measured swaps; known cross-partition HSSP relationships.,overall mixed MAE
+corrected_all_measured,mixed,0.6094752414540424,0.013029024664825278,40492,7238,137;271;409,3,1500,21,8,corrected_union_components,Corrected common 1500 all-measured swaps; 140-parent eligible cohort.,shared swap MAE

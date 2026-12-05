@@ -1,0 +1,174 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4090 Laptop GPU, 621.01, 16376 MiB",
+  "feature_preparation": {
+    "sequence_order_features": 546856,
+    "parents": 119,
+    "raw_gib": 18.42409372329712,
+    "orders": 8,
+    "test_excluded": true,
+    "hits": 475592,
+    "misses": 71264,
+    "extractor_calls": 2712,
+    "completed_parents": 119,
+    "status": "complete"
+  },
+  "training_status": "complete",
+  "primary_fits": 24,
+  "validation_control_fits": 1,
+  "source_commit": "e773b44cb0095291eb192092d01d94bb90b4c8f9",
+  "recorded_epochs": 403,
+  "recorded_training_and_validation_seconds": 2369.4259999999886,
+  "runtime_scope": "Sum of recorded epoch durations, including per-epoch validation; excludes process startup, initial data audit, feature precache, final test scoring and publication.",
+  "fits": [
+    {
+      "run_id": "control/ranking/whole_chain_mean/seed-137",
+      "epochs": 16,
+      "selected_epoch": 6,
+      "recorded_seconds": 40.8579999999929
+    },
+    {
+      "run_id": "mixed/ranking/whole_chain_mean/seed-137",
+      "epochs": 18,
+      "selected_epoch": 8,
+      "recorded_seconds": 149.0609999999906
+    },
+    {
+      "run_id": "mixed/ranking/whole_chain_mean/seed-271",
+      "epochs": 36,
+      "selected_epoch": 26,
+      "recorded_seconds": 93.45199999998658
+    },
+    {
+      "run_id": "mixed/ranking/whole_chain_mean/seed-409",
+      "epochs": 21,
+      "selected_epoch": 11,
+      "recorded_seconds": 54.20200000000841
+    },
+    {
+      "run_id": "mixed/regression/whole_chain_mean/seed-137",
+      "epochs": 12,
+      "selected_epoch": 4,
+      "recorded_seconds": 216.4979999999996
+    },
+    {
+      "run_id": "mixed/regression/whole_chain_mean/seed-271",
+      "epochs": 10,
+      "selected_epoch": 2,
+      "recorded_seconds": 91.97100000000864
+    },
+    {
+      "run_id": "mixed/regression/whole_chain_mean/seed-409",
+      "epochs": 10,
+      "selected_epoch": 2,
+      "recorded_seconds": 90.20200000000477
+    },
+    {
+      "run_id": "swap/ranking/local_attention/seed-137",
+      "epochs": 30,
+      "selected_epoch": 20,
+      "recorded_seconds": 133.62099999999555
+    },
+    {
+      "run_id": "swap/ranking/local_attention/seed-271",
+      "epochs": 21,
+      "selected_epoch": 11,
+      "recorded_seconds": 95.21899999999368
+    },
+    {
+      "run_id": "swap/ranking/local_attention/seed-409",
+      "epochs": 24,
+      "selected_epoch": 14,
+      "recorded_seconds": 111.8599999999933
+    },
+    {
+      "run_id": "swap/ranking/local_mean/seed-137",
+      "epochs": 15,
+      "selected_epoch": 5,
+      "recorded_seconds": 54.984000000004016
+    },
+    {
+      "run_id": "swap/ranking/local_mean/seed-271",
+      "epochs": 11,
+      "selected_epoch": 1,
+      "recorded_seconds": 41.000000000007276
+    },
+    {
+      "run_id": "swap/ranking/local_mean/seed-409",
+      "epochs": 14,
+      "selected_epoch": 4,
+      "recorded_seconds": 51.809000000001106
+    },
+    {
+      "run_id": "swap/ranking/whole_chain_mean/seed-137",
+      "epochs": 11,
+      "selected_epoch": 1,
+      "recorded_seconds": 27.07600000000457
+    },
+    {
+      "run_id": "swap/ranking/whole_chain_mean/seed-271",
+      "epochs": 18,
+      "selected_epoch": 8,
+      "recorded_seconds": 41.81400000000576
+    },
+    {
+      "run_id": "swap/ranking/whole_chain_mean/seed-409",
+      "epochs": 27,
+      "selected_epoch": 17,
+      "recorded_seconds": 65.54699999999139
+    },
+    {
+      "run_id": "swap/regression/local_attention/seed-137",
+      "epochs": 23,
+      "selected_epoch": 15,
+      "recorded_seconds": 159.0180000000073
+    },
+    {
+      "run_id": "swap/regression/local_attention/seed-271",
+      "epochs": 13,
+      "selected_epoch": 5,
+      "recorded_seconds": 57.108999999989464
+    },
+    {
+      "run_id": "swap/regression/local_attention/seed-409",
+      "epochs": 9,
+      "selected_epoch": 1,
+      "recorded_seconds": 38.68899999999849
+    },
+    {
+      "run_id": "swap/regression/local_mean/seed-137",
+      "epochs": 10,
+      "selected_epoch": 2,
+      "recorded_seconds": 97.37399999999252
+    },
+    {
+      "run_id": "swap/regression/local_mean/seed-271",
+      "epochs": 11,
+      "selected_epoch": 3,
+      "recorded_seconds": 38.626000000000204
+    },
+    {
+      "run_id": "swap/regression/local_mean/seed-409",
+      "epochs": 13,
+      "selected_epoch": 7,
+      "recorded_seconds": 70.4680000000044
+    },
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-137",
+      "epochs": 10,
+      "selected_epoch": 2,
+      "recorded_seconds": 226.12600000000384
+    },
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-271",
+      "epochs": 10,
+      "selected_epoch": 2,
+      "recorded_seconds": 199.59099999999307
+    },
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-409",
+      "epochs": 10,
+      "selected_epoch": 2,
+      "recorded_seconds": 123.25100000001112
+    }
+  ]
+}

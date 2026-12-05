@@ -1,8 +1,13 @@
 # Downloaded inputs, model weights, runs, and machine-specific output
 /Runs/
-/Results/
-/Data/raw/
-/Data/processed/
+/Results/family-retrain-20261128/
+/Results/family-retrain-repeat/
+/Results/local-heads-20261128/
+/Results/local-heads-repeat/
+/Results/full-local-heads-20261128/
+/Results/full-local-heads-repeat/
+/Results/family-duration-20261129/
+
 /Data/cache/
 /Papers/*.pdf
 *.pt
@@ -14,6 +19,9 @@
 *.zip
 *.partial
 
+
+#external validators
+/ThermoMPNN-D/
 # Local environments, credentials, editor settings, and caches
 .venv/
 venv/
@@ -48,3 +56,7 @@ Thumbs.db
 *.toc
 /Documentation/CMU_LTI_Paper_Template__2025_10_8_/CMU_LTI_Paper_Template__2025_10_8_.pdf
 /Documentation/CMU_LTI_Paper_Template__2025_10_8_/main.pdf
+
+/Data/raw/
+/Data/processed/
+/Data/cache/

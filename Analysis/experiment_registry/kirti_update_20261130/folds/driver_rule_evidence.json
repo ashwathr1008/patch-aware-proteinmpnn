@@ -1,0 +1,65 @@
+{
+  "scope": "Read-only Git source extraction; does not attest execution of these drivers",
+  "drivers": [
+    {
+      "driver_commit": "23a71868b605313a5690b84069a684581f149b77",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "source_file_sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "functions": [
+        {
+          "name": "partition",
+          "line": 339,
+          "source": "def partition(rows, folds, fold_index, seed):\n    \"\"\"Whole-cluster folds, so no family is split across train, validation and test.\"\"\"\n    families = sorted(set(r[\"family\"] for r in rows))\n    rng = random.Random(seed)\n    shuffled = list(families)\n    rng.shuffle(shuffled)\n    buckets = [shuffled[i::folds] for i in range(folds)]\n    test = set(buckets[fold_index])\n    val = set(buckets[(fold_index + 1) % folds])\n    return ([r for r in rows if r[\"family\"] not in test and r[\"family\"] not in val],\n            [r for r in rows if r[\"family\"] in val],\n            [r for r in rows if r[\"family\"] in test])",
+          "ast_sha256": "591b3287fdb4442b7a0ecc40a161f4e3931d6c12b599c0921d9eb99a3137ccc4"
+        },
+        {
+          "name": "subsample_within_family",
+          "line": 288,
+          "source": "def subsample_within_family(rows, fraction, seed):\n    \"\"\"Keep `fraction` of each family's contrasts, so coverage survives the draw.\n\n    A uniform draw over all training rows would empty the smallest families at 25%,\n    and then the learning curve would be measuring family coverage rather than\n    training size. Drawing within each family keeps every family present at every\n    fraction, so size is the only thing that changes.\n\n    Each family's draw is seeded on (seed, fraction, family), not on call order, so\n    one family's sample does not shift when a neighbouring family is added or\n    removed. At `fraction == 1.0` this is exactly the identity, including row order:\n    the 100% point of the curve comes from an already-finished campaign, so anything\n    else would make the curve's own endpoint incomparable.\n    \"\"\"\n    if not rows:\n        raise ValueError(\"Cannot subsample an empty split\")\n    if not 0.0 < fraction <= 1.0:\n        raise ValueError(\"train fraction must be in (0, 1], got %r\" % (fraction,))\n    if fraction == 1.0:\n        return list(rows)\n\n    grouped = defaultdict(list)\n    for row in rows:\n        grouped[row[\"family\"]].append(row)\n    keep = set()\n    for family in sorted(grouped):\n        members = grouped[family]\n        # At least one, so no family can vanish however small the fraction is.\n        count = max(1, round(len(members) * fraction))\n        rng = random.Random(\"subsample|%s|%s|%s\" % (seed, fraction, family))\n        for row in rng.sample(members, count):\n            keep.add(row[\"contrast_id\"])\n    kept = [row for row in rows if row[\"contrast_id\"] in keep]\n    if not kept:\n        raise ValueError(\"Subsample at fraction %r left no training rows\" % (fraction,))\n    return kept",
+          "ast_sha256": "6095fcd7b88aeb6211b88f10455faa39789346657ff5ded11b5d297542442e2a"
+        }
+      ]
+    },
+    {
+      "driver_commit": "d132e4bad2924e45373155e487a44c6cbb430696",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "source_file_sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "functions": [
+        {
+          "name": "partition",
+          "line": 339,
+          "source": "def partition(rows, folds, fold_index, seed):\n    \"\"\"Whole-cluster folds, so no family is split across train, validation and test.\"\"\"\n    families = sorted(set(r[\"family\"] for r in rows))\n    rng = random.Random(seed)\n    shuffled = list(families)\n    rng.shuffle(shuffled)\n    buckets = [shuffled[i::folds] for i in range(folds)]\n    test = set(buckets[fold_index])\n    val = set(buckets[(fold_index + 1) % folds])\n    return ([r for r in rows if r[\"family\"] not in test and r[\"family\"] not in val],\n            [r for r in rows if r[\"family\"] in val],\n            [r for r in rows if r[\"family\"] in test])",
+          "ast_sha256": "591b3287fdb4442b7a0ecc40a161f4e3931d6c12b599c0921d9eb99a3137ccc4"
+        },
+        {
+          "name": "subsample_within_family",
+          "line": 288,
+          "source": "def subsample_within_family(rows, fraction, seed):\n    \"\"\"Keep `fraction` of each family's contrasts, so coverage survives the draw.\n\n    A uniform draw over all training rows would empty the smallest families at 25%,\n    and then the learning curve would be measuring family coverage rather than\n    training size. Drawing within each family keeps every family present at every\n    fraction, so size is the only thing that changes.\n\n    Each family's draw is seeded on (seed, fraction, family), not on call order, so\n    one family's sample does not shift when a neighbouring family is added or\n    removed. At `fraction == 1.0` this is exactly the identity, including row order:\n    the 100% point of the curve comes from an already-finished campaign, so anything\n    else would make the curve's own endpoint incomparable.\n    \"\"\"\n    if not rows:\n        raise ValueError(\"Cannot subsample an empty split\")\n    if not 0.0 < fraction <= 1.0:\n        raise ValueError(\"train fraction must be in (0, 1], got %r\" % (fraction,))\n    if fraction == 1.0:\n        return list(rows)\n\n    grouped = defaultdict(list)\n    for row in rows:\n        grouped[row[\"family\"]].append(row)\n    keep = set()\n    for family in sorted(grouped):\n        members = grouped[family]\n        # At least one, so no family can vanish however small the fraction is.\n        count = max(1, round(len(members) * fraction))\n        rng = random.Random(\"subsample|%s|%s|%s\" % (seed, fraction, family))\n        for row in rng.sample(members, count):\n            keep.add(row[\"contrast_id\"])\n    kept = [row for row in rows if row[\"contrast_id\"] in keep]\n    if not kept:\n        raise ValueError(\"Subsample at fraction %r left no training rows\" % (fraction,))\n    return kept",
+          "ast_sha256": "6095fcd7b88aeb6211b88f10455faa39789346657ff5ded11b5d297542442e2a"
+        }
+      ]
+    },
+    {
+      "driver_commit": "62895dcec5bcd62b6fbad52a0c03c8929c65322c",
+      "source_path": "Code/scorer/train_patch_head.py",
+      "source_file_sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "git_blob_sha1": "122629929a8edd4774f05b8992fbeda17c1f7bcc",
+      "functions": [
+        {
+          "name": "partition",
+          "line": 339,
+          "source": "def partition(rows, folds, fold_index, seed):\n    \"\"\"Whole-cluster folds, so no family is split across train, validation and test.\"\"\"\n    families = sorted(set(r[\"family\"] for r in rows))\n    rng = random.Random(seed)\n    shuffled = list(families)\n    rng.shuffle(shuffled)\n    buckets = [shuffled[i::folds] for i in range(folds)]\n    test = set(buckets[fold_index])\n    val = set(buckets[(fold_index + 1) % folds])\n    return ([r for r in rows if r[\"family\"] not in test and r[\"family\"] not in val],\n            [r for r in rows if r[\"family\"] in val],\n            [r for r in rows if r[\"family\"] in test])",
+          "ast_sha256": "591b3287fdb4442b7a0ecc40a161f4e3931d6c12b599c0921d9eb99a3137ccc4"
+        },
+        {
+          "name": "subsample_within_family",
+          "line": 288,
+          "source": "def subsample_within_family(rows, fraction, seed):\n    \"\"\"Keep `fraction` of each family's contrasts, so coverage survives the draw.\n\n    A uniform draw over all training rows would empty the smallest families at 25%,\n    and then the learning curve would be measuring family coverage rather than\n    training size. Drawing within each family keeps every family present at every\n    fraction, so size is the only thing that changes.\n\n    Each family's draw is seeded on (seed, fraction, family), not on call order, so\n    one family's sample does not shift when a neighbouring family is added or\n    removed. At `fraction == 1.0` this is exactly the identity, including row order:\n    the 100% point of the curve comes from an already-finished campaign, so anything\n    else would make the curve's own endpoint incomparable.\n    \"\"\"\n    if not rows:\n        raise ValueError(\"Cannot subsample an empty split\")\n    if not 0.0 < fraction <= 1.0:\n        raise ValueError(\"train fraction must be in (0, 1], got %r\" % (fraction,))\n    if fraction == 1.0:\n        return list(rows)\n\n    grouped = defaultdict(list)\n    for row in rows:\n        grouped[row[\"family\"]].append(row)\n    keep = set()\n    for family in sorted(grouped):\n        members = grouped[family]\n        # At least one, so no family can vanish however small the fraction is.\n        count = max(1, round(len(members) * fraction))\n        rng = random.Random(\"subsample|%s|%s|%s\" % (seed, fraction, family))\n        for row in rng.sample(members, count):\n            keep.add(row[\"contrast_id\"])\n    kept = [row for row in rows if row[\"contrast_id\"] in keep]\n    if not kept:\n        raise ValueError(\"Subsample at fraction %r left no training rows\" % (fraction,))\n    return kept",
+          "ast_sha256": "6095fcd7b88aeb6211b88f10455faa39789346657ff5ded11b5d297542442e2a"
+        }
+      ]
+    }
+  ]
+}

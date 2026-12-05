@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "title": "Predicting Stability Effects of Residue Arrangement with ProteinMPNN",
+  "report_pages": 15,
+  "evidence_snapshot_commit": "1ee46abf130c03ba5278aea6da155162c168a45c",
+  "preserved_main_commit": "b1cd035bd078633593496ff7ff0600de76703466",
+  "artifacts": [
+    {
+      "path": "Documentation/Final_Report/Final_Report.pdf",
+      "sha256": "30ed15e91ecc8d407dff394e5631c83439690baa3497d7e8e73173974e4d6698",
+      "bytes": 165267
+    },
+    {
+      "path": "Documentation/Final_Report/Final_Report_LaTeX.zip",
+      "sha256": "47e23708f57bb57fdf5c710a039718c6dc10b5c3fd80bae8afa248bf8115953b",
+      "bytes": 189699
+    }
+  ],
+  "main_study": {
+    "directory": "Analysis/local_heads",
+    "feature_width": 149,
+    "fitted_models": 24,
+    "seeds": [
+      137,
+      271,
+      409
+    ],
+    "training_swaps": 26408,
+    "validation_swaps": 952,
+    "test_swaps": 885,
+    "test_parents": 20,
+    "test_hssp_families": 8,
+    "test_components": 8,
+    "primary_ranking_selection": "validation-selected swap local_attention",
+    "regression_selection": "validation-selected swap whole_chain_mean",
+    "target": "G(A)-G(B), positive favors A and is destabilizing for A-to-B",
+    "units": "kcal/mol for measured target and regression outputs only",
+    "seed_aggregation": "mean of seed-specific metrics, not prediction ensemble",
+    "accuracy_aggregation": "pairs within parent, parents within HSSP family, equal family average"
+  },
+  "feature_ablation": {
+    "directory": "Analysis/swap173",
+    "feature_width": 173,
+    "fitted_models": 12,
+    "role": "retrospective exploratory comparison"
+  },
+  "additional_audit": "Analysis/final_report_audit/manifest.json",
+  "items": [
+    {
+      "label": "tab:cohort",
+      "display": "Table 1",
+      "description": "Screened cohort",
+      "sources": [
+        "Analysis/local_heads/cohort_audit.json",
+        "Analysis/local_heads/cohort_members.csv",
+        "Analysis/local_heads/heldout_pairs.csv",
+        "Analysis/local_heads/protocol.json"
+      ]
+    },
+    {
+      "label": "fig:workflow",
+      "display": "Figure 1",
+      "description": "149-feature architecture",
+      "sources": [
+        "Code/scorer/predictor.py",
+        "Code/scorer/local_heads.py",
+        "Analysis/local_heads/protocol.json"
+      ]
+    },
+    {
+      "label": "tab:results",
+      "display": "Table 2",
+      "description": "Main 149-feature results",
+      "sources": [
+        "Analysis/local_heads/metrics_summary.csv",
+        "Analysis/local_heads/results_summary.json",
+        "Analysis/local_heads/validation_selection.json"
+      ]
+    },
+    {
+      "label": "fig:family",
+      "display": "Figure 2",
+      "description": "Local-attention ranking versus frozen by family",
+      "sources": [
+        "Analysis/local_heads/per_family.csv",
+        "Analysis/local_heads/contrasts.csv",
+        "Analysis/local_heads/results_summary.json"
+      ]
+    },
+    {
+      "label": "tab:feature_ablation",
+      "display": "Table 3",
+      "description": "149-versus-173 feature comparison",
+      "sources": [
+        "Analysis/swap173/metrics_summary.csv",
+        "Analysis/swap173/contrasts.csv",
+        "Analysis/swap173/protocol.json"
+      ]
+    },
+    {
+      "label": "tab:variation",
+      "display": "Table 4",
+      "description": "Main seed variation and RMSE",
+      "sources": [
+        "Analysis/local_heads/metrics_summary.csv"
+      ]
+    },
+    {
+      "label": "tab:zero",
+      "display": "Table 5",
+      "description": "149-feature regression versus zero",
+      "sources": [
+        "Analysis/final_report_audit/regression_vs_zero.csv"
+      ]
+    },
+    {
+      "label": "tab:allheads",
+      "display": "Table 6",
+      "description": "Every matched head versus frozen",
+      "sources": [
+        "Analysis/final_report_audit/all_heads_vs_frozen.csv"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "path": "Analysis/final_report_audit/all_heads_vs_frozen.csv",
+      "sha256": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+      "bytes": 4894
+    },
+    {
+      "path": "Analysis/final_report_audit/regression_vs_zero.csv",
+      "sha256": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+      "bytes": 1151
+    },
+    {
+      "path": "Analysis/local_heads/cohort_audit.json",
+      "sha256": "1cfc1cbc30d95fe4b158f9dc8670f4ae4c099c4c3390cf4ab3909b946e0800f8",
+      "bytes": 4564
+    },
+    {
+      "path": "Analysis/local_heads/cohort_members.csv",
+      "sha256": "81a57094d262061276cff7bda125e73dc374cc163ad2d951dfcb240187fbe5a3",
+      "bytes": 14135435
+    },
+    {
+      "path": "Analysis/local_heads/contrasts.csv",
+      "sha256": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+      "bytes": 2948
+    },
+    {
+      "path": "Analysis/local_heads/heldout_pairs.csv",
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+      "bytes": 588004
+    },
+    {
+      "path": "Analysis/local_heads/metrics_summary.csv",
+      "sha256": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+      "bytes": 2005
+    },
+    {
+      "path": "Analysis/local_heads/per_family.csv",
+      "sha256": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+      "bytes": 50356
+    },
+    {
+      "path": "Analysis/local_heads/protocol.json",
+      "sha256": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+      "bytes": 6831
+    },
+    {
+      "path": "Analysis/local_heads/results_summary.json",
+      "sha256": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+      "bytes": 148035
+    },
+    {
+      "path": "Analysis/local_heads/validation_selection.json",
+      "sha256": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+      "bytes": 683
+    },
+    {
+      "path": "Analysis/swap173/contrasts.csv",
+      "sha256": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+      "bytes": 3356
+    },
+    {
+      "path": "Analysis/swap173/metrics_summary.csv",
+      "sha256": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+      "bytes": 2177
+    },
+    {
+      "path": "Analysis/swap173/protocol.json",
+      "sha256": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+      "bytes": 5153
+    },
+    {
+      "path": "Code/scorer/local_heads.py",
+      "sha256": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+      "bytes": 3276
+    },
+    {
+      "path": "Code/scorer/predictor.py",
+      "sha256": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+      "bytes": 7149
+    }
+  ],
+  "separate_settings": [
+    {
+      "directory": "Analysis/full_local_heads",
+      "test_pairs": 1500,
+      "role": "all-measured regression, separate cohort"
+    },
+    {
+      "directory": "Analysis/thermompnn_corrected",
+      "role": "descriptive released-model comparison",
+      "overlap_audit": "Analysis/thermompnn_overlap"
+    },
+    {
+      "directory": "Analysis/experiment_registry/kirti_latest_20261130/cv",
+      "test_contrasts": 68273,
+      "domains": 208,
+      "role": "separate CV pipeline, prediction ensembling and provenance limitations"
+    },
+    {
+      "directory": "Analysis/experiment_registry/kirti_latest_20261130/mixed",
+      "test_pairs": 885,
+      "role": "separate mixed-training pipeline, use its own 72.87% frozen reference"
+    }
+  ],
+  "unperformed": [
+    "AlphaFold-feature stability head",
+    "prospective sequence-design validation",
+    "enzyme activity",
+    "solubility or aggregation validation"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-30",
+  "status": "conditional_reconstruction_known_constraints_only",
+  "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+  "assignment_basis": "all 84 families in pinned 208-domain HSSP mapping; published endpoints report 84 families, not their identities",
+  "folds": 8,
+  "fold_seed": 7,
+  "family_count": 84,
+  "bucket_family_counts": {
+    "0": 11,
+    "1": 11,
+    "2": 11,
+    "3": 11,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10
+  },
+  "partition_matches_pinned_source": true,
+  "constraint_audit": {
+    "replayed_domains": 208,
+    "source_parents_including_excluded_bridges": 337,
+    "replayed_domains_with_inherited_group_metadata": 144,
+    "recorded_corrected_components_with_replayed_domains": 66,
+    "recorded_corrected_eligible_domains": 140,
+    "recorded_corrected_eligible_components": 63,
+    "domains_without_inherited_group_metadata": [
+      "1A0N",
+      "1CSQ",
+      "1EKL",
+      "1EM7",
+      "1GXI",
+      "1IGD",
+      "1MSJ",
+      "1PGA",
+      "1PGX",
+      "1S1N",
+      "1ZRJ",
+      "2AME",
+      "2EKK",
+      "2JY8",
+      "2K52",
+      "2KT8",
+      "2KYB",
+      "2L8D",
+      "2LLV",
+      "2LSS",
+      "2LXK",
+      "2LYP",
+      "2M0X",
+      "2M51",
+      "2M7O",
+      "2MCD",
+      "2MKX",
+      "2MPK",
+      "2MRL",
+      "2N4S",
+      "2N4T",
+      "2N9L",
+      "2ON8",
+      "2PDD",
+      "2PFU",
+      "2PTL",
+      "2ROT",
+      "2YSH",
+      "3QF6",
+      "4AME",
+      "4L5E",
+      "5ECA",
+      "5FW9",
+      "5UB0",
+      "5UOI",
+      "5ZD0",
+      "6AME",
+      "6HQ1",
+      "6IPY",
+      "6NJF",
+      "8AME",
+      "8MSI",
+      "9AME",
+      "EEHEE_rd3_0144",
+      "EHEE_rd2_0251",
+      "EHEE_rd2_0341",
+      "EHEE_rd2_0628",
+      "EHEE_rd4_0929",
+      "HEEH_rd2_0750",
+      "HHH_rd2_0158",
+      "HHH_rd3_0159",
+      "HHH_rd3_0164",
+      "HHH_rd3_0224",
+      "HHH_rd4_0125"
+    ],
+    "recorded_edge_checks": {
+      "exact_sequence": {
+        "all_source_edges": 14,
+        "both_domains_in_replay": 12,
+        "direct_cross_bucket_edges": 0
+      },
+      "hssp_family": {
+        "all_source_edges": 77,
+        "both_domains_in_replay": 77,
+        "direct_cross_bucket_edges": 0
+      },
+      "inherited_group": {
+        "all_source_edges": 195,
+        "both_domains_in_replay": 59,
+        "direct_cross_bucket_edges": 0
+      }
+    },
+    "recorded_corrected_component_crossings": [],
+    "merged_hssp_family_components": [
+      {
+        "families": [
+          "2LC2",
+          "5UP5"
+        ],
+        "buckets": [
+          7
+        ],
+        "cohort_domains": [
+          "2LC2",
+          "3ZGK",
+          "5UP5",
+          "EEHEE_rd3_0019",
+          "EEHEE_rd3_0144",
+          "EHEE_rd2_0152",
+          "EHEE_rd2_0251",
+          "EHEE_rd2_0341",
+          "EHEE_rd2_0487",
+          "EHEE_rd2_0628",
+          "EHEE_rd4_0929"
+        ],
+        "all_linked_domains": [
+          "2LC2",
+          "3ZGK",
+          "5UP5",
+          "EEHEE_rd3_0019",
+          "EEHEE_rd3_0094",
+          "EEHEE_rd3_0130",
+          "EEHEE_rd3_0144",
+          "EEHEE_rd3_0146",
+          "EEHEE_rd3_0602",
+          "EEHEE_rd3_0657",
+          "EEHEE_rd3_0809",
+          "EEHEE_rd3_1049",
+          "EEHEE_rd3_1367",
+          "EEHEE_rd3_1498",
+          "EEHEE_rd3_1587",
+          "EEHEE_rd3_1615",
+          "EEHEE_rd3_1702",
+          "EEHEE_rd3_1716",
+          "EEHEE_rd3_1810",
+          "EEHEE_rd4_0003",
+          "EEHEE_rd4_0005",
+          "EEHEE_rd4_0256",
+          "EEHEE_rd4_0308",
+          "EEHEE_rd4_0363",
+          "EEHEE_rd4_0371",
+          "EEHEE_rd4_0469",
+          "EEHEE_rd4_0470",
+          "EEHEE_rd4_0481",
+          "EEHEE_rd4_0647",
+          "EEHEE_rd4_0763",
+          "EEHEE_rd4_0784",
+          "EEHEE_rd4_0794",
+          "EHEE_rd1_0101",
+          "EHEE_rd1_0407",
+          "EHEE_rd1_0459",
+          "EHEE_rd2_0152",
+          "EHEE_rd2_0191",
+          "EHEE_rd2_0196",
+          "EHEE_rd2_0251",
+          "EHEE_rd2_0341",
+          "EHEE_rd2_0372",
+          "EHEE_rd2_0487",
+          "EHEE_rd2_0601",
+          "EHEE_rd2_0628",
+          "EHEE_rd2_0751",
+          "EHEE_rd2_1106",
+          "EHEE_rd2_1257",
+          "EHEE_rd3_0035",
+          "EHEE_rd3_0053",
+          "EHEE_rd4_0086",
+          "EHEE_rd4_0098",
+          "EHEE_rd4_0172",
+          "EHEE_rd4_0195",
+          "EHEE_rd4_0325",
+          "EHEE_rd4_0463",
+          "EHEE_rd4_0502",
+          "EHEE_rd4_0625",
+          "EHEE_rd4_0726",
+          "EHEE_rd4_0840",
+          "EHEE_rd4_0864",
+          "EHEE_rd4_0877",
+          "EHEE_rd4_0929",
+          "v2_2LC2"
+        ]
+      }
+    ],
+    "combined_constraint_cross_bucket_components": []
+  },
+  "kirti_endpoint_audit": {
+    "status": "not_available_for_kirti_cohort",
+    "reason": "Recorded V2 exact-sequence links are audited separately; they are not the Kirti endpoint manifest"
+  },
+  "campaign_verification": {
+    "actual_saved_prediction_assignment_verified": false,
+    "actual_checkpoint_fold_verified": false,
+    "reason": "Prepared cohort, frozen-reference filter, run record and per-fit predictions unavailable"
+  },
+  "limitations": [
+    "Absence of known cross-bucket constraints is not certification of actual checkpoint independence.",
+    "The family list is shuffled after unresolved, zero-effect and frozen-reference-ID filtering; losing a family can change every bucket.",
+    "The 64 HSSP domains absent from V2 lack inherited-group and V2 endpoint coverage in this audit.",
+    "HSSP mapping uses a heuristic candidate screen and does not certify absence of remote homology.",
+    "The locally hydrated final-release Dataset2/3 is not the older dG_for_double_mutants_Fig4.csv source; its labels were not substituted.",
+    "Corrected components combine declared rules and can connect families through excluded source parents."
+  ],
+  "needed_for_complete_verification": [
+    "Exact prepared contrasts.csv, frozen_contrasts.csv and their SHA256 values from each campaign's run_record.json",
+    "Campaign summary.json/config and predictions.csv with contrast_id, domain, family, head, seed and fold",
+    "Exact endpoint sequences or hash-matched parent structures and prepared position mappings, plus lengths.npy",
+    "Checkpoint manifests or hashes linked to each run/fit if checkpoint-level provenance is required"
+  ],
+  "older_source_identity_evidence": {
+    "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+    "path": "Planning/Dataset_Expansion.md",
+    "lines": [
+      11,
+      13
+    ],
+    "git_blob_sha1": "e823dc9a6b9a792ea96822be64fa83f1a88ad00e",
+    "observation": "Names dG_for_double_mutants_Fig4.csv from the December 2022 preprint release as the source of 208 domains; distinguishes the final v2_230420 release"
+  },
+  "local_artifact_search": {
+    "roots": [
+      "active_worktree",
+      "original_Project",
+      "Project-family-retrain-20261128"
+    ],
+    "included_ignored_files": true,
+    "patterns": [
+      "contrasts.csv",
+      "swap_contrasts.csv",
+      "run_record.json",
+      "*fold*.json",
+      "predictions.csv"
+    ],
+    "kirti_campaign_artifacts_found": false,
+    "scope_note": "Local worktrees only; the documented mail10/Linux run locations were not accessed"
+  },
+  "evidence": [
+    {
+      "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+      "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+      "bytes": 43315
+    },
+    {
+      "path": "Analysis/family_retraining/split_audit.json",
+      "sha256": "fe8df9337aeeecffbec658e529dfd72e2d2d813ba7a5eaec00643e083015dff4",
+      "bytes": 188950
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/manifest.json",
+      "sha256": "29499860263fde2d84aa8349f233f102b89f96e2d122b9f5f94d31e0837932f2",
+      "bytes": 6727
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/train_patch_head.py",
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "bytes": 24855
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/train_three_heads.py",
+      "sha256": "a82622606ca6d56e73caaa05f426e9692557c36cb9c3625e596b297de1ca7fa5",
+      "bytes": 31617
+    },
+    {
+      "path": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "sha256": "68b4294d1cabc20d5843dbd98929a2d55494ebe143eb6a25cb81380d9c951554",
+      "bytes": 52006
+    },
+    {
+      "path": "Analysis/experiment_registry/fold_audit/audit.py",
+      "sha256": "d883221a3e29645f4abf15149e76e3af54ce3eb84025c02c496edcc45bf5a69b",
+      "bytes": 20288
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reconstructed_assignments.json",
+      "sha256": "433d0e4172913f7292716c74fc75a000a10118d636a7cddbb3d4345cb90be91f",
+      "bytes": 54548
+    }
+  ]
+}

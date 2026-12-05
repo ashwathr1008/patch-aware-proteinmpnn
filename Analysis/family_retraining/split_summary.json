@@ -1,0 +1,144 @@
+{
+  "status": "prepared_and_loader_validated_not_trained",
+  "version": "family_union_v1",
+  "seed": 137,
+  "source_pairs": 465825,
+  "source_parents": 337,
+  "source_swap_parents": 148,
+  "eligible_parents": 140,
+  "excluded_parents": 197,
+  "excluded_swap_parents_without_hssp": [
+    "1WR4.pdb",
+    "1ZHC.pdb",
+    "2K9D.pdb",
+    "2LCL.pdb",
+    "2M9E.pdb",
+    "5OAO.pdb",
+    "EHEE_rd2_1106.pdb",
+    "HHH_rd4_0395.pdb"
+  ],
+  "eligible_components": 63,
+  "parent_counts": {
+    "train": 98,
+    "validation": 21,
+    "test": 21
+  },
+  "component_counts": {
+    "train": 45,
+    "test": 8,
+    "validation": 10
+  },
+  "pool_counts": {
+    "swap": {
+      "train": 40492,
+      "validation": 6311,
+      "test": 4111
+    },
+    "mixed": {
+      "train": 224010,
+      "validation": 40763,
+      "test": 29464
+    }
+  },
+  "selected_pair_counts_per_head": {
+    "train": 40492,
+    "validation": 1500,
+    "test": 1500
+  },
+  "training_swap_counts": {
+    "swap_only": 40492,
+    "mixed": 7238
+  },
+  "selected_pair_parent_counts": {
+    "swap_only": {
+      "train": 98,
+      "validation": 21,
+      "test": 21
+    },
+    "mixed": {
+      "train": 98,
+      "validation": 21,
+      "test": 21
+    }
+  },
+  "selected_pair_component_counts": {
+    "swap_only": {
+      "train": 45,
+      "validation": 10,
+      "test": 8
+    },
+    "mixed": {
+      "train": 45,
+      "validation": 10,
+      "test": 8
+    }
+  },
+  "parent_transitions": {
+    "train->test": 18,
+    "train->train": 61,
+    "train->validation": 13,
+    "test->train": 18,
+    "validation->train": 19,
+    "validation->test": 2,
+    "test->validation": 4,
+    "validation->validation": 4,
+    "test->test": 1
+  },
+  "isolation": {
+    "hssp_family": {
+      "unique_values_checked": 64,
+      "cross_partition_values": 0
+    },
+    "inherited_group": {
+      "unique_values_checked": 80,
+      "cross_partition_values": 0
+    },
+    "component": {
+      "unique_values_checked": 63,
+      "cross_partition_values": 0
+    },
+    "sequence": {
+      "unique_values_checked": 243736,
+      "cross_partition_values": 0
+    }
+  },
+  "same_parent_cohort": true,
+  "identical_swap_validation_test": true,
+  "source_pair_records_and_targets_unchanged": true,
+  "historical_data_previously_used": true,
+  "homology_limitations": "HSSP metadata uses declared sequence-alignment rules with a heuristic candidate screen, not exhaustive biological family annotations. Separation under combined declared constraints does not certify the absence of unknown remote homology.",
+  "structures": "absolute paths into the hash-verified source dataset; keep that source available",
+  "sources": {
+    "source_manifest": {
+      "path": "Data/processed/vani_training_v2/stability_pairs.json",
+      "sha256": "9452bbbd86ccf714afd1add30e0868b78707644c890aa896f40698664bc6a8c4",
+      "declared_source_ref": "4752f89275e9cb78a60ec64efd2f1648007a901f"
+    },
+    "hssp_metadata": {
+      "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+      "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+      "declared_source_ref": "fed0d573d4c7827653eeb400d369accd677b40ab"
+    },
+    "preparation_code": {
+      "path": "Code/scorer/prepare_family_split.py",
+      "sha256": "c02cf86ea49f59807000675dd0b41481cc7f2b736a1aabee0fd535c9ccca91ea"
+    }
+  },
+  "manifests": {
+    "swap_only": {
+      "path": "Data/processed/family_retrain_20261128/swap_only/stability_pairs.json",
+      "sha256": "4fcb22caffb354da332155c40d70093476a19b4ee6ab9a7ae8ea32f81b79b853",
+      "loader_validated": true,
+      "selected_source_pair_records_sha256": "efaa1ba701906eee3a1dea642a9a22a60093304ee45af72d5ca4f51834b89a69",
+      "source_pair_records_verified_after_reload": true
+    },
+    "mixed": {
+      "path": "Data/processed/family_retrain_20261128/mixed/stability_pairs.json",
+      "sha256": "a85062d2066afdf2ea51e5d8bc6007437b09da470fac101b88a587aa95883fd5",
+      "loader_validated": true,
+      "selected_source_pair_records_sha256": "30527ce4440040b8f91fb6b68511fab1c43db14d8fcaabace37b842c2d47138e",
+      "source_pair_records_verified_after_reload": true
+    }
+  },
+  "publication_note": "Repository-relative paths replace workstation paths in this published view; numerical results and recorded source hashes are unchanged. Original run artifacts remain local."
+}

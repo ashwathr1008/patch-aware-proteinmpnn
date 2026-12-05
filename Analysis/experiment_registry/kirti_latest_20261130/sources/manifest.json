@@ -1,0 +1,265 @@
+{
+  "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+  "previous_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+  "files": [
+    {
+      "source_path": ".gitattributes",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/gitattributes.snapshot.txt",
+      "bytes": 810,
+      "sha256": "f9c4a9e24acd3e796fb0f7a550c1b5a757c532cb296736dd0fc92c502a611157",
+      "git_blob_sha1": "fc54416958f202bf00a984da2c6a9ea4113e6d15"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/bridge_frozen.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/bridge_frozen.py",
+      "bytes": 7372,
+      "sha256": "b2a5b172fdd75aab3f138cf1fdbcbe3e434ae4d3d59953006bb1ca48b1ce95b4",
+      "git_blob_sha1": "756faf2eaefe7ae448d70574391cdb9b383ea459"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/README.md",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/README.md",
+      "bytes": 2152,
+      "sha256": "26d0222319cc29676f860665fa44bb704ebf048f077dcac01e5c6b52d7a11494",
+      "git_blob_sha1": "dbd0d1df7f97e534a2221e46e86102422fd69323"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/contrasts.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/contrasts.csv.gz",
+      "bytes": 132,
+      "sha256": "224f94826347868624b588b3817e01aeffb0b461005b0df243e19fe00c677a94",
+      "git_blob_sha1": "6d1cf05ea8cb1bb9c8c235e95f4ad72635dff7f9",
+      "lfs_oid": "127da3f20229e61aad03303abfcd1ffd9b11f3ede0e0c438aeff16a229dd570a",
+      "lfs_size": 6379667
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/frozen_contrasts.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/frozen_contrasts.csv.gz",
+      "bytes": 132,
+      "sha256": "d7d0839e1738da19173953181c2932d6c4df25448089a10f44fa19cf147185a5",
+      "git_blob_sha1": "3dac83e025ff15b00ecc16712fe7acdff5e14fb2",
+      "lfs_oid": "9e5c4a16191c5230708c18a4d37130e51adf56d7fb2d63e1a0daa7d43abedd41",
+      "lfs_size": 5385705
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/mixed_masks.json.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/mixed_masks.json.gz",
+      "bytes": 132,
+      "sha256": "e97eefccbfba570661c48bd446576ee778dc2b904d9d9d26f039f350fdee2622",
+      "git_blob_sha1": "41be7b064206bf9266b9c5807be3b96df7c0b8cc",
+      "lfs_oid": "89fbb7fce96db4871e03990869e709e296844470f7c7cd1fa4ec9d3815d06e1b",
+      "lfs_size": 4651017
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/cohort/mixed_pool_111900.json.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/mixed_pool_111900.json.gz",
+      "bytes": 132,
+      "sha256": "a1cc0472682035aa140bc76730d6445365664289c87b6fc7c8d9c7a330836e97",
+      "git_blob_sha1": "9a93eb83eb739b51134e5745c14bcaaca2531903",
+      "lfs_oid": "bd0edb36c9f83d3c07cd088f5eb9e8b182f63f47f8cb925cf2f25f3cdfb86875",
+      "lfs_size": 8553808
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/README.md",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/README.md",
+      "bytes": 2420,
+      "sha256": "f6985d55c599da5d37a283f87bcaf271be9b8e00a7a03dfc15d95ccc4687d905",
+      "git_blob_sha1": "6fd2f0f3d210c4c0a3309ea0f9a5d1569e6d74c1"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/extraction_run_record.json",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/extraction_run_record.json",
+      "bytes": 1034,
+      "sha256": "576fdf600bdcf254943bd6c3c19a84d036c7969ece9fab844347ce6dcde1faa2",
+      "git_blob_sha1": "dbf013a2cbbbe3088a439338550e98fedfb02632"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/mixed-full/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-full/predictions.csv.gz",
+      "bytes": 380717,
+      "sha256": "e7aadaeb98aca0aa4e35e23fda919ca4ae911f6d2104229f8683feff2e2cf332",
+      "git_blob_sha1": "d7795b14573bff4390256051d327c4d3b13b1957"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/mixed-full/summary.json",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-full/summary.json",
+      "bytes": 6047,
+      "sha256": "365b0f1b5f932dd0a4666155be016de02d03895429cca410dca55f9526b0782b",
+      "git_blob_sha1": "b59e2facc20aeeb87daa320fe83f21bb6ae48332"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/mixed-small/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-small/predictions.csv.gz",
+      "bytes": 381097,
+      "sha256": "e4060c1ac4dfabad6da301b853755d064e4531def12efc85b928838caa620563",
+      "git_blob_sha1": "c10d083b00b4e0a9d01f382a9d6738d0caeded50"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/mixed-small/summary.json",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-small/summary.json",
+      "bytes": 6055,
+      "sha256": "0b5bf62694617c205e552eaaa5f9141bf9ccc91e5c65c9753899aaacf8ed483e",
+      "git_blob_sha1": "5a277daae9abc1b83743557b06e2bab6bb6b1105"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/reg-full/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-full/predictions.csv.gz",
+      "bytes": 382097,
+      "sha256": "5ed4f85e08b9cc32790f427023c62d20f6fe52c2b61dab5d651c8eb9c406b35e",
+      "git_blob_sha1": "fa45a36cf1455fe91c5fca57d6a8473fbd45d4b9"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/reg-full/summary.json",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-full/summary.json",
+      "bytes": 7248,
+      "sha256": "f11231c258ce618b5074a5303d668b74bcaccaa6bb2f73ee330cd34882cc3cd5",
+      "git_blob_sha1": "a9cad9332fada7decc2454f1b4ab666e53a466e6"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/reg-small/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-small/predictions.csv.gz",
+      "bytes": 381690,
+      "sha256": "593510187ffaa31ccba0fae09633d19aac8d1097e4b0eb710a08cc0334974300",
+      "git_blob_sha1": "2b654dddde13fba0cc23385bee06a9d68d0535d7"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/mixed_cohort/reg-small/summary.json",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-small/summary.json",
+      "bytes": 7236,
+      "sha256": "c43f936847e9ba6709b492818703f6018a6b6dd43449d4f20c49b3998a75c263",
+      "git_blob_sha1": "2cf4fa56f5d2f968f4cf66fd6de6e65732ca6ba6"
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/a149/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/a149/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "0cc50dcecde5de05a341822a3310d19c96686ebdf9fb96f25bda0ca4006fcdbb",
+      "git_blob_sha1": "4ed9dd29f68354670f8b458c54b5916a2e1dfc47",
+      "lfs_oid": "3471c209299ee8f6cfdf88677f188d87ee875c9490ba255f9d55469b0a5f2a92",
+      "lfs_size": 20246633
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/b173/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/b173/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "aa1af2d9e058a07ce3664c5d7648c1ebec6cef1ae3d6fbc470510af39884cabc",
+      "git_blob_sha1": "3454ec3cf29d92a7b90c9261543835e6da483cf2",
+      "lfs_oid": "addcbf08472ac57848fd817c5857eed91e52d46ea96ce2977033a66240c7ef73",
+      "lfs_size": 20585641
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/c152/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/c152/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "f997ee4a7831c308a2dddc424f075f0bc36352949d5f530f796354d7fa29ac9a",
+      "git_blob_sha1": "c6f151cd96e4981db86c39d0200af627cf0e266d",
+      "lfs_oid": "fcacc80f6e8798c3f81ec51957d3508275d0add420a4888ee91b91dd0dcdf348",
+      "lfs_size": 20497001
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/d25-stepcoupled/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "f35a89dd36bde08d02a95f326e9cb3c857f82cdacbe3128309fa501f41dd317d",
+      "git_blob_sha1": "c9b108c207ba136bb2b73d4b49c5f308c88226e3",
+      "lfs_oid": "4649f9cb00597114740427f2b142b0b70cc550a366b7e049261d2ba57f44d443",
+      "lfs_size": 13692212
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/d25/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d25/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "c4afc92c56cf88192ebab4be8f8f4ea085fa61994c38ff3a07cb33b8167fcca0",
+      "git_blob_sha1": "cf0e587000bf47b5bf96300c586c9be1044a10a1",
+      "lfs_oid": "c34ad7eee29089fd165b53b6d80a128f45b5524de491fcb5c9a923b53d596242",
+      "lfs_size": 13659858
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/d50-stepcoupled/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "43ea432cf12ea3b66e61cac2010838d19439edaa6bac6c7e73931bc132891718",
+      "git_blob_sha1": "494745a33441c2d9b6fb174e78b0431c1870db64",
+      "lfs_oid": "c3ebe06f7a4ce399aa179f94a751a3152c67270ec0a1a25b28ab38b7bd2b419c",
+      "lfs_size": 13674544
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/d50/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d50/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "9142d11bebebd063fe92e241a5208b7e7d49941a9dca03ceaf1209de84aa41cb",
+      "git_blob_sha1": "62d0067f2d307b33fa9c6bf360601c5c55e230fc",
+      "lfs_oid": "93f5438803c4a8d886bd17829ca4806817ae5be4ae0658a1c2b839da9326de93",
+      "lfs_size": 13677211
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/e128/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/e128/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "cc849dc5cbc1b7af85af606d56974c7577c0927010a09f3e59e30b5e002e9c9f",
+      "git_blob_sha1": "ec9100db17253bdcc229a76ed0c62ecd49442f92",
+      "lfs_oid": "16328aefaf52fd68a6b5968b0cca4d7288dbb17f8d47c2411f8b43d4ce868988",
+      "lfs_size": 13503974
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/s24/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/s24/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "53b2c8b57e942656ec3199d0c7f2458b9e612be86d93d911211c82f67441c566",
+      "git_blob_sha1": "b825eaf2c8e255422cdae742c19aa91a9a04898c",
+      "lfs_oid": "b5bcc370857c64fc9d8f3778d7f97af4738ebea23440bab3d7e250db5590110b",
+      "lfs_size": 20546423
+    },
+    {
+      "source_path": "Analysis/three_heads_rerun/runs/s3/predictions.csv.gz",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/s3/predictions.csv.gz",
+      "bytes": 133,
+      "sha256": "7d240232cd8e6bb0e3ec953c8c607ab0841529b56c944bff797f3be6ffa09be6",
+      "git_blob_sha1": "4401b39dece2aed3380601c410715832e3e595bb",
+      "lfs_oid": "de5542508d8d2d01391fe1cc299d3f3b01cd8e98ed9c9bc0f2663d709ce878de",
+      "lfs_size": 20626781
+    },
+    {
+      "source_path": "Code/scorer/build_masks.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/build_masks.py",
+      "bytes": 6440,
+      "sha256": "d7087d511e38276f95778dd746c15466eedc8ffc2ea58a53ff1409e75caa385a",
+      "git_blob_sha1": "81eaac41cbd0903537113288de71d01cc16b6168"
+    },
+    {
+      "source_path": "Code/scorer/build_mixed_pool.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/build_mixed_pool.py",
+      "bytes": 10472,
+      "sha256": "1c3ed04f082e7e3f3a0ee3ebb6571e7321757cd53eee8af0af69bac6ecb56800",
+      "git_blob_sha1": "03e55e6c7406dbe18f05ad6fcaa4e263547c8210"
+    },
+    {
+      "source_path": "Code/scorer/extract_mixed_features.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/extract_mixed_features.py",
+      "bytes": 12861,
+      "sha256": "89fd3c905698f6f02c8e8281faed932a7790d7e3860b24310a986f14e2494b26",
+      "git_blob_sha1": "91ecb23103930e9251b041957405ef4f49eba98d"
+    },
+    {
+      "source_path": "Code/scorer/test_build_masks.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/test_build_masks.py",
+      "bytes": 8042,
+      "sha256": "d7418621b39df21249f6ba3d6370476a41e4fd9e64034f8baee65a1b3b14a612",
+      "git_blob_sha1": "bb1697e4937fd89315502d0598dd52f58960fd5c"
+    },
+    {
+      "source_path": "Code/scorer/test_regression_objective.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/test_regression_objective.py",
+      "bytes": 8336,
+      "sha256": "3b54eb312c3893e6cc6485d00d834d023df97b78301e9ae1b8f7b99415c214a3",
+      "git_blob_sha1": "1f6b19e9e314b62e3b6e3215a36a49f2075382ff"
+    },
+    {
+      "source_path": "Code/scorer/train_three_heads.py",
+      "snapshot_path": "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/train_three_heads.py",
+      "bytes": 36707,
+      "sha256": "17f41900aac4715160fe9b216f0a6ad2d49c35030bd207928f4091d179c805bb",
+      "git_blob_sha1": "7196ab377a9843bf6298e1a4f0072ba1a587a87d"
+    }
+  ]
+}

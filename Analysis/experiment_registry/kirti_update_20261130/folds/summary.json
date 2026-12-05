@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-30",
+  "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+  "status": "s3_saved_predictions_and_ten_record_assignments_audited",
+  "driver_rule_parity": {
+    "declared_driver_commits": [
+      "23a71868b605313a5690b84069a684581f149b77",
+      "d132e4bad2924e45373155e487a44c6cbb430696",
+      "62895dcec5bcd62b6fbad52a0c03c8929c65322c"
+    ],
+    "partition_and_fraction_rules_match_pinned_source": true,
+    "execution_attested": false,
+    "source_evidence": {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/folds/driver_rule_evidence.json",
+      "sha256": "612db91afb5be39e451ad3f0593b9bf87ca6f743b01a6f7e108c7502f7cff3b8",
+      "bytes": 9571
+    }
+  },
+  "arms": {
+    "a149": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 72,
+      "expected_fit_records": 72,
+      "problems": [],
+      "driver_commit_declared": "23a7186",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "1f879e6ce55a6386961995642f689041245b89146eb4672f87022d1640f63b45",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "b173": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 72,
+      "expected_fit_records": 72,
+      "problems": [],
+      "driver_commit_declared": "23a7186",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "c152": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 72,
+      "expected_fit_records": 72,
+      "problems": [],
+      "driver_commit_declared": "d132e4b",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "d25": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 48,
+      "expected_fit_records": 48,
+      "problems": [],
+      "driver_commit_declared": "d132e4b",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "d25-stepcoupled": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 48,
+      "expected_fit_records": 48,
+      "problems": [],
+      "driver_commit_declared": "23a7186",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "d50": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 48,
+      "expected_fit_records": 48,
+      "problems": [],
+      "driver_commit_declared": "d132e4b",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "d50-stepcoupled": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 48,
+      "expected_fit_records": 48,
+      "problems": [],
+      "driver_commit_declared": "23a7186",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "e128": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 48,
+      "expected_fit_records": 48,
+      "problems": [],
+      "driver_commit_declared": "23a7186",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "s24": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 72,
+      "expected_fit_records": 72,
+      "problems": [],
+      "driver_commit_declared": "62895dc",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": false,
+      "saved_prediction_assignment_independently_verified": false
+    },
+    "s3": {
+      "record_and_summary_internally_consistent": true,
+      "fit_records": 72,
+      "expected_fit_records": 72,
+      "problems": [],
+      "driver_commit_declared": "62895dc",
+      "fold_assignment_verified_flag_as_published": true,
+      "declared_input_sha256": {
+        "states": "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6",
+        "lengths": "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4",
+        "contrasts": "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60",
+        "frozen": "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+      },
+      "prepared_input_bytes_independently_verified": false,
+      "checkpoint_execution_verified": false,
+      "saved_predictions_available": true,
+      "saved_prediction_assignment_independently_verified": true
+    }
+  },
+  "s3_predictions": {
+    "saved_prediction_assignment_verified": true,
+    "rows": 614457,
+    "unique_contrasts": 68273,
+    "heads": [
+      "whole_chain_mean",
+      "local_mean",
+      "local_attention"
+    ],
+    "seeds": [
+      7,
+      17,
+      27
+    ],
+    "head_seed_sets": 9,
+    "fits": 72,
+    "domains": 208,
+    "families": 84,
+    "contrast_id_sha256": "67f66ff0be78f5ca2e335910ff2be54dd42c4b68412b774ceba4b49e0e91b79d",
+    "contrast_metadata_sha256": "5608359d9d34ae4c5efa9dfc58285942f398a5ffacd9e70c5f42db52b16d8e81",
+    "fold_unique_contrasts": {
+      "0": 6064,
+      "1": 6327,
+      "2": 4997,
+      "3": 7703,
+      "4": 9468,
+      "5": 19263,
+      "6": 5705,
+      "7": 8746
+    },
+    "problem_counts": {},
+    "problem_examples": [],
+    "prepared_input_bytes_independently_verified": false,
+    "checkpoint_execution_verified": false
+  },
+  "all_ten_record_assignments_identical": true,
+  "declared_input_hashes_across_arms": {
+    "states": [
+      "1f879e6ce55a6386961995642f689041245b89146eb4672f87022d1640f63b45",
+      "ddd1541a64136d6bb2099a9cbbce32a6449a107002a5a9523cc9f167a0cbf1c6"
+    ],
+    "lengths": [
+      "97309a29e5673675290560ad1468fa113461312c90a38d91bff44df11112e7a4"
+    ],
+    "contrasts": [
+      "84d01c122af4c230e320abb75428e39131b84ab88ee61b9acd2f5461e18eac60"
+    ],
+    "frozen": [
+      "c2685140a581cebf026e2918c7c1e61b369d6b0ae304f3ccfdf2dc9150d2a012"
+    ]
+  },
+  "known_constraints": {
+    "replayed_domains": 208,
+    "source_parents_including_excluded_bridges": 337,
+    "replayed_domains_with_inherited_group_metadata": 144,
+    "recorded_corrected_components_with_replayed_domains": 66,
+    "recorded_corrected_eligible_domains": 140,
+    "recorded_corrected_eligible_components": 63,
+    "domains_without_inherited_group_metadata": [
+      "1A0N",
+      "1CSQ",
+      "1EKL",
+      "1EM7",
+      "1GXI",
+      "1IGD",
+      "1MSJ",
+      "1PGA",
+      "1PGX",
+      "1S1N",
+      "1ZRJ",
+      "2AME",
+      "2EKK",
+      "2JY8",
+      "2K52",
+      "2KT8",
+      "2KYB",
+      "2L8D",
+      "2LLV",
+      "2LSS",
+      "2LXK",
+      "2LYP",
+      "2M0X",
+      "2M51",
+      "2M7O",
+      "2MCD",
+      "2MKX",
+      "2MPK",
+      "2MRL",
+      "2N4S",
+      "2N4T",
+      "2N9L",
+      "2ON8",
+      "2PDD",
+      "2PFU",
+      "2PTL",
+      "2ROT",
+      "2YSH",
+      "3QF6",
+      "4AME",
+      "4L5E",
+      "5ECA",
+      "5FW9",
+      "5UB0",
+      "5UOI",
+      "5ZD0",
+      "6AME",
+      "6HQ1",
+      "6IPY",
+      "6NJF",
+      "8AME",
+      "8MSI",
+      "9AME",
+      "EEHEE_rd3_0144",
+      "EHEE_rd2_0251",
+      "EHEE_rd2_0341",
+      "EHEE_rd2_0628",
+      "EHEE_rd4_0929",
+      "HEEH_rd2_0750",
+      "HHH_rd2_0158",
+      "HHH_rd3_0159",
+      "HHH_rd3_0164",
+      "HHH_rd3_0224",
+      "HHH_rd4_0125"
+    ],
+    "recorded_edge_checks": {
+      "exact_sequence": {
+        "all_source_edges": 14,
+        "both_domains_in_replay": 12,
+        "direct_cross_bucket_edges": 0
+      },
+      "hssp_family": {
+        "all_source_edges": 77,
+        "both_domains_in_replay": 77,
+        "direct_cross_bucket_edges": 0
+      },
+      "inherited_group": {
+        "all_source_edges": 195,
+        "both_domains_in_replay": 59,
+        "direct_cross_bucket_edges": 0
+      }
+    },
+    "recorded_corrected_component_crossings": [],
+    "merged_hssp_family_components": [
+      {
+        "families": [
+          "2LC2",
+          "5UP5"
+        ],
+        "buckets": [
+          7
+        ],
+        "cohort_domains": [
+          "2LC2",
+          "3ZGK",
+          "5UP5",
+          "EEHEE_rd3_0019",
+          "EEHEE_rd3_0144",
+          "EHEE_rd2_0152",
+          "EHEE_rd2_0251",
+          "EHEE_rd2_0341",
+          "EHEE_rd2_0487",
+          "EHEE_rd2_0628",
+          "EHEE_rd4_0929"
+        ],
+        "all_linked_domains": [
+          "2LC2",
+          "3ZGK",
+          "5UP5",
+          "EEHEE_rd3_0019",
+          "EEHEE_rd3_0094",
+          "EEHEE_rd3_0130",
+          "EEHEE_rd3_0144",
+          "EEHEE_rd3_0146",
+          "EEHEE_rd3_0602",
+          "EEHEE_rd3_0657",
+          "EEHEE_rd3_0809",
+          "EEHEE_rd3_1049",
+          "EEHEE_rd3_1367",
+          "EEHEE_rd3_1498",
+          "EEHEE_rd3_1587",
+          "EEHEE_rd3_1615",
+          "EEHEE_rd3_1702",
+          "EEHEE_rd3_1716",
+          "EEHEE_rd3_1810",
+          "EEHEE_rd4_0003",
+          "EEHEE_rd4_0005",
+          "EEHEE_rd4_0256",
+          "EEHEE_rd4_0308",
+          "EEHEE_rd4_0363",
+          "EEHEE_rd4_0371",
+          "EEHEE_rd4_0469",
+          "EEHEE_rd4_0470",
+          "EEHEE_rd4_0481",
+          "EEHEE_rd4_0647",
+          "EEHEE_rd4_0763",
+          "EEHEE_rd4_0784",
+          "EEHEE_rd4_0794",
+          "EHEE_rd1_0101",
+          "EHEE_rd1_0407",
+          "EHEE_rd1_0459",
+          "EHEE_rd2_0152",
+          "EHEE_rd2_0191",
+          "EHEE_rd2_0196",
+          "EHEE_rd2_0251",
+          "EHEE_rd2_0341",
+          "EHEE_rd2_0372",
+          "EHEE_rd2_0487",
+          "EHEE_rd2_0601",
+          "EHEE_rd2_0628",
+          "EHEE_rd2_0751",
+          "EHEE_rd2_1106",
+          "EHEE_rd2_1257",
+          "EHEE_rd3_0035",
+          "EHEE_rd3_0053",
+          "EHEE_rd4_0086",
+          "EHEE_rd4_0098",
+          "EHEE_rd4_0172",
+          "EHEE_rd4_0195",
+          "EHEE_rd4_0325",
+          "EHEE_rd4_0463",
+          "EHEE_rd4_0502",
+          "EHEE_rd4_0625",
+          "EHEE_rd4_0726",
+          "EHEE_rd4_0840",
+          "EHEE_rd4_0864",
+          "EHEE_rd4_0877",
+          "EHEE_rd4_0929",
+          "v2_2LC2"
+        ]
+      }
+    ],
+    "combined_constraint_cross_bucket_components": []
+  },
+  "full_kirti_endpoint_sequence_check": {
+    "status": "not_available",
+    "reason": "Prediction IDs encode mutations but not complete endpoint sequences; prepared structures/sequence manifest is not published"
+  },
+  "limitations": [
+    "S3 saved test assignment is independently verified from per-pair rows; the other nine arms provide source-derived run records but no raw predictions.",
+    "Run-record input SHA256 values agree, but the underlying prepared contrasts, frozen reference, lengths and feature tensors are not published for byte verification.",
+    "Record-derived train/validation assignments match source rules; there is no independent executed-training or checkpoint-manifest verification.",
+    "Zero known constraint crossings applies to the published/observed assignment, not a complete proof of biological independence.",
+    "Inherited-group coverage remains 144/208 domains; 64 domains remain outside the V2 source audit.",
+    "Complete endpoint-sequence overlap across the fitted Kirti cohort remains untested; recorded V2 sequence links are narrower evidence."
+  ],
+  "evidence": [
+    {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/sources/manifest.json",
+      "sha256": "fc5996ed862945bec4371bcb26d2492c21160f498359a8389b402725c74dbb00",
+      "bytes": 6688
+    },
+    {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/predictions.csv.gz",
+      "sha256": "de5542508d8d2d01391fe1cc299d3f3b01cd8e98ed9c9bc0f2663d709ce878de",
+      "bytes": 20626781
+    },
+    {
+      "path": "Analysis/homology_domains/hssp/domain_clusters.json",
+      "sha256": "040b34409010107bef1594d98e84c2971de9e5f7cd738a75d2bfa4f5897c72c5",
+      "bytes": 43315
+    },
+    {
+      "path": "Analysis/family_retraining/split_audit.json",
+      "sha256": "fe8df9337aeeecffbec658e529dfd72e2d2d813ba7a5eaec00643e083015dff4",
+      "bytes": 188950
+    },
+    {
+      "path": "Analysis/experiment_registry/fold_audit/audit.py",
+      "sha256": "d883221a3e29645f4abf15149e76e3af54ce3eb84025c02c496edcc45bf5a69b",
+      "bytes": 20288
+    },
+    {
+      "path": "Analysis/experiment_registry/kirti_update_20261130/folds/audit.py",
+      "sha256": "60d2ad957170067da55d906fb532cee04c23e9306a9e39e1dfd6decb141af967",
+      "bytes": 18185
+    }
+  ],
+  "outputs": [
+    {
+      "path": "s3_domains.json",
+      "sha256": "5399fce4a4b6a789006aa38c0b1c6861dfb04f5a496a0268e4ea608b66e80e21"
+    },
+    {
+      "path": "known_family_components.json",
+      "sha256": "6a2e67b5b4f119d23bdcdb54b559016dbe90aa6ab760753f7a6d2a258778a8c6"
+    }
+  ]
+}

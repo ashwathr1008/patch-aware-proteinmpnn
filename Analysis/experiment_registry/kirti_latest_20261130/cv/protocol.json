@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+  "scope": "Retrospective saved-prediction analysis of ten historical CV campaigns; no model training or inference.",
+  "cohort": "68273 common contrasts,208 domains,84 HSSP families,eight outer folds; do not substitute the new corrected mixed cohort CSVs.",
+  "seed_aggregation": "Primary arithmetic mean q over seeds7,17,27 before scoring, preserving original ensemble convention. Individual-seed metrics and mean/SD separately descriptive.",
+  "accuracy": "Half credit for |q|<=1e-8; otherwise q*d>0. Mean pairs within domain, domains within family, families equally.",
+  "spearman": "Tie-aware within-domain rho for at least20 contrasts and nonconstant target/prediction. Pairwise contrasts use common eligible domains and difference of median rhos.",
+  "comparisons": "67 selected comparisons:25 heads versus frozen;9 B173/C152/S3 versus A149;15 output-feature ablations;8 local versus whole-chain within A149/B173/C152/S3;10 training-fraction/step-budget/hidden-capacity comparisons.",
+  "bootstrap": "10000 paired draws,seed137,linear percentile95% intervals. Primary resamples84 families retaining nested domains; sensitivity resamples83 known linked components retaining nested families and the same family-weighted accuracy estimand.",
+  "multiplicity": "All selected intervals are pointwise and exploratory,without adjustment across comparisons or endpoints. Do not claim global/confirmatory significance or equivalence from them.",
+  "uncertainty_scope": "Conditional on saved fitted models and ensemble. No refitting or raw assay reconciliation. Known-component sensitivity does not certify absence of unknown homology or endpoint links."
+}

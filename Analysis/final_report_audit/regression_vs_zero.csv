@@ -1,0 +1,5 @@
+model,model_mae_mean,model_mae_sample_sd,zero_mae,difference_model_minus_zero,lower_95,upper_95,units,metric,test_pairs,test_parents,corrected_components,fitted_seeds,bootstrap_draws,bootstrap_seed,status
+mixed/regression/whole_chain_mean,0.6678400379756614,0.017054787006589613,0.8247978460480403,-0.15695780807237888,-0.20330864642119806,-0.11164971401575845,kcal/mol,pair_weighted_mae,885,20,8,3,10000,137,retrospective_secondary_pointwise
+swap/regression/local_attention,0.6942269867619452,0.007923130536586446,0.8247978460480403,-0.13057085928609513,-0.19732979995813543,-0.08407962707461301,kcal/mol,pair_weighted_mae,885,20,8,3,10000,137,retrospective_secondary_pointwise
+swap/regression/local_mean,0.6504852497550614,0.011491044989181355,0.8247978460480403,-0.17431259629297885,-0.25090702724446384,-0.10096079066433436,kcal/mol,pair_weighted_mae,885,20,8,3,10000,137,retrospective_secondary_pointwise
+swap/regression/whole_chain_mean,0.6684314869845978,0.004008385864608956,0.8247978460480403,-0.1563663590634425,-0.21389738138509373,-0.09386864642714754,kcal/mol,pair_weighted_mae,885,20,8,3,10000,137,retrospective_secondary_pointwise

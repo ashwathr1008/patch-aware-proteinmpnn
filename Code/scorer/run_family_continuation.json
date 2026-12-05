@@ -1,0 +1,8 @@
+{
+  "source_root": "../Project-family-retrain-20261128",
+  "source_output": "Results/family-retrain-20261128",
+  "output": "Results/family-duration-20261129",
+  "protocol": "Analysis/training_duration/protocol.json",
+  "source_epoch": 9,
+  "target_epoch": 30
+}

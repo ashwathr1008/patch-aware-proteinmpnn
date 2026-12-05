@@ -1,0 +1,1420 @@
+{
+  "schema_version": 2,
+  "audit_date": "2026-12-01",
+  "scope": "Stability/readout experiments including the verified December 1 swap173 rerun; native-permutation compatibility controls remain a separate endpoint",
+  "source_revisions": {
+    "corrected_results": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+    "kirti_aggregate_and_code": "93da2aa8f61e6e13d365896d643e68295024d356",
+    "kirti_followup": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+    "latest_mixed_spec": "868bde6984a615f945ea54477c7347556f511591",
+    "kirti_latest": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+    "corrected_swap173": "1d996b5c357eabf17cbed37d222ffdf3122f2ac9"
+  },
+  "comparison_groups": {
+    "corrected_full_1500": "1,500 all-measured swaps; 21 parents; 8 components. Mean seed metrics. Thermo comparison has published-source overlap.",
+    "corrected_screened_885": "885 resolved swaps; 20 parents; 8 components. Mean seed metrics. The December 1 swap173 rows share the exact historical cohort, training settings and per-order pipeline with their 149-channel controls. Not a controlled filtering comparison with the full cohort.",
+    "legacy_1500": "1,500 different legacy swaps; 23 parents; 19 inherited groups. Historical only; pair-weighted accuracy.",
+    "kirti_cv84_pooled_predictions": "68,273 CV swaps; 208 domains; 84 HSSP families. All ten prediction tables and their seed-ensemble metrics now recomputed. Tensor/checkpoint lineage remains incomplete.",
+    "kirti_mixed_173_screened_885": "Same885 corrected test swaps; 20 parents; 8 components. New173-channel mixed-pool protocol; mean seed metrics. Compare with this campaign's matching frozen reference; feature/order conventions differ from the earlier pilot.",
+    "duration_validation_1500": "Validation-only continuation on 1,500 swaps. Not new test performance or six new independent fits.",
+    "native_compatibility_85": "85 native-versus-permuted pairs on seven source domains, with overlapping patches. Compatibility control only; no experimental stability labels."
+  },
+  "experiments": [
+    {
+      "id": "legacy_10k",
+      "question": "Swap-only versus mixed whole-chain regression on the legacy cohort",
+      "status": "completed_historical",
+      "source": "Analysis/comparison/README.md",
+      "new_learned_fits": 2,
+      "training_pairs_per_fit": 7000,
+      "original_maximum_epochs": 30,
+      "comparison_group": "legacy_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "seeds": "one historical seed per head; retain source config",
+      "limitations": "Different split/rows from corrected cohorts; older Thermo overlap unresolved for the complete legacy cohort."
+    },
+    {
+      "id": "corrected_whole_chain",
+      "question": "Training composition at matched count under corrected components",
+      "status": "completed_verified",
+      "source": "Analysis/family_retraining/summary.json",
+      "new_learned_fits": 6,
+      "training_pairs_per_fit": 40492,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "comparison_group": "corrected_full_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "note": "Canonical family-weighted accuracy is taken from the later full-local evaluator on identical original predictions; original report also contains pair-weighted accuracy."
+    },
+    {
+      "id": "screened_heads",
+      "question": "Readout locality and ranking/regression on the same resolved swaps",
+      "status": "completed_verified",
+      "source": "Analysis/local_heads/README.md",
+      "new_learned_fits": 24,
+      "validation_only_control_fits": 1,
+      "training_pairs_per_fit": 26408,
+      "mixed_eligible_pool": 111900,
+      "mixed_selected_pairs": 26408,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "comparison_group": "corrected_screened_885",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "limitations": "Ranking/regression differ in loss, sampling, regularization and selection; not a loss-only ablation."
+    },
+    {
+      "id": "full_local_extension",
+      "question": "Local versus whole-chain regression without uncertainty screening",
+      "status": "completed_verified",
+      "source": "Analysis/full_local_heads/README.md",
+      "new_learned_fits": 6,
+      "reused_learned_fits": 6,
+      "training_pairs_per_fit": 40492,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "comparison_group": "corrected_full_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "note": "The six reused whole-chain fits are not six additional trained models."
+    },
+    {
+      "id": "duration_check",
+      "question": "Does continued training through epoch30 improve validation selection?",
+      "status": "completed_verified_validation_only",
+      "source": "Analysis/training_duration/README.md",
+      "new_learned_fits": 0,
+      "continued_existing_fits": 6,
+      "additional_epochs_per_fit": 21,
+      "test_inference": false,
+      "comparison_group": "duration_validation_1500",
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27"
+    },
+    {
+      "id": "thermompnn_corrected",
+      "question": "Fixed released member1 models on the corrected common pairs",
+      "status": "completed_verified_overlap_limited",
+      "source": "Analysis/thermompnn_corrected/README.md",
+      "new_learned_fits": 0,
+      "released_checkpoints": 2,
+      "comparison_groups": [
+        "corrected_full_1500",
+        "corrected_screened_885"
+      ],
+      "source_commit": "277227e353db9a7a2d570b10cf8ae2b6dd607e27",
+      "limitations": "All21 full-test parents match published author training/validation sequences; exact checkpoint membership remains unverified."
+    },
+    {
+      "id": "full_mixed_173",
+      "question": "Expanded mixed pool access at fixed173 features under both objectives",
+      "status": "completed_test_predictions_verified_protocol_differs_from_spec",
+      "source": "Analysis/experiment_registry/kirti_latest_20261130/mixed/summary.json",
+      "training_pools": [
+        26408,
+        111900
+      ],
+      "feature_width": 173,
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "objectives": [
+        "ranking",
+        "regression"
+      ],
+      "source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "comparison_group": "kirti_mixed_173_screened_885",
+      "preparation_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "readiness_review": "Analysis/experiment_registry/kirti_latest_20261130/README.md",
+      "note": "24 reported fits now have verified test predictions. Same885test IDs as corrected pilot, different feature/order protocol and matching frozen scores. Existing runs were analyzed; no new training here.",
+      "new_learned_fits": 24,
+      "specification_source_commit": "868bde6984a615f945ea54477c7347556f511591",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ]
+    },
+    {
+      "id": "kirti_a149",
+      "question": "ablation: 149 channels (no sequence-conditioned block)",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 149,
+      "expected_fit_cells": 72,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/a149/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_b173",
+      "question": "primary: 173 channels, full data",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 72,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/b173/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_c152",
+      "question": "ablation: 149 + the three scalar summaries, no log-prob vector",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 152,
+      "expected_fit_cells": 72,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/c152/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_d25",
+      "question": "data curve: 25%, 400 steps/epoch",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_d25-stepcoupled",
+      "question": "25% under the old step rule (154-222 steps/epoch)",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_d50",
+      "question": "data curve: 50% of each family's training rows, 400 steps/epoch",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_d50-stepcoupled",
+      "question": "50% under the old step rule (399/308/338 on three folds)",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_e128",
+      "question": "capacity: --hidden 128 at full data",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "feature_width": 173,
+      "expected_fit_cells": 48,
+      "published_fit_records": 48,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/e128/run_record.json",
+      "run_evidence_source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_reference",
+      "question": "Frozen reference on Kirti's common CV cohort",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/sources/kirti/endpoints.json",
+      "source_commit": "93da2aa8f61e6e13d365896d643e68295024d356",
+      "new_learned_fits": 0,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a"
+    },
+    {
+      "id": "kirti_s3",
+      "question": "Summary-only/output-only feature ablation",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/summary.json",
+      "feature_width": 3,
+      "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/run_record.json",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "kirti_s24",
+      "question": "Summary-only/output-only feature ablation",
+      "status": "published_predictions_recomputed",
+      "source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/summary.json",
+      "feature_width": 24,
+      "source_commit": "3c9c86275b1b8aa1f5e719ee2dc63f4f7d19beaa",
+      "heads": [
+        "whole_chain_mean",
+        "local_mean",
+        "local_attention"
+      ],
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "folds_reported": 8,
+      "published_fit_records": 72,
+      "run_evidence_source": "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/run_record.json",
+      "completed_checkpoint_count_independently_verified": null,
+      "comparison_group": "kirti_cv84_pooled_predictions",
+      "note": "All ten prediction tables and reported test metrics now verified. Prepared CV input bytes, tensor generation and checkpoint provenance remain incomplete.",
+      "latest_prediction_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+      "verification": "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json"
+    },
+    {
+      "id": "native_patch_control",
+      "question": "Native-versus-permuted compatibility and algebraic decomposition controls",
+      "status": "completed_saved_scores_domain_bootstrap_added",
+      "source": "Analysis/experiment_registry/native_patch_audit/README.md",
+      "new_learned_fits": 0,
+      "frozen_checkpoints": 2,
+      "pairs": 85,
+      "source_domains": 7,
+      "comparison_group": "native_compatibility_85",
+      "note": "No experimental stability labels. Seven observed groups differ from six in the historical run record."
+    },
+    {
+      "id": "corrected_swap173",
+      "question": "Added per-order output features and patch locality under the corrected swap pipeline",
+      "status": "completed_checkpoints_and_predictions_independently_verified",
+      "source": "Analysis/swap173/results_summary.json",
+      "source_commit": "1d996b5c357eabf17cbed37d222ffdf3122f2ac9",
+      "new_learned_fits": 12,
+      "historical_comparison_fits": 12,
+      "reused_historical_aggregate_rows": 4,
+      "new_aggregate_rows": 4,
+      "comparison_group": "corrected_screened_885",
+      "training_pairs_per_fit": 26408,
+      "validation_pairs": 952,
+      "test_pairs": 885,
+      "feature_width": 173,
+      "heads": [
+        "whole_chain_mean",
+        "local_mean"
+      ],
+      "objectives": [
+        "regression",
+        "ranking"
+      ],
+      "seeds": [
+        137,
+        271,
+        409
+      ],
+      "primary_head": "local_mean",
+      "primary_objective": "ranking",
+      "protocol": "Analysis/swap173/protocol.json",
+      "verification": "Analysis/swap173/verification.json",
+      "paired_contrasts": "Analysis/swap173/contrasts.csv",
+      "note": "The twelve historical 149-channel fits and existing frozen/zero rows are comparisons, not newly trained or duplicate registry entries. Exact paired cohort, shared code/orders and common-epoch sampling are verified.",
+      "limitations": "Retrospective eight-component internal test; wider first layer changes capacity and initialization; no standardization; does not harmonize Kirti's separate fused-feature/CV campaigns."
+    }
+  ],
+  "audit_summary": {
+    "metric_status": "metric_semantics_verified_corrected_intervals_not_recomputed",
+    "intervals_relabelled": 49,
+    "initial_fold_status": "conditional_reconstruction_known_constraints_only",
+    "initial_feature_answer": "Published C152 retains149 original channels and adds3 summaries, giving152 inputs per residue. S3 is the separate3-input implementation; its results are unavailable.",
+    "followup": "Analysis/experiment_registry/kirti_update_20261130/README.md",
+    "followup_metrics_status": "s3_predictions_metrics_and_intervals_verified",
+    "followup_fold_status": "s3_saved_predictions_and_ten_record_assignments_audited",
+    "published_kirti_fit_records": 600,
+    "s3_predictions_verified": true,
+    "other_nine_arm_predictions_verified": true,
+    "feature_answer": "C152 is149+3. Newly published S3 uses3 summary channels and has independently recomputed predictions; S24 has24 channels and published fit records/summary. Tensor/checkpoint bytes remain unavailable.",
+    "all_kirti_run_artifacts_verified": false,
+    "native_domain_bootstrap_status": "native_patch_domain_bootstrap_complete",
+    "artifact_handoff": "Analysis/experiment_registry/ARTIFACT_REQUEST.md",
+    "feedback": "Analysis/experiment_registry/FEEDBACK.md",
+    "latest_source_commit": "a846b4c5b0c6c111878afd35f88524e9a0a34a4a",
+    "latest_report": "Analysis/experiment_registry/kirti_latest_20261130/README.md",
+    "all_ten_cv_prediction_tables_verified": true,
+    "latest_cv_metric_status": "all_ten_cv_prediction_tables_verified",
+    "mixed_fit_predictions_verified": 24,
+    "mixed_metric_status": "recomputed_from_all_published_test_predictions",
+    "mixed_cohort_status": "actual_published_mixed_cohort_verified_against_corrected_constraints",
+    "exact_small_mixed_membership_verified": false,
+    "latest_completed_study": "corrected_swap173",
+    "latest_completed_study_source_commit": "1d996b5c357eabf17cbed37d222ffdf3122f2ac9",
+    "latest_completed_study_report": "Analysis/swap173/README.md",
+    "swap173_new_fits_verified": 12,
+    "swap173_checkpoint_files_verified": 24,
+    "swap173_new_aggregate_rows": 4,
+    "swap173_exact_historical_cohort_and_protocol_verified": true,
+    "swap173_historical_predictions_reused_without_duplicate_rows": true,
+    "all_experiments_standardized": false
+  },
+  "reporting_rules": [
+    "Never rank models across comparison groups as if evaluated on one common test set.",
+    "Mean(seed metrics) and metric(mean seed predictions) are different estimands.",
+    "A code mode, proposal, or expected fit count is not evidence of completed training.",
+    "Ranking scores and frozen likelihoods have no calibrated kcal/mol MAE.",
+    "Original Kirti intervals retain their accuracy labels in metric_audit; the November 30 all-ten-arm audit supplies matching accuracy and Spearman contrasts.",
+    "Compatible saved predictions must be rescored before harmonized cross-study comparisons; registry generation performs no inference.",
+    "The December 1 study adds twelve fitted swap173 heads and four aggregate rows. Historical 149 fits and frozen/zero references are reused comparisons, not additional models.",
+    "Verified compatibility of the swap173 and matched 149 comparison does not standardize all other cohorts or feature/order conventions."
+  ],
+  "row_count": 72,
+  "source_files": {
+    "Analysis/experiment_registry/sources/kirti/manifest.json": {
+      "sha256": "29499860263fde2d84aa8349f233f102b89f96e2d122b9f5f94d31e0837932f2",
+      "bytes": 6727
+    },
+    "Analysis/experiment_registry/sources/kirti/endpoints.json": {
+      "sha256": "68b4294d1cabc20d5843dbd98929a2d55494ebe143eb6a25cb81380d9c951554",
+      "bytes": 52006
+    },
+    "Analysis/experiment_registry/sources/kirti/train_three_heads.py": {
+      "sha256": "a82622606ca6d56e73caaa05f426e9692557c36cb9c3625e596b297de1ca7fa5",
+      "bytes": 31617
+    },
+    "Analysis/experiment_registry/sources/kirti/train_patch_head.py": {
+      "sha256": "d6ef68d2762ed3e36101b09049d11bfd21f4a564b16fe3c1b6e9fd8adcc4da50",
+      "bytes": 24855
+    },
+    "Analysis/experiment_registry/sources/kirti/three_heads.py": {
+      "sha256": "3a7da64654514d318a04b0529bf65c3af75c370cff20bb6576e23f9c315f2840",
+      "bytes": 5519
+    },
+    "Analysis/experiment_registry/sources/kirti/extract_patch_features.py": {
+      "sha256": "8031da97d394ae9b256678a3ea7e170d6ba052bab05a59ba732336b8bdee9fa5",
+      "bytes": 19697
+    },
+    "Analysis/experiment_registry/sources/kirti/extract_fullchain_features.py": {
+      "sha256": "1e16a8e956190c9365b15a5ced51a55288b5bad7517c3b28b8f9aa0d52f26047",
+      "bytes": 15909
+    },
+    "Analysis/experiment_registry/sources/kirti/extract_swap_contrasts.py": {
+      "sha256": "5271a33e4bb7e256ea6119dc0c34b0b25c7e0fc0d7307340593b9d3dab823f77",
+      "bytes": 13198
+    },
+    "Analysis/experiment_registry/sources/kirti/publish.py": {
+      "sha256": "1923e8314a66d02544a00d7cc458dae06f6e4e41e694d0211387e6ee68088caf",
+      "bytes": 12809
+    },
+    "Analysis/experiment_registry/sources/kirti/subgroup_endpoints.py": {
+      "sha256": "030204deda936f61ae17451dadcab38072fab247eaff94898e98529d5f8d0f0a",
+      "bytes": 9742
+    },
+    "Analysis/experiment_registry/sources/kirti/design.md": {
+      "sha256": "1f49f3f0d3bdd997d190518d27dbfb6f5d2778a924ca450fa46c8c9ce34a4611",
+      "bytes": 30518
+    },
+    "Analysis/experiment_registry/sources/kirti/plan.md": {
+      "sha256": "765dda0a211666d223080140249142d4fee668b300ff4d3c9e30829b595d880d",
+      "bytes": 20683
+    },
+    "Analysis/experiment_registry/sources/kirti/swap_contrasts_summary.json": {
+      "sha256": "729f65946d7c3a98cdfc912438da3919a438fe706ca46f3871f16d78bfcd7b42",
+      "bytes": 182943
+    },
+    "Analysis/experiment_registry/sources/final_mixed_spec_provenance.json": {
+      "sha256": "81fd8d2e71855ee0c17b489639fe1fe447743ba90483a1b0309a80110b41610d",
+      "bytes": 458
+    },
+    "Analysis/experiment_registry/sources/final_mixed_spec.md": {
+      "sha256": "546420da94b24f2c13d08639bd7a35c357c27b4078c99cf58191e17aab289636",
+      "bytes": 15664
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/manifest.json": {
+      "sha256": "fc5996ed862945bec4371bcb26d2492c21160f498359a8389b402725c74dbb00",
+      "bytes": 6688
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/README.md": {
+      "sha256": "a131690de24edbb5a04a00845f69a7810caf19f758a16266a0b5c06fd9483222",
+      "bytes": 1813
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/a149/run_record.json": {
+      "sha256": "5b59cd13f5b8d7c0db0d55700d782443da88145be037ae8cb3231ff5aa7b6b8a",
+      "bytes": 31037
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/a149/summary.json": {
+      "sha256": "5f5b31a351cea06b4877ecba83b643d886f7bf0fc7093bc3de1ab3661de102fe",
+      "bytes": 31661
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/b173/run_record.json": {
+      "sha256": "70559f302ec97427fad1e46c278be05d6c594a79941a5918a3f7a26e62dcf960",
+      "bytes": 31027
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/b173/summary.json": {
+      "sha256": "0009a58c7f1136fdef2b5cad11f8efeea3c66a9b3553e7781af254a1fbd38c47",
+      "bytes": 31661
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/c152/run_record.json": {
+      "sha256": "a0d0443f8e330eb248edbb9aa8dc5a89ea62e28ab4cc767c8c45fc3bac10950f",
+      "bytes": 33211
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/c152/summary.json": {
+      "sha256": "548fc6de1ddfe89f12480afc84e3aadc4f7e3dcc5d6a980bb0c8dedd8bb42884",
+      "bytes": 33827
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/run_record.json": {
+      "sha256": "d57e9db5a03423ab6e4225ef37194ca9789878621780b123e22911d1074ca6d9",
+      "bytes": 22257
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/summary.json": {
+      "sha256": "c65baa5a963d37531ae2ad37b0f81dcf5e53bad4619fce4c24b9193bdda67c7b",
+      "bytes": 58013
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25/run_record.json": {
+      "sha256": "e8fc6e957c4123af2dad029ac8b9e8b3d309633e1767e5ab00d0506804aab895",
+      "bytes": 23708
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d25/summary.json": {
+      "sha256": "43f34eb1785cc43371c1ee142e96516d1c19ab353fb2a6bbcab0dfe1f0fba015",
+      "bytes": 59470
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/run_record.json": {
+      "sha256": "2241dfadeccf9a169196e8460e914357c960ad0745aceb1ca80a5cc064c1a3f8",
+      "bytes": 22216
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/summary.json": {
+      "sha256": "300d083b75edfe084a7387695d2e6530f4365536261294dad00e7bb67ae7314e",
+      "bytes": 58376
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50/run_record.json": {
+      "sha256": "ddb3e98f2e513e3ce369779e552f731a091b78e1e4a10b6dc23c9a7380127920",
+      "bytes": 23660
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/d50/summary.json": {
+      "sha256": "1400b8ce669ff8fb271163b6a55d65616b09ab9d92d7dc63061ab18b99a38678",
+      "bytes": 59833
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/e128/run_record.json": {
+      "sha256": "f04909750e0ffa035e5359e8e0038f728110088d5b9785ee49904bce9f2ed2ad",
+      "bytes": 22206
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/e128/summary.json": {
+      "sha256": "7f38aefe93f90bac8868a3def63f4ef2f1d51c3a624834f586e3f6a25a0322eb",
+      "bytes": 21247
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/run_record.json": {
+      "sha256": "cf3f15f0f8709adad3e165a29275bc771d403e855307a48f47cd2c32e3664a5a",
+      "bytes": 33153
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s24/summary.json": {
+      "sha256": "2667dc73f4f56b0716afd6d7046f2a86f38d56b0d1eea683df90d71d9f15379b",
+      "bytes": 33779
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/predictions.csv.gz": {
+      "sha256": "de5542508d8d2d01391fe1cc299d3f3b01cd8e98ed9c9bc0f2663d709ce878de",
+      "bytes": 20626781
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/run_record.json": {
+      "sha256": "394dac03dd3c42cb52e432d007251bef913155be2f3a1f773dfeb0f8fc48b490",
+      "bytes": 33174
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Analysis/three_heads_rerun/runs/s3/summary.json": {
+      "sha256": "5f3392b95bdcf976f0c10a9e7b96fd8901000cf72c670c68b7d2944fbfab0d37",
+      "bytes": 33810
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/build_masks.py": {
+      "sha256": "d7087d511e38276f95778dd746c15466eedc8ffc2ea58a53ff1409e75caa385a",
+      "bytes": 6440
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/build_mixed_pool.py": {
+      "sha256": "e587199bc8e44cf600e05c8725d072a777ffbde01c1332352a04602654f3452c",
+      "bytes": 8474
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/extract_mixed_features.py": {
+      "sha256": "3ebbe0f25cbb56086c7db3fa58dd26cc8c2c218e391c62f0ab04519d5e56ca01",
+      "bytes": 11118
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/sources/Code/scorer/test_build_masks.py": {
+      "sha256": "d7418621b39df21249f6ba3d6370476a41e4fd9e64034f8baee65a1b3b14a612",
+      "bytes": 8042
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/metrics/summary.json": {
+      "sha256": "db8d7108db2d41f8e10a66762dec0c51fdab2e3ea8b14d823264e00f20289fe4",
+      "bytes": 25277
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/features/feature_audit.json": {
+      "sha256": "d30ceea6b735751942600c8f5c5a138b73ebb992c6d6957efe7399c813762b82",
+      "bytes": 63277
+    },
+    "Analysis/experiment_registry/kirti_update_20261130/folds/summary.json": {
+      "sha256": "90c372aa6dfd77f048910c6e50e972a277013bc8a59880fe36c092b0e1f6700d",
+      "bytes": 17631
+    },
+    "Analysis/thermompnn_corrected/results_summary.json": {
+      "sha256": "65dc30e179f74f89fa5d6a6d4951f358d0369b3a2778cb8948dda2263467fcb8",
+      "bytes": 229343
+    },
+    "Analysis/comparison/results/full_cpu_member1/metrics.json": {
+      "sha256": "3130a4d91e71b1d6ae25034cfb20d9fb78e5ac3e70e031f8741a2c5c94b9db86",
+      "bytes": 16917
+    },
+    "Analysis/training_duration/published/report.json": {
+      "sha256": "0b466dbd2d6f799bfd19cc98ea7c46e5dd6c0493c88df12a01a9ef71195a97cf",
+      "bytes": 4865
+    },
+    "Analysis/experiment_registry/native_patch_audit/summary.json": {
+      "sha256": "a5ebd08615b3b7a0a52939d0d2948044353c9d0d25576a50a00f9c3c28e5cdc9",
+      "bytes": 6968
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/manifest.json": {
+      "sha256": "2f8091dc0c2089e8123d5c10a5d6128c6b36445d63998045a47a9187079782bc",
+      "bytes": 14913
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/gitattributes.snapshot.txt": {
+      "sha256": "f9c4a9e24acd3e796fb0f7a550c1b5a757c532cb296736dd0fc92c502a611157",
+      "bytes": 810
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/bridge_frozen.py": {
+      "sha256": "b2a5b172fdd75aab3f138cf1fdbcbe3e434ae4d3d59953006bb1ca48b1ce95b4",
+      "bytes": 7372
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/README.md": {
+      "sha256": "26d0222319cc29676f860665fa44bb704ebf048f077dcac01e5c6b52d7a11494",
+      "bytes": 2152
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/contrasts.csv.gz": {
+      "sha256": "224f94826347868624b588b3817e01aeffb0b461005b0df243e19fe00c677a94",
+      "bytes": 132
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/frozen_contrasts.csv.gz": {
+      "sha256": "d7d0839e1738da19173953181c2932d6c4df25448089a10f44fa19cf147185a5",
+      "bytes": 132
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/mixed_masks.json.gz": {
+      "sha256": "e97eefccbfba570661c48bd446576ee778dc2b904d9d9d26f039f350fdee2622",
+      "bytes": 132
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/cohort/mixed_pool_111900.json.gz": {
+      "sha256": "a1cc0472682035aa140bc76730d6445365664289c87b6fc7c8d9c7a330836e97",
+      "bytes": 132
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/README.md": {
+      "sha256": "f6985d55c599da5d37a283f87bcaf271be9b8e00a7a03dfc15d95ccc4687d905",
+      "bytes": 2420
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/extraction_run_record.json": {
+      "sha256": "576fdf600bdcf254943bd6c3c19a84d036c7969ece9fab844347ce6dcde1faa2",
+      "bytes": 1034
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-full/predictions.csv.gz": {
+      "sha256": "e7aadaeb98aca0aa4e35e23fda919ca4ae911f6d2104229f8683feff2e2cf332",
+      "bytes": 380717
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-full/summary.json": {
+      "sha256": "365b0f1b5f932dd0a4666155be016de02d03895429cca410dca55f9526b0782b",
+      "bytes": 6047
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-small/predictions.csv.gz": {
+      "sha256": "e4060c1ac4dfabad6da301b853755d064e4531def12efc85b928838caa620563",
+      "bytes": 381097
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/mixed-small/summary.json": {
+      "sha256": "0b5bf62694617c205e552eaaa5f9141bf9ccc91e5c65c9753899aaacf8ed483e",
+      "bytes": 6055
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-full/predictions.csv.gz": {
+      "sha256": "5ed4f85e08b9cc32790f427023c62d20f6fe52c2b61dab5d651c8eb9c406b35e",
+      "bytes": 382097
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-full/summary.json": {
+      "sha256": "f11231c258ce618b5074a5303d668b74bcaccaa6bb2f73ee330cd34882cc3cd5",
+      "bytes": 7248
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-small/predictions.csv.gz": {
+      "sha256": "593510187ffaa31ccba0fae09633d19aac8d1097e4b0eb710a08cc0334974300",
+      "bytes": 381690
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/mixed_cohort/reg-small/summary.json": {
+      "sha256": "c43f936847e9ba6709b492818703f6018a6b6dd43449d4f20c49b3998a75c263",
+      "bytes": 7236
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/a149/predictions.csv.gz": {
+      "sha256": "0cc50dcecde5de05a341822a3310d19c96686ebdf9fb96f25bda0ca4006fcdbb",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/b173/predictions.csv.gz": {
+      "sha256": "aa1af2d9e058a07ce3664c5d7648c1ebec6cef1ae3d6fbc470510af39884cabc",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/c152/predictions.csv.gz": {
+      "sha256": "f997ee4a7831c308a2dddc424f075f0bc36352949d5f530f796354d7fa29ac9a",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d25-stepcoupled/predictions.csv.gz": {
+      "sha256": "f35a89dd36bde08d02a95f326e9cb3c857f82cdacbe3128309fa501f41dd317d",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d25/predictions.csv.gz": {
+      "sha256": "c4afc92c56cf88192ebab4be8f8f4ea085fa61994c38ff3a07cb33b8167fcca0",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d50-stepcoupled/predictions.csv.gz": {
+      "sha256": "43ea432cf12ea3b66e61cac2010838d19439edaa6bac6c7e73931bc132891718",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/d50/predictions.csv.gz": {
+      "sha256": "9142d11bebebd063fe92e241a5208b7e7d49941a9dca03ceaf1209de84aa41cb",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/e128/predictions.csv.gz": {
+      "sha256": "cc849dc5cbc1b7af85af606d56974c7577c0927010a09f3e59e30b5e002e9c9f",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/s24/predictions.csv.gz": {
+      "sha256": "53b2c8b57e942656ec3199d0c7f2458b9e612be86d93d911211c82f67441c566",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Analysis/three_heads_rerun/runs/s3/predictions.csv.gz": {
+      "sha256": "7d240232cd8e6bb0e3ec953c8c607ab0841529b56c944bff797f3be6ffa09be6",
+      "bytes": 133
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/build_masks.py": {
+      "sha256": "d7087d511e38276f95778dd746c15466eedc8ffc2ea58a53ff1409e75caa385a",
+      "bytes": 6440
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/build_mixed_pool.py": {
+      "sha256": "1c3ed04f082e7e3f3a0ee3ebb6571e7321757cd53eee8af0af69bac6ecb56800",
+      "bytes": 10472
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/extract_mixed_features.py": {
+      "sha256": "89fd3c905698f6f02c8e8281faed932a7790d7e3860b24310a986f14e2494b26",
+      "bytes": 12861
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/test_build_masks.py": {
+      "sha256": "d7418621b39df21249f6ba3d6370476a41e4fd9e64034f8baee65a1b3b14a612",
+      "bytes": 8042
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/test_regression_objective.py": {
+      "sha256": "3b54eb312c3893e6cc6485d00d834d023df97b78301e9ae1b8f7b99415c214a3",
+      "bytes": 8336
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/sources/Code/scorer/train_three_heads.py": {
+      "sha256": "17f41900aac4715160fe9b216f0a6ad2d49c35030bd207928f4091d179c805bb",
+      "bytes": 36707
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/cv/summary.json": {
+      "sha256": "968eaa220c44897d5ecda568e556140cce17ab4f0e087e73882ae772c80f8111",
+      "bytes": 197407
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/mixed/summary.json": {
+      "sha256": "272eaaac264136688471b9055f6ebf8a673b611732d36d90833aa55a8fb40b81",
+      "bytes": 76253
+    },
+    "Analysis/experiment_registry/kirti_latest_20261130/cohort/summary.json": {
+      "sha256": "6651f0c935c5e5f86c1fc7757285c6fb56edb2f385ac8f4b835dbd6ebbfd3db3",
+      "bytes": 4751
+    },
+    "Analysis/swap173/publication_manifest.json": {
+      "sha256": "94bf6ea949d23068e78caa49ffc912e7880c25b6151cf43a0d06afab8ba05f95",
+      "bytes": 1582
+    },
+    "Analysis/swap173/protocol.json": {
+      "sha256": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+      "bytes": 5153
+    },
+    "Analysis/swap173/verification.json": {
+      "sha256": "086ecd93e23e6324c4fb333f042ae76dbb8e7aa783ae0d9fbb4ffcdf9bf45744",
+      "bytes": 1355
+    },
+    "Analysis/swap173/results_summary.json": {
+      "sha256": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+      "bytes": 175438
+    },
+    "Analysis/swap173/metrics_summary.csv": {
+      "sha256": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+      "bytes": 2177
+    },
+    "Analysis/swap173/contrasts.csv": {
+      "sha256": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+      "bytes": 3356
+    },
+    "Analysis/swap173/per_parent.csv": {
+      "sha256": "f0633badda5639c375b29b9902a495297a9cfda44fd0f224b3e3bd0eeb23aa07",
+      "bytes": 160101
+    },
+    "Analysis/swap173/per_family.csv": {
+      "sha256": "70bd6595b1bad2b36cae7963cabac585f3b6462b64baa66920ace4a40ff4e01f",
+      "bytes": 64533
+    },
+    "Analysis/swap173/heldout_predictions.csv": {
+      "sha256": "3d10731d1ffdf811c5e106ca74e9704fa015f184dc8fd4632ecfa0c1fe6fd249",
+      "bytes": 9657558
+    },
+    "Analysis/swap173/checkpoint_registry.json": {
+      "sha256": "f2a2e4e3b74bf54cfa78760c689bbda490b7cb6e7b90940112fccd16d7cd5889",
+      "bytes": 50153
+    },
+    "Analysis/swap173/training_history.csv": {
+      "sha256": "23c60bc60df094c8beab2ee9068d1acd55454d2fa82b92f892ece2ab2e6c1b36",
+      "bytes": 42005
+    },
+    "Analysis/swap173/compute_profile.json": {
+      "sha256": "42f81d19851d6706bb33784c146a88f7c5c245b1f5ecca85afecf2c121e5e66e",
+      "bytes": 219
+    },
+    "Analysis/swap173/README.md": {
+      "sha256": "1c591af8036a31be4c7e01e67c72d3248edd3d3025fc1d852197e93749edfaa7",
+      "bytes": 6067
+    },
+    "Analysis/swap173/historical_frozen_source.json": {
+      "sha256": "444b29700376c0ac8689d84e82b1702b6d454777f0672198b8995d5d3a0c86de",
+      "bytes": 515088
+    },
+    "Analysis/swap173/analyze.py": {
+      "sha256": "b84d49f5a6a2bc7d754c65b34ca53f9b785f114879c62e4f4fe806f7b64a87be",
+      "bytes": 35460
+    },
+    "Analysis/local_heads/local_metrics.py": {
+      "sha256": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67",
+      "bytes": 12786
+    },
+    "Analysis/local_heads/publication_manifest.json": {
+      "sha256": "4599d38638176ae59d4405343c9346fa83af884b2c0526751cc7bc25e80b288c",
+      "bytes": 40382
+    },
+    "Analysis/local_heads/heldout_pairs.csv": {
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+      "bytes": 588004
+    },
+    "Analysis/local_heads/heldout_predictions.csv": {
+      "sha256": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a",
+      "bytes": 12378365
+    },
+    "Analysis/local_heads/training_history.csv": {
+      "sha256": "3b379437832c2de0285c81f5f5409deb3de810a06bab2e61a2cbf09409fa1cba",
+      "bytes": 82283
+    },
+    "Analysis/local_heads/checkpoint_registry.json": {
+      "sha256": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19",
+      "bytes": 179546
+    },
+    "Analysis/local_heads/validation_selection.json": {
+      "sha256": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+      "bytes": 683
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/complete.json": {
+      "sha256": "57d9ce2d295ec8b6ba32a0380dda115cf1398d3d9e7d1d6d4fb8e5b5c8c54949",
+      "bytes": 7579
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/config.json": {
+      "sha256": "89459666f76bfe103a48465d1f9bb0ca302b9cad30498eac378e0fc2290d3c8b",
+      "bytes": 826838
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/head.pt": {
+      "sha256": "689b1e9a74f09851e96228a686a1b4e0f6e4e2a3e53cb93ad412ba21832990fb",
+      "bytes": 204761
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/last.pt": {
+      "sha256": "fbca940d5bc0e2d7b6895a76637283f97c4d8d53ee98558840984d90bcd58574",
+      "bytes": 515858
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/history.json": {
+      "sha256": "19bf3c96cb77d803de42af5b8026def8c498e79abf99a52626dd944d84aff40c",
+      "bytes": 83350
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/validation_metrics.json": {
+      "sha256": "011a95b801b4e47e2a7141f813c3dcd2b860aa24bb1408fc380263122b55c578",
+      "bytes": 590942
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/complete.json": {
+      "sha256": "ffa4312e6719a34481f8aa0d62bdcd3258124666f538d8ef33c9b312e2afeebf",
+      "bytes": 7561
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/config.json": {
+      "sha256": "333e47498d5ee6308d31b09ac34d5f6f722abc27fb3fb9b9cf583f626c257b71",
+      "bytes": 826820
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/head.pt": {
+      "sha256": "24348362aaac9be091afcfc774268c4bcd72f77ff9c25c50922a293fc1e6d1d5",
+      "bytes": 204761
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/last.pt": {
+      "sha256": "98c01f214ec1578ef85a8dd666a7569d43e69d0d2a1dc7ddaeba54b1aacb16df",
+      "bytes": 510482
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/history.json": {
+      "sha256": "aef907b9f0cac9e25a3af19f008b8af9159d8fb212e0a41cd7ecb9c04629a4ee",
+      "bytes": 61662
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/validation_metrics.json": {
+      "sha256": "170477e9ff37e971dbaf278310fa4d175d75aa349cceabceb08af97d7f93f070",
+      "bytes": 590786
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/complete.json": {
+      "sha256": "6b81c976dd5204334812f6d4e04d2adda9eabccdc440ac08716bb0b1440e1ce6",
+      "bytes": 7577
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/config.json": {
+      "sha256": "189b12c5825f7d2445457e469736498dbde374590004fa9145b7450eaa9bde5f",
+      "bytes": 826836
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/head.pt": {
+      "sha256": "c4ef0c4ebb0492619a351d6e4c5fdcf7a0506af76a1fc09cc54b89812fe6a3ef",
+      "bytes": 204761
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/last.pt": {
+      "sha256": "6f7b849ee9a65b103a7daf3faee431b9ef8a9f517844b85146c413ba615b8081",
+      "bytes": 507090
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/history.json": {
+      "sha256": "fc3ec4ccf4a11b70a0175499c60c5119d03f3ed8499540463385488dafe614b1",
+      "bytes": 47101
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/validation_metrics.json": {
+      "sha256": "151b77c3897e9a2799e9150a027a33c8a6d9aab333fe4c634667942cc73febaf",
+      "bytes": 590956
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/complete.json": {
+      "sha256": "0cf6f54870ad862865f3f49fb53a913d8b6358ffcb02c427130fad3a1b48068e",
+      "bytes": 7565
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/config.json": {
+      "sha256": "5a74782ccf0018c8b0f205af7563db91affec165ac1288c69b4d00438262ec86",
+      "bytes": 826824
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/head.pt": {
+      "sha256": "fdf8cdd4c0c1dfe2af10ff5e68d98fece03f2f070ef7fefbb194eb79a68601e6",
+      "bytes": 204761
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/last.pt": {
+      "sha256": "d6a73e06212d4b4954428631f8a9d81b02ced84df6c79564a6d83d061fc4dc41",
+      "bytes": 509714
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/history.json": {
+      "sha256": "4f87e3756bd49a9e29d86790a15384f813246de2604e78bd51120a36516bdae9",
+      "bytes": 57930
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/validation_metrics.json": {
+      "sha256": "0bcbde7711887bcd8942b67f58fa3c2b00c3c822b9584ec7397442c0bb22b29d",
+      "bytes": 590915
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/complete.json": {
+      "sha256": "ec209a828873cb6527c2f7cd32d34f7f6ba094ef2bcc665b5a3150e0c76777e3",
+      "bytes": 7565
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/config.json": {
+      "sha256": "be43e9f45eb5689befe94d7263da52f631b68f9a7cbb7f656a1aae97d5e94d70",
+      "bytes": 826824
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/head.pt": {
+      "sha256": "0c3cf621446fea845a0c93af7f21c0a60ee1a4be0b7739b16ffb136fb7a106a9",
+      "bytes": 204761
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/last.pt": {
+      "sha256": "a945849d044e8c1eca52cb60966009f5fda4df013d3d13f68750c8ad40a1c096",
+      "bytes": 509714
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/history.json": {
+      "sha256": "63ad4bdc95c057897d2e39e2c1d5d12230f04925c073851ea704e0421d3ccd70",
+      "bytes": 58000
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/validation_metrics.json": {
+      "sha256": "8b754190ca458c8610842225f7779f84917e46026655a292668d44a0f09031e2",
+      "bytes": 590939
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/complete.json": {
+      "sha256": "a37546088cd5f75632cd93c25fee19bc656bd865ea35dbdf6dcd077d99f721cb",
+      "bytes": 7584
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/config.json": {
+      "sha256": "a7fdf1611e967b9dbc48fb0610323640eaae7841d88a437ed5021a49395f254d",
+      "bytes": 826843
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/head.pt": {
+      "sha256": "14088904df3dcc82686e195da04abc70cf9a7006db70706dc0b25cba51f9b8e8",
+      "bytes": 204761
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/last.pt": {
+      "sha256": "a114bd1ea1ff7838e646594052215740ff0e96f586a6fd3dbf6b0362824c12ca",
+      "bytes": 507090
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/history.json": {
+      "sha256": "e9a2d77e10145d213226bd61b4a44c1ba5a12e6422c8dbb8fc7cad147e9e6957",
+      "bytes": 47060
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/validation_metrics.json": {
+      "sha256": "ebc0c081b2968cd1e8f6346caee868249493a620f834142fb9d76258d7072f6b",
+      "bytes": 591123
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/complete.json": {
+      "sha256": "82c20e8439fffb84ae030d7b56c90e0b49e318dcd292b026d5d3045b5e75980b",
+      "bytes": 7521
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/config.json": {
+      "sha256": "49102fcfc3c6c0ac9d00f800e498be276672d5aebc020205ca44470e2e0faacc",
+      "bytes": 826781
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/head.pt": {
+      "sha256": "685a0d02605a792b05731d16de5a6e8e9bdeb50c607b1513780803574e5e3599",
+      "bytes": 204697
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/last.pt": {
+      "sha256": "1bd87b4c0fd83ba8aed7c0046db22d26de2ae0861790a5efda46f8cbf4406135",
+      "bytes": 501906
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/history.json": {
+      "sha256": "e8692d08caf8fe9cbe14a2ba356605057de9d46fbe4570d3f7cf89d7319761ae",
+      "bytes": 81749
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/validation_metrics.json": {
+      "sha256": "2c8df9b3eed567521f8af5c5548aa4a39988cf4eb8aa407abb8c70c784db5639",
+      "bytes": 550760
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/complete.json": {
+      "sha256": "18a6a4748e8114cc161e496ec8d6d16878a03040160fa14ffb920cb259f8cf45",
+      "bytes": 7497
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/config.json": {
+      "sha256": "20e562297dd2edbdcf23991222966cbf68fdd6f4830a5556f60832af2052dd09",
+      "bytes": 826757
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/head.pt": {
+      "sha256": "f0213e9877e706c58217e99236bc9add5a046eeb037009d52449173ab5460143",
+      "bytes": 204697
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/last.pt": {
+      "sha256": "9a1a8cfe48cb235be8e9cd1170b6f9044aac1f4a55212a6427dfdfdead668e18",
+      "bytes": 499346
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/history.json": {
+      "sha256": "0468b6ee647fbddbf178996ecc87c6d288c98a79a47b2100fba5d0121afe58fc",
+      "bytes": 71003
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/validation_metrics.json": {
+      "sha256": "07278547674073a254c2b9d4250229162875fa5368206de43750bbff21351c39",
+      "bytes": 550652
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/complete.json": {
+      "sha256": "0c2dc4c85f34e3c2956a3642e5f43d60ce52bf09b07ff698594c17696d71932d",
+      "bytes": 7522
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/config.json": {
+      "sha256": "b2de6d01f2919158335258e3b4ac24e7ccbe8d10a4170f9ab9056ba5600c0f9e",
+      "bytes": 826782
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/head.pt": {
+      "sha256": "148285c0fceeb415b9da3cff732941f60df71d01afad32b2b8721bba56a70dd8",
+      "bytes": 204697
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/last.pt": {
+      "sha256": "6cb6f68795ccfe9b162c2c7e83ad3fd06bcec99ef15f1be9688123736edbc4f7",
+      "bytes": 506194
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/history.json": {
+      "sha256": "3f7ae9f17df7cb7cac55b86f1af2e5a6fe65da7b3e52aa9f6701341e91be6bfb",
+      "bytes": 99625
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/validation_metrics.json": {
+      "sha256": "65e8f993c97984c00a23cfa11324aeb79578d2767983d0fd612c640da86e64c3",
+      "bytes": 550746
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/complete.json": {
+      "sha256": "d69473dec8a038b7c65a53de57bf9d96e7527596582ee0c2233d773d07ae7388",
+      "bytes": 7512
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/config.json": {
+      "sha256": "8d6020bc8a5881547c891b0b2bcd7c78b9c209a9d6bf89134bcac2eaa5047b11",
+      "bytes": 826772
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/head.pt": {
+      "sha256": "378649df0d74f2a78f46c29997f246d6bc0e08621408e17c4159eaf58c136da1",
+      "bytes": 204697
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/last.pt": {
+      "sha256": "0a67d9515370a35152625e5a1685f4ff2c84ad6f553232439401836629a078ce",
+      "bytes": 495954
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/history.json": {
+      "sha256": "6f6648b311bd007a61b51d0256d269e0c19b4a7456486916df405445a286e655",
+      "bytes": 56788
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/validation_metrics.json": {
+      "sha256": "3c2d12dcb0eee414266f02817d5362bb1fb6e404509569f10244bd1bc35d6f66",
+      "bytes": 550741
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/complete.json": {
+      "sha256": "08763d7bb26d787c73f2b666a624f2ba9abee64e6556e03d618cf203756f5a29",
+      "bytes": 7517
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/config.json": {
+      "sha256": "5c38b4827d32a0da2511da672ce20e542762ae95d74385661d8af953713035b8",
+      "bytes": 826777
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/head.pt": {
+      "sha256": "e5f3be30dd129ee2f9ac7a9f09f9fabf634df6a06e2e76c92b1ce6d2bd9ef8f6",
+      "bytes": 204697
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/last.pt": {
+      "sha256": "6dc6f682b20a3b28bc5cd881c87af81ae96cf997a8e3be9dc64a25063f029e2c",
+      "bytes": 493394
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/history.json": {
+      "sha256": "730e80e7441375a0dba6e13184ba21b3ab596b36df0f802e6c7690a588d1d441",
+      "bytes": 46223
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/validation_metrics.json": {
+      "sha256": "3948ffb9537502c419264fa6041b2b10cff3dc8d73659e093189d059145a2562",
+      "bytes": 550825
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/complete.json": {
+      "sha256": "576879faa916e863d7d75f215d7079c3504e65adbf396c172c44845b170255d7",
+      "bytes": 7499
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/config.json": {
+      "sha256": "9716f7583efb0dfbc06382aa2f562657200060396133053462b5b396271b5aab",
+      "bytes": 826759
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/signature.json": {
+      "sha256": "4dfc8cf308aaeba4743463d28e0d273806f30059a8d96b67fd11eb864bd90c4d",
+      "bytes": 3640
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/head.pt": {
+      "sha256": "148654043e4661ab2fb76fa4267a4b3ece276b9d217c5cda2bc8b112dffce1ee",
+      "bytes": 204697
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/last.pt": {
+      "sha256": "ee4f4784d18a1f8d465ae89999b647ac8abb70890d61c819c5b8dbadda556044",
+      "bytes": 495058
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/history.json": {
+      "sha256": "166d6088dc37c965b2033a31a701aea54dc8bbcffdf516ec9cc405df6307602a",
+      "bytes": 53386
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/validation_metrics.json": {
+      "sha256": "be76e018b9bc496285943104730e02260d39118fd4cb26e81a8c266b32330170",
+      "bytes": 550787
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-137/test_metrics.json": {
+      "sha256": "ca504864ee5221905ace1abb6ad1b5faf3b97ef88a4c702dcbfc33c015ef1de8",
+      "bytes": 552076
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-271/test_metrics.json": {
+      "sha256": "f816a78d6723aea9499196fa6493d0566ec10c71d53200c05894461850ac4356",
+      "bytes": 552030
+    },
+    "Results/swap173-20261201/swap/regression/whole_chain_mean/seed-409/test_metrics.json": {
+      "sha256": "b3d00d4e339841e137c8035ee93f34e8681ecf39ffd33040c817c9fcd10234e4",
+      "bytes": 552118
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-137/test_metrics.json": {
+      "sha256": "d11ca1f682c20c003f1f0230616412d3a2a2006ac55b6e28fe3dc2088b54dbd6",
+      "bytes": 552197
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-271/test_metrics.json": {
+      "sha256": "cc4ee7881dfb8742b30b947846fe957e26662bb774ecc964dfb323ffd720722e",
+      "bytes": 552074
+    },
+    "Results/swap173-20261201/swap/regression/local_mean/seed-409/test_metrics.json": {
+      "sha256": "975fb8e99aeb3ceebd8d50e4588575b0834ef56bb69446ed15605c4a7fcf21f0",
+      "bytes": 552353
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-137/test_metrics.json": {
+      "sha256": "1e630f0d706d6640b7dba89584b98d6dd168d37a00d74bbb97d11ed5fb9edeb2",
+      "bytes": 514749
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-271/test_metrics.json": {
+      "sha256": "796727b1dcadc6998ef43233c68206f53516829e57407300700d4aa91cf44fc0",
+      "bytes": 514655
+    },
+    "Results/swap173-20261201/swap/ranking/whole_chain_mean/seed-409/test_metrics.json": {
+      "sha256": "569a5b45abf15b12c575e7360c303bb9bcffe597e44b4b4c86697138852e2ea8",
+      "bytes": 514620
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-137/test_metrics.json": {
+      "sha256": "807941ca0f893abc5b8020babfa6c21e3654af97ec1bf7a48531c775499cc684",
+      "bytes": 514724
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-271/test_metrics.json": {
+      "sha256": "4eb74c97daef873b5b12f6d17567e3b1ecd8d86de6b9c9df223f1f95bcda177b",
+      "bytes": 514767
+    },
+    "Results/swap173-20261201/swap/ranking/local_mean/seed-409/test_metrics.json": {
+      "sha256": "9423cf0ae883feb6c0c884989fa25d4c6e2b731249ee26b4262571e6566b547b",
+      "bytes": 514782
+    },
+    "Results/swap173-20261201/selection.json": {
+      "sha256": "272dce712079a4bfd8cd9152761a0bc0147b9e3d4bea701722a858846a78a6b5",
+      "bytes": 106167
+    },
+    "Results/swap173-20261201/test_results.json": {
+      "sha256": "e9c0006c5da15dcdcdf10f65592bda5c682d42689fbb0dc75bca1e153a5dd865",
+      "bytes": 44577
+    },
+    "Results/swap173-20261201/frozen/test_metrics.json": {
+      "sha256": "a9e4ac28e09dc22821b7a30f6bbb83ece2973c7222072c3e6c927d765baf0e83",
+      "bytes": 517599
+    },
+    "Code/scorer/train_swap173.py": {
+      "sha256": "ecf7d80a999b3a6ac486045889ff9d13a6be761627951d375428966a94a8736b",
+      "bytes": 20188
+    },
+    "Code/scorer/engineered_features.py": {
+      "sha256": "2412bf8f93aee0d95df25828d82e1b87a27c2111dfdd23a075b18a47ed8ae79e",
+      "bytes": 7006
+    },
+    "Code/scorer/train_local_heads.py": {
+      "sha256": "f92505f6982717d5f956beab29719472515763fbaa01c9b49bba5fbfe9598101",
+      "bytes": 34134
+    },
+    "Code/scorer/local_heads.py": {
+      "sha256": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+      "bytes": 3276
+    },
+    "Code/scorer/train_family_heads.py": {
+      "sha256": "a8b2165d000146bf041339eeee4b89e97f0de7cd6f95c1468c644c8ec35648b1",
+      "bytes": 23149
+    },
+    "Code/scorer/cache.py": {
+      "sha256": "9ef45fc9f468efc11007ce7f97f403841d8aa1ee515d432287f55b77135c752e",
+      "bytes": 6622
+    },
+    "Code/scorer/data.py": {
+      "sha256": "9f2c33e9aa95130314c184a628acc53dfb156438d36f8597362d783714dfb0a8",
+      "bytes": 5911
+    },
+    "Code/scorer/predictor.py": {
+      "sha256": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+      "bytes": 7149
+    },
+    "Code/scorer/frozen_local_baseline.py": {
+      "sha256": "af1d45edf2b867ada36b8b32fb765fd0bcff3d76336d29860e0f6cf89a0ba492",
+      "bytes": 7529
+    },
+    "Code/scorer/prepare_local_cohort.py": {
+      "sha256": "6d0350443936ff1368e17df2db1a5ca1f773044d66b63369647092d7125f7662",
+      "bytes": 27147
+    },
+    "Code/scorer/train.py": {
+      "sha256": "8b2274984e83bf3243faf6d8e110f67fcada7efe24895e3406cc2ab09975134e",
+      "bytes": 11182
+    },
+    "Code/baseline/run_baseline.py": {
+      "sha256": "f83350d036979ecab16fbe61c8e3aa596601864fc2145a49aee5a9ba18365668",
+      "bytes": 23004
+    },
+    "Code/patches/starter.py": {
+      "sha256": "bc4b431dd070df8c297c6828fa0b50e3daf6117f2bf950168ad72c11e57f8a7b",
+      "bytes": 17020
+    },
+    "Code/scoring/score_swaps.py": {
+      "sha256": "686cab84cfac934d6dda093002ed26d0eba118130853a60367f65f5e9ae833d9",
+      "bytes": 12012
+    },
+    "Analysis/experiment_registry/metric_audit/audit_report.json": {
+      "sha256": "25390cd89f8b4a8fb3cedf5b70436e3806de299d75273c74d1de0690a54159a0",
+      "bytes": 9508
+    },
+    "Analysis/experiment_registry/fold_audit/summary.json": {
+      "sha256": "ccd414bd6bca34deef0883ef6903dd4af00ef1ae5d96fe3e333b5538466ff2ee",
+      "bytes": 8824
+    },
+    "Analysis/experiment_registry/feature_audit/feature_audit.json": {
+      "sha256": "0aae25d61cda367528d4d3375cd5eaf99e05b135480ae2797ee4aedbbb157ab4",
+      "bytes": 40121
+    }
+  }
+}

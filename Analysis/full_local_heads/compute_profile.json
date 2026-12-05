@@ -1,0 +1,158 @@
+{
+  "newly_executed_fits": 6,
+  "reused_historical_fits": 6,
+  "new_epoch_seconds_sum": 1977.1589999999887,
+  "new_epochs_total": 76,
+  "new_optimizer_updates_total": 48108,
+  "new_fits": [
+    {
+      "run_id": "swap/regression/local_attention/seed-137",
+      "reused_historical_fit": false,
+      "selected_epoch": 8,
+      "epochs_run": 11,
+      "last_meaningful_patience_reset_epoch": 3,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 5064,
+      "total_updates": 6963,
+      "recorded_epoch_seconds_sum": 201.93599999999424
+    },
+    {
+      "run_id": "swap/regression/local_attention/seed-271",
+      "reused_historical_fit": false,
+      "selected_epoch": 19,
+      "epochs_run": 27,
+      "last_meaningful_patience_reset_epoch": 19,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 12027,
+      "total_updates": 17091,
+      "recorded_epoch_seconds_sum": 546.7940000000162
+    },
+    {
+      "run_id": "swap/regression/local_attention/seed-409",
+      "reused_historical_fit": false,
+      "selected_epoch": 2,
+      "epochs_run": 10,
+      "last_meaningful_patience_reset_epoch": 2,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 1266,
+      "total_updates": 6330,
+      "recorded_epoch_seconds_sum": 206.53299999999217
+    },
+    {
+      "run_id": "swap/regression/local_mean/seed-137",
+      "reused_historical_fit": false,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 501.54899999999907
+    },
+    {
+      "run_id": "swap/regression/local_mean/seed-271",
+      "reused_historical_fit": false,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 299.42199999998775
+    },
+    {
+      "run_id": "swap/regression/local_mean/seed-409",
+      "reused_historical_fit": false,
+      "selected_epoch": 2,
+      "epochs_run": 10,
+      "last_meaningful_patience_reset_epoch": 2,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 1266,
+      "total_updates": 6330,
+      "recorded_epoch_seconds_sum": 220.92499999999927
+    }
+  ],
+  "reused_historical_fits_details": [
+    {
+      "run_id": "mixed/regression/whole_chain_mean/seed-137",
+      "reused_historical_fit": true,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 142.21800000000167
+    },
+    {
+      "run_id": "mixed/regression/whole_chain_mean/seed-271",
+      "reused_historical_fit": true,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 77.9390000000003
+    },
+    {
+      "run_id": "mixed/regression/whole_chain_mean/seed-409",
+      "reused_historical_fit": true,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 49.17099999999846
+    },
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-137",
+      "reused_historical_fit": true,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 295.625
+    },
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-271",
+      "reused_historical_fit": true,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 155.85700000000088
+    },
+    {
+      "run_id": "swap/regression/whole_chain_mean/seed-409",
+      "reused_historical_fit": true,
+      "selected_epoch": 1,
+      "epochs_run": 9,
+      "last_meaningful_patience_reset_epoch": 1,
+      "final_stale_epochs": 8,
+      "updates_per_epoch": 633,
+      "selected_checkpoint_updates": 633,
+      "total_updates": 5697,
+      "recorded_epoch_seconds_sum": 83.15400000000136
+    }
+  ],
+  "timing_definition": "Sum of recorded training-plus-validation epoch durations. New-fit totals exclude all reused historical timings, reuse validation/parity checks, standalone test inference, selection, publication, and process setup; this is not end-to-end wall time.",
+  "stopping_rule": "Save every strict validation MAE minimum; reset patience only when validation MAE improves by more than .001 over the separate patience reference. All saved stale counters replayed exactly.",
+  "source_training_history_sha256": "fd109039b08024c3d927c09c41e76f1d21c38ec18b34111f9fc1d299c6b910c7"
+}
