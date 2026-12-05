@@ -6,6 +6,8 @@ We ask whether a supervised scorer can identify the more stable of two experimen
 
 **Start with the [final report](Documentation/Final_Report/Final_Report.pdf), [editable LaTeX ZIP](Documentation/Final_Report/Final_Report_LaTeX.zip), or [report-to-evidence guide](Documentation/Final_Report/README.md).** The [machine-readable report manifest](Documentation/Final_Report/report_manifest.json) maps every table and figure to its inputs.
 
+The [current reproducibility guide](Analysis/final_report_reproducibility/README.md) covers the final-report models, pinned inputs, checksums, and held-out inference. Earlier pilot work is archived under [Supplemental](Supplemental/README.md).
+
 ## Main experiment
 
 The screened MegaScale cohort contains 26,408 training swaps, 952 validation swaps, and 885 test swaps. Test examples come from 20 parent proteins in eight held-out families/components. The representation combines 128 frozen decoder values with 21 residue-identity indicators.
@@ -33,11 +35,12 @@ See the [complete main results](Analysis/local_heads/README.md), [full-precision
 | All-measured regression | [Analysis/full_local_heads](Analysis/full_local_heads/README.md) | Separate 1,500-pair test cohort |
 | Released ThermoMPNN comparisons | [Results](Analysis/thermompnn_corrected/README.md), [overlap audit](Analysis/thermompnn_overlap/README.md) | Descriptive because of published training/validation overlap |
 | Family cross-validation and expanded mixed training | [Dated experiment guide](Analysis/experiment_registry/kirti_latest_20261130/README.md) | Separate pipelines with their own aggregation and frozen references |
-| Historical compatibility pilot | [Midreport guide](Documentation/Midreport/README.md) | Native/permuted compatibility, not measured stability labels |
 
-The [analysis index](Analysis/README.md) covers additional diagnostics. The [experiment registry](Analysis/experiment_registry/README.md) retains detailed historical provenance. Original experiment paths and hash-pinned records are preserved so existing verification commands remain valid.
+The [analysis index](Analysis/README.md) covers additional diagnostics. The [experiment registry](Analysis/experiment_registry/README.md) retains detailed historical provenance. Current report inputs and hash-pinned dependencies retain their original paths. Superseded plans, pilot results, and early writing are indexed separately in the [supplemental archive](Supplemental/README.md).
 
-## Reproduce the reported numbers
+## Reproduce the final-report results
+
+The scientific evidence snapshot is pinned at [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c). Published manifests record SHA-256 checksums for the model, scientific code, cohort, selected heads, and numerical results.
 
 The main numerical checks use Python's standard library, saved predictions, and no GPU. Large training inputs and some historical prediction payloads use Git LFS. To inspect and verify the main report without downloading those large assets, set `GIT_LFS_SKIP_SMUDGE=1` before cloning:
 
@@ -47,9 +50,12 @@ git clone https://github.com/ashwathr1008/patch-aware-proteinmpnn.git
 cd patch-aware-proteinmpnn
 python -B Analysis/local_heads/verify_published.py
 python -B Analysis/final_report_audit/verify_published.py
+python -B Analysis/final_report_reproducibility/verify.py
 ```
 
-In bash, prefix the clone command with `GIT_LFS_SKIP_SMUDGE=1`. The checks above do not train models, run inference, or download data. Fresh model training has additional dependencies and inputs, described in the [code guide](Code/README.md), [data guide](Data/README.md), and experiment-specific protocols.
+In bash, prefix the clone command with `GIT_LFS_SKIP_SMUDGE=1`. The checks above do not train models, run inference, or download data. The [inference replay bundle](Analysis/final_report_reproducibility/README.md) documents the separate model-execution check and its required environment. Fresh model training has additional dependencies and inputs, described in the [code guide](Code/README.md), [data guide](Data/README.md), and experiment-specific protocols.
+
+The current inference repeat covers all 24 heads and frozen ProteinMPNN on all 885 test pairs. Reusing the recorded features reproduced all **22,125 predictions exactly**. Fresh feature extraction preserved every arrangement preference and all metrics within `1e-6`, but five fits exceeded the predeclared per-score tolerance. The maximum score difference was `1.7643e-5`. The replay record preserves those strict failures alongside the successful metric checks.
 
 Accuracy is averaged within parents, then within families, then equally across families. Metrics are calculated for each fitted seed before averaging. Confidence intervals resample intact components. Ranking scores and frozen likelihoods are not calibrated energies. The numerical supplement and [report guide](Documentation/Final_Report/README.md) give the sign conventions and units.
 
@@ -62,9 +68,9 @@ Accuracy is averaged within parents, then within families, then equally across f
 | [Code](Code/README.md) | Feature extraction, readouts, training, scoring, and preparation code |
 | [Data](Data/README.md) | Source manifests, prepared cohorts, and structure mappings |
 | [Results/swap173-20261201](Results/swap173-20261201) | Published 173-feature run records and checkpoints |
-| [Documentation](Documentation/README.md) | Course requirements, final report, midreport, and template |
-| [Planning](Planning/README.md), [docs](docs/README.md) | Historical specifications and proposed work, clearly distinguished from completed results |
-| [Compute/psc](Compute/psc/README.md) | Historical compute preparation and transfer utilities |
+| [Documentation](Documentation/README.md) | Final report and evidence navigation |
+| [Supplemental](Supplemental/README.md) | Archived plans, midreport, pilot results, course documents, and unexecuted proposals |
+| [Compute/psc](Compute/psc/README.md) | Compute preparation and transfer utilities |
 
 The AlphaFold evaluation specification is proposed work, not a completed baseline. AlphaFold-generated parent structures are used as ProteinMPNN inputs, but no AlphaFold-feature stability head was evaluated. Solubility, aggregation, enzyme activity, and prospective design success were not evaluated in the main study.
 

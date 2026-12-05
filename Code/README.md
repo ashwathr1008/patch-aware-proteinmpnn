@@ -29,6 +29,10 @@ python -S -B Analysis/experiment_registry/build_registry.py --check
 
 These checks use published tables and provenance. They do not require a GPU or download model weights. See each study's README for its verification scope.
 
+## Repeat model inference
+
+The [main 149-feature inference replay](../Analysis/final_report_reproducibility/) bundles the held-out inputs and 24 selected heads. Its workflow re-extracts ProteinMPNN features and evaluates every head plus frozen ProteinMPNN on the same 885 test pairs. This checks inference from saved weights, separately from numerical table verification and retraining. The bundle records its environment, tolerances, provenance, and outcome.
+
 ## Recorded local environment
 
 The historical local environment used Python 3.12.6, PyTorch 2.7.0+cu128, NumPy 2.0.2, and Matplotlib 3.9.4 on an RTX 4090 Laptop GPU. The following preserves that setup:
@@ -41,25 +45,6 @@ python -m venv .venv
 
 For the recorded CPU alternative, install `torch==2.7.0` from `https://download.pytorch.org/whl/cpu`. Other hardware needs a compatible build. Linux/macOS environments use `.venv/bin/python`. Data preparation has [additional requirements](scorer/requirements-preparation.txt). Model setup and feature extraction are separate from the lightweight numerical checks above.
 
-## Historical generation and patch-compatibility pilot
+## Supplemental workflows
 
-The [baseline runner](baseline/README.md) generates sequences using pinned vanilla and soluble ProteinMPNN checkpoints. The [patch builder](patches/README.md) constructs composition-preserving permutations, and the [controlled scorer](scoring/README.md) compares supplied arrangements with shared decoding orders. These are historical compatibility diagnostics, not the supervised stability experiment.
-
-The original preparation and demonstration commands remain:
-
-```powershell
-.\.venv\Scripts\python.exe Code/prepare_development_data.py --data-dir Data --fetch-only
-.\.venv\Scripts\python.exe Compute/psc/prepare_smoke.py --output Runs/local-vendor
-.\.venv\Scripts\python.exe Code/baseline/run_baseline.py --manifest Data/development_manifest.json --mpnn-dir Runs/local-vendor/vendor/ProteinMPNN --output Results/my-baseline --samples 8 --seed 37 --temperature 0.1 --device cuda
-.\.venv\Scripts\python.exe Code/patches/starter.py --pdb Data/raw/1UBQ.pdb --chain A --output Results/my-patch --seed 7 --min-patch-size 8
-.\.venv\Scripts\python.exe Code/patches/visualize.py --manifest Results/my-patch/manifest.json --output Results/my-patch-figure
-.\.venv\Scripts\python.exe Analysis/summarize_baseline.py --run-dir Results/my-baseline --output Results/my-baseline-summary
-```
-
-Preparation downloads and verifies inputs but does not submit a job. The baseline command performs model inference. Use new output directories. Baseline generation redesigns the selected chain without fixing residue identities or disulfides. The [expanded-patch instructions](patches/DATASET.md) and [PSC utilities](../Compute/psc/README.md) retain their original settings.
-
-Focused implementation checks are documented beside the relevant module. The historical archive-transfer check is:
-
-```powershell
-python -m unittest discover -s Compute/psc -p test_bundle.py
-```
+The [supplemental reproduction index](../Supplemental/README.md#reproduction-records) retains historical pilot, V2/10k, all-measured, and expanded mixed-training instructions. They use different cohorts or address engineering checks and are not current verification of the final experiment. Their implementation paths remain intact because the main scorer reuses parsing and scoring utilities.

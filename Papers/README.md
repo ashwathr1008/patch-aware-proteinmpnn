@@ -1,22 +1,14 @@
-# References
+# Final-report references
 
-Downloaded PDFs remain local and are excluded from Git. Use these links to access the papers. The [mid-report plan](../Planning/Midreport_Plan_2026-11-04.md) summarizes their relevance and reading priority.
+The bibliography in the [final LaTeX archive](../Documentation/Final_Report/Final_Report_LaTeX.zip) is the source for the report's citations. Its central references are:
 
-| Paper | Source |
-|---|---|
-| Robust deep learning–based protein sequence design using ProteinMPNN | [Dauparas et al., Science](https://doi.org/10.1126/science.add2187) |
-| One-shot design of functional protein binders with BindCraft | [Pacesa et al., Nature](https://doi.org/10.1038/s41586-025-09429-6) |
-| De novo design of protein structure and function with RFdiffusion | [Watson et al., Nature](https://doi.org/10.1038/s41586-023-06415-8) |
-| Highly accurate protein structure prediction with AlphaFold | [Jumper et al., Nature](https://doi.org/10.1038/s41586-021-03819-2) |
-| Accurate structure prediction of biomolecular interactions with AlphaFold 3 | [Abramson et al., Nature](https://doi.org/10.1038/s41586-024-07487-w) |
-| Zero-shot antibody design in a 24-well plate (Chai-2) | [Preprint](https://doi.org/10.1101/2025.07.05.663018) |
-| De novo Design of All-atom Biomolecular Interactions with RFdiffusion3 | [Preprint](https://doi.org/10.1101/2025.09.18.676967) |
-| Generative Enzyme Design Guided by Functionally Important Sites and Small-Molecule Substrates (EnzyGen) | [arXiv](https://arxiv.org/abs/2405.08205) |
-| Co-designing sequence and structure of functional de novo enzymes with EnzyGen2 | [Preprint](https://doi.org/10.64898/2026.03.02.709205) |
-| Simulating 500 million years of evolution with a language model (ESM3) | [Hayes et al., Science](https://doi.org/10.1126/science.ads0018) |
-| Language Modeling Materializes a World Model of Protein Biology | [Preprint](https://doi.org/10.64898/2026.06.03.729735) |
-| Deciphering interaction fingerprints from protein molecular surfaces using geometric deep learning (MaSIF) | [Gainza et al., Nature Methods](https://doi.org/10.1038/s41592-019-0666-6) |
-| Property-Driven Protein Inverse Folding with Multi-Objective Preference Alignment (ProtAlign/MoMPNN) | [arXiv](https://arxiv.org/abs/2603.06748) |
-| Improving Protein Sequence Design through Designability Preference Optimization (ResiDPO) | [arXiv](https://arxiv.org/abs/2506.00297) |
+| Reference | Role in the report |
+| --- | --- |
+| [ProteinMPNN, Dauparas et al. (2022)](https://doi.org/10.1126/science.add2187) | Frozen backbone-conditioned representation and likelihood reference |
+| [MegaScale, Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6) | Experimental folding-stability measurements |
+| [ThermoMPNN, Dieckhaus et al. (2024)](https://doi.org/10.1073/pnas.2314853121) | Prior work on learning stability heads from ProteinMPNN features |
+| [Double-mutation stability models, Dieckhaus and Kuhlman (2025)](https://doi.org/10.1002/pro.70003) | Released-model comparison and epistasis context |
+| [AlphaFold2, Jumper et al. (2021)](https://doi.org/10.1038/s41586-021-03819-2) | Structure-prediction background and an untested alternative representation |
+| [ProGen2, Nijkamp et al. (2023)](https://doi.org/10.1016/j.cels.2023.10.002) | Decoder-only protein language-model context |
 
-Begin with ProteinMPNN, relevant BindCraft sections, and the nearest methodological comparisons (MaSIF, ProtAlign/MoMPNN, ResiDPO). Distinguish experimental measurements from computational predictions when citing results.
+The [early reading list](../Supplemental/literature/early_reading_list.md) is archived for project history. It includes topics that were not part of the completed study. Downloaded paper PDFs remain local and are excluded from Git.

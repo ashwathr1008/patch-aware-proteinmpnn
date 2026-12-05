@@ -33,3 +33,10 @@ Analysis/swap173/*.json -text whitespace=cr-at-eol
 Analysis/swap173/*.md -text whitespace=cr-at-eol
 # Keep the final-report audit's recorded source/output checksums platform independent.
 Analysis/final_report_audit/** -text whitespace=cr-at-eol
+# Preserve archived source bytes and the final-report inference replay manifests.
+Supplemental/** -text whitespace=cr-at-eol
+Analysis/final_report_reproducibility/** -text whitespace=cr-at-eol
+# These two archived originals retain upstream spacing as well as exact bytes.
+"Supplemental/course_documents/Project Guidelines.txt" -whitespace
+Supplemental/template_origin/preprint.cls -whitespace
+Analysis/final_report_reproducibility/inputs/structures/*.pdb -whitespace

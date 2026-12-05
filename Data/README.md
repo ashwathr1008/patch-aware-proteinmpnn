@@ -31,7 +31,7 @@ The [all-measured regression study](../Analysis/full_local_heads/README.md) eval
 
 The older Figure 4 workflow used Zenodo record **7401275**, `Data_tables_for_figs.zip`, and `dG_for_double_mutants_Fig4.csv`. Its source and extraction commands remain documented in the [historical experiment audits](../Analysis/experiment_registry/fold_audit/README.md). The corresponding scripts are [extract_swap_contrasts.py](../Analysis/extract_swap_contrasts.py) and [test_site_pair_geometry.py](../Analysis/test_site_pair_geometry.py). This workflow does not reconstruct the final-release uncertainty-screened cohort above.
 
-The six older `vani_training*` directories are described in the [historical preparation inventory](../Planning/final_report.md) and [file index](../Planning/data_processed_inventory.csv). Their names, pair counts, and original splits should not be interpreted as the final report's partitions.
+The six older `vani_training*` directories are described in the [historical preparation inventory](../Supplemental/planning/historical_training_inventory.md) and [file index](../Supplemental/planning/data_processed_inventory.csv). Their names, pair counts, and original splits should not be interpreted as the final report's partitions.
 
 ## Historical generation and compatibility inputs
 
@@ -40,17 +40,12 @@ The six older `vani_training*` directories are described in the [historical prep
 - [compatibility_pairs/](compatibility_pairs/) contains 85 pairs from 17 patches with fixed geometry, preserved composition, staged backbones, and mapping checks. [first_pair/](first_pair/) preserves the original single-pair demonstration.
 - The [later domain-bootstrap audit](../Analysis/experiment_registry/native_patch_audit/README.md) explains the historical six-group/seven-source discrepancy.
 
-Fetch missing pilot inputs and verify hashes from the repository root:
-
-```powershell
-python Code/prepare_development_data.py --data-dir Data --fetch-only
-python Code/prepare_compatibility_inputs.py --data-dir Data --fetch-only
-```
+Historical pilot commands are kept in the [supplemental reproduction notes](../Supplemental/reproduction/local_pilot.md). They are not the final-report inference workflow.
 
 The [patch-builder guide](../Code/patches/DATASET.md) gives regeneration commands. These pairs have no measured folding-stability or aggregation labels.
 
 ## Historical eSOL investigation
 
-The [eSOL plan](../Planning/eSOL_Dataset_Plan.md), [candidate audit](../Analysis/esol_cohort/), and [structure filter](../Analysis/structure_filter/) concern solubility data. They are separate from the folding-stability experiment. The filter used RCSB metadata for 2,103 entries covering 185 candidates of 20–150 residues. Its approximately 11 MB metadata download was not committed. See [filter_structures.py](../Analysis/filter_structures.py) for the query and filtering implementation.
+The [eSOL plan](../Supplemental/planning/eSOL_Dataset_Plan.md), [candidate audit](../Supplemental/historical_results/esol_cohort/), and [structure filter](../Supplemental/historical_results/structure_filter/) concern solubility data. They are separate from the folding-stability experiment. The filter used RCSB metadata for 2,103 entries covering 185 candidates of 20–150 residues. Its approximately 11 MB metadata download was not committed. See [filter_structures.py](../Analysis/filter_structures.py) for the query and filtering implementation.
 
 Keep raw downloads, caches, and local run outputs separate from curated evidence. Preserve source identifiers, measured labels, structure mappings, partition assignments, and hashes when rebuilding data.

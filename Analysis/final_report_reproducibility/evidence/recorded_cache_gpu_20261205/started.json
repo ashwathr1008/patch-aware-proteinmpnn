@@ -1,0 +1,41 @@
+{
+  "scope": "saved_head_and_frozen_output_projection_on_readonly_recorded_features",
+  "fresh_backbone_feature_extraction": false,
+  "training": false,
+  "cache_open_mode": "ro",
+  "cache_metadata_sha256": "6c866db621d38d3a9e31b51e8eb279c97839c3577ea1a8e293c53e90ffced935",
+  "cache_database_bytes": 33624383488,
+  "cache_database_sha256": null,
+  "cache_hash_scope": "Each used row's stored digest is checked; the complete selected feature tensor stream is hashed. Unused database rows are not hashed.",
+  "script_sha256": "d6768dd23654b0b0e6fc8df1d48b9896fd95cacb867adc3fca2a84ee210832b9",
+  "helper_script_sha256": "5e72401a19f2b6edc10cc11b1d77cd77c5e55fd3f0ef469353c6549c34a13807",
+  "input_manifest_sha256": "f8dcfb86150baa053d5284485320a852ccadd237e5816b47e52fb0ec9e331262",
+  "command": [
+    "C:\\Users\\ashwa\\Documents\\02-741 Generative AI for Biomedicine\\Project\\.venv\\Scripts\\python.exe",
+    "-B",
+    "Repo-organize-20261205/Analysis/final_report_reproducibility/diagnose_recorded_cache.py",
+    "--repo-root",
+    "Repo-organize-20261205",
+    "--mpnn-dir",
+    "Project/Runs/psc-smoke-h100-20261104/vendor/ProteinMPNN",
+    "--cache",
+    "Project-family-retrain-20261128/Data/cache/family_retrain_20261128/1d8264da5a0f7a0047dced247f9815070dca03ad2cb304ffee804f843218ef0f/features.sqlite",
+    "--output",
+    "Report-work-archive-20261205/work/final149_repeat_recorded_cache"
+  ],
+  "tolerances": {
+    "prediction_atol": 1e-05,
+    "prediction_rtol": 1e-05,
+    "continuous_metric_atol": 1e-06,
+    "accuracy_atol": 0.0,
+    "maximum_changed_preferences": 0
+  },
+  "environment": {
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.7.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "device": "cuda"
+  }
+}

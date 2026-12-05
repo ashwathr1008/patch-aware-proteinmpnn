@@ -4,6 +4,8 @@ Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZI
 
 The main study uses **149 features**. The 173-feature extension is an exploratory comparison. The evidence snapshot is commit [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c), with additional retrospective baseline analyses published in [Analysis/final_report_audit](../../Analysis/final_report_audit/README.md). The [report manifest](report_manifest.json) records paths, checksums, cohort identities, and the table/figure crosswalk.
 
+The [current reproducibility guide](../../Analysis/final_report_reproducibility/README.md) covers the final-report inference replay and model/input checksums. Historical pilot checks are not used as validation of these stability predictions.
+
 ## Read the repository in report order
 
 | Report item | Evidence |
@@ -41,4 +43,4 @@ The additional paired baseline comparisons reuse existing predictions. They do n
 | Family cross-validation | 68,273 contrasts, 208 domains, frozen 69.73% | Prediction ensembling across seeds and incomplete feature-cache/checkpoint provenance |
 | Expanded mixed training | Same 885 IDs, frozen 72.87% | Different feature/decoding-order implementation |
 
-The frozen reference from one pipeline must not be substituted for another's. The AlphaFold specification in `docs/` is a proposal and supplies no report result. The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.
+The frozen reference from one pipeline must not be substituted for another's. The AlphaFold specification in `Supplemental/proposed_followups/` is a proposal and supplies no report result. The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.

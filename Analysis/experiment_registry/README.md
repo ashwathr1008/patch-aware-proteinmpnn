@@ -1,6 +1,8 @@
-# Central experiment registry and reporting audit
+# Dated experiment registry and reporting audit
 
-This is the current entry point for the stability/readout experiments. It records what was actually published, which numerical comparisons share a cohort, and which claims still require run artifacts. It does not replace the original experiment bundles or declare one branch's method universally correct.
+**Scope:** this registry records the November 30–December 1 reporting audit. For the completed paper, start with the [final-report guide](../../Documentation/Final_Report/README.md) and [current reproducibility bundle](../final_report_reproducibility/README.md). The final report prioritizes the 149-feature study and treats 173 features as exploratory.
+
+This is the detailed historical inventory of the stability/readout experiments. It records what was actually published, which numerical comparisons share a cohort, and which claims still require run artifacts. It does not replace the original experiment bundles or declare one branch's method universally correct.
 
 Start with the [results table](RESULTS.md), its [full-precision CSV](results.csv), and the [machine-readable registry](registry.json). Results are grouped by cohort and seed-aggregation convention, not ranked across incompatible studies. Proposed runs and implemented code modes have statuses but no invented result rows. The six original whole-chain fits reused in the full-local report and continued in the duration check are not counted as newly trained models.
 
@@ -58,6 +60,6 @@ December 1 registry verification: all 13 registry tests and `build_registry.py -
 
 [ARTIFACT_REQUEST.md](ARTIFACT_REQUEST.md) now lists only the evidence still needed after the latest upload: historical CV prepared inputs/endpoints, the separate small mixed-training manifest, tensor-generation provenance and any required checkpoint evidence. All ten prediction tables and the large-run test results have arrived; do not request them again. Missing provenance may still exist on her machine.
 
-Our corrected numerical results are reproducible from published predictions. A complete fresh-machine training/inference handoff also needs the older 149-feature checkpoints, exact dataset manifests/backbones and a resolver for their original absolute paths. These inputs exist locally; this is packaging work, not a reason to retrain. See [STANDARDIZATION.md](STANDARDIZATION.md) for the artifact inventory and conditional experiments.
+The December 1 artifact inventory in [STANDARDIZATION.md](STANDARDIZATION.md) records the handoff status at that time. For subsequently published 149-feature checkpoints, test inputs, and inference-replay evidence, use the [current reproducibility bundle](../final_report_reproducibility/README.md). Numerical reproduction, inference replay, and full retraining have different input requirements.
 
-Repository organization should proceed through this index, explicit historical labels and stable source links. Moving or deleting original outputs is unnecessary for this audit and could break hashes or reproduction commands. Numerical results and frozen source protocols remain unchanged.
+This registry's scientific source snapshots and hash-pinned dependencies remain at their recorded paths. Other historical material is indexed in the [supplemental archive](../../Supplemental/README.md). Numerical results and frozen source protocols remain unchanged.

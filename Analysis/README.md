@@ -7,6 +7,7 @@ Start with the [final report and evidence guide](../Documentation/Final_Report/R
 | Evidence | Where to find it |
 | --- | --- |
 | Main 149-feature experiment: 24 fits, 26,408 training swaps, 952 validation swaps, 885 test swaps | [Study overview](local_heads/README.md), [protocol](local_heads/protocol.json), [results](local_heads/results_summary.json), [predictions](local_heads/heldout_predictions.csv) |
+| Final-report inference replay, checkpoints, and input hashes | [Current reproducibility guide](final_report_reproducibility/README.md) |
 | Validation-selected architectures | [Selection record](local_heads/validation_selection.json): local attention for ranking, whole-chain mean for regression |
 | Complete paired accuracy and signed-Spearman comparisons with frozen ProteinMPNN | [Final report audit](final_report_audit/README.md) |
 | Exploratory 173-feature extension: 12 fits on the same partitions | [Study overview](swap173/README.md), [paired contrasts](swap173/contrasts.csv), [predictions](swap173/heldout_predictions.csv) |
@@ -26,7 +27,7 @@ Accuracy averages pairs within parents, parents within HSSP families, and famili
 | [Training diagnostics](training_diagnostics/README.md) and [duration check](training_duration/README.md) | Checks on the original whole-chain regression trajectories. Duration continuations are not additional independent fits. |
 | [Central experiment registry](experiment_registry/README.md) | Detailed inventory, [full-precision results](experiment_registry/results.csv), source snapshots, and unresolved provenance. Its dated study priorities do not replace the final report's main/ablation distinction. |
 
-Do not combine result rows across these studies as though they were one controlled comparison. The original experiment paths and publication bundles are retained because their manifests record exact filenames and hashes.
+Do not combine result rows across these studies as though they were one controlled comparison. Current scientific inputs and hash-pinned dependencies remain at their recorded paths. Independent historical outputs have moved to the [supplemental archive](../Supplemental/README.md), with an explicit path and checksum map.
 
 ## Verify published results
 
@@ -35,6 +36,7 @@ Run from the repository root:
 ```powershell
 python -S -B Analysis/local_heads/verify_published.py
 python -S -B Analysis/experiment_registry/build_registry.py --check
+python -S -B Analysis/final_report_reproducibility/verify.py
 ```
 
 These commands verify saved numerical evidence without training or model inference. The [final report audit](final_report_audit/README.md) gives the additional paired-comparison command. Full retraining has separate data and model requirements described in [Code/scorer](../Code/scorer/README.md#matched-local-heads-with-ranking-and-regression).
@@ -43,11 +45,11 @@ These commands verify saved numerical evidence without training or model inferen
 
 The November pilot used frozen model scores, not measured stability outcomes. It generated 48 sequences and compared 85 original/permuted pairs from 17 patches across seven source structures. Original-input preference is a compatibility control and does not establish improved folding stability or solubility.
 
-- [Generation pilot](baseline_pilot/) and [initial patch illustration](handoff_20261104/)
-- [First controlled pair](paired_first/) and [85-pair expansion](paired_expanded/)
+- [Archived generation pilot](../Supplemental/historical_results/baseline_pilot/) and [initial patch illustration](../Supplemental/historical_results/handoff_20261104/)
+- [Archived first controlled pair](../Supplemental/historical_results/paired_first/) and [85-pair expansion](paired_expanded/)
 - [Score decomposition](decomposition/) and [later domain-bootstrap audit](experiment_registry/native_patch_audit/README.md)
-- [Historical methods and results](../Documentation/Midreport/README.md)
+- [Historical methods and results](../Supplemental/README.md#midreport-evidence-and-writing)
 - [Frozen scoring commands](../Code/scoring/README.md) and [patch construction](../Code/patches/DATASET.md)
-- [eSOL candidate audit](esol_cohort/) and [structure filter](structure_filter/), retained as a separate solubility-data investigation
+- [Archived eSOL candidate audit](../Supplemental/historical_results/esol_cohort/) and [structure filter](../Supplemental/historical_results/structure_filter/), retained as a separate solubility-data investigation
 
 The decomposition separates model-score terms. Its contextual residual is not a measured physical interaction energy. The later audit documents the historical six-group/seven-source discrepancy and resamples intact source domains.

@@ -29,7 +29,10 @@ For changes to report navigation or saved stability results, run the numerical c
 ```bash
 python -B Analysis/local_heads/verify_published.py
 python -B Analysis/final_report_audit/verify_published.py
+python -B Analysis/final_report_reproducibility/verify.py
 ```
+
+The [current reproducibility guide](Analysis/final_report_reproducibility/README.md) distinguishes these numerical checks from model inference and full retraining. Historical pilot checks must not be presented as evidence that the final-report models were reproduced.
 
 These checks use published predictions and Python's standard library. They do not train models or require GPU access. The [report guide](Documentation/Final_Report/README.md) distinguishes the main 149-feature study from the exploratory 173-feature extension and separate cohorts.
 
