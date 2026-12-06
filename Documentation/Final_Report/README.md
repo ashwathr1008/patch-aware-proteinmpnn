@@ -1,6 +1,6 @@
 # Final report and supporting evidence
 
-Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 16 pages.
+Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 17 pages.
 
 The main study uses **149 features**. The 173-feature extension is an exploratory comparison. The evidence snapshot is commit [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c), with additional retrospective baseline analyses published in [Analysis/final_report_audit](../../Analysis/final_report_audit/README.md). The [report manifest](report_manifest.json) records paths, checksums, cohort identities, and the table/figure crosswalk.
 
@@ -10,7 +10,7 @@ The [current reproducibility guide](../../Analysis/final_report_reproducibility/
 
 | Report item | Evidence |
 | --- | --- |
-| Methods and Table 1: cohort | [Cohort audit](../../Analysis/local_heads/cohort_audit.json), [held-out pairs](../../Analysis/local_heads/heldout_pairs.csv), [protocol](../../Analysis/local_heads/protocol.json) |
+| Methods and Table 1: cohort | [Cohort audit](../../Analysis/local_heads/cohort_audit.json), [split distributions](../../Analysis/local_heads/cohort_members.csv), [held-out pairs](../../Analysis/local_heads/heldout_pairs.csv), [protocol](../../Analysis/local_heads/protocol.json) |
 | Figure 1: 149-feature architecture | [Readout implementation](../../Code/scorer/local_heads.py), [decoder features](../../Code/scorer/predictor.py), [protocol](../../Analysis/local_heads/protocol.json) |
 | Table 2: all eight main configurations | [Metrics](../../Analysis/local_heads/metrics_summary.csv), [validation selection](../../Analysis/local_heads/validation_selection.json), [full summaries](../../Analysis/local_heads/results_summary.json) |
 | Figure 2: attention ranking minus frozen, by family | [Per-family values](../../Analysis/local_heads/per_family.csv), [paired comparisons](../../Analysis/local_heads/contrasts.csv) |
@@ -47,4 +47,4 @@ Within each objective, the main 149-feature whole-chain arms share trainer setti
 | Family cross-validation | 68,273 contrasts, 208 domains, frozen 69.73% | Prediction ensembling across seeds and incomplete feature-cache/checkpoint provenance |
 | Expanded mixed training | Same 885 IDs, frozen 72.87% | Different feature/decoding-order implementation |
 
-The frozen reference from one pipeline must not be substituted for another's. Section 4.3 reports the completed [AlphaFold2 geometry study](../../Analysis/af2_swap_run/README.md). The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.
+The frozen reference from one pipeline must not be substituted for another's. Section 4.3 gives the biological finding and Appendix C.3 documents the methods and sensitivity analysis for the completed [AlphaFold2 geometry study](../../Analysis/af2_swap_run/README.md). The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.

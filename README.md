@@ -74,6 +74,6 @@ Accuracy is averaged within parents, then within families, then equally across f
 | [Supplemental](Supplemental/README.md) | Archived plans, midreport, pilot results, course documents, and unexecuted proposals |
 | [Compute/psc](Compute/psc/README.md) | Compute preparation and transfer utilities |
 
-The AlphaFold evaluation specification is proposed work, not a completed baseline. AlphaFold-generated parent structures are used as ProteinMPNN inputs, but no AlphaFold-feature stability head was evaluated. Solubility, aggregation, enzyme activity, and prospective design success were not evaluated in the main study.
+The report uses the completed AlphaFold2 geometry study to examine measured stability differences among swaps with similar predicted local backbone geometry. A trained AlphaFold2-feature stability head remains a separate proposed comparison. Solubility, aggregation, enzyme activity, and prospective design success were not evaluated in the main study.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and verification, and [Papers/README.md](Papers/README.md) for reference links. The report and dataset manifests retain the relevant scientific citations and template attribution.
