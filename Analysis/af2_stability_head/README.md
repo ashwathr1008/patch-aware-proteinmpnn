@@ -31,13 +31,17 @@ Generate missing **parent** MSAs from a permitted source, retaining database/ser
 colabfold_batch --msa-only "$WORK/cohort/parents.fasta" "$WORK/parent_msas"
 ```
 
-For production use the archived model_1_ptm weights and record their checksum, environment, and GPU. The prior PDB and confidence outputs cannot be converted back to the hidden representations. This protocol prespecifies a single matched AF2 inference seed (0), three recycles, no templates, no dropout, and no relaxation. The parent homolog rows stay fixed when each query sequence replaces the parent row. Run one writer per output directory. Each batch is restricted to one parent, and completed endpoints are reused when restarting.
+For production use the archived model_1_ptm weights and record their checksum, environment, and GPU. The prior PDB and confidence outputs cannot be converted back to the hidden representations. This protocol prespecifies a single matched AF2 inference seed (0), three recycles, no templates, no dropout, and no relaxation. The parent homolog rows stay fixed when each query sequence replaces the parent row. Launch one coordinator per output directory. Each worker claims a separate batch and pins ColabFold to one allocated GPU. Each batch is restricted to one parent, and completed endpoints are reused when restarting.
 
 ```bash
-python Analysis/af2_stability_head/extract.py "$WORK/cohort/manifest.json" "$WORK/parent_msas" "$WORK/repr" --batch 32
+python Analysis/af2_stability_head/extract.py "$WORK/cohort/manifest.json" "$WORK/parent_msas" "$WORK/repr" --gpus 0,1,2 --batch 32 --benchmark-batches 3
 python Analysis/af2_stability_head/train.py "$WORK/cohort/manifest.json" "$WORK/repr" "$WORK/fits" --device cuda
 ```
 
-Allow time for **56,376 AF2 forward passes**. Benchmark on the lab hardware before estimating wall time. Post-extraction, the trainer verifies sequence identity from the associated PDB, crops compile padding and checks finite 384-dimensional representations. The CPU feature bank alone is about 5.16 GiB, plus runtime overhead. Keep the large intermediates on lab storage.
+Allocate all three GPUs to one job. GPU indices are relative to the allocation when `CUDA_VISIBLE_DEVICES` is set. Omitting `--gpus` retains single-worker behavior. Launch the training command only after extraction exits successfully.
+
+After each GPU completes at least three batches, `repr/benchmark.json` captures the aggregate throughput, per-worker batch counts and durations, remaining endpoints, and projected extraction finish in UTC. Workers continue immediately. `repr/progress.json` refreshes after each batch. The estimate includes ColabFold startup and output writes and excludes parent MSA preparation and head training. Parents rotate between batches, but length and MSA depth can still shift the estimate. Per-worker ColabFold output is in `repr/worker-*.log`. To resume, rerun the same extraction command against the same directory. The rate and benchmark restart with the pending work.
+
+Allow time for **56,376 AF2 forward passes**. Post-extraction, the trainer verifies sequence identity from the associated PDB, crops compile padding and checks finite 384-dimensional representations. The CPU feature bank alone is about 5.16 GiB, plus runtime overhead. Keep the large intermediates on lab storage.
 
 Training uses seeds 137, 271 and 409, AdamW (learning rate 0.001, weight decay 0.01), shuffled batches of 64 and up to 100 epochs. Validation MAE determines checkpoints (minimum improvement 0.001, patience 8). Fix all three checkpoints before test scoring. `metrics.json` contains per-seed metrics and paired 95% component-bootstrap intervals relative to the published ProteinMPNN head and zero baseline. A negative AF2-minus-ProteinMPNN MAE difference favors AF2. `predictions.csv` retains the sign, measured target and predictions for each test pair and training seed. Report incomplete feature coverage explicitly if extraction is interrupted.
