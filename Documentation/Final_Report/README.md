@@ -1,6 +1,6 @@
 # Final report and supporting evidence
 
-Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 17 pages.
+Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 16 pages.
 
 The main study uses **149 features**. The 173-feature extension is an exploratory comparison. The evidence snapshot is commit [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c), with additional retrospective baseline analyses published in [Analysis/final_report_audit](../../Analysis/final_report_audit/README.md). The [report manifest](report_manifest.json) records paths, checksums, cohort identities, and the table/figure crosswalk.
 

@@ -2,19 +2,19 @@
   "schema_version": 1,
   "date": "2026-12-05",
   "title": "Predicting Stability Effects of Residue Arrangement with ProteinMPNN",
-  "report_pages": 17,
+  "report_pages": 16,
   "evidence_snapshot_commit": "1ee46abf130c03ba5278aea6da155162c168a45c",
   "preserved_main_commit": "b1cd035bd078633593496ff7ff0600de76703466",
   "artifacts": [
     {
       "path": "Documentation/Final_Report/Final_Report.pdf",
-      "sha256": "9ff494f73dbcea20954eaac4bd3ef0006ef4e37b4ef611ea70ecf44c1e3db972",
-      "bytes": 188772
+      "sha256": "265f969ac0f04eb8f62b52cb3e25f58b47199429dd97c5199dc083015e30abb6",
+      "bytes": 187068
     },
     {
       "path": "Documentation/Final_Report/Final_Report_LaTeX.zip",
-      "sha256": "c5251a31772db0730382c2e3862ac3934288eceb9525446042bb6d604676da66",
-      "bytes": 194381
+      "sha256": "1c363812933c55243ec14011c0375db4da776bf4d5e13875a9b41f4ac28161a5",
+      "bytes": 193727
     }
   ],
   "main_study": {
