@@ -8,13 +8,13 @@
   "artifacts": [
     {
       "path": "Documentation/Final_Report/Final_Report.pdf",
-      "sha256": "6f04fc22b8dcf291e87d970d708af4b2836c83cda943327b2dc37116b7ba785a",
-      "bytes": 186821
+      "sha256": "95282cf6f14b34876d62756da56b273100e749634b4b8ffd1094d437e893b09f",
+      "bytes": 186435
     },
     {
       "path": "Documentation/Final_Report/Final_Report_LaTeX.zip",
-      "sha256": "52fa2cd73ae5e603165d6ce3dbcbb9e6ad8b8c2090a4486b60ada2bd57e4ce6d",
-      "bytes": 193510
+      "sha256": "28289fea7bf8254bfe76f2d2b6e011c76881664d79a8ecce9ca0dfda793b476c",
+      "bytes": 193368
     }
   ],
   "main_study": {
