@@ -1,0 +1,611 @@
+{
+ "wild_type_restoration_exclusion": {
+  "definition": "either endpoint's full sequence equals the parent reference_sequence",
+  "n_excluded": 0,
+  "excluded_by_family": {},
+  "n_half_restoration_endpoints": 160,
+  "n_endpoints_differing_outside_swap_positions": 0,
+  "vacuous": true,
+  "af2_vs_frozen": {
+   "label": "AF2 vs frozen, wild-type restorations excluded",
+   "pairs": 885,
+   "concordance": 0.5924065772388161,
+   "percentage_points_from_chance": 9.240657723881604,
+   "interval_95_percent": [
+    52.02106060699769,
+    67.20629771164377
+   ],
+   "excludes_chance": true,
+   "components": 8,
+   "families": 8,
+   "per_family": {
+    "1E0L": {
+     "concordance": 0.7601551201031251,
+     "pairs": 161,
+     "parents": 12
+    },
+    "1K1V": {
+     "concordance": 0.5063291139240507,
+     "pairs": 79,
+     "parents": 1
+    },
+    "1LP1": {
+     "concordance": 0.5111111111111111,
+     "pairs": 90,
+     "parents": 1
+    },
+    "2JVD": {
+     "concordance": 0.43661971830985913,
+     "pairs": 71,
+     "parents": 1
+    },
+    "2LVN": {
+     "concordance": 0.6417721518987342,
+     "pairs": 149,
+     "parents": 2
+    },
+    "2MKX": {
+     "concordance": 0.5598086124401914,
+     "pairs": 209,
+     "parents": 1
+    },
+    "2MYX": {
+     "concordance": 0.5679012345679012,
+     "pairs": 81,
+     "parents": 1
+    },
+    "2RU9": {
+     "concordance": 0.7555555555555555,
+     "pairs": 45,
+     "parents": 1
+    }
+   }
+  },
+  "af2_vs_measured": {
+   "label": "AF2 vs measured, wild-type restorations excluded",
+   "pairs": 885,
+   "concordance": 0.5579452407458949,
+   "percentage_points_from_chance": 5.794524074589489,
+   "interval_95_percent": [
+    47.93528241865881,
+    65.15161934440961
+   ],
+   "excludes_chance": false,
+   "components": 8,
+   "families": 8,
+   "per_family": {
+    "1E0L": {
+     "concordance": 0.7190691221782054,
+     "pairs": 161,
+     "parents": 12
+    },
+    "1K1V": {
+     "concordance": 0.43037974683544306,
+     "pairs": 79,
+     "parents": 1
+    },
+    "1LP1": {
+     "concordance": 0.4777777777777778,
+     "pairs": 90,
+     "parents": 1
+    },
+    "2JVD": {
+     "concordance": 0.5492957746478874,
+     "pairs": 71,
+     "parents": 1
+    },
+    "2LVN": {
+     "concordance": 0.5474683544303798,
+     "pairs": 149,
+     "parents": 2
+    },
+    "2MKX": {
+     "concordance": 0.42105263157894735,
+     "pairs": 209,
+     "parents": 1
+    },
+    "2MYX": {
+     "concordance": 0.5185185185185185,
+     "pairs": 81,
+     "parents": 1
+    },
+    "2RU9": {
+     "concordance": 0.8,
+     "pairs": 45,
+     "parents": 1
+    }
+   }
+  }
+ },
+ "consistent_nonzero_sign_subset": {
+  "definition": "all three seeds |signed diff| > 1e-06 A and one shared sign",
+  "n_in_subset": 716,
+  "n_total": 885,
+  "fraction": 0.8090395480225989,
+  "n_by_analyze_swaps_sign_flip_flag": 716,
+  "flag_minus_strict_definition": 0,
+  "by_family": {
+   "2MKX": 140,
+   "2LVN": 143,
+   "2JVD": 63,
+   "1LP1": 59,
+   "2MYX": 74,
+   "1E0L": 135,
+   "1K1V": 65,
+   "2RU9": 37
+  },
+  "af2_vs_frozen": {
+   "label": "AF2 vs frozen, consistent-nonzero-sign subset",
+   "pairs": 716,
+   "concordance": 0.59086941921786,
+   "percentage_points_from_chance": 9.086941921785993,
+   "interval_95_percent": [
+    51.338019463772866,
+    67.39219026940724
+   ],
+   "excludes_chance": true,
+   "components": 8,
+   "families": 8,
+   "per_family": {
+    "1E0L": {
+     "concordance": 0.7273226921622643,
+     "pairs": 135,
+     "parents": 11
+    },
+    "1K1V": {
+     "concordance": 0.49230769230769234,
+     "pairs": 65,
+     "parents": 1
+    },
+    "1LP1": {
+     "concordance": 0.4745762711864407,
+     "pairs": 59,
+     "parents": 1
+    },
+    "2JVD": {
+     "concordance": 0.42857142857142855,
+     "pairs": 63,
+     "parents": 1
+    },
+    "2LVN": {
+     "concordance": 0.6265710919088767,
+     "pairs": 143,
+     "parents": 2
+    },
+    "2MKX": {
+     "concordance": 0.5857142857142857,
+     "pairs": 140,
+     "parents": 1
+    },
+    "2MYX": {
+     "concordance": 0.6081081081081081,
+     "pairs": 74,
+     "parents": 1
+    },
+    "2RU9": {
+     "concordance": 0.7837837837837838,
+     "pairs": 37,
+     "parents": 1
+    }
+   }
+  },
+  "af2_vs_measured": {
+   "label": "AF2 vs measured, consistent-nonzero-sign subset",
+   "pairs": 716,
+   "concordance": 0.5623152718751622,
+   "percentage_points_from_chance": 6.231527187516214,
+   "interval_95_percent": [
+    47.88772408547363,
+    66.24527605083584
+   ],
+   "excludes_chance": false,
+   "components": 8,
+   "families": 8,
+   "per_family": {
+    "1E0L": {
+     "concordance": 0.68613159221448,
+     "pairs": 135,
+     "parents": 11
+    },
+    "1K1V": {
+     "concordance": 0.4461538461538462,
+     "pairs": 65,
+     "parents": 1
+    },
+    "1LP1": {
+     "concordance": 0.4406779661016949,
+     "pairs": 59,
+     "parents": 1
+    },
+    "2JVD": {
+     "concordance": 0.5555555555555556,
+     "pairs": 63,
+     "parents": 1
+    },
+    "2LVN": {
+     "concordance": 0.5638256087981146,
+     "pairs": 143,
+     "parents": 2
+    },
+    "2MKX": {
+     "concordance": 0.4142857142857143,
+     "pairs": 140,
+     "parents": 1
+    },
+    "2MYX": {
+     "concordance": 0.5540540540540541,
+     "pairs": 74,
+     "parents": 1
+    },
+    "2RU9": {
+     "concordance": 0.8378378378378378,
+     "pairs": 37,
+     "parents": 1
+    }
+   }
+  }
+ },
+ "unsigned_median_split_contrast": {
+  "pooled_median_predicted_change_angstrom": 0.1723783752213609,
+  "n_lower_group": 443,
+  "n_higher_group": 442,
+  "ties_placed_in_lower_group": 1,
+  "families_in_both_groups": [
+   "1E0L",
+   "1K1V",
+   "1LP1",
+   "2JVD",
+   "2LVN",
+   "2MKX",
+   "2MYX",
+   "2RU9"
+  ],
+  "families_excluded_from_contrast": [],
+  "per_family": {
+   "1E0L": {
+    "lower_error": 0.21033305462653284,
+    "higher_error": 0.3790849673202614,
+    "higher_minus_lower": 0.16875191269372858,
+    "lower_pairs": 102,
+    "higher_pairs": 59,
+    "lower_parents": 12,
+    "higher_parents": 9
+   },
+   "1K1V": {
+    "lower_error": 0.2222222222222222,
+    "higher_error": 0.0,
+    "higher_minus_lower": -0.2222222222222222,
+    "lower_pairs": 63,
+    "higher_pairs": 16,
+    "lower_parents": 1,
+    "higher_parents": 1
+   },
+   "1LP1": {
+    "lower_error": 0.25,
+    "higher_error": 0.3157894736842105,
+    "higher_minus_lower": 0.06578947368421051,
+    "lower_pairs": 52,
+    "higher_pairs": 38,
+    "lower_parents": 1,
+    "higher_parents": 1
+   },
+   "2JVD": {
+    "lower_error": 0.368421052631579,
+    "higher_error": 0.3571428571428571,
+    "higher_minus_lower": -0.011278195488721887,
+    "lower_pairs": 57,
+    "higher_pairs": 14,
+    "lower_parents": 1,
+    "higher_parents": 1
+   },
+   "2LVN": {
+    "lower_error": 0.390625,
+    "higher_error": 0.5443609022556392,
+    "higher_minus_lower": 0.15373590225563916,
+    "lower_pairs": 76,
+    "higher_pairs": 73,
+    "lower_parents": 2,
+    "higher_parents": 2
+   },
+   "2MKX": {
+    "lower_error": 0.36363636363636365,
+    "higher_error": 0.31818181818181823,
+    "higher_minus_lower": -0.045454545454545414,
+    "lower_pairs": 11,
+    "higher_pairs": 198,
+    "lower_parents": 1,
+    "higher_parents": 1
+   },
+   "2MYX": {
+    "lower_error": 0.12962962962962965,
+    "higher_error": 0.18518518518518523,
+    "higher_minus_lower": 0.05555555555555558,
+    "lower_pairs": 54,
+    "higher_pairs": 27,
+    "lower_parents": 1,
+    "higher_parents": 1
+   },
+   "2RU9": {
+    "lower_error": 0.1071428571428571,
+    "higher_error": 0.05882352941176472,
+    "higher_minus_lower": -0.048319327731092376,
+    "lower_pairs": 28,
+    "higher_pairs": 17,
+    "lower_parents": 1,
+    "higher_parents": 1
+   }
+  },
+  "mean_higher_minus_lower_error": 0.014569819161568992,
+  "family_balanced_lower_error": 0.25525127248614804,
+  "family_balanced_higher_error": 0.26982109164771706,
+  "continuous": [
+   {
+    "bin": 1,
+    "pairs": 177,
+    "predicted_change_range_angstrom": [
+     0.014215428772035608,
+     0.07725066710760244
+    ],
+    "frozen_error_pair_weighted": 0.2711864406779661
+   },
+   {
+    "bin": 2,
+    "pairs": 177,
+    "predicted_change_range_angstrom": [
+     0.07781063082751927,
+     0.1406783024794054
+    ],
+    "frozen_error_pair_weighted": 0.24293785310734464
+   },
+   {
+    "bin": 3,
+    "pairs": 177,
+    "predicted_change_range_angstrom": [
+     0.14115598857669406,
+     0.23173540354709535
+    ],
+    "frozen_error_pair_weighted": 0.2768361581920904
+   },
+   {
+    "bin": 4,
+    "pairs": 177,
+    "predicted_change_range_angstrom": [
+     0.23190190279673514,
+     0.6743889655823649
+    ],
+    "frozen_error_pair_weighted": 0.3446327683615819
+   },
+   {
+    "bin": 5,
+    "pairs": 177,
+    "predicted_change_range_angstrom": [
+     0.6772939984401775,
+     16.804929247103125
+    ],
+    "frozen_error_pair_weighted": 0.3446327683615819
+   }
+  ],
+  "note": "frozen ranking error vs measured stability; split variable is the label-free median between-variant change"
+ },
+ "exploratory_top_quintile": {
+  "note": "NOT a spec analysis. 80th-percentile split, same weighting rules.",
+  "all_families": {
+   "pooled_median_predicted_change_angstrom": 0.6772939984401775,
+   "n_lower_group": 709,
+   "n_higher_group": 176,
+   "ties_placed_in_lower_group": 1,
+   "families_in_both_groups": [
+    "1E0L",
+    "1LP1",
+    "2JVD",
+    "2LVN",
+    "2MKX",
+    "2MYX"
+   ],
+   "families_excluded_from_contrast": [
+    "1K1V",
+    "2RU9"
+   ],
+   "per_family": {
+    "1E0L": {
+     "lower_error": 0.212655529953917,
+     "higher_error": 0.3434343434343434,
+     "higher_minus_lower": 0.13077881348042641,
+     "lower_pairs": 139,
+     "higher_pairs": 22,
+     "lower_parents": 12,
+     "higher_parents": 3
+    },
+    "1LP1": {
+     "lower_error": 0.24096385542168675,
+     "higher_error": 0.7142857142857143,
+     "higher_minus_lower": 0.47332185886402756,
+     "lower_pairs": 83,
+     "higher_pairs": 7,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "2JVD": {
+     "lower_error": 0.3787878787878788,
+     "higher_error": 0.19999999999999996,
+     "higher_minus_lower": -0.17878787878787883,
+     "lower_pairs": 66,
+     "higher_pairs": 5,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "2LVN": {
+     "lower_error": 0.46453686960016083,
+     "higher_error": 0.5714285714285714,
+     "higher_minus_lower": 0.10689170182841057,
+     "lower_pairs": 142,
+     "higher_pairs": 7,
+     "lower_parents": 2,
+     "higher_parents": 1
+    },
+    "2MKX": {
+     "lower_error": 0.3205128205128205,
+     "higher_error": 0.32061068702290074,
+     "higher_minus_lower": 9.786651008025782e-05,
+     "lower_pairs": 78,
+     "higher_pairs": 131,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "2MYX": {
+     "lower_error": 0.1298701298701299,
+     "higher_error": 0.5,
+     "higher_minus_lower": 0.3701298701298701,
+     "lower_pairs": 77,
+     "higher_pairs": 4,
+     "lower_parents": 1,
+     "higher_parents": 1
+    }
+   },
+   "mean_higher_minus_lower_error": 0.15040537200415602,
+   "family_balanced_lower_error": 0.291221180691099,
+   "family_balanced_higher_error": 0.44162655269525497
+  },
+  "excluding_2MKX": {
+   "pooled_median_predicted_change_angstrom": 0.2713327929490118,
+   "n_lower_group": 541,
+   "n_higher_group": 135,
+   "ties_placed_in_lower_group": 1,
+   "families_in_both_groups": [
+    "1E0L",
+    "1K1V",
+    "1LP1",
+    "2JVD",
+    "2LVN",
+    "2MYX",
+    "2RU9"
+   ],
+   "families_excluded_from_contrast": [],
+   "per_family": {
+    "1E0L": {
+     "lower_error": 0.18104838709677418,
+     "higher_error": 0.5856910946196661,
+     "higher_minus_lower": 0.4046427075228919,
+     "lower_pairs": 120,
+     "higher_pairs": 41,
+     "lower_parents": 12,
+     "higher_parents": 7
+    },
+    "1K1V": {
+     "lower_error": 0.18666666666666665,
+     "higher_error": 0.0,
+     "higher_minus_lower": -0.18666666666666665,
+     "lower_pairs": 75,
+     "higher_pairs": 4,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "1LP1": {
+     "lower_error": 0.24285714285714288,
+     "higher_error": 0.4,
+     "higher_minus_lower": 0.15714285714285714,
+     "lower_pairs": 70,
+     "higher_pairs": 20,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "2JVD": {
+     "lower_error": 0.360655737704918,
+     "higher_error": 0.4,
+     "higher_minus_lower": 0.03934426229508203,
+     "lower_pairs": 61,
+     "higher_pairs": 10,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "2LVN": {
+     "lower_error": 0.42380952380952386,
+     "higher_error": 0.6125,
+     "higher_minus_lower": 0.1886904761904762,
+     "lower_pairs": 108,
+     "higher_pairs": 41,
+     "lower_parents": 2,
+     "higher_parents": 2
+    },
+    "2MYX": {
+     "lower_error": 0.13636363636363635,
+     "higher_error": 0.19999999999999996,
+     "higher_minus_lower": 0.0636363636363636,
+     "lower_pairs": 66,
+     "higher_pairs": 15,
+     "lower_parents": 1,
+     "higher_parents": 1
+    },
+    "2RU9": {
+     "lower_error": 0.09756097560975607,
+     "higher_error": 0.0,
+     "higher_minus_lower": -0.09756097560975607,
+     "lower_pairs": 41,
+     "higher_pairs": 4,
+     "lower_parents": 1,
+     "higher_parents": 1
+    }
+   },
+   "mean_higher_minus_lower_error": 0.08131843207303545,
+   "family_balanced_lower_error": 0.23270886715834543,
+   "family_balanced_higher_error": 0.3140272992313809
+  },
+  "continuous_excluding_2MKX": [
+   {
+    "bin": 1,
+    "pairs": 135,
+    "predicted_change_range_angstrom": [
+     0.014215428772035608,
+     0.06588177111902013
+    ],
+    "frozen_error_pair_weighted": 0.28888888888888886
+   },
+   {
+    "bin": 2,
+    "pairs": 135,
+    "predicted_change_range_angstrom": [
+     0.06670424586296643,
+     0.10684302426428496
+    ],
+    "frozen_error_pair_weighted": 0.2814814814814815
+   },
+   {
+    "bin": 3,
+    "pairs": 135,
+    "predicted_change_range_angstrom": [
+     0.10706195934279605,
+     0.16382316571255495
+    ],
+    "frozen_error_pair_weighted": 0.1925925925925926
+   },
+   {
+    "bin": 4,
+    "pairs": 135,
+    "predicted_change_range_angstrom": [
+     0.16432515907841488,
+     0.27017645072649205
+    ],
+    "frozen_error_pair_weighted": 0.2518518518518518
+   },
+   {
+    "bin": 5,
+    "pairs": 136,
+    "predicted_change_range_angstrom": [
+     0.2713327929490118,
+     2.573619243039252
+    ],
+    "frozen_error_pair_weighted": 0.4264705882352941
+   }
+  ],
+  "higher_group_family_composition": {
+   "2MKX": 198,
+   "2LVN": 73,
+   "1E0L": 59,
+   "2MYX": 27,
+   "2JVD": 14,
+   "1K1V": 16,
+   "1LP1": 38,
+   "2RU9": 17
+  }
+ }
+}

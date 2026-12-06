@@ -1,0 +1,45 @@
+dropped parents: ['7BPM.pdb']   test rows retained: 676
+
+=== AF2 vs FROZEN preference (primary) ===
+  concordance : 59.71%   (+9.71 pp from chance)
+  95% CI      : [51.41, 68.57] %   -> [+1.41, +18.57] pp from chance
+  excludes 50%
+  components=7, families=7
+  family        conc  pairs  parents
+  1E0L         76.0%    161       12
+  2RU9         75.6%     45        1
+  2LVN         64.2%    149        2
+  2MYX         56.8%     81        1
+  1LP1         51.1%     90        1
+  1K1V         50.6%     79        1
+  2JVD         43.7%     71        1
+  leave-one-family-out:
+    drop 1E0L      :  56.99%   (n=515, components=6)
+    drop 1K1V      :  61.22%   (n=597, components=6)
+    drop 1LP1      :  61.14%   (n=586, components=6)
+    drop 2JVD      :  62.38%   (n=605, components=6)
+    drop 2LVN      :  58.96%   (n=527, components=6)
+    drop 2MYX      :  60.19%   (n=595, components=6)
+    drop 2RU9      :  57.06%   (n=631, components=6)
+
+=== AF2 vs MEASURED stability (error analysis) ===
+  concordance : 57.75%   (+7.75 pp from chance)
+  95% CI      : [49.44, 67.19] %   -> [-0.56, +17.19] pp from chance
+  INCLUDES 50% (not distinguishable from chance)
+  components=7, families=7
+  family        conc  pairs  parents
+  2RU9         80.0%     45        1
+  1E0L         71.9%    161       12
+  2JVD         54.9%     71        1
+  2LVN         54.7%    149        2
+  2MYX         51.9%     81        1
+  1LP1         47.8%     90        1
+  1K1V         43.0%     79        1
+  leave-one-family-out:
+    drop 1E0L      :  55.39%   (n=515, components=6)
+    drop 1K1V      :  60.20%   (n=597, components=6)
+    drop 1LP1      :  59.41%   (n=586, components=6)
+    drop 2JVD      :  58.22%   (n=605, components=6)
+    drop 2LVN      :  58.25%   (n=527, components=6)
+    drop 2MYX      :  58.73%   (n=595, components=6)
+    drop 2RU9      :  54.04%   (n=631, components=6)

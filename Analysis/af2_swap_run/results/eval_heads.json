@@ -1,0 +1,83 @@
+{
+ "patch_mean  -  frozen": {
+  "metric": "parent_then_hssp_family_accuracy",
+  "difference": 0.010252274639543748,
+  "interval_95_percentile": [
+   -0.03679889247952704,
+   0.05495972832897421
+  ],
+  "draws": 10000,
+  "bootstrap_seed": 137,
+  "corrected_components": 8,
+  "nested_units": 8,
+  "nested_unit": "HSSP family",
+  "seeds": [
+   137,
+   271,
+   409
+  ],
+  "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+  "difference_percentage_points": 1.0252274639543748,
+  "interval_95_percentage_points": [
+   -3.6798892479527043,
+   5.4959728328974204
+  ],
+  "family_wins": 5,
+  "family_ties": 0,
+  "family_losses": 3
+ },
+ "whole_chain_mean  -  frozen": {
+  "metric": "parent_then_hssp_family_accuracy",
+  "difference": 0.004460019443302457,
+  "interval_95_percentile": [
+   -0.058471684241018326,
+   0.06372130934267806
+  ],
+  "draws": 10000,
+  "bootstrap_seed": 137,
+  "corrected_components": 8,
+  "nested_units": 8,
+  "nested_unit": "HSSP family",
+  "seeds": [
+   137,
+   271,
+   409
+  ],
+  "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+  "difference_percentage_points": 0.4460019443302457,
+  "interval_95_percentage_points": [
+   -5.847168424101833,
+   6.372130934267806
+  ],
+  "family_wins": 5,
+  "family_ties": 0,
+  "family_losses": 3
+ },
+ "patch_mean  -  whole_chain_mean": {
+  "metric": "parent_then_hssp_family_accuracy",
+  "difference": 0.005792255196241292,
+  "interval_95_percentile": [
+   -0.02431267489427483,
+   0.03578971577340243
+  ],
+  "draws": 10000,
+  "bootstrap_seed": 137,
+  "corrected_components": 8,
+  "nested_units": 8,
+  "nested_unit": "HSSP family",
+  "seeds": [
+   137,
+   271,
+   409
+  ],
+  "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness.",
+  "difference_percentage_points": 0.5792255196241292,
+  "interval_95_percentage_points": [
+   -2.431267489427483,
+   3.5789715773402433
+  ],
+  "family_wins": 3,
+  "family_ties": 0,
+  "family_losses": 5
+ }
+}

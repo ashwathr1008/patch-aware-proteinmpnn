@@ -1,0 +1,48 @@
+
+=== AF2 vs FROZEN preference (primary) ===
+  concordance : 59.24%   (+9.24 pp from chance)
+  95% CI      : [52.02, 67.21] %   -> [+2.02, +17.21] pp from chance
+  excludes 50%
+  components=8, families=8
+  family        conc  pairs  parents
+  1E0L         76.0%    161       12
+  2RU9         75.6%     45        1
+  2LVN         64.2%    149        2
+  2MYX         56.8%     81        1
+  2MKX         56.0%    209        1
+  1LP1         51.1%     90        1
+  1K1V         50.6%     79        1
+  2JVD         43.7%     71        1
+  leave-one-family-out:
+    drop 1E0L      :  56.84%   (n=724, components=7)
+    drop 1K1V      :  60.47%   (n=806, components=7)
+    drop 1LP1      :  60.40%   (n=795, components=7)
+    drop 2JVD      :  61.47%   (n=814, components=7)
+    drop 2LVN      :  58.54%   (n=736, components=7)
+    drop 2MKX      :  59.71%   (n=676, components=7)
+    drop 2MYX      :  59.59%   (n=804, components=7)
+    drop 2RU9      :  56.91%   (n=840, components=7)
+
+=== AF2 vs MEASURED stability (error analysis) ===
+  concordance : 55.79%   (+5.79 pp from chance)
+  95% CI      : [47.94, 65.15] %   -> [-2.06, +15.15] pp from chance
+  INCLUDES 50% (not distinguishable from chance)
+  components=8, families=8
+  family        conc  pairs  parents
+  2RU9         80.0%     45        1
+  1E0L         71.9%    161       12
+  2JVD         54.9%     71        1
+  2LVN         54.7%    149        2
+  2MYX         51.9%     81        1
+  1LP1         47.8%     90        1
+  1K1V         43.0%     79        1
+  2MKX         42.1%    209        1
+  leave-one-family-out:
+    drop 1E0L      :  53.49%   (n=724, components=7)
+    drop 1K1V      :  57.62%   (n=806, components=7)
+    drop 1LP1      :  56.94%   (n=795, components=7)
+    drop 2JVD      :  55.92%   (n=814, components=7)
+    drop 2LVN      :  55.94%   (n=736, components=7)
+    drop 2MKX      :  57.75%   (n=676, components=7)
+    drop 2MYX      :  56.36%   (n=804, components=7)
+    drop 2RU9      :  52.34%   (n=840, components=7)
