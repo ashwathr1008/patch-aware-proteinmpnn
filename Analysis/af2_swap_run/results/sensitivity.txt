@@ -1,0 +1,50 @@
+=== 1. Wild-type restoration exclusion ===
+  pairs excluded            : 0
+  half restorations (1 of 2 swapped residues already parental): 160 endpoints
+  endpoints differing outside the swap positions: 0
+  VACUOUS on this cohort: no endpoint carries the parent sequence,
+  so the sensitivity analysis is identical to the primary.
+  AF2 vs frozen, wild-type restorations excluded: 59.24% CI [52.02, 67.21] (excludes 50%), n=885
+  AF2 vs measured, wild-type restorations excluded: 55.79% CI [47.94, 65.15] (INCLUDES 50%), n=885
+
+=== 2. Consistent-nonzero-sign subset ===
+  subset size               : 716 / 885 (80.9%)
+  analyze_swaps.py flag would admit 716 (+0 with a near-tie seed)
+  AF2 vs frozen, consistent-nonzero-sign subset: 59.09% CI [51.34, 67.39] (excludes 50%), n=716, families=8
+  AF2 vs measured, consistent-nonzero-sign subset: 56.23% CI [47.89, 66.25] (INCLUDES 50%), n=716, families=8
+
+=== 3. Unsigned median-split contrast ===
+  pooled median predicted change : 0.1724 A
+  lower group 443  higher group 442  (exact ties to lower: 1)
+  families in both groups  : 8 ['1E0L', '1K1V', '1LP1', '2JVD', '2LVN', '2MKX', '2MYX', '2RU9']
+  families excluded        : none
+  family      lower err  higher err  high-low  lo n  hi n
+  1E0L            21.0%       37.9%    +16.9   102    59
+  2LVN            39.1%       54.4%    +15.4    76    73
+  1LP1            25.0%       31.6%     +6.6    52    38
+  2MYX            13.0%       18.5%     +5.6    54    27
+  2JVD            36.8%       35.7%     -1.1    57    14
+  2MKX            36.4%       31.8%     -4.5    11   198
+  2RU9            10.7%        5.9%     -4.8    28    17
+  1K1V            22.2%        0.0%    -22.2    63    16
+  family-balanced error: lower 25.53%  higher 26.98%
+  mean higher-minus-lower  : +1.46 pp
+  continuous view (quantile bins of predicted change):
+    bin 1  n=177  change 0.014-0.077 A  frozen error 27.1%
+    bin 2  n=177  change 0.078-0.141 A  frozen error 24.3%
+    bin 3  n=177  change 0.141-0.232 A  frozen error 27.7%
+    bin 4  n=177  change 0.232-0.674 A  frozen error 34.5%
+    bin 5  n=177  change 0.677-16.805 A  frozen error 34.5%
+
+--- exploratory, beyond spec: 80th-percentile split ---
+  all_families    : cut 0.677 A, lower 29.1% vs higher 44.2%, +15.04 pp family-balanced (6 families, excluded ['1K1V', '2RU9'])
+  excluding_2MKX  : cut 0.271 A, lower 23.3% vs higher 31.4%, +8.13 pp family-balanced (7 families, excluded none)
+  continuous, 2MKX dropped:
+    bin 1  n=135  change 0.014-0.066 A  frozen error 28.9%
+    bin 2  n=135  change 0.067-0.107 A  frozen error 28.1%
+    bin 3  n=135  change 0.107-0.164 A  frozen error 19.3%
+    bin 4  n=135  change 0.164-0.270 A  frozen error 25.2%
+    bin 5  n=136  change 0.271-2.574 A  frozen error 42.6%
+  higher-group composition at the median split: {'2MKX': 198, '2LVN': 73, '1E0L': 59, '2MYX': 27, '2JVD': 14, '1K1V': 16, '1LP1': 38, '2RU9': 17}
+
+wrote outputs/sensitivity.json
