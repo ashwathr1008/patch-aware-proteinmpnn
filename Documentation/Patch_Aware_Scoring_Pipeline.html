@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patch-aware ProteinMPNN scoring pipeline</title>
+<style>
+:root{--foreground:#172d38;--muted-foreground:#49636d;--viz-series-1:#147c78}*{box-sizing:border-box}body{margin:0;background:#f7faf9;color:var(--foreground);font:16px/1.5 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:clamp(16px,4vw,48px)}header{border-bottom:2px solid #226965;padding-bottom:15px}h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,48px);line-height:1.08;margin:.35em 0}.btn{font:inherit;font-weight:600;padding:12px 14px;min-height:44px;background:#fff;border:1px solid #abc3c1;border-radius:8px;color:#16494b;cursor:pointer}.btn:hover{background:#e2efec}.btn-primary,.btn-primary:hover{background:#155958;color:white}.btn:focus-visible,a:focus-visible{outline:3px solid #bc5d10;outline-offset:2px}.detail{background:#eaf2f0;padding:12px 16px}.text-muted{color:var(--muted-foreground)}a{color:#075c65}section h3{line-height:1.3}
+</style></head><body><main><header><h1>Patch-aware ProteinMPNN scoring pipeline</h1></header><noscript>Enable JavaScript to explore the flowchart.</noscript><section id="patch-flow" aria-label="Patch-aware ProteinMPNN experiment flowchart">
+<style>
+#patch-flow {line-height:1.45;color:var(--foreground);container-type:inline-size}
+#patch-flow h3 {margin:1.2em 0 .35em;font-size:1.1em}
+#patch-flow .step {display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:8px}
+#patch-flow .step button {white-space:normal}
+#patch-flow .wire {text-align:center;color:var(--muted-foreground);font-size:.88em;margin:5px 0}
+#patch-flow .detail {margin:.6em 0;padding-inline-start:12px;border-inline-start:3px solid var(--viz-series-1)}
+#patch-flow .detail p {margin:.24em 0}
+#patch-flow .detail a {font-size:.9em}
+@container(max-width:480px){#patch-flow .step{grid-template-columns:1fr}}
+</style>
+<h3>Can a scorer pick the more stable arrangement of the same residues?</h3>
+<p class="text-muted">Select a box for the rationale, method, result, and repository evidence.</p>
+<div class="map"></div>
+<script>
+(()=>{
+const root=document.getElementById('patch-flow'), map=root.querySelector('.map');
+const base='https://github.com/ashwathr1008/patch-aware-proteinmpnn/blob/8aa908cb76cb56231dbaa30c804d1ebf92c04c2d/';
+const main='Documentation/Final_Report/Final_Report.pdf', scores='Analysis/local_heads/metrics_summary.csv', extra='Analysis/experiment_registry/kirti_latest_20261130/';
+const groups=[
+['From sequence preference to measured stability','',[
+['Native vs. shuffled patches','Could frozen ProteinMPNN detect a rearrangement even when the amino-acid counts stayed fixed?','Score native patches and composition-preserving permutations on the same backbone. Decompose the score gap into backbone-only site preferences and a remaining sequence-conditioned term.','The native arrangement won 84 of 85 comparisons. This established sensitivity to placement. An experimental stability label was still needed to tell whether the preferred sequence actually folded more stably.','Analysis/experiment_registry/native_patch_audit/README.md']]],
+['','↓  Replace the native-sequence proxy with experimental labels',[
+['Build measured swap pairs','Stabilizing a binding scaffold motivates this work. Folding stability is the endpoint measured here.','Find two measured MegaScale sequences from one parent that exchange exactly two residues. Reconcile replicates and retain pairs whose absolute stability difference exceeds the combined interval-width threshold. Define the label as G(A) − G(B), positive when A is more stable.','Both arrangements have the same composition and a measured label. Of the 885 test pairs, 725 compare double mutants and 160 involve a wild-type restoration. Target binding and retention of interface geometry remain open questions.',main]]],
+['','↓  Keep related proteins in the same partition',[
+['Hold out protein families','A random split of pairs could put variants of the same parent, or close relatives, on both sides of evaluation.','Connect parents by family, sequence-similarity group, or exact sequence overlap. Assign intact components before applying the uncertainty screen.','26,408 training swaps, 952 validation swaps, and 885 test swaps. The test set spans 20 parents in eight families and eight components. Prior inspection makes this a retrospective test.','Analysis/local_heads/cohort_audit.json']]],
+['','↓  Score both sequences on one parent backbone',[
+['Frozen likelihood baseline','How often can the original inverse-folding model identify the more stable arrangement?','Use the supplied AlphaFold parent backbone for both sequences. Average their difference in mean residue log probability over eight shared decoding orders, so each pair sees matched sequence context.','Frozen ProteinMPNN chose correctly on 74.61% by the family-balanced metric. Its likelihood scores provide a ranking reference and have no kcal/mol calibration.',scores],
+['Frozen features for learned heads','Can experimental supervision extract additional stability information from the same pretrained model?','For each residue in each sequence, concatenate 128 frozen decoder values and 21 residue-identity indicators. Transform each 149-value vector with a shared two-layer neural network.','The three swap-trained heads receive the same contextual features. The experiment can therefore vary which residues the readout combines while holding its feature source fixed.','Code/scorer/local_heads.py']]],
+['','↓  Learned branch · three ways to combine residues',[
+['Whole-chain mean','How much can a simple readout recover from the full protein?','Average transformed features over every valid residue, project to one score per sequence, and subtract the paired scores.','Swap-trained ranking accuracy was 75.06%. The separately fitted regression head was selected on validation and achieved 0.668 kcal/mol test MAE.',scores],
+['Patch mean','Could whole-chain averaging dilute changes near the swap?','Pool only the exchanged sites plus the eight nearest other same-chain residues by Cα distance. Use the same ten positions for A and B.','Ranking reached 75.64%. The gain over whole-chain mean was 0.58 percentage points, with a paired 95% interval of −2.43 to +3.58. Local pooling gave no clear advantage.', 'Analysis/local_heads/contrasts.csv'],
+['Patch attention','Would learning how neighbors contribute improve on weighting every patch residue equally?','Apply four-head self-attention inside the same ten-residue patch, add a residual connection, normalize, then mean-pool. This also increases parameter count.','Validation selected attention for ranking. It reached 72.43% on test. Under regression, its MAE was 0.694 kcal/mol versus 0.650 for patch mean.',scores]]],
+['','↓  Fit each readout under both objectives and add a training control',[
+['Ranking vs. regression','Choosing the more stable sequence and estimating the size of its advantage are distinct design tasks.','Fit ranking with an effect-size-dependent hinge margin and regression with squared error. Use three seeds, one shared order per training pair and eight orders at evaluation. Select by validation accuracy or MAE.','Three swap heads plus one mixed-data control, each trained under two objectives and three seeds, gave 24 fits. Validation selected attention for ranking and whole-chain mean for regression.','Analysis/local_heads/validation_selection.json'],
+['Count-matched mixed training','Does specializing in exact swaps help when the number of training examples stays fixed?','Train a whole-chain control on 26,408 measured comparisons from the same training parents, including 6,347 swaps. Evaluate on the same held-out swaps.','Mixed training reached 76.68% ranking accuracy and 0.668 kcal/mol regression MAE. The paired intervals for the swap-versus-mixed differences included zero.',main]]],
+['','↓  Compare selected models with the appropriate reference',[
+['Which arrangement wins?','Compare the validation choice with frozen ProteinMPNN while giving every family equal weight.','Average sign accuracy within parent, then within family, then across families. Average metrics over seeds. Bootstrap the eight intact test components in 10,000 paired draws.','Attention scored 72.43% versus frozen at 74.61%. The difference was −2.18 points (95% interval −10.06 to +5.45). Attention won in four of eight families. No tested head established a ranking gain.','Analysis/final_report_audit/all_heads_vs_frozen.csv'],
+['How large is the effect?','An energy-valued prediction can be useful even when arrangement ranking stays similar.','Calculate pair-weighted mean absolute error (MAE) in kcal/mol. Compare each fitted regression head with predicting zero change on every pair.','The selected whole-chain head reduced MAE from 0.825 to 0.668 kcal/mol. All four regression configurations beat zero in paired intervals. The experiment supports learning effect size.','Analysis/final_report_audit/regression_vs_zero.csv']]],
+['What else did the team test?','Parallel checks · each uses its own comparison',[
+['149 vs. 173 features','Would making the frozen output distribution directly accessible help the heads?','Add 21 output log probabilities and three summaries. Refit both mean heads under both objectives with three seeds on the main split.','Whole-chain ranking went from 75.06% to 74.00%, and patch mean from 75.64% to 73.73%. The patch change was −1.91 points (95% interval −3.75 to −0.10).','Analysis/swap173/contrasts.csv'],
+['84-family cross-validation','Does the feature result carry across a broader cohort and a different evaluation protocol?','Compare representations across 68,273 contrasts from 208 domains in 84 families. This campaign ensembled predictions across seeds and used its own frozen reference.','Whole-chain ranking increased from 64.12% to 70.27% with output-derived features. Frozen scored 69.73%. The learned improvement over frozen was unresolved, and historical feature-cache provenance limits attribution.',extra+'cv/README.md'],
+['111,900 mixed pairs','Was the smaller training pool limiting the patch head?','Expand mixed training from 26,408 to 111,900 comparisons. Use the same 885 test IDs. This feature and decoding implementation has its own frozen accuracy of 72.87%.','Patch ranking moved from 72.94% to 73.06%, and regression MAE from 0.6789 to 0.6714 kcal/mol. Both paired size-effect intervals included zero.',extra+'mixed/README.md']]],
+['','Additional controls and follow-up',[
+['Broader regression cohort','Did screening on measurement uncertainty change what the training comparison showed?','Evaluate a separate all-measured study with 40,492 training pairs and 1,500 test swaps. Compare patch vs. whole-chain regression, and swap vs. size-matched mixed training.','Local and whole-chain MAE were 0.542 and 0.549 kcal/mol. Swap training beat mixed training on this cohort (0.549 vs. 0.610). Continuing six fits to epoch 30 left every best validation checkpoint at epoch 1.',extra+'README.md'],
+['ThermoMPNN-D benchmark','How does a published stability predictor perform on these measured swaps?','Compare released model predictions with the selected head on the 1,500-pair cohort and audit overlap with published training and validation sources.','ThermoMPNN-D had lower MAE, 0.500 versus 0.549 kcal/mol. All test parents overlapped published source sets. Exact checkpoint membership was unverified, limiting claims about unseen proteins.',extra+'README.md'],
+['Inference replay','Would rebuilding the frozen features change which arrangement the models chose?','Recompute eight-order features and replay the 24 saved heads plus frozen on all 885 test swaps. Separately replay from the recorded cache.','All 25 configurations reproduced every preference and passed metric tolerances. Five fits missed strict per-score tolerance with fresh features. The recorded cache reproduced all 22,125 scores exactly.','Analysis/final_report_reproducibility/README.md']]],
+['','Open structural question',[
+['Variant-specific AlphaFold2 · proposed','Are fixed-backbone ranking errors more common when a swap is predicted to change local geometry?','The proposal covers all 885 test swaps. Predict variant structures, quantify local backbone change, and relate it to ranking errors using measured stability to identify the winner.','The repository records this as a proposal. The completed study reused parent structures and reports no variant-specific AlphaFold2 outcome.','Supplemental/proposed_followups/AlphaFold2_Full_Test_Swap_Experiment_Spec.md']]]
+];
+let active;
+for(const [heading,edge,nodes] of groups){
+if(heading){const h=document.createElement('h3');h.textContent=heading;map.append(h)}
+if(edge){const e=document.createElement('div');e.className='wire';e.textContent=edge;map.append(e)}
+const row=document.createElement('div');row.className='step';row.style.setProperty('--count',nodes.length);
+const panel=document.createElement('div');panel.className='detail';panel.hidden=true;panel.id='patch-detail-'+map.children.length;panel.setAttribute('aria-live','polite');map.append(row,panel);
+for(const [name,why,how,result,file] of nodes){
+const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=name;b.setAttribute('aria-controls',panel.id);b.setAttribute('aria-expanded','false');row.append(b);
+b.onclick=()=>{
+const same=active?.b===b;
+if(active){active.b.className='btn';active.b.setAttribute('aria-expanded','false');active.panel.hidden=true;active=null}
+if(same)return;
+panel.replaceChildren();for(const [label,value] of [['Why',why],['Method',how],['Result',result]]){
+const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+' · ';p.append(strong,document.createTextNode(value));panel.append(p)}
+const a=document.createElement('a');a.href=base+file;a.textContent='View repository evidence ↗';a.target='_blank';a.rel='noopener noreferrer';panel.append(a);
+panel.hidden=false;b.className='btn btn-primary';b.setAttribute('aria-expanded','true');active={b,panel}
+};
+}
+}
+})();
+</script>
+</section>
+</main></body></html>
