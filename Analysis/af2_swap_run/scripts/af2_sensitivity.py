@@ -139,6 +139,120 @@ def consistent_nonzero_sign(pair, tolerance=DISPLACEMENT_TIE):
 
 
 # --------------------------------------------------------------------------
+# 4. error-analysis cross-tabulation
+# --------------------------------------------------------------------------
+
+FROZEN_TIE = 1e-8            # spec section 4, frozen canonical score
+
+def classify_pair(frozen, displacement, measured,
+                  frozen_tie=FROZEN_TIE, disp_tie=DISPLACEMENT_TIE):
+    """Spec section 4: cross-tabulate whether the frozen-preferred arrangement
+    is closer to the parent, and whether it is experimentally more stable.
+
+    Both axes are read relative to whichever arrangement frozen prefers, so the
+    sign of the frozen score sets the reference direction.
+
+      frozen       > 0 prefers A,            < 0 prefers B
+      displacement > 0 means A is closer to the parent (patchRMSD(B) - patchRMSD(A))
+      measured     > 0 means A is more stable
+
+    Returns (geometry, stability), each one of the labels below. A frozen tie
+    leaves no preferred arrangement, so both axes collapse to 'frozen_tie'.
+    """
+    if abs(frozen) <= frozen_tie:
+        return 'frozen_tie', 'frozen_tie'
+    if abs(displacement) <= disp_tie:
+        geometry = 'geometry_tie'
+    else:
+        geometry = 'closer' if (displacement > 0) == (frozen > 0) else 'farther'
+    if measured == 0:
+        stability = 'stability_tie'
+    else:
+        stability = 'more_stable' if (measured > 0) == (frozen > 0) else 'less_stable'
+    return geometry, stability
+
+
+def error_cross_tabulation(truth_frozen, frozen, displacement, measured):
+    """2x2 cross-tabulation with ties reported separately, plus family-balanced
+    AF2-vs-frozen concordance within the correct- and incorrect-ranking strata.
+
+    `truth_frozen` carries parent/family/component and target=frozen score, so
+    the stratified concordance reuses the repo's parent-then-family weighting.
+    """
+    cells = collections.Counter()
+    strata = collections.defaultdict(list)
+    for pid in truth_frozen:
+        geo, stab = classify_pair(frozen[pid], displacement[pid], measured[pid])
+        cells[(geo, stab)] += 1
+        if stab in ('more_stable', 'less_stable'):
+            strata[stab].append(pid)
+
+    out = {
+        'axes': {
+            'rows': 'is the frozen-preferred arrangement closer to the parent?',
+            'columns': 'is the frozen-preferred arrangement experimentally more stable?',
+        },
+        'table': {f'{g}|{s}': n for (g, s), n in sorted(cells.items())},
+        'ties': {
+            'frozen_score_ties': cells[('frozen_tie', 'frozen_tie')],
+            'displacement_ties': sum(n for (g, s), n in cells.items() if g == 'geometry_tie'),
+            'measured_stability_ties': sum(n for (g, s), n in cells.items()
+                                           if s == 'stability_tie'),
+        },
+        'informative_pairs': sum(n for (g, s), n in cells.items()
+                                 if g in ('closer', 'farther')
+                                 and s in ('more_stable', 'less_stable')),
+    }
+
+    # pair-weighted 2x2, for the counts the spec asks to show
+    out['counts_2x2'] = {
+        'frozen_correct_and_closer': cells[('closer', 'more_stable')],
+        'frozen_correct_and_farther': cells[('farther', 'more_stable')],
+        'frozen_incorrect_and_closer': cells[('closer', 'less_stable')],
+        'frozen_incorrect_and_farther': cells[('farther', 'less_stable')],
+    }
+
+    # Pair-weighted marginals and the 2x2 odds ratio. An odds ratio near 1
+    # means geometry agreement carries no information about whether the frozen
+    # ranking was right -- i.e. AF2 tracks what frozen prefers, not what is true.
+    a, b = cells[('closer', 'more_stable')], cells[('farther', 'more_stable')]
+    c, d = cells[('closer', 'less_stable')], cells[('farther', 'less_stable')]
+    out['pair_weighted'] = {
+        'closer_rate_when_frozen_correct': a / (a + b) if a + b else None,
+        'closer_rate_when_frozen_incorrect': c / (c + d) if c + d else None,
+        'frozen_accuracy': (a + b) / (a + b + c + d) if a + b + c + d else None,
+        'closer_rate_overall': (a + c) / (a + b + c + d) if a + b + c + d else None,
+        'odds_ratio_closer_by_correct': ((a * d) / (b * c)) if b and c else None,
+    }
+
+    # family-balanced concordance inside each ranking stratum
+    out['stratified_concordance'] = {}
+    for stab, label in (('more_stable', 'frozen ranking correct'),
+                        ('less_stable', 'frozen ranking incorrect')):
+        ids = strata[stab]
+        if not ids:
+            out['stratified_concordance'][stab] = {'label': label, 'pairs': 0}
+            continue
+        sub_t = {i: truth_frozen[i] for i in ids}
+        sub_p = {i: displacement[i] for i in ids}
+        rep = concordance_report(sub_t, sub_p, label)
+        rep['represented_families'] = sorted(rep.get('per_family', {}))
+        out['stratified_concordance'][stab] = rep
+
+    a = out['stratified_concordance'].get('more_stable', {}).get('concordance')
+    b = out['stratified_concordance'].get('less_stable', {}).get('concordance')
+    out['correct_minus_incorrect_percentage_points'] = (
+        100 * (a - b) if a is not None and b is not None else None)
+    fam_a = set(out['stratified_concordance'].get('more_stable', {})
+                .get('per_family', {}))
+    fam_b = set(out['stratified_concordance'].get('less_stable', {})
+                .get('per_family', {}))
+    out['families_in_both_strata'] = sorted(fam_a & fam_b)
+    out['families_in_one_stratum_only'] = sorted(fam_a ^ fam_b)
+    return out
+
+
+# --------------------------------------------------------------------------
 # 3. unsigned median-split contrast
 # --------------------------------------------------------------------------
 
@@ -299,6 +413,11 @@ def main():
         note='frozen ranking error vs measured stability; '
              'split variable is the label-free median between-variant change')
 
+    # --- 4. error-analysis cross-tabulation ---
+    t_frozen = truth_with(frozen)
+    result['error_cross_tabulation'] = error_cross_tabulation(
+        t_frozen, frozen, AF, measured)
+
     # Exploratory, beyond spec. The continuous view puts the whole gradient in
     # the top quintile, which a median split at 0.17 A cannot see because the
     # median falls inside the flat region. Repeated family-balanced so the
@@ -373,6 +492,47 @@ def main():
         lo, hi = b['predicted_change_range_angstrom']
         print(f"    bin {b['bin']}  n={b['pairs']:>3}  change {lo:.3f}-{hi:.3f} A  "
               f"frozen error {100*b['frozen_error_pair_weighted']:.1f}%")
+    e = result['error_cross_tabulation']
+    c2 = e['counts_2x2']
+    print("\n=== 4. Error-analysis cross-tabulation ===")
+    print("  rows: frozen-preferred arrangement closer to parent?")
+    print("  cols: frozen-preferred arrangement experimentally more stable?")
+    tot = e['informative_pairs']
+    print(f"\n  {'':10} {'more stable':>12} {'less stable':>12} {'row total':>10}")
+    rc, rf = (c2['frozen_correct_and_closer'], c2['frozen_incorrect_and_closer'])
+    fc, ff = (c2['frozen_correct_and_farther'], c2['frozen_incorrect_and_farther'])
+    print(f"  {'closer':10} {rc:>12} {rf:>12} {rc+rf:>10}")
+    print(f"  {'farther':10} {fc:>12} {ff:>12} {fc+ff:>10}")
+    print(f"  {'col total':10} {rc+fc:>12} {rf+ff:>12} {tot:>10}")
+    print(f"\n  ties reported separately: frozen {e['ties']['frozen_score_ties']}, "
+          f"displacement {e['ties']['displacement_ties']}, "
+          f"measured {e['ties']['measured_stability_ties']}")
+    pw = e['pair_weighted']
+    print(f"\n  pair-weighted: closer in {100*pw['closer_rate_when_frozen_correct']:.1f}% "
+          f"of correct rankings vs "
+          f"{100*pw['closer_rate_when_frozen_incorrect']:.1f}% of incorrect")
+    print(f"  odds ratio (closer by correct): "
+          f"{pw['odds_ratio_closer_by_correct']:.3f}"
+          "   (1.0 = geometry agreement says nothing about correctness)")
+    print("\n  family-balanced AF2-vs-frozen concordance by ranking stratum:")
+    for k in ('more_stable', 'less_stable'):
+        r = e['stratified_concordance'][k]
+        if not r.get('pairs'):
+            print(f"    {r['label']}: no pairs")
+            continue
+        print(f"    {r['label']:26} {100*r['concordance']:.2f}%  "
+              f"CI [{r['interval_95_percent'][0]:.2f}, {r['interval_95_percent'][1]:.2f}]  "
+              f"({'excludes' if r['excludes_chance'] else 'INCLUDES'} 50%)  "
+              f"n={r['pairs']}, families={r['families']}")
+        for f, v in sorted(r['per_family'].items(), key=lambda kv: -kv[1]['concordance']):
+            print(f"      {f:8} {100*v['concordance']:>6.1f}%  n={v['pairs']:>3}  "
+                  f"parents={v['parents']}")
+    d = e['correct_minus_incorrect_percentage_points']
+    if d is not None:
+        print(f"    correct minus incorrect: {d:+.2f} pp")
+    print(f"    families in both strata: {len(e['families_in_both_strata'])}; "
+          f"one stratum only: {e['families_in_one_stratum_only'] or 'none'}")
+
     x = result['exploratory_top_quintile']
     print("\n--- exploratory, beyond spec: 80th-percentile split ---")
     for k in ('all_families', 'excluding_2MKX'):

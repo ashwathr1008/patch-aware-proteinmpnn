@@ -164,5 +164,92 @@ check("a difference outside the swap positions is reported",
       S.wild_type_restorations(man2)['n_endpoints_differing_outside_swap_positions'], 1)
 
 
+# ------------------------------------------------ cross-tabulation cells
+print("\nclassify_pair")
+# frozen > 0 prefers A. displacement > 0 means A closer. measured > 0 means A stabler.
+check("frozen prefers A, A closer, A stabler",
+      S.classify_pair(1.0, 1.0, 1.0), ('closer', 'more_stable'))
+check("frozen prefers A, B closer, A stabler",
+      S.classify_pair(1.0, -1.0, 1.0), ('farther', 'more_stable'))
+check("frozen prefers A, A closer, B stabler",
+      S.classify_pair(1.0, 1.0, -1.0), ('closer', 'less_stable'))
+check("frozen prefers A, B closer, B stabler",
+      S.classify_pair(1.0, -1.0, -1.0), ('farther', 'less_stable'))
+# the whole table must mirror when frozen's preference flips
+check("frozen prefers B, B closer, B stabler mirrors to closer/more_stable",
+      S.classify_pair(-1.0, -1.0, -1.0), ('closer', 'more_stable'))
+check("frozen prefers B, A closer, B stabler mirrors to farther/more_stable",
+      S.classify_pair(-1.0, 1.0, -1.0), ('farther', 'more_stable'))
+check("frozen prefers B, B closer, A stabler mirrors to closer/less_stable",
+      S.classify_pair(-1.0, -1.0, 1.0), ('closer', 'less_stable'))
+# ties
+check("a frozen tie collapses both axes",
+      S.classify_pair(1e-9, 1.0, 1.0), ('frozen_tie', 'frozen_tie'))
+check("a frozen score exactly at tolerance is a tie",
+      S.classify_pair(S.FROZEN_TIE, 1.0, 1.0), ('frozen_tie', 'frozen_tie'))
+check("a displacement tie is its own geometry label",
+      S.classify_pair(1.0, 1e-9, 1.0), ('geometry_tie', 'more_stable'))
+check("a zero measured target is its own stability label",
+      S.classify_pair(1.0, 1.0, 0.0), ('closer', 'stability_tie'))
+check("displacement just outside tolerance is not a tie",
+      S.classify_pair(1.0, 2e-6, 1.0), ('closer', 'more_stable'))
+
+
+print("\nerror_cross_tabulation")
+# F1: two parents. Build every cell explicitly.
+spec3 = [
+    # (pid, family, parent, frozen, displacement, measured)
+    ('a', 'F1', 'P1',  1.0,  1.0,  1.0),   # closer / more_stable
+    ('b', 'F1', 'P1',  1.0, -1.0,  1.0),   # farther / more_stable
+    ('c', 'F1', 'P1',  1.0,  1.0, -1.0),   # closer / less_stable
+    ('d', 'F1', 'P1',  1.0, -1.0, -1.0),   # farther / less_stable
+    ('e', 'F1', 'P2',  1.0,  1.0,  1.0),   # closer / more_stable
+    ('f', 'F1', 'P2',  1.0,  1.0, -1.0),   # closer / less_stable
+    ('t', 'F1', 'P1',  1e-9, 1.0,  1.0),   # frozen tie
+    ('u', 'F1', 'P1',  1.0,  1e-9, 1.0),   # displacement tie
+    ('v', 'F1', 'P1',  1.0,  1.0,  0.0),   # measured tie
+]
+tf = {s[0]: dict(parent_id=s[2], hssp_family=s[1], component=s[1], target=s[3])
+      for s in spec3}
+fz = {s[0]: s[3] for s in spec3}
+dp = {s[0]: s[4] for s in spec3}
+ms = {s[0]: s[5] for s in spec3}
+e = S.error_cross_tabulation(tf, fz, dp, ms)
+
+check("closer & correct count", e['counts_2x2']['frozen_correct_and_closer'], 2)
+check("farther & correct count", e['counts_2x2']['frozen_correct_and_farther'], 1)
+check("closer & incorrect count", e['counts_2x2']['frozen_incorrect_and_closer'], 2)
+check("farther & incorrect count", e['counts_2x2']['frozen_incorrect_and_farther'], 1)
+check("frozen ties reported separately", e['ties']['frozen_score_ties'], 1)
+check("displacement ties reported separately", e['ties']['displacement_ties'], 1)
+check("measured ties reported separately", e['ties']['measured_stability_ties'], 1)
+check("informative pairs exclude every tie", e['informative_pairs'], 6)
+check("ties are not counted in the 2x2",
+      sum(e['counts_2x2'].values()), e['informative_pairs'])
+
+# correct stratum: a,b (P1: 1 of 2 concordant = .5), e (P2: 1/1 = 1) -> family .75
+check("correct-stratum concordance weights parents equally within family",
+      e['stratified_concordance']['more_stable']['concordance'], 0.75)
+# incorrect stratum: c,d (P1: c concordant, d not = .5), f (P2: 1/1) -> .75
+check("incorrect-stratum concordance weights parents equally within family",
+      e['stratified_concordance']['less_stable']['concordance'], 0.75)
+check("correct minus incorrect difference",
+      e['correct_minus_incorrect_percentage_points'], 0.0)
+check("both strata represented", e['families_in_both_strata'], ['F1'])
+check("no family in a single stratum only", e['families_in_one_stratum_only'], [])
+
+# a stratum with no pairs must not crash
+spec4 = [('a', 'F1', 'P1', 1.0, 1.0, 1.0), ('b', 'F1', 'P1', 1.0, -1.0, 1.0)]
+tf4 = {s[0]: dict(parent_id=s[2], hssp_family=s[1], component=s[1], target=s[3])
+       for s in spec4}
+e4 = S.error_cross_tabulation(tf4, {s[0]: s[3] for s in spec4},
+                              {s[0]: s[4] for s in spec4},
+                              {s[0]: s[5] for s in spec4})
+check("an empty incorrect stratum reports zero pairs",
+      e4['stratified_concordance']['less_stable']['pairs'], 0)
+check("an empty stratum yields no difference",
+      e4['correct_minus_incorrect_percentage_points'], None)
+
+
 print(f"\n{'ALL PASS' if not fails else str(len(fails)) + ' FAILED: ' + ', '.join(fails)}")
 sys.exit(1 if fails else 0)

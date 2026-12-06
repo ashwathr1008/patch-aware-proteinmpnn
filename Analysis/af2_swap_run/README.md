@@ -77,13 +77,78 @@ The weak-alignment parent was not driving either result. Both conclusions are
 unchanged: directional agreement with frozen survives, agreement with measured
 stability still includes chance (lower bound −0.56 pp).
 
-## Spec section 4 sensitivity analyses
+## Spec section 4 error analysis and sensitivity analyses
 
 `scripts/af2_sensitivity.py`, results in `results/sensitivity.json` and
-`results/sensitivity.txt`. Unit tests in `scripts/test_af2_sensitivity.py` (31
-assertions, all passing) cover the rules that fail silently: exact ties to the lower
-group, single-group families dropped from the contrast, equal parent weighting within
-family, and the tie band on the sign subset.
+`results/sensitivity.txt`. Unit tests in `scripts/test_af2_sensitivity.py` (65
+assertions, all passing) cover the rules that fail silently: the cross-tabulation's
+sign conventions in both frozen-preference directions, every tie label, exact ties to
+the lower group, single-group families dropped from the contrast, equal parent
+weighting within family, and the tie band on the sign subset.
+
+### Error-analysis cross-tabulation — agreement is independent of correctness
+
+Spec: "cross-tabulate whether the frozen-preferred arrangement is closer to the parent
+and whether it is experimentally more stable. Report ties separately. Show counts and
+family-balanced concordance in correct and incorrect rankings, including denominators
+for represented families."
+
+Both axes are read relative to whichever arrangement frozen prefers, so the sign of
+the frozen score sets the reference direction.
+
+| Frozen-preferred arrangement | More stable | Less stable | Row total |
+|---|---|---|---|
+| **Closer to parent** | 365 | 155 | 520 |
+| **Farther from parent** | 258 | 107 | 365 |
+| **Column total** | 623 | 262 | 885 |
+
+No ties on any axis (frozen 0, displacement 0, measured 0), so all 885 pairs are
+informative.
+
+**This is the most informative result in the run.** Geometry agreement is
+statistically independent of whether the frozen ranking was right:
+
+- The frozen-preferred arrangement is closer to the parent in **58.6%** of correctly
+  ranked pairs and **59.2%** of incorrectly ranked pairs.
+- Odds ratio **0.977** — essentially 1.0.
+
+Family-balanced, per the spec's weighting:
+
+| Stratum | Concordance | 95% CI | n | Verdict |
+|---|---|---|---|---|
+| Frozen ranking correct | 59.19% | [50.75, 68.87] | 623 | excludes 50% |
+| Frozen ranking incorrect | 55.48% | [43.71, 65.43] | 262 | includes 50% |
+
+Correct minus incorrect: **+3.71 pp**, well inside either interval. All 8 families are
+represented in both strata; none is confined to one.
+
+This answers the spec's secondary question — "Is agreement with the parent geometry
+also present when the experimentally more stable arrangement loses the ProteinMPNN
+comparison?" — in the affirmative, and that answer is unwelcome for the hypothesis.
+AF2 geometry tracks **what frozen prefers, not what is true**. The agreement persists
+undiminished on exactly the pairs where frozen picks the less stable arrangement. The
+two models share a signal about the sequence that is not a signal about stability,
+which is the straightforward explanation for why AF2-vs-frozen concordance (59.24%)
+excludes chance while AF2-vs-measured (55.79%) does not.
+
+Per-family denominators, with the stratum inversion visible:
+
+| Family | Correct stratum | n | Incorrect stratum | n |
+|---|---|---|---|---|
+| 2RU9 | 80.5% | 41 | 25.0% | 4 |
+| 1E0L | 78.5% | 115 | 57.7% | 46 |
+| 2LVN | 66.6% | 81 | 60.7% | 68 |
+| 2MYX | 55.1% | 69 | 66.7% | 12 |
+| 1LP1 | 49.2% | 65 | 56.0% | 25 |
+| 2JVD | 48.9% | 45 | 34.6% | 26 |
+| 2MKX | 48.6% | 142 | 71.6% | 67 |
+| 1K1V | 46.2% | 65 | 71.4% | 14 |
+
+The per-family pattern inverts rather than holding a direction: 2MKX (48.6% → 71.6%)
+and 1K1V (46.2% → 71.4%) agree *more* when frozen is wrong, while 2RU9 (80.5% → 25.0%,
+on 4 pairs) and 2JVD go the other way. There is no coherent family-level structure
+here, consistent with the near-unity odds ratio. Spec section 4's caution applies:
+association with predicted geometry cannot identify what caused the model preference.
 
 ### Wild-type restoration exclusion — vacuous on this cohort
 
@@ -230,10 +295,10 @@ predictions, so "parent-relative" displacement measures AF2-vs-AF2 geometry, not
 deviation from an experimental backbone. A low RMSD supports similarity of the
 *modeled* backbone only.
 
-**Not implemented.** Spec section 4's error-analysis cross-tabulation (frozen-preferred
-× closer-to-parent × experimentally-more-stable), the patch-consistency contrast of
-section 4's final paragraph, and figures 1–3 remain open. The three sensitivity
-analyses are now implemented — see below.
+**Not implemented.** The patch-consistency contrast of spec section 4's final
+paragraph (patch-only versus whole-chain-only wins by structural group) and figures
+1–3 remain open. The error-analysis cross-tabulation and the three sensitivity
+analyses are implemented — see below.
 
 ## Does the per-parent split indicate overfitting?
 
@@ -304,6 +369,16 @@ change, above roughly 0.27 Å, where frozen error rises to 42.6% against ~25% be
 and the family-balanced contrast is +8.13 pp with 2MKX dropped. Spec section 4's own
 guidance applies — this is a post hoc threshold on eight families and is reported as
 an effect size and a direction to test, not a result.
+
+The error-analysis cross-tabulation is what most constrains the reading of all of the
+above. Geometry agreement is independent of ranking correctness — odds ratio 0.977,
+58.6% closer among correct rankings against 59.2% among incorrect ones. The
+AF2-vs-frozen concordance that excludes chance therefore reflects something the two
+models share about the sequence rather than anything about stability, and it persists
+undiminished on the pairs where frozen picks the less stable arrangement. That is
+consistent with every other endpoint here: the structural arm agrees with the scorer,
+the scorer beats the structural arm on truth, and neither patch pooling nor the
+structural evidence separates from the frozen baseline.
 
 Neither outcome establishes that AlphaFold recovered the variants' true structures,
 and no target-binding endpoint was measured, so the application motivation remains a

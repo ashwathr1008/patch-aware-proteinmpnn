@@ -36,6 +36,42 @@
     bin 4  n=177  change 0.232-0.674 A  frozen error 34.5%
     bin 5  n=177  change 0.677-16.805 A  frozen error 34.5%
 
+=== 4. Error-analysis cross-tabulation ===
+  rows: frozen-preferred arrangement closer to parent?
+  cols: frozen-preferred arrangement experimentally more stable?
+
+              more stable  less stable  row total
+  closer              365          155        520
+  farther             258          107        365
+  col total           623          262        885
+
+  ties reported separately: frozen 0, displacement 0, measured 0
+
+  pair-weighted: closer in 58.6% of correct rankings vs 59.2% of incorrect
+  odds ratio (closer by correct): 0.977   (1.0 = geometry agreement says nothing about correctness)
+
+  family-balanced AF2-vs-frozen concordance by ranking stratum:
+    frozen ranking correct     59.19%  CI [50.75, 68.87]  (excludes 50%)  n=623, families=8
+      2RU9       80.5%  n= 41  parents=1
+      1E0L       78.5%  n=115  parents=12
+      2LVN       66.6%  n= 81  parents=2
+      2MYX       55.1%  n= 69  parents=1
+      1LP1       49.2%  n= 65  parents=1
+      2JVD       48.9%  n= 45  parents=1
+      2MKX       48.6%  n=142  parents=1
+      1K1V       46.2%  n= 65  parents=1
+    frozen ranking incorrect   55.48%  CI [43.71, 65.43]  (INCLUDES 50%)  n=262, families=8
+      2MKX       71.6%  n= 67  parents=1
+      1K1V       71.4%  n= 14  parents=1
+      2MYX       66.7%  n= 12  parents=1
+      2LVN       60.7%  n= 68  parents=2
+      1E0L       57.7%  n= 46  parents=8
+      1LP1       56.0%  n= 25  parents=1
+      2JVD       34.6%  n= 26  parents=1
+      2RU9       25.0%  n=  4  parents=1
+    correct minus incorrect: +3.71 pp
+    families in both strata: 8; one stratum only: none
+
 --- exploratory, beyond spec: 80th-percentile split ---
   all_families    : cut 0.677 A, lower 29.1% vs higher 44.2%, +15.04 pp family-balanced (6 families, excluded ['1K1V', '2RU9'])
   excluding_2MKX  : cut 0.271 A, lower 23.3% vs higher 31.4%, +8.13 pp family-balanced (7 families, excluded none)
@@ -45,6 +81,6 @@
     bin 3  n=135  change 0.107-0.164 A  frozen error 19.3%
     bin 4  n=135  change 0.164-0.270 A  frozen error 25.2%
     bin 5  n=136  change 0.271-2.574 A  frozen error 42.6%
-  higher-group composition at the median split: {'2MKX': 198, '2LVN': 73, '1E0L': 59, '2MYX': 27, '2JVD': 14, '1K1V': 16, '1LP1': 38, '2RU9': 17}
+  higher-group composition at the median split: {'1E0L': 59, '2MKX': 198, '1LP1': 38, '2LVN': 73, '2MYX': 27, '2RU9': 17, '2JVD': 14, '1K1V': 16}
 
 wrote outputs/sensitivity.json

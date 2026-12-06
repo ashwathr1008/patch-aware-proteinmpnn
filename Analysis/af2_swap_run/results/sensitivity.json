@@ -387,6 +387,181 @@
   ],
   "note": "frozen ranking error vs measured stability; split variable is the label-free median between-variant change"
  },
+ "error_cross_tabulation": {
+  "axes": {
+   "rows": "is the frozen-preferred arrangement closer to the parent?",
+   "columns": "is the frozen-preferred arrangement experimentally more stable?"
+  },
+  "table": {
+   "closer|less_stable": 155,
+   "closer|more_stable": 365,
+   "farther|less_stable": 107,
+   "farther|more_stable": 258
+  },
+  "ties": {
+   "frozen_score_ties": 0,
+   "displacement_ties": 0,
+   "measured_stability_ties": 0
+  },
+  "informative_pairs": 885,
+  "counts_2x2": {
+   "frozen_correct_and_closer": 365,
+   "frozen_correct_and_farther": 258,
+   "frozen_incorrect_and_closer": 155,
+   "frozen_incorrect_and_farther": 107
+  },
+  "pair_weighted": {
+   "closer_rate_when_frozen_correct": 0.5858747993579454,
+   "closer_rate_when_frozen_incorrect": 0.5916030534351145,
+   "frozen_accuracy": 0.703954802259887,
+   "closer_rate_overall": 0.5875706214689266,
+   "odds_ratio_closer_by_correct": 0.9766191547886972
+  },
+  "stratified_concordance": {
+   "more_stable": {
+    "label": "frozen ranking correct",
+    "pairs": 623,
+    "concordance": 0.591909583670829,
+    "percentage_points_from_chance": 9.1909583670829,
+    "interval_95_percent": [
+     50.75398828466997,
+     68.86950303167839
+    ],
+    "excludes_chance": true,
+    "components": 8,
+    "families": 8,
+    "per_family": {
+     "1E0L": {
+      "concordance": 0.7849093888567573,
+      "pairs": 115,
+      "parents": 12
+     },
+     "1K1V": {
+      "concordance": 0.46153846153846156,
+      "pairs": 65,
+      "parents": 1
+     },
+     "1LP1": {
+      "concordance": 0.49230769230769234,
+      "pairs": 65,
+      "parents": 1
+     },
+     "2JVD": {
+      "concordance": 0.4888888888888889,
+      "pairs": 45,
+      "parents": 1
+     },
+     "2LVN": {
+      "concordance": 0.6661140583554377,
+      "pairs": 81,
+      "parents": 2
+     },
+     "2MKX": {
+      "concordance": 0.4859154929577465,
+      "pairs": 142,
+      "parents": 1
+     },
+     "2MYX": {
+      "concordance": 0.5507246376811594,
+      "pairs": 69,
+      "parents": 1
+     },
+     "2RU9": {
+      "concordance": 0.8048780487804879,
+      "pairs": 41,
+      "parents": 1
+     }
+    },
+    "represented_families": [
+     "1E0L",
+     "1K1V",
+     "1LP1",
+     "2JVD",
+     "2LVN",
+     "2MKX",
+     "2MYX",
+     "2RU9"
+    ]
+   },
+   "less_stable": {
+    "label": "frozen ranking incorrect",
+    "pairs": 262,
+    "concordance": 0.5547817527569018,
+    "percentage_points_from_chance": 5.478175275690177,
+    "interval_95_percent": [
+     43.71296971011148,
+     65.43253042821607
+    ],
+    "excludes_chance": false,
+    "components": 8,
+    "families": 8,
+    "per_family": {
+     "1E0L": {
+      "concordance": 0.5772321428571429,
+      "pairs": 46,
+      "parents": 8
+     },
+     "1K1V": {
+      "concordance": 0.7142857142857143,
+      "pairs": 14,
+      "parents": 1
+     },
+     "1LP1": {
+      "concordance": 0.56,
+      "pairs": 25,
+      "parents": 1
+     },
+     "2JVD": {
+      "concordance": 0.34615384615384615,
+      "pairs": 26,
+      "parents": 1
+     },
+     "2LVN": {
+      "concordance": 0.6074977416440831,
+      "pairs": 68,
+      "parents": 2
+     },
+     "2MKX": {
+      "concordance": 0.7164179104477612,
+      "pairs": 67,
+      "parents": 1
+     },
+     "2MYX": {
+      "concordance": 0.6666666666666666,
+      "pairs": 12,
+      "parents": 1
+     },
+     "2RU9": {
+      "concordance": 0.25,
+      "pairs": 4,
+      "parents": 1
+     }
+    },
+    "represented_families": [
+     "1E0L",
+     "1K1V",
+     "1LP1",
+     "2JVD",
+     "2LVN",
+     "2MKX",
+     "2MYX",
+     "2RU9"
+    ]
+   }
+  },
+  "correct_minus_incorrect_percentage_points": 3.712783091392724,
+  "families_in_both_strata": [
+   "1E0L",
+   "1K1V",
+   "1LP1",
+   "2JVD",
+   "2LVN",
+   "2MKX",
+   "2MYX",
+   "2RU9"
+  ],
+  "families_in_one_stratum_only": []
+ },
  "exploratory_top_quintile": {
   "note": "NOT a spec analysis. 80th-percentile split, same weighting rules.",
   "all_families": {
@@ -598,14 +773,14 @@
    }
   ],
   "higher_group_family_composition": {
-   "2MKX": 198,
-   "2LVN": 73,
    "1E0L": 59,
-   "2MYX": 27,
-   "2JVD": 14,
-   "1K1V": 16,
+   "2MKX": 198,
    "1LP1": 38,
-   "2RU9": 17
+   "2LVN": 73,
+   "2MYX": 27,
+   "2RU9": 17,
+   "2JVD": 14,
+   "1K1V": 16
   }
  }
 }
