@@ -1,7 +1,0 @@
-﻿{
-    "pid":  15700,
-    "started_utc":  "2026-11-25T16:48:25.4817406Z",
-    "config":  "Code/scorer/run_mixed_10k.json",
-    "stdout":  "D:\\GenAI\\patch-aware-proteinmpnn\\Results\\stability-head-mixed-v2-10k.stdout.log",
-    "stderr":  "D:\\GenAI\\patch-aware-proteinmpnn\\Results\\stability-head-mixed-v2-10k.stderr.log"
-}

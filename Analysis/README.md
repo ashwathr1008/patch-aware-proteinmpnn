@@ -41,6 +41,8 @@ python -S -B Analysis/final_report_reproducibility/verify.py
 
 These commands verify saved numerical evidence without training or model inference. The [final report audit](final_report_audit/README.md) gives the additional paired-comparison command. Full retraining has separate data and model requirements described in [Code/scorer](../Code/scorer/README.md#matched-local-heads-with-ranking-and-regression).
 
+The [superseded 10k runs](../Supplemental/historical_results/legacy_10k/README.md) used earlier splits with known HSSP families shared between training and test. Their saved histories support the early-stopping audit.
+
 ## Historical compatibility and preparation studies
 
 The November pilot used frozen model scores, not measured stability outcomes. It generated 48 sequences and compared 85 original/permuted pairs from 17 patches across seven source structures. Original-input preference is a compatibility control and does not establish improved folding stability or solubility.
