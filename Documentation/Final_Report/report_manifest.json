@@ -2,19 +2,19 @@
   "schema_version": 1,
   "date": "2026-12-05",
   "title": "Predicting Stability Effects of Residue Arrangement with ProteinMPNN",
-  "report_pages": 15,
+  "report_pages": 16,
   "evidence_snapshot_commit": "1ee46abf130c03ba5278aea6da155162c168a45c",
   "preserved_main_commit": "b1cd035bd078633593496ff7ff0600de76703466",
   "artifacts": [
     {
       "path": "Documentation/Final_Report/Final_Report.pdf",
-      "sha256": "30ed15e91ecc8d407dff394e5631c83439690baa3497d7e8e73173974e4d6698",
-      "bytes": 165267
+      "sha256": "5dd6ca8afbed682e59130268fbaea89d016d0c99bce40cf3ad9bffee2b0584d5",
+      "bytes": 186011
     },
     {
       "path": "Documentation/Final_Report/Final_Report_LaTeX.zip",
-      "sha256": "47e23708f57bb57fdf5c710a039718c6dc10b5c3fd80bae8afa248bf8115953b",
-      "bytes": 189699
+      "sha256": "76b5e646934428f4333ae0e7b0d8ed7d7cb5cce2d9f92fbd02f03602eb3f54b5",
+      "bytes": 193405
     }
   ],
   "main_study": {
@@ -233,5 +233,11 @@
     "prospective sequence-design validation",
     "enzyme activity",
     "solubility or aggregation validation"
-  ]
+  ],
+  "alphafold_geometry": {
+    "section": "4.3",
+    "results": "Analysis/af2_swap_run/results/analysis_corrected.json",
+    "primary": "Analysis/af2_swap_run/results/af2_primary_final.txt",
+    "sensitivity": "Analysis/af2_swap_run/results/sensitivity.txt"
+  }
 }

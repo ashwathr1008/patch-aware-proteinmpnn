@@ -1,6 +1,6 @@
 # Final report and supporting evidence
 
-Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 15 pages.
+Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 16 pages.
 
 The main study uses **149 features**. The 173-feature extension is an exploratory comparison. The evidence snapshot is commit [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c), with additional retrospective baseline analyses published in [Analysis/final_report_audit](../../Analysis/final_report_audit/README.md). The [report manifest](report_manifest.json) records paths, checksums, cohort identities, and the table/figure crosswalk.
 
@@ -33,6 +33,10 @@ The additional paired baseline comparisons reuse existing predictions. They do n
 - **Intervals:** 10,000 paired bootstrap draws of eight intact components, conditional on completed fits. Secondary intervals are pointwise and unadjusted.
 - **Selection:** validation selected attention for ranking and whole-chain mean for regression. Higher descriptive test results from other heads do not replace those selections.
 
+## Interpret the mixed-training comparison
+
+Within each objective, the main 149-feature whole-chain arms share trainer settings, feature extraction, decoding-order procedure, seeds, and identical validation and test swap pairs. Both use raw endpoint reconciliation and the same uncertainty rule. SQLite corroboration covers strict-swap endpoint keys. The strict-swap arm retains eligible deduplicated pairs from the corrected manifest. The mixed arm samples a separate candidate manifest with active training parent coverage. The contrast measures the choice of training set at matched counts, with differences in pair eligibility, sampling, and label distribution. It does not isolate mutation type.
+
 ## Keep the experimental settings separate
 
 | Setting | Test set / reference | Qualification |
@@ -43,4 +47,4 @@ The additional paired baseline comparisons reuse existing predictions. They do n
 | Family cross-validation | 68,273 contrasts, 208 domains, frozen 69.73% | Prediction ensembling across seeds and incomplete feature-cache/checkpoint provenance |
 | Expanded mixed training | Same 885 IDs, frozen 72.87% | Different feature/decoding-order implementation |
 
-The frozen reference from one pipeline must not be substituted for another's. The AlphaFold specification in `Supplemental/proposed_followups/` is a proposal and supplies no report result. The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.
+The frozen reference from one pipeline must not be substituted for another's. Section 4.3 reports the completed [AlphaFold2 geometry study](../../Analysis/af2_swap_run/README.md). The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.
