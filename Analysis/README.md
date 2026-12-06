@@ -11,11 +11,16 @@ Start with the [final report and evidence guide](../Documentation/Final_Report/R
 | Validation-selected architectures | [Selection record](local_heads/validation_selection.json): local attention for ranking, whole-chain mean for regression |
 | Complete paired accuracy and signed-Spearman comparisons with frozen ProteinMPNN | [Final report audit](final_report_audit/README.md) |
 | Exploratory 173-feature extension: 12 fits on the same partitions | [Study overview](swap173/README.md), [paired contrasts](swap173/contrasts.csv), [predictions](swap173/heldout_predictions.csv) |
+| Complementary AlphaFold2 geometry analysis on the same 885 swaps | [Completed run](af2_swap_run/README.md), [report geometry summary](af2_swap_run/results/report_geometry_summary.json), [per-pair structural metrics](af2_swap_run/results/analysis_corrected.json), [sensitivity analyses](af2_swap_run/results/sensitivity.json) |
+| Matched shared versus variant-specific backbone scoring | [Study and verification](paired_backbone/README.md), [saved verification](paired_backbone/results/saved_verification.json) |
+| Side-chain clashes on similar predicted backbones | [Study and limits](sidechain_fit/README.md), [saved verification](sidechain_fit/results/saved_verification.json) |
 | Report-to-evidence mapping and document hashes | [Evidence guide](../Documentation/Final_Report/README.md), [report manifest](../Documentation/Final_Report/report_manifest.json) |
 
 The validation-selected attention ranking head reached 72.43% accuracy, compared with 74.61% for frozen ProteinMPNN. Its paired difference was −2.18 percentage points, with a 95% interval of [−10.06, +5.45]. No learned configuration established an accuracy or signed-Spearman improvement over frozen on this cohort. Regression errors answer a different question because the ranking and frozen scores are not calibrated in kcal/mol.
 
 Accuracy averages pairs within parents, parents within HSSP families, and families equally. Learned-model summaries average separately calculated metrics over three fitted seeds. The eight held-out components support paired bootstrap intervals conditional on those fits. Prior test-set inspection makes this a retrospective internal evaluation.
+
+The AlphaFold2 analysis characterizes predicted local geometry for these same experimentally measured swaps. Small modeled changes coexist with stability differences, but do not establish unchanged experimental backbones. Parent-relative displacement is a geometric diagnostic. The separate paired-backbone study scores all 885 pairs with frozen ProteinMPNN and finds a variant-minus-shared difference of −0.59 percentage points [−5.45, +4.85]. Its three AlphaFold2 seed scores are averaged before computing preferences. The side-chain study reports 50.00% clash-based agreement [42.78, 57.73] on 556 pairs selected by a distinct direct-RMSD criterion. No AlphaFold-feature stability head was trained.
 
 ## Separate cohorts and supporting analyses
 
@@ -37,9 +42,14 @@ Run from the repository root:
 python -S -B Analysis/local_heads/verify_published.py
 python -S -B Analysis/experiment_registry/build_registry.py --check
 python -S -B Analysis/final_report_reproducibility/verify.py
+python -S -B Analysis/af2_swap_run/scripts/summarize_report_geometry.py --check
+python -S -B Analysis/paired_backbone/scripts/verify_saved.py --check
+python -S -B Analysis/sidechain_fit/scripts/verify_published.py --check
 ```
 
 These commands verify saved numerical evidence without training or model inference. The [final report audit](final_report_audit/README.md) gives the additional paired-comparison command. Full retraining has separate data and model requirements described in [Code/scorer](../Code/scorer/README.md#matched-local-heads-with-ranking-and-regression).
+
+The [superseded 10k runs](../Supplemental/historical_results/legacy_10k/README.md) used earlier splits with known HSSP families shared between training and test. Their saved histories support the early-stopping audit.
 
 ## Historical compatibility and preparation studies
 

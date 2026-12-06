@@ -1,0 +1,40 @@
+{
+ "endpoints_expected": 1769,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "endpoint_seed_expected": 5307,
+ "endpoint_seed_checked": 5307,
+ "endpoint_seed_absent": 0,
+ "absent_list": [],
+ "endpoint_seed_with_problems": 0,
+ "problem_counts": {},
+ "problem_records": [],
+ "pairs_expected": 885,
+ "pairs_failing_ab_orientation": 0,
+ "ab_orientation_failures": [],
+ "swap_site_residue_types": {
+  "PHE": 636,
+  "THR": 570,
+  "MET": 534,
+  "TRP": 660,
+  "ASP": 534,
+  "LYS": 546,
+  "GLU": 534,
+  "TYR": 594,
+  "GLN": 492,
+  "ALA": 504,
+  "ILE": 552,
+  "ARG": 486,
+  "PRO": 354,
+  "CYS": 414,
+  "ASN": 510,
+  "LEU": 702,
+  "VAL": 498,
+  "HIS": 552,
+  "GLY": 444,
+  "SER": 501
+ }
+}

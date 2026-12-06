@@ -1,0 +1,140 @@
+{
+  "checks": [
+    "historical fit checksum",
+    "CSV/JSON pair values",
+    "frozen test-cohort mapping and target orientation",
+    "three-seed clash and hydrogen-bond contrast aggregation",
+    "rounded direct geometry",
+    "all ten subset definitions",
+    "nested parent/family weights",
+    "ties and non-ties",
+    "10000-draw family bootstrap intervals",
+    "leave-one-family-out summaries"
+  ],
+  "endpoint_blocks_recomputed": 60,
+  "generator": {
+    "path": "Analysis/sidechain_fit/scripts/verify_published.py",
+    "sha256": "21d777fa563416226b04b3857bb417031a308529ceaa1e01eae8eb6e0a0def53"
+  },
+  "limitations": {
+    "endpoint_rmsf": "One shared endpoint is used with two patches but the archived calculation uses the first patch for both contexts, leaving one exchanged-site RMSF absent. Auxiliary summaries need context-specific regeneration.",
+    "hydrogen_bond_endpoint": "Archived count is a proxy: H* deduplication can merge distinct heavy-atom donors. Numerical reproduction does not validate the intended donor-acceptor count; exclude from biological interpretation until corrected and regenerated.",
+    "inference": "The primary interval includes 50%; it does not establish equivalence or absence of a stability association. Secondary intervals are pointwise and unadjusted.",
+    "upstream_coordinates_and_contacts": "Not regenerated: required prediction archive and contact cache are not committed"
+  },
+  "pair_seed_rows_checked": 2655,
+  "pairs_checked": 885,
+  "primary_clash_endpoint": {
+    "excludes_chance": false,
+    "families_contributing": 8,
+    "family_balanced_concordance": 0.5000445463933948,
+    "fraction_tied": 0.3147482014388489,
+    "interval_95_percent": [
+      42.77743380390685,
+      57.727790103797126
+    ],
+    "leave_one_family_out": {
+      "1E0L": 0.5115753810633507,
+      "1K1V": 0.5029466630596326,
+      "1LP1": 0.4790985292114988,
+      "2JVD": 0.5150278686892253,
+      "2LVN": 0.490256943468905,
+      "2MKX": 0.5195314296443992,
+      "2MYX": 0.4749000047312842,
+      "2RU9": 0.5070195512788623
+    },
+    "non_tie_concordance": 0.5485564304461942,
+    "non_tie_denominator": 381,
+    "pairs": 556,
+    "parents": 20,
+    "per_family": {
+      "1E0L": {
+        "concordance": 0.4193287037037037,
+        "pairs": 96,
+        "parents": 12
+      },
+      "1K1V": {
+        "concordance": 0.4797297297297297,
+        "pairs": 74,
+        "parents": 1
+      },
+      "1LP1": {
+        "concordance": 0.6466666666666666,
+        "pairs": 75,
+        "parents": 1
+      },
+      "2JVD": {
+        "concordance": 0.3951612903225806,
+        "pairs": 62,
+        "parents": 1
+      },
+      "2LVN": {
+        "concordance": 0.568557766864823,
+        "pairs": 126,
+        "parents": 2
+      },
+      "2MKX": {
+        "concordance": 0.36363636363636365,
+        "pairs": 11,
+        "parents": 1
+      },
+      "2MYX": {
+        "concordance": 0.676056338028169,
+        "pairs": 71,
+        "parents": 1
+      },
+      "2RU9": {
+        "concordance": 0.45121951219512196,
+        "pairs": 41,
+        "parents": 1
+      }
+    },
+    "percentage_points_from_chance": 0.004454639339478206,
+    "raw_counts": {
+      "informative_non_tie": 381,
+      "non_tie_agreements": 209,
+      "non_tie_disagreements": 172,
+      "other_ties": 67,
+      "predicted_ties": 175,
+      "total": 556,
+      "zero_zero_ties": 108
+    }
+  },
+  "reuse_guards": {
+    "archived_outputs": "Historical measurements remain unchanged; guards do not retroactively correct auxiliary values",
+    "endpoint_rmsf": "Current geometry code skips ambiguous endpoint patch contexts, records exclusions, and warns; per-pair geometry remains available",
+    "hydrogen_bond_proxy": "Disabled by default in current scorer; explicit legacy flag and warning required for archived proxy counts"
+  },
+  "schema_version": 1,
+  "scope": "Independent downstream verification of saved tables; no new inference or contact enumeration",
+  "sources": [
+    {
+      "path": "Analysis/sidechain_fit/results/per_pair.csv",
+      "sha256": "10e159dd2a1d190b223a9e81899c865a5a519ad8b7598e406c5d15202616a4e9"
+    },
+    {
+      "path": "Analysis/sidechain_fit/results/per_seed.csv",
+      "sha256": "f922d69571766579cfdd251907884fee0cd6862fea005c51c445faab0e0db581"
+    },
+    {
+      "path": "Analysis/sidechain_fit/results/sidechain_fit.json",
+      "sha256": "e0252b6653cc2557437367b0fc4305aae978be2837b3805f961102378f2a1f8f"
+    },
+    {
+      "path": "Analysis/local_heads/heldout_predictions.csv",
+      "sha256": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a"
+    },
+    {
+      "path": "Analysis/sidechain_fit/figures/provenance.json",
+      "sha256": "ed17a951d3b4cfafa2f0675763706d2c53e5bbc9b353b3567469f2b7a12306f9"
+    },
+    {
+      "path": "Analysis/sidechain_fit/scripts/sidechain_fit.py",
+      "sha256": "41dd8e3a60834ffd14f5d720f56d41be5c141aba73add3b40dc3e42f94a61cda"
+    },
+    {
+      "path": "Analysis/sidechain_fit/scripts/geometry_sidechain.py",
+      "sha256": "d87137845112aa0091a93ce61a14da9e1cef57a375f383fa7d0c9ba96377197e"
+    }
+  ]
+}

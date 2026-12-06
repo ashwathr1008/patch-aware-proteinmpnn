@@ -1,0 +1,224 @@
+{
+  "status": "completed_reanalysis_saved_predictions_only",
+  "report_date": "2026-12-05",
+  "cohort": "corrected_screened_885",
+  "seeds": [
+    137,
+    271,
+    409
+  ],
+  "direction": "Negative model-minus-zero MAE differences favor the learned regression head.",
+  "inference": "Paired 95% percentile intervals from 10,000 draws of eight intact corrected components with replacement, bootstrap seed137. All nested pairs and three fitted seeds retained together. MAE remains pair-weighted. Pointwise, unadjusted, retrospective, and conditional on fitted seeds.",
+  "scope": "Only the four 149-feature regression configurations. Does not fit a calibration for frozen ProteinMPNN and does not provide kcal/mol error for ranking or frozen likelihood scores.",
+  "models": {
+    "mixed/regression/whole_chain_mean": {
+      "summary": {
+        "model": "mixed/regression/whole_chain_mean",
+        "model_mae_mean": 0.6678400379756614,
+        "model_mae_sample_sd": 0.017054787006589613,
+        "zero_mae": 0.8247978460480403,
+        "difference_model_minus_zero": -0.15695780807237888,
+        "lower_95": -0.20330864642119806,
+        "upper_95": -0.11164971401575845,
+        "units": "kcal/mol",
+        "metric": "pair_weighted_mae",
+        "test_pairs": 885,
+        "test_parents": 20,
+        "corrected_components": 8,
+        "fitted_seeds": 3,
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 137,
+        "status": "retrospective_secondary_pointwise"
+      },
+      "per_seed_mae": {
+        "137": 0.6851645890049461,
+        "271": 0.6510684647993581,
+        "409": 0.6672870601226799
+      },
+      "contrast": {
+        "metric": "pair_weighted_mae",
+        "difference": -0.15695780807237888,
+        "interval_95_percentile": [
+          -0.20330864642119806,
+          -0.11164971401575845
+        ],
+        "draws": 10000,
+        "bootstrap_seed": 137,
+        "corrected_components": 8,
+        "nested_units": 885,
+        "nested_unit": "pair",
+        "seeds": [
+          137,
+          271,
+          409
+        ],
+        "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+      }
+    },
+    "swap/regression/local_attention": {
+      "summary": {
+        "model": "swap/regression/local_attention",
+        "model_mae_mean": 0.6942269867619452,
+        "model_mae_sample_sd": 0.007923130536586446,
+        "zero_mae": 0.8247978460480403,
+        "difference_model_minus_zero": -0.13057085928609513,
+        "lower_95": -0.19732979995813543,
+        "upper_95": -0.08407962707461301,
+        "units": "kcal/mol",
+        "metric": "pair_weighted_mae",
+        "test_pairs": 885,
+        "test_parents": 20,
+        "corrected_components": 8,
+        "fitted_seeds": 3,
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 137,
+        "status": "retrospective_secondary_pointwise"
+      },
+      "per_seed_mae": {
+        "137": 0.68732545197595,
+        "271": 0.7028789665807202,
+        "409": 0.6924765417291652
+      },
+      "contrast": {
+        "metric": "pair_weighted_mae",
+        "difference": -0.13057085928609513,
+        "interval_95_percentile": [
+          -0.19732979995813543,
+          -0.08407962707461301
+        ],
+        "draws": 10000,
+        "bootstrap_seed": 137,
+        "corrected_components": 8,
+        "nested_units": 885,
+        "nested_unit": "pair",
+        "seeds": [
+          137,
+          271,
+          409
+        ],
+        "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+      }
+    },
+    "swap/regression/local_mean": {
+      "summary": {
+        "model": "swap/regression/local_mean",
+        "model_mae_mean": 0.6504852497550614,
+        "model_mae_sample_sd": 0.011491044989181355,
+        "zero_mae": 0.8247978460480403,
+        "difference_model_minus_zero": -0.17431259629297885,
+        "lower_95": -0.25090702724446384,
+        "upper_95": -0.10096079066433436,
+        "units": "kcal/mol",
+        "metric": "pair_weighted_mae",
+        "test_pairs": 885,
+        "test_parents": 20,
+        "corrected_components": 8,
+        "fitted_seeds": 3,
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 137,
+        "status": "retrospective_secondary_pointwise"
+      },
+      "per_seed_mae": {
+        "137": 0.6562229308306445,
+        "271": 0.6372552617494668,
+        "409": 0.6579775566850729
+      },
+      "contrast": {
+        "metric": "pair_weighted_mae",
+        "difference": -0.17431259629297885,
+        "interval_95_percentile": [
+          -0.25090702724446384,
+          -0.10096079066433436
+        ],
+        "draws": 10000,
+        "bootstrap_seed": 137,
+        "corrected_components": 8,
+        "nested_units": 885,
+        "nested_unit": "pair",
+        "seeds": [
+          137,
+          271,
+          409
+        ],
+        "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+      }
+    },
+    "swap/regression/whole_chain_mean": {
+      "summary": {
+        "model": "swap/regression/whole_chain_mean",
+        "model_mae_mean": 0.6684314869845978,
+        "model_mae_sample_sd": 0.004008385864608956,
+        "zero_mae": 0.8247978460480403,
+        "difference_model_minus_zero": -0.1563663590634425,
+        "lower_95": -0.21389738138509373,
+        "upper_95": -0.09386864642714754,
+        "units": "kcal/mol",
+        "metric": "pair_weighted_mae",
+        "test_pairs": 885,
+        "test_parents": 20,
+        "corrected_components": 8,
+        "fitted_seeds": 3,
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 137,
+        "status": "retrospective_secondary_pointwise"
+      },
+      "per_seed_mae": {
+        "137": 0.6691300987510652,
+        "271": 0.6720446441534834,
+        "409": 0.6641197180492445
+      },
+      "contrast": {
+        "metric": "pair_weighted_mae",
+        "difference": -0.1563663590634425,
+        "interval_95_percentile": [
+          -0.21389738138509373,
+          -0.09386864642714754
+        ],
+        "draws": 10000,
+        "bootstrap_seed": 137,
+        "corrected_components": 8,
+        "nested_units": 885,
+        "nested_unit": "pair",
+        "seeds": [
+          137,
+          271,
+          409
+        ],
+        "interpretation": "Whole corrected components resampled; all nested families, models and seeds retained together. Conditional on these trained seeds, not full uncertainty over training randomness."
+      }
+    }
+  },
+  "trainable_parameters": {
+    "whole_chain_mean": [
+      13824
+    ],
+    "local_mean": [
+      13824
+    ],
+    "local_attention": [
+      26432
+    ]
+  },
+  "primary_149_attention_family_difference_percentage_points": {
+    "1E0L": -20.460836791800286,
+    "1K1V": 9.282700421940927,
+    "1LP1": -2.96296296296296,
+    "2JVD": 15.02347417840375,
+    "2LVN": 1.3381555153707037,
+    "2MKX": 1.594896331738438,
+    "2MYX": -4.938271604938271,
+    "2RU9": -16.296296296296298
+  },
+  "primary_149_attention_family_wins": 4,
+  "primary_149_attention_family_losses": 4,
+  "sources": {
+    "Analysis/local_heads/heldout_pairs.csv": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026",
+    "Analysis/local_heads/heldout_predictions.csv": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a",
+    "Analysis/local_heads/local_metrics.py": "e7b8df14941d46b00fb9fd5fd3f5a4578b3965b63f4001706bccef0ea8940a67",
+    "Analysis/local_heads/results_summary.json": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+    "Analysis/local_heads/checkpoint_registry.json": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19",
+    "Analysis/local_heads/validation_selection.json": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3"
+  },
+  "script_sha256": "f0e621e20de4c04460c60cc73405aa3c0fa6abdbe4c07411cdb339abf71c4cd6",
+  "csv_sha256": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b"
+}

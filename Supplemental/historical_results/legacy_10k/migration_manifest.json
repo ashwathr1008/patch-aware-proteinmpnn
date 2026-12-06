@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "archived_on": "2026-12-06",
+  "source_commit": "cb117260d0211370337b4cd92c8f28cb36365bef",
+  "scope": "Eleven superseded 10k run records moved without byte changes. Current 149/173 and structural follow-up results are unchanged.",
+  "moves": [
+    {
+      "original": "Results/stability-head-mixed-v2-10k/config.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-mixed-v2-10k/config.json",
+      "sha256": "481800490198f7982860ad2ad5df7f6da44ec142af69b35bca3df9e72ac0a744",
+      "bytes": 1665885
+    },
+    {
+      "original": "Results/stability-head-mixed-v2-10k/dataset.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-mixed-v2-10k/dataset.json",
+      "sha256": "ec1f2a87989997d2197deb9469e756db54c8eaf935bc24dfc13194cbb0c1ea66",
+      "bytes": 10853890
+    },
+    {
+      "original": "Results/stability-head-mixed-v2-10k/history.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-mixed-v2-10k/history.json",
+      "sha256": "8b13cab600d3008f01801612f1300c40c293b114426986643e216133ff016365",
+      "bytes": 6047
+    },
+    {
+      "original": "Results/stability-head-mixed-v2-10k/shared_v3_swap_test_metrics.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-mixed-v2-10k/shared_v3_swap_test_metrics.json",
+      "sha256": "6d8a06b3e9f5b1fd6c1f916f74873363e07a813474e81ea01a3d9b59e16bc29a",
+      "bytes": 348846
+    },
+    {
+      "original": "Results/stability-head-mixed-v2-10k/splits.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-mixed-v2-10k/splits.json",
+      "sha256": "3fa66a0c6e68fc822e0e6d6d9a31f21f4523f20a6f4cb39bc1610ab2a147abfa",
+      "bytes": 9102635
+    },
+    {
+      "original": "Results/stability-head-mixed-v2-10k/test_metrics.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-mixed-v2-10k/test_metrics.json",
+      "sha256": "4eb4693f11ea83a78b454c16ca260b1fded1ba75b6d630689f1aa1583d522a20",
+      "bytes": 353814
+    },
+    {
+      "original": "Results/stability-head-swaps-v3-10k/config.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-swaps-v3-10k/config.json",
+      "sha256": "86bc4c7f44bfbaa6eb513abfff9f4a9e2b9a7388ff1f546f4c70d29e3199faf0",
+      "bytes": 786863
+    },
+    {
+      "original": "Results/stability-head-swaps-v3-10k/dataset.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-swaps-v3-10k/dataset.json",
+      "sha256": "e1469122261270b21a7a2c8606287a0fb7e1911bd78bb433b28757f0b6eef4fe",
+      "bytes": 8270164
+    },
+    {
+      "original": "Results/stability-head-swaps-v3-10k/history.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-swaps-v3-10k/history.json",
+      "sha256": "b5b4f4befd0bc14cf44dca2cd52c26cddc7371981ea00544babec815c250752c",
+      "bytes": 6066
+    },
+    {
+      "original": "Results/stability-head-swaps-v3-10k/splits.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-swaps-v3-10k/splits.json",
+      "sha256": "5e28d638c414dff28d71aa1ed0f28b0cb3de1da4d7ef34e28785cdebd962f122",
+      "bytes": 5095543
+    },
+    {
+      "original": "Results/stability-head-swaps-v3-10k/test_metrics.json",
+      "archive": "Supplemental/historical_results/legacy_10k/stability-head-swaps-v3-10k/test_metrics.json",
+      "sha256": "92c9ff2384afe2504e2fb77fca2d6302d4976cd8c149e89da929d4823baeb6f1",
+      "bytes": 348840
+    }
+  ],
+  "removed_from_current_tree": [
+    {
+      "path": "Results/scorer-cpu-benchmark-20261125T053622Z/cache/90d2d2fa9c564614c5a66adcc6a15b4d6d649f0b67d012f47d9fae2161c6ba2b/features.sqlite",
+      "sha256": "cb406fec75b04a45d212165d36a9e6f87921cb1e5e3fb3a965a6dd861f2d7e54",
+      "bytes": 133,
+      "lfs_pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:3d70144f513286669fe6733b983b0a32779ac67de5336d9640a9031752e613eb\nsize 77127680"
+    },
+    {
+      "path": "Results/scorer-cpu-benchmark-20261125T053622Z/cache/90d2d2fa9c564614c5a66adcc6a15b4d6d649f0b67d012f47d9fae2161c6ba2b/metadata.json",
+      "sha256": "2facdc4d9957ba12fae134be46d7e0dc7b0a7f33a181ebb397223113bba9b11c",
+      "bytes": 481
+    },
+    {
+      "path": "Results/scorer-cpu-benchmark-20261125T053622Z/timings.json",
+      "sha256": "7d6aaeaba97c0c5055b193f4537d9e48268498b426fed2feaee4b0a7bbf2b27e",
+      "bytes": 11715
+    },
+    {
+      "path": "Results/stability-head-mixed-v2-10k.process.json",
+      "sha256": "1cab58ca968f05b75b5bfc87b2f7e4d930d7177f851a270e9061de387577965b",
+      "bytes": 330
+    },
+    {
+      "path": "Results/stability-head-mixed-v2-10k.status.json",
+      "sha256": "38107f95a74e3898486fdf40c3c87eabb25d912b51375e8a3820aac0dae30b4a",
+      "bytes": 167
+    }
+  ],
+  "retained_exact_timing_copy": "Analysis/scorer_training_data/cpu_benchmark_10000.json",
+  "historical_path_resolution": "Analysis/legacy_records.py resolves legacy Results paths to this archive if no original local rerun file exists. Recorded historical provenance paths remain unchanged.",
+  "notes": [
+    "Removed items remain recoverable from the parent of the source commit. The benchmark SQLite entry is its Git LFS pointer identity; this migration does not claim to inspect the original database payload.",
+    "The archived runs used earlier splits with known HSSP family overlap and are not the final report test protocol.",
+    "Original data/checkpoint requirements of historical exporters are unchanged."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "family_values": [
+    {
+      "family": "1E0L",
+      "difference_percentage_points": -20.460836791800286,
+      "parents": 12,
+      "swaps": 161
+    },
+    {
+      "family": "1K1V",
+      "difference_percentage_points": 9.282700421940927,
+      "parents": 1,
+      "swaps": 79
+    },
+    {
+      "family": "1LP1",
+      "difference_percentage_points": -2.96296296296296,
+      "parents": 1,
+      "swaps": 90
+    },
+    {
+      "family": "2JVD",
+      "difference_percentage_points": 15.02347417840375,
+      "parents": 1,
+      "swaps": 71
+    },
+    {
+      "family": "2LVN",
+      "difference_percentage_points": 1.3381555153707037,
+      "parents": 2,
+      "swaps": 149
+    },
+    {
+      "family": "2MKX",
+      "difference_percentage_points": 1.594896331738438,
+      "parents": 1,
+      "swaps": 209
+    },
+    {
+      "family": "2MYX",
+      "difference_percentage_points": -4.938271604938271,
+      "parents": 1,
+      "swaps": 81
+    },
+    {
+      "family": "2RU9",
+      "difference_percentage_points": -16.296296296296298,
+      "parents": 1,
+      "swaps": 45
+    }
+  ],
+  "overall_difference_percentage_points": -2.1773926510679997,
+  "overall_interval_95_percentage_points": [
+    -10.057590563302012,
+    5.451986021457702
+  ],
+  "family_uncertainty_intervals": "Not calculated or displayed",
+  "source_sha256": {
+    "Project-swap173-20261201\\Analysis\\local_heads\\per_family.csv": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+    "Project-swap173-20261201\\Analysis\\local_heads\\results_summary.json": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347"
+  },
+  "architecture_source_sha256": {
+    "Project-swap173-20261201\\Code\\scorer\\predictor.py": "93eeb72aa56dd5c42bc173d98af76cc51bb53b628288c931f69066d478235af9",
+    "Project-swap173-20261201\\Code\\scorer\\local_heads.py": "b1a403ade4a0571d2c6326ca6ac6801e16499c38717ed21ef38f37b080884ec5",
+    "Project-swap173-20261201\\Analysis\\local_heads\\protocol.json": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+    "Project-swap173-20261201\\Analysis\\local_heads\\validation_selection.json": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3"
+  },
+  "captions": {
+    "architecture149": "The 149-feature matched scoring pipeline. Both arrangements share a parent backbone and amino-acid composition. Each residue combines 128 frozen ProteinMPNN decoder values with 21 residue-identity indicators. The trainable head applies a residue MLP followed by one of three readouts. Whole-chain mean uses all residues, while local mean and local attention use the two swapped sites and eight nearest same-chain neighbors. The attention variant applies four heads of width 16, a residual connection, and layer normalization before mean pooling. Each model uses the same scorer for both arrangements and is trained on their score difference with ranking or regression supervision. Evaluation averages predictions over eight shared decoding orders.",
+    "family_accuracy149": "Family-level differences in arrangement-choice accuracy for the validation-selected 149-feature local-attention ranking scorer relative to frozen ProteinMPNN. Points average the three fitted seeds, with accuracy averaged across swaps within each parent and then across parents within each family. Positive values favor the learned scorer. Counts give parents and swaps per family. Family points are descriptive and have no uncertainty intervals. The diamond gives the equally weighted family mean, with its paired 95% interval from 10,000 resamples of the eight intact corrected components. The interval is conditional on the fitted seeds."
+  },
+  "script_sha256": "80f0a7c9ab3fdd7ef470c4fb85d376d9bbfb052b11577f06bb1a62f9fe8b59c7"
+}

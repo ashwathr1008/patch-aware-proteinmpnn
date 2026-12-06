@@ -34,6 +34,9 @@ See the [complete main results](Analysis/local_heads/README.md), [full-precision
 | Main 149-feature experiment | [Analysis/local_heads](Analysis/local_heads/README.md) | 885 screened test swaps, 24 fits, frozen reference 74.61% |
 | Exploratory 173-feature ablation | [Analysis/swap173](Analysis/swap173/README.md) | Same test pairs and seeds, 12 additional fits |
 | Completed baseline comparisons and evaluation coverage | [Analysis/final_report_audit](Analysis/final_report_audit/README.md) | Saved-prediction analyses, no new training |
+| Complementary AlphaFold2 geometry analysis | [Completed run](Analysis/af2_swap_run/README.md) | 5,307 endpoint-seed predictions for all 885 swaps, with structural metrics and sensitivity analyses |
+| Shared versus variant-specific backbones | [Matched frozen scoring](Analysis/paired_backbone/README.md) | Same 885 pairs: 74.61% versus 74.02%, paired difference −0.59 points [−5.45, +4.85] |
+| Side-chain clashes on similar predicted backbones | [Contact analysis](Analysis/sidechain_fit/README.md) | 556 pairs, 50.00% agreement [42.78, 57.73], 175 ties |
 | All-measured regression | [Analysis/full_local_heads](Analysis/full_local_heads/README.md) | Separate 1,500-pair test cohort |
 | Released ThermoMPNN comparisons | [Results](Analysis/thermompnn_corrected/README.md), [overlap audit](Analysis/thermompnn_overlap/README.md) | Descriptive because of published training/validation overlap |
 | Family cross-validation and expanded mixed training | [Dated experiment guide](Analysis/experiment_registry/kirti_latest_20261130/README.md) | Separate pipelines with their own aggregation and frozen references |
@@ -42,7 +45,7 @@ The [analysis index](Analysis/README.md) covers additional diagnostics. The [exp
 
 ## Reproduce the final-report results
 
-The scientific evidence snapshot is pinned at [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c). Published manifests record SHA-256 checksums for the model, scientific code, cohort, selected heads, and numerical results.
+The main ProteinMPNN experiment's evidence snapshot is pinned at [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c). Published manifests record SHA-256 checksums for the model, scientific code, cohort, selected heads, and numerical results. The later [AlphaFold2 run](Analysis/af2_swap_run/README.md) records its own execution provenance and downstream analyses.
 
 The main numerical checks use Python's standard library, saved predictions, and no GPU. Large training inputs and some historical prediction payloads use Git LFS. To inspect and verify the main report without downloading those large assets, set `GIT_LFS_SKIP_SMUDGE=1` before cloning:
 
@@ -74,6 +77,6 @@ Accuracy is averaged within parents, then within families, then equally across f
 | [Supplemental](Supplemental/README.md) | Archived plans, midreport, pilot results, course documents, and unexecuted proposals |
 | [Compute/psc](Compute/psc/README.md) | Compute preparation and transfer utilities |
 
-The report uses the completed AlphaFold2 geometry study to examine measured stability differences among swaps with similar predicted local backbone geometry. A trained AlphaFold2-feature stability head remains a separate proposed comparison. Solubility, aggregation, enzyme activity, and prospective design success were not evaluated in the main study.
+The structural follow-ups support ProteinMPNN's shared-backbone setup as a controlled comparison of sequence placement. Small predicted local backbone changes coexist with measured stability differences, and the matched frozen-scoring experiment did not establish an accuracy gain from variant-specific backbones. Its interval does not establish equivalence. The side-chain clash endpoint did not establish above-chance agreement with stability. These results neither establish unchanged experimental backbones nor identify a physical mechanism. A trained AlphaFold2-feature stability head remains unperformed. Solubility, aggregation, enzyme activity, and prospective design success were not evaluated in the main study.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and verification, and [Papers/README.md](Papers/README.md) for reference links. The report and dataset manifests retain the relevant scientific citations and template attribution.

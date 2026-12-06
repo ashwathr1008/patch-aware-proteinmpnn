@@ -1,5 +1,9 @@
 # Downloaded inputs, model weights, runs, and machine-specific output
 /Runs/
+/Results/scorer-cpu-benchmark-*/
+/Results/stability-head-*-10k/
+/Results/stability-head-*-10k.process.json
+/Results/stability-head-*-10k.status.json
 /Results/family-retrain-20261128/
 /Results/family-retrain-repeat/
 /Results/local-heads-20261128/
@@ -54,6 +58,10 @@ Thumbs.db
 *.run.xml
 *.synctex.gz
 *.toc
+
+# Reviewed report deliverables and resolved bibliography are intentionally tracked.
+!/Documentation/Final_Report/Final_Report_LaTeX.zip
+!/Documentation/Final_Report/source/main.bbl
 
 /Data/raw/
 /Data/processed/

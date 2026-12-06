@@ -1,0 +1,50 @@
+\subsection{Pooling region and local attention}
+The mean-pooling comparison held the features, head architecture, and training objective fixed. Local mean minus whole-chain ranking accuracy was $+0.58$ percentage points, with a 95\% interval of $[-2.43,3.58]$. Under regression, the accuracy difference was $-0.94$ points with an interval of $[-3.42,1.38]$. Local-mean regression had slightly lower MAE, but its difference from whole-chain regression was $-0.018$~kcal/mol with an interval of $[-0.051,0.001]$. These comparisons did not establish a benefit from restricting pooling to the local region.
+
+The matched comparisons did not establish an improvement from attention. Its ranking accuracy was 3.20 points below local mean, with an interval for attention minus mean of $[-7.24,1.21]$. Under regression, attention increased MAE by 0.044~kcal/mol with an interval of $[0.006,0.082]$, and reduced accuracy by 3.24 points with an interval of $[-6.08,-0.55]$. The regression differences favored local mean in these secondary, unadjusted comparisons. Attention adds parameters, so the comparison does not isolate a specific physical interaction mechanism.
+
+Pooling changes which residue representations contribute directly to the readout. It does not remove information outside the patch from those representations. ProteinMPNN's decoder has already combined backbone and sequence context before the head receives its inputs. This offers a possible explanation for the limited difference between local and whole-chain pooling, but the present experiments do not test which contextual information the head uses.
+
+\subsection{Training-data composition and objective}
+The mixed-training control matched the swap-training count while replacing most swaps with other measured mutation comparisons. For whole-chain ranking, swap-trained minus mixed-trained accuracy was $-1.62$ points with an interval of $[-6.38,2.84]$. For regression, swap-trained minus mixed-trained MAE was 0.001~kcal/mol with an interval of $[-0.033,0.033]$. Neither comparison established an advantage from training exclusively on swaps or from using the size-matched mixed sample. Median absolute measured effects were 0.658~kcal/mol for swap training and 1.135~kcal/mol for mixed training. Positive targets accounted for 50.5\% and 81.6\% of the two sets, respectively. The comparison changes pair eligibility, sampling, and label distribution along with mutation type, so it cannot isolate the contribution of non-swap examples.
+
+Within the mixed-training condition, ranking exceeded regression accuracy by 2.29 points with an interval of $[0.76,3.56]$. The corresponding intervals for the three swap-trained architectures included zero. This is a secondary comparison of the full training protocols, which differ in sampling, regularization, and checkpoint selection as well as the loss.
+
+\subsection{Exploratory expansion to 173 features}
+\label{sec:feature_ablation}
+We examined whether exposing ProteinMPNN's output distribution helped the mean-pooling readouts. The 173-feature input adds 21 output log probabilities and three summaries to the 149-feature representation: the placed residue's log probability, the output-distribution entropy, and the placed residue's log probability minus the largest log probability at that site. These 24 values are deterministic functions of the decoder states and residue identities. They make the frozen output distribution more directly accessible rather than introducing new biological measurements.
+
+The extension covered whole-chain and local mean under both objectives with the same three seeds, giving 12 additional fits on the same partitions. Table~\ref{tab:feature_ablation} compares the matched configurations. Both ranking accuracies decreased, and both regression MAEs increased. Only the local-mean ranking interval excluded zero, favoring the 149-feature representation.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Readout & 149 features & 173 features & $173-149$ & 95\% interval \\
+\midrule
+\multicolumn{5}{l}{Ranking accuracy (\%, higher is better)} \\
+Whole-chain mean & 75.06 & 74.00 & $-1.06$ & $[-5.00,3.37]$ \\
+Local mean & 75.64 & 73.73 & $-1.91$ & $[-3.75,-0.10]$ \\
+\midrule
+\multicolumn{5}{l}{Regression MAE (kcal/mol, lower is better)} \\
+Whole-chain mean & 0.668 & 0.671 & $+0.003$ & $[-0.018,0.023]$ \\
+Local mean & 0.650 & 0.661 & $+0.011$ & $[-0.032,0.068]$ \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory comparison of feature widths on the same 885 test swaps. Values are means over three seeds. Differences are computed before rounding as 173 minus 149, in percentage points for accuracy and kcal/mol for MAE. Intervals use 10,000 paired bootstrap draws of eight intact components. They are pointwise and unadjusted in this retrospective analysis. Negative accuracy differences and positive MAE differences favor 149 features.}
+\label{tab:feature_ablation}
+\end{table}
+
+\Needspace{5\baselineskip}
+These comparisons did not establish a benefit from the extra features under this training protocol. The wider input increases the first layer's parameter count, so the retrospective comparison does not isolate information accessibility from capacity and initialization. The 173-feature configurations and their frozen-baseline comparisons are retained in the appendix and numerical supplement.
+
+\subsection{Comparison with a pretrained stability predictor}
+We also evaluated fixed released member-1 ThermoMPNN-D and additive ThermoMPNN models~\cite{thermompnn,thermompnnd}. On the screened 885-swap cohort, ThermoMPNN-D achieved 77.95\% accuracy and MAE of 0.570~kcal/mol. These are descriptive results because the test proteins overlap the authors' published training or validation data. Both measured endpoints were found in that archive for 876 of the 885 pairs. Exact membership in the released checkpoint's training examples remains unverified, but the known source-data overlap prevents treating this as clean unseen-protein validation. Appendix~\ref{app:secondary} describes the scoring convention and the other completed experimental settings.
+
+\subsection{Side-chain clashes on similar predicted backbones}
+\label{sec:sidechainfit}
+To investigate one possible source of stability differences without large local backbone changes, we asked whether the more stable arrangement had fewer serious side-chain clashes at the exchanged sites. This exploratory analysis used 556 pairs whose median direct A--B patch C$\alpha$ RMSD was at most 0.5~\AA, after aligning each endpoint to the parent outside the patch. This definition differs from the internal-distance measure and median split in Section~\ref{sec:af2geometry}. We counted non-hydrogen-bond steric overlaps greater than 0.4~\AA\ using Reduce and Probe~\cite{molprobity}, retaining the predicted heavy-atom coordinates.
+
+Choosing the arrangement with fewer clashes gave 50.00\% family-balanced agreement with measured stability (95\% component-bootstrap interval 42.78--57.73\%). Clash counts tied in 175 of 556 pairs (31.5\%), including 108 in which both arrangements had zero clashes. Ties received half credit. This comparison did not establish above-chance agreement with measured stability. It also does not rule out contributions from side-chain packing or other energetic effects that clash counts do not measure. Appendix~\ref{app:sidechainfit} gives the aggregation and analysis limits.

@@ -1,0 +1,21 @@
+{
+  "selected": {
+    "regression": "whole_chain_mean",
+    "ranking": "local_attention"
+  },
+  "mean_validation": {
+    "regression": {
+      "whole_chain_mean": 0.6206608601183407,
+      "local_mean": 0.6402547466365248,
+      "local_attention": 0.6425798097947253
+    },
+    "ranking": {
+      "whole_chain_mean": 0.6719407711336937,
+      "local_mean": 0.6677606290457836,
+      "local_attention": 0.6906472828176732
+    }
+  },
+  "source_sha256": "a0877ea077e406cc1c7d11758f10cfda0c016f1d2656ae56b859221923cc574b",
+  "policy": "Regression: lowest mean validation MAE; ranking: highest mean family-macro accuracy; ties whole/local/attention",
+  "test_opened_when_frozen": false
+}

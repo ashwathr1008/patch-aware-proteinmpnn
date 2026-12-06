@@ -1,5 +1,7 @@
 # Do residue swaps change local side-chain fit on a similar backbone?
 
+**Historical specification.** The primary clash analysis has since been completed. See the [results, verification, and limits](../../Analysis/sidechain_fit/README.md) for the executed study. The proposal below retains its original definitions and future-tense wording.
+
 ## Question and decision rule
 
 Among experimentally measured swaps whose predicted local backbones remain similar, does the more stable arrangement have fewer serious side-chain clashes near the exchanged sites? As a secondary question, does frozen ProteinMPNN prefer the arrangement with fewer clashes, including when its stability ranking is wrong?

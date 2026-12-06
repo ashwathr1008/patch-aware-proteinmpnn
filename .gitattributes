@@ -40,3 +40,9 @@ Analysis/final_report_reproducibility/** -text whitespace=cr-at-eol
 "Supplemental/course_documents/Project Guidelines.txt" -whitespace
 Supplemental/template_origin/preprint.cls -whitespace
 Analysis/final_report_reproducibility/inputs/structures/*.pdb -whitespace
+# Keep source/supplement hashes identical to the downloadable report archive.
+# -text preserves bytes without disabling readable diffs for .tex/.bib/.json files.
+Documentation/Final_Report/source/** -text whitespace=cr-at-eol
+# The supplied template class retains its original spacing.
+Documentation/Final_Report/source/preprint.cls -whitespace
+Documentation/Final_Report/Final_Report_LaTeX.zip binary

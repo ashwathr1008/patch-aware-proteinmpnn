@@ -41,9 +41,11 @@ These studies used model compatibility scores or investigated candidate data. Th
 
 The misleading filename `Planning/final_report.md` became `planning/historical_training_inventory.md`. The actual final report remains under [Documentation/Final_Report](../Documentation/Final_Report/README.md).
 
-## Proposed follow-up
+## Follow-up specifications
 
-The [AlphaFold2 full-test specification](proposed_followups/AlphaFold2_Full_Test_Swap_Experiment_Spec.md) is an unexecuted proposal. No variant-specific AlphaFold inference or AlphaFold-feature stability head from that plan is reported in the final study. Its therapeutic motivation is an application hypothesis.
+The [AlphaFold2 full-test specification](proposed_followups/AlphaFold2_Full_Test_Swap_Experiment_Spec.md) preserves the original proposal. Variant-specific inference and the reported geometry analyses have since been completed for all 885 swaps. The [executed-run record](../Analysis/af2_swap_run/README.md) distinguishes completed endpoints from remaining analyses and documents the results used in the final report.
+
+The [side-chain-fit specification](proposed_followups/Side_Chain_Fit_on_Similar_Backbones.md) is retained as planning history. Its primary clash analysis is now [completed](../Analysis/sidechain_fit/README.md), alongside the [matched backbone-scoring comparison](../Analysis/paired_backbone/README.md). The analysis guides distinguish verified endpoints from auxiliary outputs that need correction. A trained AlphaFold-feature stability head remains unperformed. Therapeutic motivation remains an application hypothesis, without a demonstrated binding, function, or prospective design outcome.
 
 ## Course documents, reading, and template origin
 

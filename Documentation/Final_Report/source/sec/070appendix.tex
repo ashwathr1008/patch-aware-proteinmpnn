@@ -1,0 +1,134 @@
+\section{Training and seed variation}
+\label{app:training}
+Each 149-feature mean-pooling head has 13,824 trainable parameters, and the local-attention head has 26,432. The corresponding 173-feature mean-pooling head has 15,360. ProteinMPNN weights were unchanged during feature extraction and head training. For regression, every strictly lower validation MAE updated the saved checkpoint, while the early-stopping counter reset only after improvement greater than 0.001~kcal/mol. Ranking sampled as many pairs per epoch as the training-set count. Evaluation averaged eight per-order predictions, not feature tensors. Table~\ref{tab:variation} gives the variation omitted from the compact main results table.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training / head & Median parent Spearman & MAE (kcal/mol) & RMSE (kcal/mol) \\
+\midrule
+\multicolumn{4}{l}{Regression} \\
+Swaps / whole chain & $0.541\pm0.045$ & $0.668\pm0.004$ & $0.843\pm0.007$ \\
+Swaps / local mean & $0.626\pm0.025$ & $0.650\pm0.011$ & $0.840\pm0.015$ \\
+Swaps / attention & $0.508\pm0.036$ & $0.694\pm0.008$ & $0.877\pm0.007$ \\
+Mixed / whole chain & $0.537\pm0.033$ & $0.668\pm0.017$ & $0.858\pm0.015$ \\
+\midrule
+\multicolumn{4}{l}{Ranking} \\
+Swaps / whole chain & $0.604\pm0.029$ & -- & -- \\
+Swaps / local mean & $0.567\pm0.019$ & -- & -- \\
+Swaps / attention & $0.525\pm0.025$ & -- & -- \\
+Mixed / whole chain & $0.549\pm0.020$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Mean and sample standard deviation across three independently fitted seeds for all eight main 149-feature configurations. These standard deviations describe variation among fits, not uncertainty across new protein families. The zero-change predictor's RMSE is 0.957~kcal/mol.}
+\label{tab:variation}
+\end{table}
+
+The paired MAE intervals in Table~\ref{tab:zero} compare each regression configuration with predicting zero change. All four intervals favor the fitted readout. These retrospective secondary comparisons use the same 10,000 component-bootstrap draws and weighting as the other MAE comparisons.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training / regression head & MAE & Model minus zero & 95\% interval \\
+\midrule
+Swaps / whole chain & 0.668 & $-0.156$ & $[-0.214,-0.094]$ \\
+Swaps / local mean & 0.650 & $-0.174$ & $[-0.251,-0.101]$ \\
+Swaps / attention & 0.694 & $-0.131$ & $[-0.197,-0.084]$ \\
+Mixed / whole chain & 0.668 & $-0.157$ & $[-0.203,-0.112]$ \\
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons with the zero-change reference, whose MAE is 0.825~kcal/mol. All values are in kcal/mol and average seed-specific errors across three fits. Negative differences favor the learned model. Intervals are pointwise and conditional on the completed fits.}
+\label{tab:zero}
+\end{table}
+
+A validation-only shuffled-sign diagnostic used the whole-chain ranking head at seed 137. Training-label signs were shuffled within each parent while preserving their balance and effect magnitudes. Validation labels were unchanged. Validation accuracy was 61.62\%, compared with 66.10\% for the corresponding unshuffled fit. This single control is not a statistical null distribution, and exceeding 50\% does not by itself establish leakage. It was not used to select or evaluate models on the test set.
+
+\FloatBarrier
+
+\section{Complete matched comparisons with frozen ProteinMPNN}
+
+\label{app:allheads}
+The main 149-feature study used four configurations under each objective, giving 24 fits. Swap-trained whole-chain, local-mean, and local-attention heads used 26,408 training swaps. The mixed-trained whole-chain head used 26,408 measured mutation comparisons, including 6,347 swaps, sampled from the same training parents. All configurations shared the screened validation and test sets. The exploratory 173-feature extension added 12 fits covering two pooling choices under each objective. Table~\ref{tab:allheads} compares every configuration with frozen ProteinMPNN on the same 885 test pairs.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+Inputs & Training / head & Objective & Accuracy (\%) & Difference & 95\% interval \\
+\midrule
+149 & Swaps / whole chain & Regression & 75.13 & $+0.52$ & $[-4.91,6.50]$ \\
+149 & Swaps / local mean & Regression & 74.19 & $-0.42$ & $[-5.16,4.50]$ \\
+149 & Swaps / attention & Regression & 70.95 & $-3.66$ & $[-9.04,2.15]$ \\
+149 & Mixed / whole chain & Regression & 74.39 & $-0.23$ & $[-7.02,5.72]$ \\
+149 & Swaps / whole chain & Ranking & 75.06 & $+0.45$ & $[-5.85,6.37]$ \\
+149 & Swaps / local mean & Ranking & 75.64 & $+1.03$ & $[-3.68,5.50]$ \\
+149 & Swaps / attention & Ranking & 72.43 & $-2.18$ & $[-10.06,5.45]$ \\
+149 & Mixed / whole chain & Ranking & 76.68 & $+2.07$ & $[-4.10,7.75]$ \\
+\midrule
+173 & Swaps / whole chain & Regression & 75.20 & $+0.59$ & $[-4.26,4.74]$ \\
+173 & Swaps / local mean & Regression & 73.29 & $-1.32$ & $[-6.44,4.21]$ \\
+173 & Swaps / whole chain & Ranking & 74.00 & $-0.61$ & $[-4.27,3.01]$ \\
+173 & Swaps / local mean & Ranking & 73.73 & $-0.88$ & $[-5.41,4.22]$ \\
+\bottomrule
+\end{tabular}
+\caption{All matched configurations versus frozen ProteinMPNN, whose accuracy is 74.61\%. Differences and intervals are in percentage points. Values average seed-specific metrics rather than ensemble predictions. The paired analysis uses 10,000 component-bootstrap draws. The main study's primary comparison is the validation-selected 149-feature attention ranking head. The 173-feature campaign designated local-mean ranking as its primary contrast, retained here as part of the exploratory extension. The remaining comparisons are secondary.}
+\label{tab:allheads}
+\end{table}
+
+The complete baseline analysis was recomputed from saved predictions, without new training or model inference. It reproduced the existing primary comparisons and added the remaining paired contrasts. The corresponding signed-Spearman comparison retained the same 11 eligible parents for all configurations. Every accuracy and Spearman difference interval included zero. The supplementary results table contains full-precision values and intervals.
+
+\FloatBarrier
+\section{Other completed experimental settings}
+\label{app:secondary}
+\subsection{All-measured regression and pretrained stability models}
+A separate regression experiment used 40,492 training comparisons and 1,500 test swaps from 21 parents. It retained swaps without the uncertainty screen used in the main experiment. Swap-trained whole-chain, local-mean, and local-attention MAEs were 0.5486, 0.5418, and 0.5589~kcal/mol. The mixed-trained whole-chain MAE was 0.6095~kcal/mol. These values belong to a different evaluation cohort and should not be compared with the main table as a controlled test of filtering.
+
+The released ThermoMPNN comparisons scored each endpoint relative to the same parent $W$. We calculated the $A$-to-$B$ effect as $\widehat{\Delta\Delta G}(W\!\to\!B)-\widehat{\Delta\Delta G}(W\!\to\!A)$, with zero assigned to an unchanged parent endpoint. Native ThermoMPNN predictions are positive for destabilization, so this subtraction matches Equation~\ref{eq:target}. It is a parent-anchored difference, rather than a native prediction conditioned on mutant $A$ as the starting background. We fixed member 1 before evaluation and did not select an ensemble member by test performance. On the 1,500-pair cohort, ThermoMPNN-D MAE was 0.4997~kcal/mol. On its 885-pair screened subset, ThermoMPNN-D had MAE 0.5696~kcal/mol and 77.95\% accuracy, while additive ThermoMPNN had MAE 0.6747~kcal/mol and 76.78\% accuracy.
+
+All 21 parents in the larger cohort matched the authors' published training or validation partitions. This includes all 20 screened-test parents. Published-source overlap is established, but a complete mapping from those records to the exact released checkpoints is unavailable. We therefore report the numerical comparison descriptively.
+
+\subsection{Family cross-validation and expanded mixed training}
+\label{app:expandedmixed}
+A separate family cross-validation study evaluated 68,273 contrasts from 208 domains in 84 source families. It averaged three seed predictions before computing metrics, unlike the mean-of-seed-metrics convention in the main study. Whole-chain accuracy was 64.12\% with 149 features, 70.27\% with 173 features, and 69.73\% for that study's frozen reference. The 173-minus-149 difference was $+6.14$ percentage points with a pointwise interval of $[4.91,7.47]$. None of the 25 learned settings established an improvement over its frozen reference. Saved predictions reproduce those metrics, but incomplete feature-cache and checkpoint provenance limits attribution of differences to feature content alone.
+
+Another mixed-training study compared 26,408 and 111,900 training comparisons using whole-chain and local-mean readouts under both objectives. Its feature and decoding-order implementation differed from the main study, giving a frozen accuracy of 72.87\% on the same 885 test IDs. Local ranking accuracy increased from 72.94\% to 73.06\%, a difference of $+0.12$ points with an interval of $[-2.23,2.58]$. All eight learned-versus-frozen accuracy intervals included zero. We retain that study's own frozen comparator rather than substituting 74.61\%. These additional experiments show that representation and training choices can change observed performance, but they do not establish a consistent benefit from local pooling.
+
+\subsection{AlphaFold2 predictions and geometric comparisons}
+\label{app:af2geometry}
+We modeled both endpoints of all 885 test swaps with ColabFold 1.5.5~\cite{colabfold} using AlphaFold2~\cite{alphafold2} (model 1 with pTM, three recycles, templates and dropout disabled). For each parent we reused the multiple sequence alignment and replaced its query sequence with each endpoint. Three seeds per distinct endpoint yielded 5,307 unrelaxed structures for 1,769 parent--sequence combinations. We retained all 20 parents and eight held-out families.
+
+To test whether preserving parent geometry tracked sequence preference or measured stability, we compared the endpoints by their displacement from the same parent. For each seed, we aligned each endpoint to the parent using C$\alpha$ atoms outside the ten-residue patch. We then calculated the patch C$\alpha$ root-mean-square deviation (RMSD) from the parent without refitting the patch. The median of $\mathrm{RMSD}_B-\mathrm{RMSD}_A$ across matched seeds favored A when positive. This preference agreed with frozen ProteinMPNN on 59.24\% of swaps under parent-then-family weighting (95\% component-bootstrap interval 52.02--67.21\%, 10,000 draws). The closer-to-parent arrangement was the more stable one in 55.79\% of comparisons under the same weighting (47.94--65.15\%). To assess sensitivity to seed choice, we repeated the comparison on the 716 swaps whose displacement preference had a consistent nonzero sign across all three seeds. Agreement with measured stability was 56.23\% (47.89--66.25\%).
+
+Both endpoints can move away from the parent by similar amounts yet differ from one another. We therefore measured the A--B change directly for the descriptive analysis in Section~\ref{sec:af2geometry}. For each swapped site we calculated its C$\alpha$ distance to every other patch residue, counting each unordered pair once. We took the root mean square of the A--B distance changes and then the median across matched seeds. This measure requires no alignment. The median split describes this screened test cohort. We chose 1~kcal/mol as a descriptive threshold for an appreciable measured difference.
+
+\subsection{Matched frozen scoring on variant-specific backbones}
+\label{app:pairedbackbone}
+We used the same 885 pairs, frozen \texttt{v\_48\_020} checkpoint, zero coordinate noise, and eight fixed decoding orders as the main frozen baseline. For each AlphaFold2 seed $k$, the variant-specific preference was
+\begin{equation}
+    q_k=\frac{1}{8}\sum_{j=1}^{8}
+    \left[\ell(A\mid\mathcal B_{A,k},\pi_j)
+    -\ell(B\mid\mathcal B_{B,k},\pi_j)\right].
+\end{equation}
+We averaged $q_k$ across the three prediction seeds before applying the $10^{-8}$ tie tolerance. This differs from the main learned-head analysis, which averaged metrics calculated separately for each fitted seed.
+
+Accuracy retained the parent-then-family weighting. Paired 95\% intervals resampled the eight intact family components 10,000 times, retaining both backbone conditions together. These intervals are conditional on the three available AlphaFold2 seeds and the fixed scoring protocol. The 243 changed preferences are descriptive pair counts, not 243 independent protein-level comparisons. This retrospective test changes the scorer's structural input but leaves its weights fixed. It does not compare trained AlphaFold2 and ProteinMPNN representations or test whether a head retrained on variant backbones would improve.
+
+\subsection{Side-chain contact analysis}
+\label{app:sidechainfit}
+The primary clash analysis retained 556 pairs from all 20 parents and eight families with median direct A--B patch C$\alpha$ RMSD at most 0.5~\AA. Each endpoint was aligned to the same parent on residues outside the ten-residue patch, and the patch was not refitted. This Cartesian RMSD is distinct from the alignment-free internal-distance change used for the 443-pair descriptive subset.
+
+Reduce 4.17 added hydrogens with Asn/Gln/His heavy-atom flips disabled, and Probe 2.26 evaluated all-atom contacts~\cite{molprobity}. The unrelaxed predicted heavy-atom coordinates were retained. Serious clashes were inter-residue contacts with overlap greater than 0.4~\AA\ involving a side-chain atom, or its attached hydrogen, at either exchanged site. Probe-classified hydrogen bonds were excluded. Reciprocal contact records were deduplicated as unordered atom pairs, including contacts between the two exchanged side chains. For each matched prediction seed, we subtracted arrangement A's clash count from B's and took the median of these three differences. Positive values favored A, and zero median differences received half credit. We averaged pairs within parents, parents within families, and families equally, with 10,000 intact-family bootstrap draws.
+
+\section{Code and result availability}
+The implementation, configurations, checkpoint registries, and published prediction tables are available in the project repository:
+\begin{center}
+\small\url{https://github.com/ashwathr1008/patch-aware-proteinmpnn}
+\end{center}
+The main 149-feature experiment is preserved at commit \texttt{1ee46ab} under \texttt{Analysis/local\_heads}, with the exploratory feature extension under \texttt{Analysis/swap173}. The experiment registry links the separate training and evaluation settings. The AlphaFold2 geometry, matched backbone, and side-chain studies are recorded under \texttt{Analysis/af2\_swap\_run}, \texttt{Analysis/paired\_backbone}, and \texttt{Analysis/sidechain\_fit}, respectively. The source archive includes full-precision comparisons, saved structural measurements, and analysis settings. Its provenance file identifies the source artifacts and their checksums. Editable LaTeX source and the build and verification script are available under \texttt{Documentation/Final\_Report}.

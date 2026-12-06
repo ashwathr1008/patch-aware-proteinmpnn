@@ -38,6 +38,33 @@ These checks use published predictions and Python's standard library. They do no
 
 Keep hash-pinned experiment artifacts and source snapshots at their recorded paths. Add dated follow-up analyses alongside them, with a source manifest, rather than silently rewriting historical protocols or changing reported model selection. Update the report manifest when a delivered PDF, source archive, or referenced evidence file changes.
 
+Edit report prose, references and figure assets in the tracked
+`Documentation/Final_Report/source/` directory. The PDF and ZIP are generated
+deliverables. To check an existing package without TeX or a GPU:
+
+```bash
+python -B Documentation/Final_Report/build.py --check
+```
+
+To rebuild with Tectonic, supply the reviewed report date. `--tectonic` accepts
+an executable path, and `--only-cached` prevents TeX bundle downloads:
+
+```bash
+python -B Documentation/Final_Report/build.py --date 2026-12-06 --only-cached
+```
+
+The build compiles in a temporary directory, updates the resolved bibliography,
+copies the pinned numerical supplements, and generates the PDF, deterministic
+source ZIP, and manifests together. It checks the staged package before replacing
+the delivered files. Changed scientific evidence is rejected until its source pin
+in `report_manifest.json` is deliberately reviewed and updated. Do not edit a
+copied supplement as a substitute for its canonical analysis artifact.
+
+Render the rebuilt PDF and inspect every page before submission. Package checks
+establish byte consistency and evidence identity, not scientific validity or
+layout quality. PyMuPDF, when installed, additionally rechecks the PDF page count.
+Review and commit the source, PDF, ZIP, provenance and manifest in the same change.
+
 The historical infrastructure check is:
 
 ```bash
