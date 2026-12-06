@@ -1,0 +1,85 @@
+{
+ "tools": {
+  "reduce": {
+   "version": "reduce.4.17.261012",
+   "source": "github.com/rlabduke/reduce",
+   "commit": "6749e64de95fd37bc552014c03a0ababba8a8ef3",
+   "tag": "v4.17",
+   "binary_sha256": "a90d85f9c066cece4f6d6904d75c702c61a0c329322845aefa5ec6847d7e9ee5",
+   "arguments": "-NOFLIP -Quiet",
+   "hydrogen_optimisation": "hydrogens added and rotatable OH/SH/NH3 optimised by reduce; Asn/Gln/His heavy-atom flips DISABLED; predicted heavy-atom coordinates unchanged"
+  },
+  "probe": {
+   "version": "probe.2.26.021123",
+   "source": "github.com/rlabduke/probe",
+   "commit": "d561a5aabe16e90420d6c6c470e9db0da7d68550",
+   "tag": "02.26",
+   "binary_sha256": "54a69d84c029a4d9d08b6c8967a49a97327e48c92baf28844af49e2faed2012d",
+   "arguments": "-unformated -condense -self all -mc -het",
+   "gap_column_validated": "field 7 equals distance minus radii sum, reproduced to three decimals with probe radii C=1.75, H=1.22"
+  }
+ },
+ "definitions": {
+  "serious_clash": "unique unordered atom pair, overlap > 0.4 A, excluding any pair carrying an hb or wh record",
+  "clash_selection": "at least one partner a side-chain atom or attached hydrogen at either exchanged site; partner in a different residue; GLY has no side chain",
+  "clash_contrast": "C(B,s) - C(A,s), median over three matched seeds; positive favours A",
+  "hbond_contrast": "H(A,s) - H(B,s); positive favours A; exploratory",
+  "similar_backbone": "median direct A-B patch CA RMSD <= 0.5 A after separate fits to the parent on the shared non-patch CA core, no refit on the patch",
+  "credit": "agreement 1, disagreement 0, predicted tie 1/2; averaged within parent, then parents within family, then families",
+  "interval": "95 percent percentile, 10000 intact-family bootstrap draws, seed 137"
+ },
+ "inputs": {
+  "manifest_sha256": "00368030915dc3e6e14b7daa05f81467081d070e65f658682e558aa145b0497d",
+  "cohort_sha256_from_manifest": "431eefeb0b129369252dfa39afad46124bb6391f818285d240c5bc1b94cdd760",
+  "geometry_sha256": "673a83d98e2f55bcabadfa9bd46e831e239b4e4d03cf2c71e34266f72355a658",
+  "contacts_sha256": "8339cf0d19a103798068eb88c527033fcc9f6bf0031f5c2f567ef3617e88393b",
+  "fit_sha256": "e0252b6653cc2557437367b0fc4305aae978be2837b3805f961102378f2a1f8f",
+  "predictions_archive": "/home/kirti/af2_swap_run/outputs/predictions",
+  "predictions_note": "bulk unrelaxed PDB and confidence JSON kept on lab storage, not in git"
+ },
+ "selected_overlays": {
+  "Agreement": {
+   "pair_id": "01c27af0c30cdfd21c35eb554add2db095103a0c45812a3e4f30edd1891dc42e",
+   "family": "2LVN",
+   "parent": "4G3O.pdb",
+   "median_direct_patch_rmsd_AB": 0.3729409790305961,
+   "median_clash_contrast": -4,
+   "measured_A_minus_B": -0.6696694654937432,
+   "frozen_A_minus_B": 0.04718220233917236,
+   "clashes_A_per_seed": [
+    8,
+    8,
+    8
+   ],
+   "clashes_B_per_seed": [
+    3,
+    4,
+    4
+   ]
+  },
+  "Disagreement": {
+   "pair_id": "00270e11f39bee395ac4d2a71555b7ea232a4fb7810ff86f44abf268d562aa4c",
+   "family": "2LVN",
+   "parent": "2LVN.pdb",
+   "median_direct_patch_rmsd_AB": 0.22789168246159036,
+   "median_clash_contrast": -5,
+   "measured_A_minus_B": 0.9256453141722055,
+   "frozen_A_minus_B": -0.015487223863601685,
+   "clashes_A_per_seed": [
+    3,
+    7,
+    6
+   ],
+   "clashes_B_per_seed": [
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "environment": {
+  "python": "3.10.22",
+  "numpy": "1.26.4",
+  "matplotlib": "3.10.9"
+ }
+}
