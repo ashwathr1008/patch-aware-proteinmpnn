@@ -8,7 +8,7 @@ We ask whether a supervised scorer can identify the more stable of two experimen
 
 The [current reproducibility guide](Analysis/final_report_reproducibility/README.md) covers the final-report models, pinned inputs, checksums, and held-out inference. Earlier pilot work is archived under [Supplemental](Supplemental/README.md).
 
-Explore the proposed variant-specific run in the [interactive AlphaFold2 workflow](Documentation/AlphaFold2_Workflow.html). Choose **Download raw file** on GitHub and open the HTML in a browser to inspect the alignment API calls, GPU inference settings, and planned backbone comparison.
+Explore the completed 885-swap run in the [interactive AlphaFold2 workflow](Documentation/AlphaFold2_Workflow.html). Choose **Download raw file** on GitHub and open the HTML in a browser to inspect the alignment API calls, GPU inference settings, and family-level results for correct and incorrect ProteinMPNN rankings.
 
 ## Main experiment
 
