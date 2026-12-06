@@ -1,0 +1,79 @@
+\documentclass[11pt, logo, nonumbering]{preprint}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\microtypesetup{tracking=false}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{mydarkblue}{rgb}{0,0.08,0.45}
+\usepackage[colorlinks=true,linkcolor=mydarkblue,citecolor=mydarkblue,filecolor=mydarkblue,urlcolor=mydarkblue]{hyperref}
+\usepackage{xspace}
+\usepackage{cleveref}
+\usepackage{csquotes}
+
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{4pt}
+
+\input{pre}
+
+\begin{document}
+
+\title{Predicting Stability Effects of Residue Arrangement with ProteinMPNN}
+
+\author{
+\begin{tabular}{ccc}
+\textbf{Ashwath Raghuram} & \textbf{Kirti Hargunani} & \textbf{Vani Nigam} \\
+ashwathr & kharguna & vnigam
+\end{tabular}\\[4pt]
+02-741 Generative AI for Biomedicine, Carnegie Mellon University\\
+Final project report\\
+\href{https://github.com/ashwathr1008/patch-aware-proteinmpnn}{\textbf{ashwathr1008/patch-aware-proteinmpnn}}
+}
+
+\maketitle
+
+\begin{abstract}
+\input{sec/000abstract}
+\end{abstract}
+
+\section{Introduction and Motivation}
+\label{sec:intro}
+\input{sec/010intro}
+
+\section{Related Work}
+\label{sec:related}
+\input{sec/020related}
+
+\section{Methodology}
+\label{sec:method}
+\input{sec/030method}
+
+\section{Experiments}
+\label{sec:experiment}
+\input{sec/040experiment}
+
+\section{Analysis and Ablations}
+\label{sec:analysis}
+\input{sec/050analysis}
+
+\Needspace{7\baselineskip}
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+\input{sec/060conclusion}
+
+\section{Limitations}
+\input{sec/065limitations}
+
+\Needspace{5\baselineskip}
+\section{Team Member Contributions}
+\input{sec/066contributions}
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{ref}
+
+\clearpage
+\appendix
+\input{sec/070appendix}
+\end{document}

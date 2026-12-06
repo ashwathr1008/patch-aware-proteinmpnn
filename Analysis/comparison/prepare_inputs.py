@@ -6,9 +6,12 @@ import hashlib
 import io
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "Analysis"))
+from legacy_records import legacy_record
 
 
 def sha(path):
@@ -57,7 +60,7 @@ def main(output):
         "ours_swap_10k": ROOT / "Results/stability-head-swaps-v3-10k/test_metrics.json",
         "ours_mixed_10k": ROOT / "Results/stability-head-mixed-v2-10k/shared_v3_swap_test_metrics.json"
     }
-    metrics = {model: json.loads(path.read_text()) for model, path in files.items()}
+    metrics = {model: json.loads(legacy_record(ROOT, path).read_text()) for model, path in files.items()}
     predictions = {model: {p["pair_id"]: p for p in report["predictions"]} for model, report in metrics.items()}
     if any(set(rows) != {p["pair_id"] for p in pairs} for rows in predictions.values()):
         raise ValueError("Existing model results do not cover exactly the common test")
@@ -102,7 +105,7 @@ def main(output):
     for model, directory in (("ours_swap_10k", "stability-head-swaps-v3-10k"), ("ours_mixed_10k", "stability-head-mixed-v2-10k")):
         checkpoint = ROOT / "Results" / directory / "head.pt"
         models.append({"model_id": model, "checkpoint": checkpoint.relative_to(ROOT).as_posix(),
-                       "checkpoint_sha256": sha(checkpoint), "metrics_sha256": sha(files[model])})
+                       "checkpoint_sha256": sha(checkpoint), "metrics_sha256": sha(legacy_record(ROOT, files[model]))})
     models.extend({"model_id": model, "checkpoint": None, "checkpoint_sha256": None, "overlap_status": "unknown"}
                   for model in ("thermompnn_d_epistatic", "thermompnn_d_additive"))
     provenance = {"source_manifest": manifest_path.relative_to(ROOT).as_posix(), "source_manifest_sha256": sha(manifest_path),

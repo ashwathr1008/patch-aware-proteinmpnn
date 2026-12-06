@@ -4,7 +4,20 @@ Executes [`Supplemental/proposed_followups/AlphaFold2_Full_Test_Swap_Experiment_
 on all 885 held-out test swaps. The spec was written as an unexecuted proposal; this
 directory records what the run actually produced.
 
-Repo pinned at `2100185236152f2d85ab1cf210ac93d2b9fc5f44`. Run host MAIL-10, GPU 2.
+This analysis characterizes predicted local backbone geometry for the same swaps
+used in the stability benchmark. It complements the stability measurements and
+ProteinMPNN scores. Small predicted changes can coexist with measured stability
+differences, but do not establish unchanged experimental structures or explain the
+physical source of those differences.
+
+The report's descriptive comparison is preserved in
+[`results/report_geometry_summary.json`](results/report_geometry_summary.json).
+Of the 443 swaps at or below the pooled median predicted internal-distance change,
+111 (25.1%) have an absolute measured stability difference of at least 1 kcal/mol.
+These are descriptive pair counts on the previously inspected cohort, without a
+prespecified structural-similarity cutoff.
+
+Repo pinned at `2100185236152f2d85ab1cf210ac93d2b9fc5f44`. Execution used laboratory GPU compute.
 
 ## Coverage
 
@@ -41,25 +54,18 @@ Components map 1:1 to HSSP families in this split, so the block bootstrap is a f
 bootstrap. Full per-family denominators and leave-one-family-out in
 `results/af2_primary_final.txt`.
 
-So AF2 agrees with the sequence scorer's *direction* above chance, but the agreement
-is weak and concentrated: 1E0L 76.0% and 2RU9 75.6% carry it, while 2MKX, 1LP1 and
-1K1V sit at ~50% and 2JVD is below chance at 43.7%. Dropping 1E0L alone takes the
-primary to 56.99%.
+Agreement with the frozen scorer varies across families: 76.0% for 1E0L, 75.6%
+for 2RU9, 64.2% for 2LVN, 56.8% for 2MYX, 56.0% for 2MKX, 51.1% for 1LP1,
+50.6% for 1K1V, and 43.7% for 2JVD. Dropping 1E0L alone takes the primary
+concordance to 56.84%.
 
-As a *predictor of measured stability* AF2 patch displacement is not distinguishable
-from chance, and is ~19 pp below the frozen sequence scorer:
-
-| Arm | Family-balanced test accuracy | vs frozen | 95% CI (pp) |
-|---|---|---|---|
-| patch_mean | 75.64% ± 0.48 | +1.03 pp | [−3.68, +5.50] |
-| whole_chain_mean | 75.06% ± 4.21 | +0.45 pp | [−5.85, +6.37] |
-| **frozen** | **74.61%** | — | — |
-| local_attention | 72.43% ± 1.33 | −2.18 pp | — |
-| **AF2 patch displacement** | **55.79%** | **−18.82 pp** | — |
-
-The patch-aware heads still do not separate from frozen; patch_mean's interval
-straddles zero on 5 family wins to 3. The AF2 arm does not rescue the patch
-hypothesis.
+The rule that prefers the arrangement with smaller parent-relative patch
+displacement gives 55.79% agreement with measured stability. Its interval includes
+50%, so this analysis does not establish that the rule predicts the more stable
+arrangement above chance. This is a geometric diagnostic, with no fitted stability
+head. It does not compare AlphaFold2 and ProteinMPNN as general stability predictors
+or test whether experimental backbones remain unchanged. The learned-head
+comparisons are documented separately in the [main study](../local_heads/README.md).
 
 ### 7BPM sensitivity
 
@@ -80,8 +86,8 @@ stability still includes chance (lower bound −0.56 pp).
 ## Spec section 4 sensitivity analyses
 
 `scripts/af2_sensitivity.py`, results in `results/sensitivity.json` and
-`results/sensitivity.txt`. Unit tests in `scripts/test_af2_sensitivity.py` (31
-assertions, all passing) cover the rules that fail silently: exact ties to the lower
+`results/sensitivity.txt`. Unit tests in `scripts/test_af2_sensitivity.py`
+cover exact ties to the lower
 group, single-group families dropped from the contrast, equal parent weighting within
 family, and the tie band on the sign subset.
 
@@ -112,10 +118,10 @@ tolerance in magnitude and share one sign.
 | All pairs | 885 | 59.24%, CI [52.02, 67.21] | 55.79%, CI [47.94, 65.15] |
 | Consistent nonzero sign | 716 (80.9%) | 59.09%, CI [51.34, 67.39] | 56.23%, CI [47.89, 66.25] |
 
-Restricting to the 81% of pairs whose sign is seed-stable does **not** sharpen the
-result — the primary moves by −0.15 pp and still excludes chance; agreement with
-measured stability still includes chance. The 19% of seed-unstable pairs were
-therefore not diluting a stronger underlying signal.
+Restricting to the 81% of pairs whose sign is seed-stable changes the primary
+concordance by −0.15 percentage points. Its interval still excludes 50%, while
+agreement with measured stability still includes 50%. This sensitivity does not
+provide evidence that excluding seed-unstable pairs strengthens either association.
 
 This subset also resolves a concern raised in the review above: the strict definition
 and `analyze_swaps.py`'s `sign_flip_across_seeds` flag select the **same 716 pairs**,
@@ -147,11 +153,10 @@ Family-balanced: lower 25.53%, higher 26.98%, **mean higher − lower = +1.46 pp
 driven by one family, or predicted changes comparable to repeat variability, warrant a
 limited interpretation" — this does **not** resolve an association at the median split.
 
-### Continuous values: the gradient sits in the top quintile
+### Continuous values and an exploratory top-quintile contrast
 
-The spec requires the continuous view, and it is where the median split turns out to
-be the wrong threshold. Frozen error by quintile of predicted change, pairs weighted
-equally:
+The spec also requests the continuous view. Frozen error by quintile of predicted
+change, with pairs weighted equally, is:
 
 | Quintile | Change range (Å) | Frozen error | Excluding 2MKX | Change range (Å) | Frozen error |
 |---|---|---|---|---|---|
@@ -161,11 +166,12 @@ equally:
 | 4 | 0.232–0.674 | 34.5% | | 0.164–0.270 | 25.2% |
 | 5 | 0.677–16.805 | 34.5% | | 0.271–2.574 | **42.6%** |
 
-The median (0.1724 Å) falls inside the flat region spanning quintiles 1–3, so the
-spec's median split averages the top-end effect away. 2MKX supplies 198 of the 442
-higher-group pairs (45%) because 7BPM's depth-3 MSA produces large apparent
-displacements, so the all-pairs column is partly a composition effect — but the
-top-quintile jump is **larger**, not smaller, once 2MKX is dropped.
+The first three pooled quintiles have similar error rates, followed by higher
+error in the fourth and fifth. Family composition also varies across the range:
+2MKX supplies 198 of the 442 pairs above the median (45%) and has large predicted
+displacements alongside 7BPM's depth-3 MSA. Excluding this family gives a higher
+error rate in the remaining top quintile. This pattern does not identify MSA depth
+as its cause or establish an optimal threshold.
 
 Repeating the same family-balanced contrast at the 80th percentile instead of the
 median (`exploratory_top_quintile` in the JSON, clearly beyond spec):
@@ -176,18 +182,17 @@ median (`exploratory_top_quintile` in the JSON, clearly beyond spec):
 | 80th pct, all families | 0.677 | 29.1% | 44.2% | **+15.04 pp** | 6, positive in 5/6 |
 | 80th pct, excluding 2MKX | 0.271 | 23.3% | 31.4% | **+8.13 pp** | 7, positive in 5/7 |
 
-So the spec's secondary question — "Do ranking errors become more frequent as the
-predicted A–B structural difference increases?" — gets a qualified yes, but only above
-roughly 0.27 Å, and not as a trend across the range. Excluding 2MKX the contrast is
-positive in 5 of 7 families, and the two negatives (2RU9, 1K1V) have 4 higher-group
-pairs each. The threshold was chosen after seeing the continuous view, so this is
-exploratory and needs a pre-registered cut on fresh data before it carries weight.
+These descriptive contrasts suggest an association to examine on new data.
+Excluding 2MKX, the contrast is positive in five of seven families. The two negative
+contrasts (2RU9 and 1K1V) each have four higher-group pairs. The 80th-percentile
+threshold was chosen after seeing the continuous results, so this exploratory
+comparison does not establish a general trend or a validated structural cutoff.
 
 ## Signal against seed noise
 
 Median between-variant internal-distance change 0.172 Å against median
-within-variant (seed-to-seed) change 0.022 Å. **846 / 885 pairs (95.6%)** show a
-swap effect exceeding AF2's own seed scatter. 169 / 885 (19%) flip the sign of the
+within-variant (seed-to-seed) change 0.022 Å. **846 / 885 pairs (95.6%)** have a
+predicted between-variant change exceeding AF2's own seed scatter. 169 / 885 (19%) flip the sign of the
 displacement difference across the three seeds. Median patch pLDDT 89.5.
 
 ## Analysis-code review against the spec
@@ -233,23 +238,18 @@ deviation from an experimental backbone. A low RMSD supports similarity of the
 **Not implemented.** Spec section 4's error-analysis cross-tabulation (frozen-preferred
 × closer-to-parent × experimentally-more-stable), the patch-consistency contrast of
 section 4's final paragraph, and figures 1–3 remain open. The three sensitivity
-analyses are now implemented — see below.
+analyses are implemented above.
 
-## Does the per-parent split indicate overfitting?
+## Seed reproducibility and model generalization
 
-No, and the two available tests point the other way.
+The fraction of pairs with predicted changes above seed variability describes
+AlphaFold2's repeatability on the supplied alignments. It does not measure a
+training-to-test generalization gap. AlphaFold2 and the frozen ProteinMPNN reference
+were not fitted to these swap stability labels in this study. The noise-metric
+correction described above reduced the apparent per-parent split, while 7BPM still
+has a lower resolvable fraction (86%) and a shallow alignment.
 
-The resolvable fraction is a property of **AlphaFold2's seed-to-seed reproducibility**
-on a given alignment, not of any trained model. AF2 here is a frozen pretrained
-checkpoint run in inference only; it never saw this swap data. The frozen ProteinMPNN
-arm is likewise untrained on it. Overfitting is a generalization gap between fitted
-and held-out data, which this quantity cannot express. Most of the per-parent split
-was in any case an artifact of the noise-ruler defect above, and tracks MSA depth and
-pLDDT — 7BPM at depth 3 is the only parent still visibly below the rest at 86%.
-
-The arms that *were* trained are the patch heads, and their validation-minus-test gap
-is negative for all three — validation is harder than test, the opposite of the
-overfitting signature:
+The supervised ranking heads have lower validation than test accuracy:
 
 | Arm | Validation | Test | Val − Test |
 |---|---|---|---|
@@ -257,17 +257,30 @@ overfitting signature:
 | whole_chain_mean | 67.19% | 75.06% | −7.86 pp |
 | local_attention | 69.06% | 72.43% | −3.37 pp |
 
+These validation and test cohorts contain different proteins and families, so the
+gaps may reflect differences in cohort difficulty. They do not rule out overfitting.
 No training-split predictions are published in
-`Analysis/local_heads/heldout_predictions.csv` (validation and test only), so a true
-train-vs-test gap cannot be computed from the committed data.
+`Analysis/local_heads/heldout_predictions.csv`, which contains validation and test
+only, so a training-to-test gap cannot be computed from this table.
 
-One narrower version of the concern does survive: `local_attention` has the best
-relative validation standing yet the worst test accuracy of the three, which is what
-*selection* overfitting on validation looks like. The spec already flags that the
-poster's paired interval applies to validation-selected attention versus frozen. That
-is a claim about one arm's model selection, not about the structural signal.
+Local attention has the highest validation accuracy and the lowest test accuracy
+of these three readouts. That change in ordering does not by itself establish
+selection overfitting. The original validation-selected attention head remains the
+primary ranking configuration, and its paired comparison with frozen ProteinMPNN
+retains the uncertainty from the eight held-out components.
 
 ## Reproducing
+
+From the repository root, verify the report's descriptive summary against the saved
+structural metrics and original held-out pair table:
+
+```bash
+python -B Analysis/af2_swap_run/scripts/summarize_report_geometry.py --check
+```
+
+This check uses existing results and performs no model inference. Use `--write` to
+regenerate the summary. The following commands run from `Analysis/af2_swap_run`.
+Structural recomputation requires the separately archived prediction files.
 
 ```bash
 # verify coverage against the manifest
@@ -291,20 +304,28 @@ python scripts/test_af2_sensitivity.py <repo_root>
 
 ## Interpretation
 
-Per spec section 4: the run resolved a between-variant signal above repeat
-variability for 95.6% of pairs, and found directional agreement between AF2 geometry
-and the frozen scorer that excludes chance but is driven by two of eight families. It
-did **not** resolve an association between AF2 patch displacement and measured
-stability, and restricting to the seed-stable 81% of pairs does not change that.
+The run provides complementary structural characterization of experimentally
+measured swaps. Median between-variant internal-distance change is small (0.172 Å),
+although 95.6% of pairs exceed the corresponding same-variant seed variability.
+Among the 443 swaps at or below the median change, 111 have measured stability
+differences of at least 1 kcal/mol in magnitude. Substantial measured stability
+differences can therefore accompany small predicted local backbone changes.
+This does not establish experimental backbone invariance or identify a causal
+side-chain mechanism.
 
-On the spec's unsigned question, the median split did not resolve an association
-(+1.46 pp family-balanced, 4 of 8 families negative). The continuous view the spec
-also requires shows why: the gradient is confined to the top quintile of predicted
-change, above roughly 0.27 Å, where frozen error rises to 42.6% against ~25% below it
-and the family-balanced contrast is +8.13 pp with 2MKX dropped. Spec section 4's own
-guidance applies — this is a post hoc threshold on eight families and is reported as
-an effect size and a direction to test, not a result.
+Parent-relative displacement agrees with frozen ProteinMPNN preference at 59.24%,
+with a component-bootstrap interval excluding 50%. Agreement with measured stability
+is 55.79%, with an interval including 50%. Restricting to the seed-stable 81% of pairs
+leaves those interpretations unchanged. These results concern this displacement
+rule, rather than a trained AlphaFold-feature stability model.
 
-Neither outcome establishes that AlphaFold recovered the variants' true structures,
-and no target-binding endpoint was measured, so the application motivation remains a
-hypothesis.
+The prespecified unsigned median split gives a family-balanced error difference
+of +1.46 percentage points, with four of eight family contrasts negative. After
+excluding 2MKX, the exploratory top quintile has 42.6% pair-weighted frozen error
+and a family-balanced higher-minus-lower contrast of +8.13 points. The 0.271 Å cut
+was chosen after inspecting the continuous results and needs evaluation on new
+data. Neither analysis establishes that AlphaFold recovered the variants' true
+structures. Separate completed follow-ups now compare [shared and variant-specific
+ProteinMPNN backbone inputs](../paired_backbone/README.md) and [side-chain
+clashes on similar predicted backbones](../sidechain_fit/README.md). Target binding
+and prospective design success remain untested.

@@ -1,0 +1,264 @@
+{
+  "schema_version": 2,
+  "report_date": "2026-12-06",
+  "repository": "https://github.com/ashwathr1008/patch-aware-proteinmpnn",
+  "canonical_main_experiment_commit": "1ee46abf130c03ba5278aea6da155162c168a45c",
+  "main_experiment": "149 features, Analysis/local_heads",
+  "exploratory_feature_extension": "173 features, Analysis/swap173",
+  "main_cohort": {
+    "train": 26408,
+    "validation": 952,
+    "test": 885
+  },
+  "historical_provenance": {
+    "original_report_date": "2026-12-05",
+    "original_supplement_source_sha256": {
+      "Ranking-audit-20261204/all_heads_vs_frozen.csv": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+      "Ranking-audit-20261204/all_heads_vs_frozen.json": "bb509bd2b46a4f32f230d06831a2eeea7e9d7b59fa6074cb9af3a803b35d94a8",
+      "Project-swap173-20261201/Analysis/local_heads/metrics_summary.csv": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+      "Project-swap173-20261201/Analysis/local_heads/contrasts.csv": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+      "Project-swap173-20261201/Analysis/local_heads/per_family.csv": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+      "Project-swap173-20261201/Analysis/local_heads/per_parent.csv": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+      "Project-swap173-20261201/Analysis/local_heads/protocol.json": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+      "Project-swap173-20261201/Analysis/local_heads/results_summary.json": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+      "Project-swap173-20261201/Analysis/local_heads/validation_selection.json": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+      "Project-swap173-20261201/Analysis/swap173/metrics_summary.csv": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+      "Project-swap173-20261201/Analysis/swap173/contrasts.csv": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+      "Project-swap173-20261201/Analysis/swap173/protocol.json": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+      "Final-report-20261204/work/audit149/regression_vs_zero.csv": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+      "Final-report-20261204/work/audit149/provenance.json": "a9f208d78f24587f2974e0fec5f3b47aeb27c81b392f191a5cca9c3bff230fed",
+      "Final-report-20261204/work/audit149/evaluation_parity.json": "b5df35ba7128f03a0c580763eefd10ac16995dd85a762f1d6c5e0871132e4491"
+    }
+  },
+  "supplement_sources": [
+    {
+      "member": "supplementary/ablation173_contrasts.csv",
+      "source": "Analysis/swap173/contrasts.csv",
+      "sha256": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+      "bytes": 3356
+    },
+    {
+      "member": "supplementary/ablation173_metrics_summary.csv",
+      "source": "Analysis/swap173/metrics_summary.csv",
+      "sha256": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+      "bytes": 2177
+    },
+    {
+      "member": "supplementary/ablation173_protocol.json",
+      "source": "Analysis/swap173/protocol.json",
+      "sha256": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+      "bytes": 5153
+    },
+    {
+      "member": "supplementary/af2_analysis_corrected.json",
+      "source": "Analysis/af2_swap_run/results/analysis_corrected.json",
+      "sha256": "2a96127ad2e8bb26ccbbaf4273de69a409c61754d930e77140119f5c10906795",
+      "bytes": 1456962
+    },
+    {
+      "member": "supplementary/af2_primary_final.txt",
+      "source": "Analysis/af2_swap_run/results/af2_primary_final.txt",
+      "sha256": "cc4bf89d03676bbe4b88fa806db116db51fbfd3207a44dec0cd36bd7da686a55",
+      "bytes": 2058
+    },
+    {
+      "member": "supplementary/af2_report_geometry_summary.json",
+      "source": "Analysis/af2_swap_run/results/report_geometry_summary.json",
+      "sha256": "7506108dcb3a19e953fd72741c07746a3a1b1a10621cb1d9b357ee90c412e076",
+      "bytes": 2234
+    },
+    {
+      "member": "supplementary/af2_sensitivity.json",
+      "source": "Analysis/af2_swap_run/results/sensitivity.json",
+      "sha256": "d96389f3465657d56ed637551b5f6af268176c2503495899d529db9798f12c50",
+      "bytes": 14364
+    },
+    {
+      "member": "supplementary/af2_sensitivity.txt",
+      "source": "Analysis/af2_swap_run/results/sensitivity.txt",
+      "sha256": "bd51a5fcb05e997d4c3f714cd004a72cba1f02b753d01d16fe6645c71b7a6db3",
+      "bytes": 2988
+    },
+    {
+      "member": "supplementary/all_heads_vs_frozen.csv",
+      "source": "Analysis/final_report_audit/all_heads_vs_frozen.csv",
+      "sha256": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+      "bytes": 4894
+    },
+    {
+      "member": "supplementary/all_heads_vs_frozen.json",
+      "source": "Analysis/final_report_audit/all_heads_vs_frozen.json",
+      "sha256": "fdd175e21be7d1838367d03c0ce6927953d23391f7835c113541790b26a78652",
+      "bytes": 153344
+    },
+    {
+      "member": "supplementary/evaluation_parity149.json",
+      "source": "Analysis/final_report_audit/evaluation_parity.json",
+      "sha256": "a5d49c67fa57f46c97483efc068d593f6350602874b7abd1ee242f91b7917b8a",
+      "bytes": 10871
+    },
+    {
+      "member": "supplementary/main_contrasts.csv",
+      "source": "Analysis/local_heads/contrasts.csv",
+      "sha256": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+      "bytes": 2948
+    },
+    {
+      "member": "supplementary/main_metrics_summary.csv",
+      "source": "Analysis/local_heads/metrics_summary.csv",
+      "sha256": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+      "bytes": 2005
+    },
+    {
+      "member": "supplementary/main_per_family.csv",
+      "source": "Analysis/local_heads/per_family.csv",
+      "sha256": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+      "bytes": 50356
+    },
+    {
+      "member": "supplementary/main_per_parent.csv",
+      "source": "Analysis/local_heads/per_parent.csv",
+      "sha256": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+      "bytes": 149738
+    },
+    {
+      "member": "supplementary/main_protocol.json",
+      "source": "Analysis/local_heads/protocol.json",
+      "sha256": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+      "bytes": 6831
+    },
+    {
+      "member": "supplementary/main_results_summary.json",
+      "source": "Analysis/local_heads/results_summary.json",
+      "sha256": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+      "bytes": 148035
+    },
+    {
+      "member": "supplementary/main_validation_selection.json",
+      "source": "Analysis/local_heads/validation_selection.json",
+      "sha256": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+      "bytes": 683
+    },
+    {
+      "member": "supplementary/mixed_contrasts.csv",
+      "source": "Analysis/experiment_registry/kirti_latest_20261130/mixed/contrasts.csv",
+      "sha256": "871ac050a1fdf0b6381cfc40d373d3d44b989fa515bfb4c148e7ab1ec250e0f2",
+      "bytes": 14646
+    },
+    {
+      "member": "supplementary/mixed_metrics.csv",
+      "source": "Analysis/experiment_registry/kirti_latest_20261130/mixed/metrics.csv",
+      "sha256": "9fe3c631f4c5fa9eac2f0d880a188ae09e82b3bd3efc5fe256100e985af6a8a3",
+      "bytes": 2322
+    },
+    {
+      "member": "supplementary/mixed_summary.json",
+      "source": "Analysis/experiment_registry/kirti_latest_20261130/mixed/summary.json",
+      "sha256": "272eaaac264136688471b9055f6ebf8a673b611732d36d90833aa55a8fb40b81",
+      "bytes": 76253
+    },
+    {
+      "member": "supplementary/paired_backbone_per_pair.csv",
+      "source": "Analysis/paired_backbone/results/per_pair.csv",
+      "sha256": "5232ce5b366e62596378c6e06c60858c887945597832c064adab0433d236508c",
+      "bytes": 203982
+    },
+    {
+      "member": "supplementary/paired_backbone_summary.json",
+      "source": "Analysis/paired_backbone/results/paired_backbone.json",
+      "sha256": "b97880b71aa482ac4f15c78eb2deb66651717de261fc60f0f8710fa3d05fe0e4",
+      "bytes": 7848
+    },
+    {
+      "member": "supplementary/regression149_vs_zero.csv",
+      "source": "Analysis/final_report_audit/regression_vs_zero.csv",
+      "sha256": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+      "bytes": 1151
+    },
+    {
+      "member": "supplementary/regression149_vs_zero_details.json",
+      "source": "Analysis/final_report_audit/regression_vs_zero.json",
+      "sha256": "b3de11e2afb995f67cb6dca8c1659b730d6f17b49f5c2d5d76149d0107acfc84",
+      "bytes": 8479
+    },
+    {
+      "member": "supplementary/sidechain_fit_per_pair.csv",
+      "source": "Analysis/sidechain_fit/results/per_pair.csv",
+      "sha256": "10e159dd2a1d190b223a9e81899c865a5a519ad8b7598e406c5d15202616a4e9",
+      "bytes": 333384
+    },
+    {
+      "member": "supplementary/sidechain_fit_per_seed.csv",
+      "source": "Analysis/sidechain_fit/results/per_seed.csv",
+      "sha256": "f922d69571766579cfdd251907884fee0cd6862fea005c51c445faab0e0db581",
+      "bytes": 394507
+    },
+    {
+      "member": "supplementary/sidechain_fit_summary.json",
+      "source": "Analysis/sidechain_fit/results/sidechain_fit.json",
+      "sha256": "e0252b6653cc2557437367b0fc4305aae978be2837b3805f961102378f2a1f8f",
+      "bytes": 1426621
+    }
+  ],
+  "archive_member_hash_scope": "Every canonical source member except this provenance file itself",
+  "archive_member_sha256": {
+    "fig/architecture149.pdf": "76accf6a284b97aa3d56467da139962f067bef6111723f71572c96def8322eab",
+    "fig/family_accuracy149.pdf": "a6e6f1c2559b84715901f6c74cfff56171d17731c1f81efcaac77396a1a6adad",
+    "fig/figure_provenance149.json": "9c94a05f9d3825d6b35fdbc4e08d195088686720e2debcff6c8bcfb3c99c1cc2",
+    "LICENSE": "e9f5e24646aba16d5bc445736cf258a5c7851c4f4480501406ff8ffb7cb303ba",
+    "logo/cmu_logo.pdf": "a6f3d1a9d2cbdea2acd6111967effda44b140e7fddf21647366a4bc041c9a383",
+    "logo/cmu_lti_logo.pdf": "76d082983d41b9172f1291c4d6629922c7fda4c5b5aa9820e293b7c986291d4b",
+    "main.bbl": "1b2a92d2f6397f3292b1aaa1e126b41d9339a9a5cbce5746f94a4290a5f2b3ea",
+    "main.tex": "ef2718730a1403670efb0c04feef23204792b5177aa9fdc9a8738f37b8c199f0",
+    "pre.tex": "af28d455ccb5146d9acfe83c2ddd28f1e26b567bec3a52db5e8e812acee7c84e",
+    "preprint.cls": "53ed688f53deb8514909f99f5347b388273d69d46058a308b5edae9bc974f84c",
+    "README.txt": "44f48c6e34247cc265f39eb7f9aec203c3c8a628265df02f3f806ffdd008ef9e",
+    "ref.bib": "b634240f9f2d77d6aee6abacae5af550f620634118e1a382b2d4b57015570274",
+    "sec/000abstract.tex": "5d13c720f289134f04dd264f7818baceba932392c31e02d452f85dfeaba3de1b",
+    "sec/010intro.tex": "c1f767152110353b517580e113df9b48448a9683d464d792c585b97cc824f05a",
+    "sec/020related.tex": "0b1cecd9fdbf85f0106c610f68bcc47964a2a13c03275807db0e2617e6df6c38",
+    "sec/030method.tex": "c6f1fc8273b01eb3604321d180ef99b33e9613c70f027d8cb8531991b7f4bd76",
+    "sec/040experiment.tex": "869c84edb8c9681e15e6dace588a1580151923f52286e7da4a25b1ea031a5967",
+    "sec/050analysis.tex": "c5d71cdebc4e3734aadd702d1305484906794d90c8f14580d515d2d862d087ed",
+    "sec/060conclusion.tex": "066c4b71060b3be814a417a8f70624c5f0dac8fddc22c9bd444aaf67f9afaa02",
+    "sec/065limitations.tex": "8c9352fcd36f8224ab2207c05139b775552266148b30ac517c3eea87cabb950d",
+    "sec/066contributions.tex": "05c3f4a4e4106cc6b24bd661273dec80b5c39cdf20a264313f855d1b7da97a49",
+    "sec/070appendix.tex": "cf1826e1664fdfab88d37d4489874bb45c4a5522e8f049c9870dab3857fc8b88",
+    "supplementary/ablation173_contrasts.csv": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+    "supplementary/ablation173_metrics_summary.csv": "1cf012bfd4bf15f3aa712a139607a12cba412c46a4b30a91020ee2ba0aeef74c",
+    "supplementary/ablation173_protocol.json": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+    "supplementary/af2_analysis_corrected.json": "2a96127ad2e8bb26ccbbaf4273de69a409c61754d930e77140119f5c10906795",
+    "supplementary/af2_primary_final.txt": "cc4bf89d03676bbe4b88fa806db116db51fbfd3207a44dec0cd36bd7da686a55",
+    "supplementary/af2_report_geometry_summary.json": "7506108dcb3a19e953fd72741c07746a3a1b1a10621cb1d9b357ee90c412e076",
+    "supplementary/af2_sensitivity.json": "d96389f3465657d56ed637551b5f6af268176c2503495899d529db9798f12c50",
+    "supplementary/af2_sensitivity.txt": "bd51a5fcb05e997d4c3f714cd004a72cba1f02b753d01d16fe6645c71b7a6db3",
+    "supplementary/all_heads_vs_frozen.csv": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+    "supplementary/all_heads_vs_frozen.json": "fdd175e21be7d1838367d03c0ce6927953d23391f7835c113541790b26a78652",
+    "supplementary/evaluation_parity149.json": "a5d49c67fa57f46c97483efc068d593f6350602874b7abd1ee242f91b7917b8a",
+    "supplementary/main_contrasts.csv": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+    "supplementary/main_metrics_summary.csv": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+    "supplementary/main_per_family.csv": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+    "supplementary/main_per_parent.csv": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+    "supplementary/main_protocol.json": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+    "supplementary/main_results_summary.json": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+    "supplementary/main_validation_selection.json": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+    "supplementary/mixed_contrasts.csv": "871ac050a1fdf0b6381cfc40d373d3d44b989fa515bfb4c148e7ab1ec250e0f2",
+    "supplementary/mixed_metrics.csv": "9fe3c631f4c5fa9eac2f0d880a188ae09e82b3bd3efc5fe256100e985af6a8a3",
+    "supplementary/mixed_summary.json": "272eaaac264136688471b9055f6ebf8a673b611732d36d90833aa55a8fb40b81",
+    "supplementary/paired_backbone_per_pair.csv": "5232ce5b366e62596378c6e06c60858c887945597832c064adab0433d236508c",
+    "supplementary/paired_backbone_summary.json": "b97880b71aa482ac4f15c78eb2deb66651717de261fc60f0f8710fa3d05fe0e4",
+    "supplementary/regression149_vs_zero.csv": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+    "supplementary/regression149_vs_zero_details.json": "b3de11e2afb995f67cb6dca8c1659b730d6f17b49f5c2d5d76149d0107acfc84",
+    "supplementary/sidechain_fit_per_pair.csv": "10e159dd2a1d190b223a9e81899c865a5a519ad8b7598e406c5d15202616a4e9",
+    "supplementary/sidechain_fit_per_seed.csv": "f922d69571766579cfdd251907884fee0cd6862fea005c51c445faab0e0db581",
+    "supplementary/sidechain_fit_summary.json": "e0252b6653cc2557437367b0fc4305aae978be2837b3805f961102378f2a1f8f"
+  },
+  "notes": [
+    "The main 149-feature and exploratory 173-feature numerical results are preserved.",
+    "AlphaFold2 geometry is a retrospective analysis on the 885 screened test swaps, not a trained stability head.",
+    "Paired-backbone inference uses the fixed frozen scorer on variant-specific predicted backbones, without fitting a new head.",
+    "The side-chain primary comparison is an exploratory clash-count preference on a selected similar-backbone subset.",
+    "Expanded mixed training is a separate pipeline with its own 72.87% frozen reference.",
+    "The source crosswalk identifies exact checked-in evidence bytes. No model is trained or scored by this build."
+  ]
+}

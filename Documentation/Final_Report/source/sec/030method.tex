@@ -1,0 +1,83 @@
+\subsection{Measured composition-matched comparisons}
+We used the final MegaScale release, version \texttt{v2\_230420}, and its filtered \texttt{dG\_ML} stability measurements~\cite{megascale}. We identified pairs of sequences from the same parent that differed at exactly two sites, with the amino acids at those sites exchanged. The sequences have the same length and composition. The reference arrangement in a pair need not be the wild-type sequence.
+
+Let $G(A)$ and $G(B)$ denote the published stability values for reference arrangement $A$ and variant arrangement $B$. Larger values indicate greater stability on this scale. We define the target as
+\begin{equation}
+    y = G(A)-G(B).
+    \label{eq:target}
+\end{equation}
+Positive $y$ means that $A$ is more stable and that changing from $A$ to $B$ is destabilizing. Throughout the report, predicted differences use the same orientation. This convention also applies when the two arrangements are both mutants of a third, shared parent.
+
+We reconciled sequence measurements across source records, collapsed exact repeats, and excluded conflicting replicates. We retained a pair when
+\begin{equation}
+    |y| > \sqrt{w_A^2+w_B^2},
+    \label{eq:screen}
+\end{equation}
+where $w_A$ and $w_B$ are the full 95\% interval widths after replicate reconciliation. For consistent distinct replicates, widths were combined in quadrature and divided by the replicate count. For a sequence with one measurement, we used its reported interval width. This operational screening rule selects contrasts whose measured differences are large relative to the reported uncertainty. It is not a calibrated significance test for each pair.
+
+Parent proteins were grouped using HSSP family membership, inherited sequence-similarity groups, and exact sequence overlaps. We formed connected components before excluding ineligible parents so that an excluded sequence could still link related proteins. Each component was assigned to one partition. The uncertainty filter then retained those assignments without moving proteins or refilling the held-out sets. Table~\ref{tab:cohort} summarizes the resulting cohort.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Partition & Swap pairs & Parents & HSSP families & Components \\
+\midrule
+Training & 26,408 & 98 & 46 & 45 \\
+Validation & 952 & 21 & 10 & 10 \\
+Test & 885 & 20 & 8 & 8 \\
+\bottomrule
+\end{tabular}
+\caption{The uncertainty-screened cohort. Pair counts are measured sequence contrasts, not independent proteins. Connected components keep linked families in the same partition. The test set includes 725 swaps between genuine double mutants and 160 in which one endpoint matches the parent at one of the two exchanged sites. Both categories satisfy the same exact two-site exchange rule.}
+\label{tab:cohort}
+\end{table}
+
+We used the parent backbone models supplied with the dataset, which were previously predicted with AlphaFold~\cite{alphafold2}. Both endpoints of a pair used the same coordinates in the main experiment. Separate retrospective analyses used AlphaFold2 predictions for each arrangement to compare local geometry, test variant-specific backbones with the frozen scorer, and examine side-chain clashes. These analyses did not retrain the supervised heads or alter their structural inputs. Appendices~\ref{app:af2geometry}--\ref{app:sidechainfit} describe their settings.
+
+\subsection{Frozen ProteinMPNN scores and representations}
+We used the vanilla ProteinMPNN checkpoint \texttt{v\_48\_020}, kept both encoder and decoder weights fixed, and disabled coordinate noise. For sequence $X$ of length $L$, backbone $\mathcal B$, and decoding order $\pi$, the frozen score is
+\begin{equation}
+    \ell(X\mid\mathcal B,\pi)
+    = \frac{1}{L}\sum_{i=1}^{L}
+    \log p_\theta\!\left(x_i\mid\mathcal B,X_{\mathrm{before}_\pi(i)}\right).
+    \label{eq:frozen}
+\end{equation}
+We averaged $\ell(A\mid\mathcal B,\pi)-\ell(B\mid\mathcal B,\pi)$ across eight shared orders to obtain the frozen preference score. A positive preference favors arrangement $A$. The score is in mean log-probability units, rather than kcal/mol.
+
+For learned scorers, we extracted the 128-dimensional decoder state immediately before ProteinMPNN's output projection and appended the 21-symbol one-hot identity encoding of the residue present. This gives 149 features per residue. The vocabulary includes the unknown symbol, although the input sequences use canonical amino acids. We used raw features without standardization and computed them separately for each decoding order. The exploratory 173-feature extension is described in Section~\ref{sec:feature_ablation}.
+
+\subsection{Whole-chain and patch-local readouts}
+Each readout begins with a shared two-layer residue network with 64 hidden units per layer and ReLU activations. The mean-pooling heads average these transformed representations over a residue set $R$ and apply a bias-free linear projection to one scalar:
+\begin{equation}
+    s_\phi(X,R,\pi)
+    = \mathbf{w}^{\mathsf T}
+    \left[\frac{1}{|R|}\sum_{i\in R}g_\phi\!\left(z_i(X,\pi)\right)\right].
+    \label{eq:head}
+\end{equation}
+Whole-chain pooling uses all valid residues. Patch-local pooling uses the two exchanged positions and the eight nearest other same-chain residues, ranked by C$\alpha$ distance to the nearer exchanged site. The same ten-residue set is used for both arrangements. These neighborhoods are defined geometrically and are not restricted to the protein surface.
+
+The local-attention head uses the same residue network and local region. It applies four-head self-attention, with 16 channels per head and separate query, key, and value projections. The concatenated attention outputs are added to the residue-network outputs and layer-normalized before local mean pooling and the bias-free scalar projection. There is no extra attention output projection, positional embedding, dropout, or feed-forward block. Attention therefore changes both how local representations are combined and the number of trainable parameters.
+
+For reporting, we orient each readout so that the predicted contrast $\widehat y=s_\phi(A)-s_\phi(B)$ is positive when it favors $A$. This common convention allows direct comparison with Equation~\ref{eq:target} and the frozen preference score. Figure~\ref{fig:workflow} summarizes the paired design.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{fig/architecture149.pdf}
+\caption{Matched scoring with 149 features per residue. Both endpoints use the same parent backbone and decoding order. ProteinMPNN remains frozen while the readout is trained. Whole-chain and local mean differ in the residues pooled. Local attention adds learned interactions among the ten local representations before pooling. Ranking and regression are fitted separately, and the mixed-training control uses the whole-chain head.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Training and checkpoint selection}
+Regression minimized mean squared error, $(\widehat y-y)^2$, and produced differences in kcal/mol. Ranking minimized the hinge loss
+\begin{equation}
+    \mathcal L_{\mathrm{rank}}
+    = \max\!\left(0,m(y)-\operatorname{sign}(y)\widehat y\right),
+    \qquad m(y)=\min\!\left(2,\max\left(0.1,\frac{|y|}{1\,\mathrm{kcal/mol}}\right)\right).
+\end{equation}
+The margin uses the numerical effect size to require more separation for larger measured differences, up to a cap. Ranking scores remain uncalibrated and are not treated as energy predictions.
+
+We trained the three swap-based architectures and a whole-chain mixed-training control under both objectives, each with seeds 137, 271, and 409, giving 24 fits. The mixed-training control used 26,408 eligible mutation comparisons, including 6,347 swaps, sampled from the same training parents. Matching the swap-training count allowed us to compare training-data composition without changing the number of examples. Both arms used the same endpoint reconciliation and uncertainty rule. The swap arm retained all eligible deduplicated strict swaps. The mixed arm sampled a broader manifest, taking one pair per active training parent before sampling the remainder without replacement. Within each objective, the whole-chain arms used the same trainer settings, feature extraction, decoding orders, seeds, and validation and test swaps.
+
+We used AdamW with learning rate $10^{-3}$, batches of 64 pairs, and at most 100 epochs. Regression used weight decay $10^{-2}$, shuffled pairs without replacement, and early-stopping patience of eight epochs. Ranking used weight decay $10^{-4}$ and patience of ten epochs. Its sampler selected a parent uniformly and then a pair within that parent, with replacement. These choices mean that the objective comparison tests training protocols, not only the loss function.
+
+Training used one shared decoding order for both endpoints of a pair. Validation and test predictions averaged the outputs of the head across eight fixed orders. We selected regression checkpoints by validation MAE and ranking checkpoints by validation accuracy, with ties broken by validation hinge loss. We then selected an architecture among the three swap-trained heads using seed-mean validation performance for each objective. This selected whole-chain mean for regression and local attention for ranking. The primary ranking comparison was the validation-selected architecture against frozen ProteinMPNN. All selected checkpoints and architecture choices were fixed before this experiment's test evaluation and were not replaced by the models with the best test results. Appendix~\ref{app:training} records additional training details.

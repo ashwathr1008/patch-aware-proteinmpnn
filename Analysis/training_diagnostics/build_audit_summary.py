@@ -11,14 +11,16 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = ROOT.parent / "Project-family-retrain-20261128"
 sys.path.insert(0, str(ROOT / "Code"))
 from scorer.train_family_heads import EarlyStopping
+sys.path.insert(0, str(ROOT / "Analysis"))
+from legacy_records import legacy_record
 
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def source(path, base=ROOT, tree="current_repository"):
-    return dict(tree=tree, path=path.relative_to(base).as_posix(),
+def source(path, base=ROOT, tree="current_repository", recorded_path=None):
+    return dict(tree=tree, path=(recorded_path or path).relative_to(base).as_posix(),
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
@@ -79,8 +81,8 @@ def main():
         legacy=[], corrected=[], corrected_cohorts={})
     for condition, name in (("mixed", "mixed-v2"), ("swap", "swaps-v3")):
         folder = ROOT / "Results" / f"stability-head-{name}-10k"
-        config, history = (read(folder / name) for name in ("config.json", "history.json"))
-        counts = cohort(folder / "dataset.json")
+        config, history = (read(legacy_record(ROOT, folder / name)) for name in ("config.json", "history.json"))
+        counts = cohort(legacy_record(ROOT, folder / "dataset.json"))
         updates = math.ceil(counts["train"]["pairs"] / config["batch_size"])
         best = min(history, key=lambda p: p["validation_mae"])
         report["legacy"].append(dict(condition=condition, seed=config["seed"], cohort=counts,
@@ -90,7 +92,7 @@ def main():
             first=point(history[0]), best=point(best), last=point(history[-1]),
             nonzero_head_gradient_verified=config["head_nonzero_gradient_verified"],
             backbone_digest_before=config["backbone_digest_before"], backbone_digest_after=config["backbone_digest_after"],
-            inputs=[source(folder / name) for name in ("config.json", "history.json", "splits.json", "dataset.json")],
+            inputs=[source(legacy_record(ROOT, folder / name), recorded_path=folder / name) for name in ("config.json", "history.json", "splits.json", "dataset.json")],
             legacy_optimizer_state_available=False, corrected_rule_replay=stopping_replay(history)))
     for condition, sub in (("swap", "swap_only"), ("mixed", "mixed")):
         path = ORIGINAL / "Data/processed/family_retrain_20261128" / sub / "stability_pairs.json"

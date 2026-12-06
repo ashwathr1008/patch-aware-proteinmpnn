@@ -1,0 +1,79 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Dauparas et~al.(2022)Dauparas, Anishchenko, Bennett, Bai, Ragotte,
+  Milles, Wicky, Courbet, de~Haas, Bethel, Leung, Huddy, Pellock, Tischer,
+  Chan, Koepnick, Nguyen, Kang, Sankaran, Bera, King, and Baker]{proteinmpnn}
+J.~Dauparas, I.~Anishchenko, N.~Bennett, H.~Bai, R.~J. Ragotte, L.~F. Milles,
+  B.~I.~M. Wicky, A.~Courbet, R.~J. de~Haas, N.~Bethel, P.~J.~Y. Leung, T.~F.
+  Huddy, S.~Pellock, D.~Tischer, F.~Chan, B.~Koepnick, H.~Nguyen, A.~Kang,
+  B.~Sankaran, A.~K. Bera, N.~P. King, and D.~Baker.
+\newblock Robust deep learning-based protein sequence design using
+  {ProteinMPNN}.
+\newblock \emph{Science}, 378\penalty0 (6615):\penalty0 49--56, 2022.
+\newblock \doi{10.1126/science.add2187}.
+
+\bibitem[Dieckhaus et~al.(2024)Dieckhaus, Brocidiacono, Randolph, and
+  Kuhlman]{thermompnn}
+Henry Dieckhaus, Michael Brocidiacono, Nicholas~Z. Randolph, and Brian Kuhlman.
+\newblock Transfer learning to leverage larger datasets for improved prediction
+  of protein stability changes.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 121\penalty0
+  (6):\penalty0 e2314853121, 2024.
+\newblock \doi{10.1073/pnas.2314853121}.
+
+\bibitem[Dieckhaus and Kuhlman(2025)]{thermompnnd}
+Henry Dieckhaus and Brian Kuhlman.
+\newblock Protein stability models fail to capture epistatic interactions of
+  double point mutations.
+\newblock \emph{Protein Science}, 34\penalty0 (1):\penalty0 e70003, 2025.
+\newblock \doi{10.1002/pro.70003}.
+
+\bibitem[Tsuboyama et~al.(2023)Tsuboyama, Dauparas, Chen, Laine,
+  Mohseni~Behbahani, Weinstein, Mangan, Ovchinnikov, and Rocklin]{megascale}
+Kotaro Tsuboyama, Justas Dauparas, Jonathan Chen, Elodie Laine, Yasser
+  Mohseni~Behbahani, Jonathan~J. Weinstein, Niall~M. Mangan, Sergey
+  Ovchinnikov, and Gabriel~J. Rocklin.
+\newblock Mega-scale experimental analysis of protein folding stability in
+  biology and design.
+\newblock \emph{Nature}, 620\penalty0 (7973):\penalty0 434--444, 2023.
+\newblock \doi{10.1038/s41586-023-06328-6}.
+
+\bibitem[Jumper et~al.(2021)Jumper, Evans, Pritzel, et~al.]{alphafold2}
+John Jumper, Richard Evans, Alexander Pritzel, et~al.
+\newblock Highly accurate protein structure prediction with {AlphaFold}.
+\newblock \emph{Nature}, 596\penalty0 (7873):\penalty0 583--589, 2021.
+\newblock \doi{10.1038/s41586-021-03819-2}.
+
+\bibitem[Chen et~al.(2010)Chen, Arendall, Headd, Keedy, Immormino, Kapral,
+  Murray, Richardson, and Richardson]{molprobity}
+Vincent~B. Chen, W.~Bryan Arendall, Jeffrey~J. Headd, Daniel~A. Keedy,
+  Robert~M. Immormino, Gary~J. Kapral, Laura~W. Murray, Jane~S. Richardson, and
+  David~C. Richardson.
+\newblock {MolProbity}: all-atom structure validation for macromolecular
+  crystallography.
+\newblock \emph{Acta Crystallographica Section D: Biological Crystallography},
+  66\penalty0 (1):\penalty0 12--21, 2010.
+\newblock \doi{10.1107/S0907444909042073}.
+
+\bibitem[Nijkamp et~al.(2023)Nijkamp, Ruffolo, Weinstein, Naik, and
+  Madani]{progen2}
+Erik Nijkamp, Jeffrey~A. Ruffolo, Eli~N. Weinstein, Nikhil Naik, and Ali
+  Madani.
+\newblock {ProGen2}: Exploring the boundaries of protein language models.
+\newblock \emph{Cell Systems}, 14\penalty0 (11):\penalty0 968--978.e3, 2023.
+\newblock \doi{10.1016/j.cels.2023.10.002}.
+
+\bibitem[Mirdita et~al.(2022)Mirdita, Sch{\"u}tze, Moriwaki, Heo, Ovchinnikov,
+  and Steinegger]{colabfold}
+Milot Mirdita, Konstantin Sch{\"u}tze, Yoshitaka Moriwaki, Lim Heo, Sergey
+  Ovchinnikov, and Martin Steinegger.
+\newblock {ColabFold}: making protein folding accessible to all.
+\newblock \emph{Nature Methods}, 19\penalty0 (6):\penalty0 679--682, 2022.
+\newblock \doi{10.1038/s41592-022-01488-1}.
+
+\end{thebibliography}

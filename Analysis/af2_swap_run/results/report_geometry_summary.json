@@ -1,0 +1,58 @@
+{
+  "generator": {
+    "path": "Analysis/af2_swap_run/scripts/summarize_report_geometry.py",
+    "sha256": "0158fd26c270570882a5be59aa196acdf3c27732ca261a81aea5f2f9fe8d2b65"
+  },
+  "methodology": {
+    "absolute_effect_threshold_kcal_per_mol": 1.0,
+    "effect_rule": "Absolute measured G(A)-G(B) >= threshold",
+    "geometry": "For each matched AF2 seed, RMS A-B changes in C-alpha distances from each swapped site to other patch residues, counting unordered pairs once; the per-pair value is the median across three seeds.",
+    "interpretation": "Describes measured stability differences accompanying small predicted local backbone changes. Does not establish unchanged experimental structures or isolate a physical mechanism.",
+    "lower_group_rule": "Per-pair change <= pooled median; exact ties go to the lower group",
+    "verification_limit": "Checks saved per-pair measurements and their test-cohort mapping; does not regenerate measurements from the uncommitted AF2 coordinates.",
+    "weighting": "Each swap pair has equal weight; no parent or family balancing"
+  },
+  "results": {
+    "cohort": {
+      "families": 8,
+      "pairs": 885,
+      "parents": 20
+    },
+    "lower_change_group": {
+      "families": 8,
+      "pairs": 443,
+      "parents": 20
+    },
+    "pairs_exactly_at_median": 1,
+    "pooled_median_change_angstrom": 0.1723783752213609,
+    "substantial_effects_in_lower_group": {
+      "families": 8,
+      "fraction_of_lower_group": 0.2505643340857788,
+      "pair_counts_by_family": {
+        "1E0L": 24,
+        "1K1V": 7,
+        "1LP1": 4,
+        "2JVD": 20,
+        "2LVN": 33,
+        "2MKX": 1,
+        "2MYX": 14,
+        "2RU9": 8
+      },
+      "pairs": 111,
+      "parents": 17,
+      "percentage_of_lower_group": 25.056433408577877
+    }
+  },
+  "schema_version": 1,
+  "scope": "Retrospective, pair-weighted descriptive summary of screened test swaps",
+  "sources": [
+    {
+      "path": "Analysis/af2_swap_run/results/analysis_corrected.json",
+      "sha256": "2a96127ad2e8bb26ccbbaf4273de69a409c61754d930e77140119f5c10906795"
+    },
+    {
+      "path": "Analysis/local_heads/heldout_pairs.csv",
+      "sha256": "0a994398f4125a18bfed1b71aa406aba9abd4b0d577941b49d3e11652e57f026"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# Proposed AlphaFold2 follow-up — not executed in the final report
+# AlphaFold2 full-test follow-up — original proposal
 
-Unexecuted proposal. No variant-specific AlphaFold results from this plan are part of the final report. Its application motivation is a hypothesis, not a demonstrated binding, function, or design outcome.
+This document preserves the original proposal and its prospective wording. Variant-specific inference and the reported geometry analyses have since been completed for all 885 swaps and are included in the final report. The [executed-run record](../../Analysis/af2_swap_run/README.md) identifies completed endpoints, sensitivities, and remaining analyses. An AlphaFold-feature stability head remains untrained. The application motivation is a hypothesis, not a demonstrated binding, function, or design outcome.
 
 For current findings and verification, use the [final report evidence guide](../../Documentation/Final_Report/README.md). See the [supplemental index](../README.md) for context.
 

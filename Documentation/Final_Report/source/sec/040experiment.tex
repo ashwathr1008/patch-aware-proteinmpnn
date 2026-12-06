@@ -1,0 +1,62 @@
+\subsection{Evaluation protocol}
+Every configuration in the main experiment was evaluated on the same 885 test swaps. For arrangement-choice accuracy, a correct sign received one point, a predicted tie within $10^{-8}$ received one-half, and an incorrect sign received zero. We first averaged over pairs within each parent, then over parents within each HSSP family, and finally over families. This prevented proteins with many measured swaps from dominating the primary result.
+
+We used within-parent Spearman correlation to assess the ordering of signed stability differences. A parent was eligible if it had at least 20 test contrasts and nonconstant measured and predicted values. Eleven of the 20 test parents qualified. For each seed, we took the median correlation over those parents. MAE and root mean squared error (RMSE) were calculated across test pairs for regression predictions only. Frozen log likelihoods and ranking scores have no energy calibration, so we did not assign them errors in kcal/mol. Predicting zero change supplied a reference expressed in kcal/mol.
+
+We computed each metric separately for each training seed and then reported its mean and sample standard deviation. We did not average predictions across training seeds before computing accuracy. Paired intervals used 10,000 bootstrap draws of the eight intact held-out components, retaining their families, parents, pairs, and all fitted seeds together. These are pointwise 95\% percentile intervals conditional on the completed fits. Secondary comparisons were not adjusted for multiple testing. The test data had been inspected in earlier experiments, so this is an internal retrospective evaluation rather than a fresh external test.
+
+\Needspace{9\baselineskip}
+\subsection{Arrangement selection and stability prediction}
+Validation selected local attention as the ranking architecture. Its test accuracy was 72.43\%, compared with 74.61\% for frozen ProteinMPNN (Table~\ref{tab:results}). The paired difference was $-2.18$ percentage points with a 95\% interval of $[-10.06,5.45]$. This did not establish an improvement from the learned scorer. The interval also permits a gain, so the comparison does not show that the methods are equivalent.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Training / head & Objective & Accuracy (\%) & Spearman & MAE \\
+\midrule
+Swaps / whole chain$^\ast$ & Regression & $75.13\pm1.93$ & 0.541 & 0.668 \\
+Swaps / local mean & Regression & $74.19\pm0.68$ & 0.626 & 0.650 \\
+Swaps / attention & Regression & $70.95\pm2.31$ & 0.508 & 0.694 \\
+Mixed / whole chain & Regression & $74.39\pm0.38$ & 0.537 & 0.668 \\
+Swaps / whole chain & Ranking & $75.06\pm4.21$ & 0.604 & -- \\
+Swaps / local mean & Ranking & $75.64\pm0.48$ & 0.567 & -- \\
+Swaps / attention$^\ast$ & Ranking & $72.43\pm1.33$ & 0.525 & -- \\
+Mixed / whole chain & Ranking & $76.68\pm1.27$ & 0.549 & -- \\
+\midrule
+Frozen ProteinMPNN & No fit & 74.61 & 0.543 & -- \\
+Zero-change predictor & No fit & 50.00 & undefined & 0.825 \\
+\bottomrule
+\end{tabular}
+\caption{The main 149-feature results on the common 885-swap test set. Asterisks mark architectures selected among the swap-trained heads using validation alone, separately for each objective. Learned-model values are means over three seeds. Accuracy includes the sample standard deviation in percentage points. Spearman is the median within-parent correlation, then averaged across seeds. MAE is the pair-weighted error in kcal/mol. The zero predictor receives half credit on every pair and has no defined correlation. RMSE and additional seed variation appear in Appendix~\ref{app:training}.}
+\label{tab:results}
+\end{table}
+
+Local-mean ranking had the highest observed accuracy among the swap-trained ranking heads, 75.64\%. Its $+1.03$-point difference from frozen had an interval of $[-3.68,5.50]$. The mixed-trained whole-chain ranking head reached 76.68\%, with a difference of $+2.07$ points and an interval of $[-4.10,7.75]$. Neither established an improvement over frozen ProteinMPNN. These descriptive results do not replace the validation-selected primary comparison. Appendix~\ref{app:allheads} gives paired baseline comparisons for all eight configurations. Every accuracy difference interval included zero.
+
+Performance differed across held-out families (Figure~\ref{fig:family}). The validation-selected attention ranking scorer exceeded frozen accuracy in four of eight families. The overall interval was wide, and these family-specific differences do not by themselves identify a structural explanation for the gains and losses.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{fig/family_accuracy149.pdf}
+\caption{Family-specific accuracy differences for the 149-feature local-attention ranking scorer relative to frozen ProteinMPNN. Each circle is the mean difference across three fitted seeds after averaging pairs within parents and parents within families. Lines connecting circles to zero show the direction of the observed differences, not confidence intervals. The diamond is the equal-family mean, with its paired 95\% component-bootstrap interval. Counts at right give the number of parents and swaps in each family.}
+\label{fig:family}
+\end{figure}
+
+The attention ranking head's median within-parent Spearman correlation was 0.525, compared with 0.543 for frozen ProteinMPNN. A retrospective paired analysis gave a difference of $-0.018$ with an interval of $[-0.279,0.162]$. All eight learned-versus-frozen Spearman difference intervals included zero. Accuracy and Spearman answer different questions: the former evaluates which endpoint is preferred, whereas the latter evaluates the ordering of signed effects across pairs within a parent.
+
+Validation selected whole-chain mean for regression. Its test MAE was $0.668\pm0.004$~kcal/mol across seeds, compared with 0.825~kcal/mol for predicting zero change. Local mean had the lowest observed MAE, $0.650\pm0.011$~kcal/mol, but was not substituted for the validation-selected architecture. All four regression configurations had lower observed error than the zero predictor. Paired comparisons with this reference are reported in Appendix~\ref{app:training}. These energy errors cannot be compared directly with frozen ProteinMPNN likelihoods, which are not calibrated in kcal/mol.
+
+\subsection{Predicted local backbone changes and measured stability}
+\label{sec:af2geometry}
+We next examined the predicted local geometries of the same 885 screened test swaps using AlphaFold2~\cite{alphafold2}. We measured the change in internal C$\alpha$ distances around the exchanged sites between the two predicted structures. Among the 443 swaps at or below the median change of 0.1724~\AA, 111 (25.1\%) had an absolute measured stability difference of at least 1~kcal/mol. These 111 cases spanned all eight held-out families. Substantial measured stability differences can accompany small predicted changes in local backbone geometry. Appendix~\ref{app:af2geometry} describes the predictions, the geometric measurements, and the separate test of whether closeness to the parent identified the more stable arrangement.
+
+\subsection{Shared versus variant-specific backbone scoring}
+\label{sec:pairedbackbone}
+We tested whether variant-specific structural input improved arrangement selection by rescoring all 885 pairs with frozen ProteinMPNN on each arrangement's AlphaFold2 backbone. The checkpoint, eight decoding orders, sequences, targets, tie rule, and parent--family weighting remained fixed. Variant-specific scores were averaged across three AlphaFold2 seeds before determining the preferred arrangement. No stability head was fitted for this comparison.
+
+Family-balanced accuracy was 74.02\% with variant-specific backbones, compared with 74.61\% on the shared backbone. The paired difference was $-0.59$ percentage points, with a 95\% component-bootstrap interval of $[-5.45,4.85]$. Backbone replacement changed the preferred arrangement in 243 pairs, correcting 125 previously incorrect choices and reversing 118 previously correct ones. These pair counts are unweighted and therefore need not follow the direction of the family-balanced difference.
+
+This matched comparison did not establish an accuracy improvement from the variant-specific structural inputs. The shared-backbone setup therefore remains a useful controlled comparison of residue placement, supported by the observation that substantial stability differences can occur with small predicted local changes. The interval still allows losses and gains from changing the backbone, so the result does not establish equivalence or show that structural relaxation is unimportant. Appendix~\ref{app:pairedbackbone} gives the scoring and aggregation details.

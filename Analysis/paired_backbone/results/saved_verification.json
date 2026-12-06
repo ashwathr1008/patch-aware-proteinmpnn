@@ -1,0 +1,276 @@
+{
+  "status": "saved_primary_and_subset_statistics_verified",
+  "new_inference_performed": false,
+  "imported_experiment_commit": "947e44ee2a0da345d1c6c989ebcf88bf1db9ae16",
+  "source_sha256": {
+    "Analysis/paired_backbone/results/per_pair.csv": "5232ce5b366e62596378c6e06c60858c887945597832c064adab0433d236508c",
+    "Analysis/paired_backbone/results/paired_backbone.json": "b97880b71aa482ac4f15c78eb2deb66651717de261fc60f0f8710fa3d05fe0e4",
+    "Analysis/paired_backbone/results/diagnostics.json": "d74b028c5f0042f9eed4a0bbde9497c3bf101119e0603fb76f5d7e59b2bb8673",
+    "Analysis/local_heads/heldout_predictions.csv": "252a6d5104c62abba0342e89b50cc4506558c676383ae8e5a605cccb2d16bc6a",
+    "Analysis/sidechain_fit/results/sidechain_fit.json": "e0252b6653cc2557437367b0fc4305aae978be2837b3805f961102378f2a1f8f",
+    "Analysis/final_report_reproducibility/inputs/manifest.json": "f8dcfb86150baa053d5284485320a852ccadd237e5816b47e52fb0ec9e331262"
+  },
+  "generator_sha256": "f7afd10d860e4d6df1966e456eeb56ff9c2149e4786ac66a9d5ad168ae1ae308",
+  "aggregation": "Mean pair credit within parent, mean parents within family, equal family mean. Variant scores average three AF2 seeds before credit.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 137,
+    "unit": "eight intact corrected components, one-to-one with HSSP families",
+    "qualification": "Retrospective pointwise percentile intervals, conditional on this cohort, scoring protocol and three AF2 seeds. No full uncertainty over model or AF2 randomness."
+  },
+  "maximum_fixed_score_difference": 4.172325134277344e-07,
+  "maximum_variant_seed_mean_rounding_difference": 4.669459660842923e-07,
+  "subsets": {
+    "all_pairs": {
+      "pairs": 885,
+      "families": 8,
+      "parents": 20,
+      "pair_weighted_fixed": 0.703954802259887,
+      "pair_weighted_variant": 0.711864406779661,
+      "pair_weighted_difference_pp": 0.7909604519773961,
+      "family_balanced_fixed": 0.7461095731925996,
+      "family_balanced_variant": 0.7401884908723628,
+      "family_balanced_fixed_interval_percent": [
+        66.08351479681392,
+        82.3327550587044
+      ],
+      "family_balanced_variant_interval_percent": [
+        69.00986330820831,
+        78.87414953491569
+      ],
+      "family_balanced_difference_pp": -0.5921082320236803,
+      "family_balanced_interval_pp": [
+        -5.447614736512646,
+        4.8461710448101565
+      ],
+      "rescued": 125,
+      "lost": 118,
+      "decisions_changed": 243,
+      "mcnemar_exact_two_sided_p": 0.7003952678088791,
+      "per_family": {
+        "1E0L": {
+          "pairs": 161,
+          "fixed": 0.8114211548135571,
+          "variant": 0.7069988366974784,
+          "difference_pp": -10.442231811607872
+        },
+        "1K1V": {
+          "pairs": 79,
+          "fixed": 0.8227848101265823,
+          "variant": 0.759493670886076,
+          "difference_pp": -6.329113924050633
+        },
+        "1LP1": {
+          "pairs": 90,
+          "fixed": 0.7222222222222222,
+          "variant": 0.7555555555555555,
+          "difference_pp": 3.3333333333333326
+        },
+        "2JVD": {
+          "pairs": 71,
+          "fixed": 0.6338028169014085,
+          "variant": 0.7464788732394366,
+          "difference_pp": 11.267605633802813
+        },
+        "2LVN": {
+          "pairs": 149,
+          "fixed": 0.5362567811934901,
+          "variant": 0.6354430379746836,
+          "difference_pp": 9.918625678119353
+        },
+        "2MKX": {
+          "pairs": 209,
+          "fixed": 0.6794258373205742,
+          "variant": 0.645933014354067,
+          "difference_pp": -3.349282296650713
+        },
+        "2MYX": {
+          "pairs": 81,
+          "fixed": 0.8518518518518519,
+          "variant": 0.8271604938271605,
+          "difference_pp": -2.4691358024691357
+        },
+        "2RU9": {
+          "pairs": 45,
+          "fixed": 0.9111111111111111,
+          "variant": 0.8444444444444444,
+          "difference_pp": -6.666666666666665
+        }
+      }
+    },
+    "similar_backbone_<=0.5A": {
+      "pairs": 556,
+      "families": 8,
+      "parents": 20,
+      "pair_weighted_fixed": 0.7446043165467626,
+      "pair_weighted_variant": 0.7428057553956835,
+      "pair_weighted_difference_pp": -0.17985611510791255,
+      "family_balanced_fixed": 0.761128562625105,
+      "family_balanced_variant": 0.7519923475993952,
+      "family_balanced_fixed_interval_percent": [
+        68.18269706089414,
+        83.3603939740184
+      ],
+      "family_balanced_variant_interval_percent": [
+        69.65808119981165,
+        80.060820522848
+      ],
+      "family_balanced_difference_pp": -0.9136215025709826,
+      "family_balanced_interval_pp": [
+        -5.427564008939617,
+        3.630127196052504
+      ],
+      "rescued": 59,
+      "lost": 60,
+      "decisions_changed": 119,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "per_family": {
+        "1E0L": {
+          "pairs": 96,
+          "fixed": 0.7770447530864197,
+          "variant": 0.7788966049382716,
+          "difference_pp": 0.18518518518518823
+        },
+        "1K1V": {
+          "pairs": 74,
+          "fixed": 0.8513513513513513,
+          "variant": 0.7972972972972973,
+          "difference_pp": -5.405405405405405
+        },
+        "1LP1": {
+          "pairs": 75,
+          "fixed": 0.7333333333333333,
+          "variant": 0.7866666666666666,
+          "difference_pp": 5.333333333333334
+        },
+        "2JVD": {
+          "pairs": 62,
+          "fixed": 0.6451612903225806,
+          "variant": 0.7258064516129032,
+          "difference_pp": 8.064516129032262
+        },
+        "2LVN": {
+          "pairs": 126,
+          "fixed": 0.5688808477642802,
+          "variant": 0.6306539157405013,
+          "difference_pp": 6.177306797622117
+        },
+        "2MKX": {
+          "pairs": 11,
+          "fixed": 0.7272727272727273,
+          "variant": 0.6363636363636364,
+          "difference_pp": -9.090909090909093
+        },
+        "2MYX": {
+          "pairs": 71,
+          "fixed": 0.8591549295774648,
+          "variant": 0.8309859154929577,
+          "difference_pp": -2.8169014084507005
+        },
+        "2RU9": {
+          "pairs": 41,
+          "fixed": 0.926829268292683,
+          "variant": 0.8292682926829268,
+          "difference_pp": -9.756097560975618
+        }
+      }
+    },
+    "higher_displacement_>0.5A": {
+      "pairs": 329,
+      "families": 8,
+      "parents": 16,
+      "pair_weighted_fixed": 0.6352583586626139,
+      "pair_weighted_variant": 0.6595744680851063,
+      "pair_weighted_difference_pp": 2.4316109422492405,
+      "family_balanced_fixed": 0.6144974561794415,
+      "family_balanced_variant": 0.6929288287284611,
+      "family_balanced_fixed_interval_percent": [
+        48.98692810457517,
+        72.0294396167558
+      ],
+      "family_balanced_variant_interval_percent": [
+        52.546420083184785,
+        83.181771761735
+      ],
+      "family_balanced_difference_pp": 7.843137254901955,
+      "family_balanced_interval_pp": [
+        -5.945270721925134,
+        22.256016042780747
+      ],
+      "rescued": 66,
+      "lost": 58,
+      "decisions_changed": 124,
+      "mcnemar_exact_two_sided_p": 0.5297694043652672,
+      "per_family": {
+        "1E0L": {
+          "pairs": 65,
+          "fixed": 0.7532642602495544,
+          "variant": 0.6972927807486631,
+          "difference_pp": -5.597147950089132
+        },
+        "1K1V": {
+          "pairs": 5,
+          "fixed": 0.4,
+          "variant": 0.2,
+          "difference_pp": -20.0
+        },
+        "1LP1": {
+          "pairs": 15,
+          "fixed": 0.6666666666666666,
+          "variant": 0.6,
+          "difference_pp": -6.666666666666665
+        },
+        "2JVD": {
+          "pairs": 9,
+          "fixed": 0.5555555555555556,
+          "variant": 0.8888888888888888,
+          "difference_pp": 33.33333333333333
+        },
+        "2LVN": {
+          "pairs": 23,
+          "fixed": 0.3137254901960784,
+          "variant": 0.7107843137254902,
+          "difference_pp": 39.70588235294118
+        },
+        "2MKX": {
+          "pairs": 198,
+          "fixed": 0.6767676767676768,
+          "variant": 0.6464646464646465,
+          "difference_pp": -3.0303030303030276
+        },
+        "2MYX": {
+          "pairs": 10,
+          "fixed": 0.8,
+          "variant": 0.8,
+          "difference_pp": 0.0
+        },
+        "2RU9": {
+          "pairs": 4,
+          "fixed": 0.75,
+          "variant": 1.0,
+          "difference_pp": 25.0
+        }
+      }
+    }
+  },
+  "interaction_high_minus_low": {
+    "observed_estimate_pp": 8.756758757472937,
+    "interval_pp": [
+      -4.093958432056432,
+      21.943594370112084
+    ],
+    "historical_bootstrap_mean_pp": 8.644276061916809,
+    "note": "The historical estimate is the Monte Carlo bootstrap mean. The observed contrast is reported separately without changing historical artifacts."
+  },
+  "descriptive_confidence_associations": {
+    "spearman_q_fixed_vs_patch_plddt_difference": 0.3568314464078435,
+    "spearman_q_variant_vs_patch_plddt_difference": 0.6707204139109034,
+    "spearman_score_change_vs_patch_plddt_difference": 0.5606191050128713
+  },
+  "limitations": [
+    "McNemar values are reproduced for audit only; they assume independent pairs and do not account for shared parents/families.",
+    "Score-confidence correlations are pooled descriptive associations, not a causal decomposition.",
+    "Raw variant backbones and model execution were not repeated by this verifier.",
+    "Per-seed scores were saved at six decimal places; their average is checked within rounding tolerance."
+  ]
+}

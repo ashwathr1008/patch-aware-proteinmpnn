@@ -1,6 +1,6 @@
 # Final report and supporting evidence
 
-Read the [final report PDF](Final_Report.pdf) or download the [editable LaTeX ZIP](Final_Report_LaTeX.zip). The ZIP includes the full-precision numerical supplement and both report figures. It compiles with XeLaTeX and BibTeX, or Tectonic. The report has 16 pages.
+Read the [final report PDF](Final_Report.pdf), download the [editable LaTeX ZIP](Final_Report_LaTeX.zip), or review the [tracked LaTeX source](source/main.tex). The ZIP includes the full-precision numerical supplement, both report figures, and the saved geometry, backbone-scoring, and side-chain-clash results. It compiles with XeLaTeX and BibTeX, or Tectonic. The report's page count and artifact checksums are recorded in the [report manifest](report_manifest.json).
 
 The main study uses **149 features**. The 173-feature extension is an exploratory comparison. The evidence snapshot is commit [`1ee46ab`](https://github.com/ashwathr1008/patch-aware-proteinmpnn/tree/1ee46abf130c03ba5278aea6da155162c168a45c), with additional retrospective baseline analyses published in [Analysis/final_report_audit](../../Analysis/final_report_audit/README.md). The [report manifest](report_manifest.json) records paths, checksums, cohort identities, and the table/figure crosswalk.
 
@@ -21,6 +21,10 @@ The [current reproducibility guide](../../Analysis/final_report_reproducibility/
 | Appendix C: all-measured regression | [Separate 1,500-pair study](../../Analysis/full_local_heads/README.md) |
 | Appendix C: released stability models | [ThermoMPNN evaluation](../../Analysis/thermompnn_corrected/README.md), [overlap audit](../../Analysis/thermompnn_overlap/README.md) |
 | Appendix C: family CV and expanded mixed training | [Separate experiment guide](../../Analysis/experiment_registry/kirti_latest_20261130/README.md) |
+| Section 4.3: stability differences with small predicted local changes | [Descriptive summary](../../Analysis/af2_swap_run/results/report_geometry_summary.json), [summary generator](../../Analysis/af2_swap_run/scripts/summarize_report_geometry.py), [saved geometric measurements](../../Analysis/af2_swap_run/results/analysis_corrected.json) |
+| Appendix C.3: AlphaFold2 methods and directional comparisons | [Completed analysis](../../Analysis/af2_swap_run/README.md), [primary comparisons](../../Analysis/af2_swap_run/results/af2_primary_final.txt), [sensitivity analysis](../../Analysis/af2_swap_run/results/sensitivity.json) |
+| Section 4.4 and Appendix C.4: shared versus variant-specific backbones | [Matched study](../../Analysis/paired_backbone/README.md), [paired results](../../Analysis/paired_backbone/results/paired_backbone.json), [independent verification](../../Analysis/paired_backbone/results/saved_verification.json) |
+| Section 5.5 and Appendix C.5: side-chain clashes | [Clash analysis](../../Analysis/sidechain_fit/README.md), [saved results](../../Analysis/sidechain_fit/results/sidechain_fit.json), [independent verification](../../Analysis/sidechain_fit/results/saved_verification.json) |
 
 The additional paired baseline comparisons reuse existing predictions. They do not represent new fitted models. The [audit guide](../../Analysis/final_report_audit/README.md) documents reproduction, historical sources, and the complete 149-versus-173 evaluation coverage.
 
@@ -47,4 +51,20 @@ Within each objective, the main 149-feature whole-chain arms share trainer setti
 | Family cross-validation | 68,273 contrasts, 208 domains, frozen 69.73% | Prediction ensembling across seeds and incomplete feature-cache/checkpoint provenance |
 | Expanded mixed training | Same 885 IDs, frozen 72.87% | Different feature/decoding-order implementation |
 
-The frozen reference from one pipeline must not be substituted for another's. Section 4.3 gives the biological finding and Appendix C.3 documents the methods and sensitivity analysis for the completed [AlphaFold2 geometry study](../../Analysis/af2_swap_run/README.md). The original experiment READMEs and protocols preserve their dated campaign labels, which need not match their prominence in the final paper.
+The frozen reference from one pipeline must not be substituted for another's. Section 4.3 reports that substantial measured stability differences can accompany small predicted changes in local backbone geometry. Section 4.4 directly tests structural input with the same frozen scorer: 74.61% shared-backbone versus 74.02% variant-backbone accuracy, a difference of −0.59 points [−5.45, +4.85]. These results support the shared-backbone design as a controlled comparison, without establishing equivalence or experimental structural invariance. Variant scores average three AlphaFold2 seeds before preference assignment. The side-chain subset uses direct patch RMSD ≤0.5 Å (556 pairs), not the internal-distance median split (443 pairs). Clash-based agreement is 50.00% [42.78, 57.73], with 175 ties. These are retrospective analyses on the same eight families. The original protocols retain their dated campaign labels, which need not match their prominence in the final paper.
+
+## Edit, build, and verify
+
+Edit the files under [source](source/). From the repository root:
+
+```bash
+python Documentation/Final_Report/build.py --date YYYY-MM-DD --tectonic /path/to/tectonic
+python Documentation/Final_Report/build.py --check
+python Analysis/af2_swap_run/scripts/summarize_report_geometry.py --check
+python Analysis/paired_backbone/scripts/verify_saved.py --check
+python Analysis/sidechain_fit/scripts/verify_published.py --check
+```
+
+The build runs in a temporary directory, refreshes the resolved bibliography and evidence supplement, and updates the PDF, deterministic LaTeX ZIP, and their manifest together. `--only-cached` restricts Tectonic to already cached resources. The integrity check needs neither TeX nor GPU access. It verifies that the ZIP matches the tracked source, that the artifact hashes match the manifest, and that supplement copies match their repository evidence.
+
+After a content change, rebuild and visually inspect every page before publishing. Run the scientific checks in [CONTRIBUTING.md](../../CONTRIBUTING.md) as well. Building the report verifies document packaging, not new model inference or retraining.

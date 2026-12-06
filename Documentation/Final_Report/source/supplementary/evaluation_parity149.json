@@ -1,0 +1,177 @@
+{
+  "status": "scientific_evaluation_parity_complete",
+  "date": "2026-12-05",
+  "primary_focus": "149-feature corrected_screened885 campaign",
+  "comparison_scope": "Every substantive evaluation type reported for the four 173-feature head/objective configurations has corresponding 149-feature evidence. Includes the Dec 4 frozen-baseline reanalysis and Dec 5 zero-MAE intervals.",
+  "new_training_required": false,
+  "new_inference_required": false,
+  "newly_computed": "Four retrospective regression-versus-zero paired MAE intervals from saved predictions only.",
+  "numerical_model_checks": {
+    "swap/regression/whole_chain_mean": {
+      "metric_fields": [
+        "mae",
+        "median_within_parent_spearman",
+        "pair_weighted_accuracy_diagnostic",
+        "parent_macro_mae",
+        "parent_then_family_accuracy",
+        "parent_then_family_macro_mae",
+        "rmse"
+      ],
+      "seed_metrics_and_sd": true,
+      "validation_metrics": true,
+      "both_subgroups": true,
+      "paired_frozen_accuracy": true,
+      "paired_frozen_signed_spearman": true
+    },
+    "swap/regression/local_mean": {
+      "metric_fields": [
+        "mae",
+        "median_within_parent_spearman",
+        "pair_weighted_accuracy_diagnostic",
+        "parent_macro_mae",
+        "parent_then_family_accuracy",
+        "parent_then_family_macro_mae",
+        "rmse"
+      ],
+      "seed_metrics_and_sd": true,
+      "validation_metrics": true,
+      "both_subgroups": true,
+      "paired_frozen_accuracy": true,
+      "paired_frozen_signed_spearman": true
+    },
+    "swap/ranking/whole_chain_mean": {
+      "metric_fields": [
+        "median_within_parent_spearman",
+        "pair_weighted_accuracy_diagnostic",
+        "parent_then_family_accuracy"
+      ],
+      "seed_metrics_and_sd": true,
+      "validation_metrics": true,
+      "both_subgroups": true,
+      "paired_frozen_accuracy": true,
+      "paired_frozen_signed_spearman": true
+    },
+    "swap/ranking/local_mean": {
+      "metric_fields": [
+        "median_within_parent_spearman",
+        "pair_weighted_accuracy_diagnostic",
+        "parent_then_family_accuracy"
+      ],
+      "seed_metrics_and_sd": true,
+      "validation_metrics": true,
+      "both_subgroups": true,
+      "paired_frozen_accuracy": true,
+      "paired_frozen_signed_spearman": true
+    }
+  },
+  "checklist": [
+    {
+      "test": "Whole-chain/local-mean crossed with ranking/regression, three seeds",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/local_heads/results_summary.json",
+      "detail": "All 12 corresponding 149-feature fits exist, plus 12 attention/mixed fits and one validation-only shuffled control."
+    },
+    {
+      "test": "Same train/validation/test cohort and orders",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/swap173/results_summary.json:historical_protocol_audit,historical_sampling_audit",
+      "detail": "Same 26,408/952/885 pairs, checkpoint/source/manifest signatures and eight decoding orders. Sampled pair/order hashes match for every common epoch. Input width changes parameters and initialization."
+    },
+    {
+      "test": "Accuracy, signed Spearman, regression MAE/RMSE, seed means and sample SD",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/local_heads/metrics_summary.csv;results_summary.json",
+      "detail": "Identical metric schemas for four common configurations. Ranking/frozen MAE in kcal/mol is intentionally inapplicable."
+    },
+    {
+      "test": "Frozen baseline and every learned-head paired accuracy interval",
+      "status": "complete_existing_saved_prediction_audit",
+      "evidence": "Analysis/final_report_audit/all_heads_vs_frozen.csv",
+      "detail": "All eight learned 149-feature configurations versus the identical 74.6110% frozen reference. Seven secondary intervals were recovered from saved predictions on Dec 4. The original validation-selected attention primary is unchanged."
+    },
+    {
+      "test": "Every learned-head paired signed-Spearman interval",
+      "status": "complete_existing_saved_prediction_audit",
+      "evidence": "Analysis/final_report_audit/all_heads_vs_frozen.json",
+      "detail": "All eight 149-feature settings and all four 173-feature settings, the same 11 eligible parents, and 10,000 intact-component resamples."
+    },
+    {
+      "test": "Regression minus zero paired MAE interval",
+      "status": "complete_new_saved_prediction_audit",
+      "evidence": "Analysis/final_report_audit/regression_vs_zero.csv",
+      "detail": "The numerical gap found in the parity audit is filled for all four 149-feature regression configurations, including attention and mixed training. All four upper bounds are below zero."
+    },
+    {
+      "test": "Local versus whole-chain accuracy for both objectives and regression MAE",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/local_heads/contrasts.csv",
+      "detail": "All three matching 173-feature locality contrast types exist, with 10,000-draw paired component bootstrap intervals."
+    },
+    {
+      "test": "149 versus173 matched feature comparison",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/swap173/contrasts.csv",
+      "detail": "All four accuracy contrasts and both regression MAE contrasts pair each 173-feature setting with its 149-feature counterpart. Reversing direction negates the point estimate and reverses interval bounds."
+    },
+    {
+      "test": "Parent/family diagnostics, Spearman eligibility and family figure inputs",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/local_heads/per_parent.csv;per_family.csv;Analysis/swap173/per_family.csv",
+      "detail": "The original 149-feature per-parent table includes MAE/RMSE and exclusions. Family accuracy is available for all eight settings. Expanded family pair-weighted MAE/RMSE for the four common 149-feature settings is in the swap173 table."
+    },
+    {
+      "test": "Genuine double-mutant versus WT-restoring subgroups",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/local_heads/results_summary.json:subgroups",
+      "detail": "Both subgroups (725 and 160 pairs) include all eight learned settings and frozen, with seed metrics. Neither original campaign included subgroup-specific paired intervals, so this is not a parity gap."
+    },
+    {
+      "test": "Validation selection, checkpoints, training histories, stopping and runtime",
+      "status": "complete_preexisting",
+      "evidence": "Analysis/local_heads/validation_selection.json;checkpoint_registry.json;training_history.csv;compute_profile.json",
+      "detail": "Validation selects attention for ranking and whole-chain mean for regression. The published-result verifier was rerun successfully on Dec 5. Mean heads have 13,824 parameters and attention has 26,432."
+    },
+    {
+      "test": "Additional attention, mixed-data and ranking-versus-regression comparisons",
+      "status": "complete_preexisting_149_exceeds_173_scope",
+      "evidence": "Analysis/local_heads/contrasts.csv",
+      "detail": "All 14 canonical 149-feature paired contrasts are available, including attention-local, swap-mixed and training-protocol comparisons. The extra configurations were absent from the 173-feature fit matrix."
+    },
+    {
+      "test": "173 extra-probability feature reconstruction/output projection check",
+      "status": "representation_specific_not_applicable",
+      "evidence": "Analysis/swap173/protocol.json;Results/swap173-20261201/feature_parity.json",
+      "detail": "149 has no added 24 channels. Original frozen baseline was checked against the upstream output projection. No new 149 training is needed to replicate the 173-specific channel derivation checks."
+    }
+  ],
+  "inference_limits": "Keep all new comparisons retrospective and pointwise. Do not reselect local mean as the 149-feature primary because of its higher test accuracy. The original primary attention head was selected by validation.",
+  "outside_parity_scope": [
+    "New AlphaFold/ESM feature extraction and trained heads",
+    "A newly calibrated frozen-score regression baseline",
+    "New independent families or prospective validation",
+    "Larger patches or capacity-matched architecture retraining",
+    "Subgroup-specific intervals or RMSE contrast intervals absent from both original campaigns"
+  ],
+  "sources": {
+    "Analysis/local_heads/results_summary.json": "c711064dbdf2186b2fa4443308ab99413f8745e11529e7c049b541926d08b347",
+    "Analysis/local_heads/protocol.json": "dced1c962f58450a4c2ee5b287b82ed109177c8df374483c905f868b7b008683",
+    "Analysis/local_heads/metrics_summary.csv": "7dab859059ba16777c626b33cd97418bfc560d32ba131ffae840adc3fceb1340",
+    "Analysis/local_heads/contrasts.csv": "6b97e220d894e073a7071ccfc2a10100d32922a12bc56fea087b42249c209c35",
+    "Analysis/local_heads/per_parent.csv": "32c54e44b938ecb6c0d54d315fa1f7ee440b4ccf4ad9e8170c29882705f75707",
+    "Analysis/local_heads/per_family.csv": "1d077b179e7bf29ffe619e4c45b0136a436823b82ed470d9bc16398b3fc70768",
+    "Analysis/local_heads/validation_selection.json": "633efa84540f1f007cb854b40ac0bae1e698a352eae7066dc85d0faff871f1b3",
+    "Analysis/local_heads/checkpoint_registry.json": "8016571214dab78d3ce57f88eeef40e741bf82469db7ab0303290060dd29ae19",
+    "Analysis/local_heads/training_history.csv": "3b379437832c2de0285c81f5f5409deb3de810a06bab2e61a2cbf09409fa1cba",
+    "Analysis/local_heads/compute_profile.json": "c68c8655ec37fd07f64698ceff2f691260a2832bbf0127ecec60b717909fdabf",
+    "Analysis/swap173/results_summary.json": "873899017f8fce37928dfb9370d37f65676a32b1b9b09e3ff06b5a3ee9ddb857",
+    "Analysis/swap173/protocol.json": "ac27bf442abb718d509d9683dae3bec3736281ee3191401ee31adb2530f509d0",
+    "Analysis/swap173/analyze.py": "b84d49f5a6a2bc7d754c65b34ca53f9b785f114879c62e4f4fe806f7b64a87be",
+    "Analysis/swap173/contrasts.csv": "30d6630626ac55c3daaf5f942582bafbcc559f1c439a016cc29692447841b4da",
+    "Analysis/swap173/per_family.csv": "70bd6595b1bad2b36cae7963cabac585f3b6462b64baa66920ace4a40ff4e01f",
+    "Analysis/final_report_audit/all_heads_vs_frozen.json": "fdd175e21be7d1838367d03c0ce6927953d23391f7835c113541790b26a78652",
+    "Analysis/final_report_audit/all_heads_vs_frozen.csv": "e72b23ee597f83ee43f74fb64b0c0bb4280414c7360523f85dbeeb8b74e7eaa7",
+    "Analysis/final_report_audit/regression_vs_zero.csv": "3bd9b2b7686f70c212d6acce775c8b90fdc5ad6c6e272888e418e9461aa50d4b",
+    "Analysis/final_report_audit/regression_vs_zero.json": "b3de11e2afb995f67cb6dca8c1659b730d6f17b49f5c2d5d76149d0107acfc84"
+  },
+  "script_sha256": "be04ea7465937609074200902c15fb138e63c2dbabe3687aadcd7150a2a7d146"
+}
