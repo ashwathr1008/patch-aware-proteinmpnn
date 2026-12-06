@@ -1,0 +1,4 @@
+index, name, driver_version
+0, NVIDIA RTX 6000 Ada Generation, 580.196.07
+1, NVIDIA RTX 6000 Ada Generation, 580.196.07
+2, NVIDIA RTX 6000 Ada Generation, 580.196.07

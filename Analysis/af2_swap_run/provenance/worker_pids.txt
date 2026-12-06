@@ -1,0 +1,4 @@
+shard=0/4 gpu=2 pid=335957 batch=20 memfrac=0.03
+shard=1/4 gpu=2 pid=337508 batch=20 memfrac=0.03
+shard=2/4 gpu=2 pid=339185 batch=20 memfrac=0.03
+shard=3/4 gpu=2 pid=340796 batch=20 memfrac=0.03

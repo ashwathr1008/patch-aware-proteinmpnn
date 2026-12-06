@@ -1,0 +1,2 @@
+01b5e45bf2e8d297bc71f64504be0c8458ebe2fab4816f3ba37bb40773f70b91  outputs/cohort/parents.fasta
+00368030915dc3e6e14b7daa05f81467081d070e65f658682e558aa145b0497d  outputs/cohort/manifest.json
