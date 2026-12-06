@@ -8,6 +8,8 @@ We ask whether a supervised scorer can identify the more stable of two experimen
 
 The [current reproducibility guide](Analysis/final_report_reproducibility/README.md) covers the final-report models, pinned inputs, checksums, and held-out inference. Earlier pilot work is archived under [Supplemental](Supplemental/README.md).
 
+Explore the completed 885-swap run in the [interactive AlphaFold2 workflow](Documentation/AlphaFold2_Workflow.html). Choose **Download raw file** on GitHub and open the HTML in a browser to inspect the alignment API calls, GPU inference settings, and family-level results for correct and incorrect ProteinMPNN rankings.
+
 ## Main experiment
 
 The screened MegaScale cohort contains 26,408 training swaps, 952 validation swaps, and 885 test swaps. Test examples come from 20 parent proteins in eight held-out families/components. The representation combines 128 frozen decoder values with 21 residue-identity indicators.
