@@ -6,6 +6,8 @@ We ask whether a supervised scorer can identify the more stable of two experimen
 
 **Start with the [final report](Documentation/Final_Report/Final_Report.pdf), [editable LaTeX ZIP](Documentation/Final_Report/Final_Report_LaTeX.zip), or [report-to-evidence guide](Documentation/Final_Report/README.md).** The [machine-readable report manifest](Documentation/Final_Report/report_manifest.json) maps every table and figure to its inputs.
 
+**[Explore the interactive scoring pipeline](Documentation/Patch_Aware_Scoring_Pipeline.html).** On GitHub, choose **Download raw file**, then open the HTML in your browser. Select any step to see why we tried it, how we tested it, what we found, and the supporting evidence.
+
 The [current reproducibility guide](Analysis/final_report_reproducibility/README.md) covers the final-report models, pinned inputs, checksums, and held-out inference. Earlier pilot work is archived under [Supplemental](Supplemental/README.md).
 
 Explore the completed 885-swap run in the [interactive AlphaFold2 workflow](Documentation/AlphaFold2_Workflow.html). Choose **Download raw file** on GitHub and open the HTML in a browser to inspect the alignment API calls, GPU inference settings, and family-level results for correct and incorrect ProteinMPNN rankings.
